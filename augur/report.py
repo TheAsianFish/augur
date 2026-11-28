@@ -2770,6 +2770,22 @@ def render_fbseason(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- M19: what reading early costs ------------------------------------------------------
+
+M19_REGISTRATION = re.compile(
+    r"<!-- m19-registration:begin -->\n(?P<body>.*?)<!-- m19-registration:end -->", re.S
+)
+
+
+def render_m19_registration(root: Path) -> str:
+    """M19's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M19_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m19-registration block")
+    return m.group("body")
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -2803,6 +2819,7 @@ BLOCKS: dict[str, Block] = {
         Block("readers", render_readers),
         Block("m18-registration", render_m18_registration),
         Block("fbseason", render_fbseason),
+        Block("m19-registration", render_m19_registration),
     )
 }
 

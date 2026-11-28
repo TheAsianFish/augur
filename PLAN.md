@@ -2546,6 +2546,73 @@ one sentence each with the measured early-read gap for their fraction
 resolved, and the 2027-01-11 readings state the fraction they were read
 at.
 
+**M19's registration, committed 2026-11-28 before any M19 code and before
+any C4 quantity has been computed in resolution order.** What had been
+seen when it was written: the counts of M8's walk-forward set W by set
+(`augur.stateval.rows`: 671 instances in seven sets, 2026-07-19 to
+2026-10-11, the earlier two sets having too little history to enter W;
+670 dated by `data/calibration/m8-resolution-times.json`, one INFER
+instance undated), the number of distinct resolution days per set (15 to
+48) and each set's first and last day. Every C4 result already in
+RESULTS.md (M8, M12) is on the full set; none is in this order. The draft
+above says "eight sets": W has seven, so the counts below are out of
+seven. RESULTS.md carries the block between these markers byte for byte.
+
+<!-- m19-registration:begin -->
+1. *Instances.* M8's walk-forward set W exactly as M12 builds it
+   (`augur.stateval.rows`), each set on its own. An instance whose outcome
+   has no public date (`known` is empty) is counted and left out, from the
+   early readings and from the final one alike.
+2. *The order and the cut.* Each set's dated instances are ordered by the
+   day their outcome became public (`known`: the later of ForecastBench's
+   resolution date and the market's own resolution time). The reading at
+   fraction f ∈ {10%, 25%, 50%, 75%} is taken on the first such day d on
+   which at least f of the set's dated instances are known, and it holds
+   every instance known on or before d: a reading is what a reader on day
+   d would see, so instances resolving the same day are never split. The
+   fraction actually reached is reported beside f. The *final* value is
+   the same quantity on all of the set's dated instances. Pooled: each
+   set cut on its own day, the cuts united.
+3. *The quantities.* At each cut and on the full set: the yes share;
+   Augur's Brier (the committed raw forecast, clipped to [0.01, 0.99]);
+   and the paired difference Brier(Augur) − Brier(base rate), the base
+   rate being the source's walk-forward rate M12 fits on outcomes public
+   before the instance opened (`BaseRates.rate`, so the cut never changes
+   it). The gap is the early value minus the final value.
+4. *The interval.* 90% percentile bootstrap of the paired difference,
+   resampling markets (a market appears once in a set; pooled, its
+   instances move together), 10,000 resamples, seed 20261119. The early
+   interval *covers* when the final value lies inside it, ends included.
+5. *The control (reported, not judged).* For each set and fraction, 500
+   seeded random orders of the set's dated instances, each cut at the
+   same count as the real cut, give the coverage a selection-free early
+   reading has. Because a bootstrap per order is too slow for `make eval`,
+   the control's interval is the normal one (mean ± 1.645 SE); the real
+   order's normal-interval coverage is printed beside it so the two
+   compare like for like. A random subset's interval covers the final
+   value more often than 90% (the subset is part of the whole), so the
+   control is the fair yardstick and 90% is the nominal one.
+6. *Hypotheses, as the draft has them, counted out of seven sets.*
+   - **P67.** At 25% resolved, the pooled yes share is at least 1.5 times
+     the pooled final yes share.
+   - **P68.** At 25% resolved, the early 90% interval of the paired
+     difference fails to cover the set's final value in at least 3 of
+     the 7 sets.
+   - **P69.** At 75% resolved, it fails to cover in at most 1 of the 7
+     sets.
+7. *The progress readings.* Each progress reading in RESULTS.md (M16's;
+   M14's and M18's once they exist) gets one sentence: the fraction of
+   its own questions resolved when it was read, and C4's measured gap at
+   the largest registered fraction not above it (10% when it was read
+   below 10%, stated as earlier than any measured fraction): the median
+   over the seven sets of |gap| in the paired difference, the pooled gap,
+   and the pooled yes share against the final one. A reading that does
+   not exist yet says so. No other registration block changes.
+8. *Snapshot.* `augur earlyread` writes `data/earlyread/m19-c4.json`;
+   `augur earlyread --check` re-runs and compares, as `make eval` does;
+   `augur report` renders RESULTS.md from it. No model call.
+<!-- m19-registration:end -->
+
 ### Changes on review (2026-11-27)
 
 - M18's leakage rule matches the direction: an observation is admitted
