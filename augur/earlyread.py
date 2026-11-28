@@ -444,15 +444,30 @@ def progress_readings(
         entry.update(fraction=_r(published / int(m18["planned"])))
         entry.update(_gap_at(cov, published / int(m18["planned"])))
     out.append(entry)
-    out.append(
-        {
-            "milestone": "M14",
-            "set": "pooled",
-            "exists": (root / M14_SNAPSHOT).exists(),
-            "resolved": 0,
-        }
-    )
+    out.append(_m14_entry(root, cov, final_yes))
     return out
+
+
+def _m14_entry(root: Path, cov: Sequence[dict[str, Any]], final_yes: float) -> dict[str, Any]:
+    """M14's pooled reading, if its snapshot exists: scored of the questions both sides forecast."""
+    path = root / M14_SNAPSHOT
+    if not path.exists():
+        return {"milestone": "M14", "set": "pooled", "exists": False, "resolved": 0}
+    m14 = json.loads(path.read_text(encoding="utf-8"))
+    resolved = sum(int(r["scored"]) for r in m14["rounds"])
+    of = sum(int(r["both"]) for r in m14["rounds"])
+    entry: dict[str, Any] = {
+        "milestone": "M14",
+        "set": "pooled",
+        "exists": True,
+        "date": str(m14["analysed_at"])[:10],
+        "resolved": resolved,
+        "of": of,
+    }
+    if of:
+        entry.update(fraction=_r(resolved / of), c4_final_yes_share=_r(final_yes))
+        entry.update(_gap_at(cov, resolved / of))
+    return entry
 
 
 def snapshot(root: Path, corpus: Sequence[Instance] | None = None) -> dict[str, Any]:

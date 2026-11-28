@@ -179,3 +179,29 @@ def test_every_progress_reading_gets_one_sentence() -> None:
     m16 = next(s for s in sentences if "2026-11-08" in s)
     assert "10.3%" in m16
     assert "10% row" in m16
+
+
+@pytest.mark.skipif(
+    not (REPO / earlyread.SNAPSHOT).exists(), reason="augur earlyread has not been run"
+)
+def test_an_m14_snapshot_once_written_is_read_and_not_called_missing(tmp_path: Any) -> None:
+    from augur.report import _er_sentence
+
+    for rel in (earlyread.M16_SNAPSHOT, earlyread.M18_SNAPSHOT):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_bytes((REPO / rel).read_bytes())
+    m14 = tmp_path / earlyread.M14_SNAPSHOT
+    m14.parent.mkdir(parents=True, exist_ok=True)
+    rounds = [{"scored": 9, "both": 40}, {"scored": 3, "both": 20}]
+    m14.write_text(json.dumps({"analysed_at": "2026-12-20T00:00:00+00:00", "rounds": rounds}))
+    cov = json.loads((REPO / earlyread.SNAPSHOT).read_text(encoding="utf-8"))["coverage"]
+    entry = next(
+        p for p in earlyread.progress_readings(tmp_path, cov, 0.33) if p["milestone"] == "M14"
+    )
+    assert entry["exists"]
+    assert (entry["resolved"], entry["of"]) == (12, 60)
+    assert entry["matched_percent"] == 10  # 20% resolved: the largest fraction not above it
+    sentence = _er_sentence(entry)
+    assert "no reading exists" not in sentence
+    assert "12 of 60" in sentence
+    assert "20.0%" in sentence

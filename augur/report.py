@@ -2807,7 +2807,12 @@ def _er_line(label: str, at: str, day: str, r: dict[str, Any]) -> str:
 
 def _er_sentence(p: dict[str, Any]) -> str:
     m = p["milestone"]
-    if m == "M14":
+    if m == "M14" and p["exists"] and not p.get("of"):
+        return (
+            f"- **M14** (pooled Q1, read {p['date']}): a pooled snapshot exists, but no question "
+            "was forecast by both Augur and the template, so no fraction resolved can be read."
+        )
+    if m == "M14" and not p["exists"]:
         return (
             "- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled "
             f"snapshot is committed (`{earlyread.M14_SNAPSHOT}`, written by `augur floor "
