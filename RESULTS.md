@@ -4,7 +4,9 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M18 adds a day-of-year arm
+committed file differs from a fresh render. M19 replays C4 as if it had
+been read while only its first questions had resolved, to measure what an
+early reading costs. M18 adds a day-of-year arm
 for ForecastBench's temperature questions with no model in it, registered
 before any of the 313 outcomes it is judged on exists. M17 makes the shadow round
 the scheduled workflow's default, with no repository variable to set and
@@ -175,8 +177,47 @@ Each progress reading, at the fraction it was read at:
 - **M16** (2026-11-08 set, read 2026-11-26): read at 15 of 146 questions resolved (10.3%), matched to the 10% row: on C4 a reading there misses the set's final paired difference by a median 0.055 Brier over the seven sets (pooled gap +0.0124), and the early pooled yes share is 0.469 against 0.333 on the whole corpus. Its own yes share was 0.80.
 - **M16** (2026-11-22 set): no reading exists; none of its questions has resolved.
 - **M18** (confirmatory set, registered for 2027-01-11): no reading exists; 0 of its 313 instances had a published outcome as of 2026-11-27.
-- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled snapshot is committed (`data/pooled/m14-pooled.json`, written by `augur floor --pooled ... --json`), and no shadow forecast had resolved when M19 was built.
+- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled snapshot is committed (`data/runs/m14-pooled.json`, written by `augur floor --pooled ... --json`), and no shadow forecast had resolved when M19 was built.
 <!-- augur:end earlyread -->
+
+**What it says.** Reading early distorts the *level* of a score, and much
+less the *comparison*. The first 10% of a set to resolve is mostly
+markets that closed early on a yes: the pooled yes share there is 0.469
+against 0.333 on the whole corpus, and Augur's Brier is 0.277 against
+0.224. Both effects are mostly gone by 25% (0.352, so P67's 1.5 times
+failed; it would have needed the 10% row, at 1.41). The paired difference
+against the walk-forward base rate moves far less, because both forecasts
+are scored on the same early questions: its pooled gap is +0.012 at 10%
+and 25% and under 0.004 from 50% on. Its early 90% intervals covered the
+final value in 27 of 28 set-and-fraction cells, and the median
+absolute gap (0.055 at 10%, 0.0375 at 25%) is about what random subsets of
+the same size give (0.058, 0.033). So on C4 the early interval is honest
+about the comparison, and P68's "silent about selection" failed: 1 set
+of 7 missed at 25%, not 3. P69 held (0 of 7 at 75%). The one miss is
+worth reading: in the 2026-09-13 set the early reading said Augur trails
+the base rate by +0.139 [+0.035, +0.246] at 25% and still +0.087
+[+0.016, +0.162] at 50%, an interval clear of 0 both times, while the
+whole set gives +0.023 [−0.027, +0.076]. A reader who stopped at half
+resolved would have reported a loss that is not there. The control
+covers more often than 90% (94% at 25%, 99.7% at 75%) because a subset is
+part of the whole it is compared with; on that fairer yardstick the real
+order covered about as often as random order did.
+
+**What this means for M16's progress reading.** M16 was read at 15 of
+146 questions (10.3% of the 2026-11-08 set), with a yes share of 0.80,
+the kind of early sample this table shows. Its interval is ±0.110 wide,
+twice C4's median 10% gap, so the "not decidable" verdict it printed is
+the right one; its point estimate (+0.033) says nothing yet. The
+registered readings on 2027-01-11 state their own fraction resolved by
+the same rule when they are taken. This is one model, one corpus and
+seven sets; the comparison here is against a base rate that sees no
+question text, and a comparison of two readers of the same text (M16's)
+may cancel more or less of the selection.
+
+```sh
+uv run augur earlyread           # writes data/earlyread/m19-c4.json (about 5 s, no model call)
+uv run augur earlyread --check   # as make eval runs it
+```
 
 ## M18: a day-of-year arm for temperature series (2026-11-27, $0)
 
@@ -3704,6 +3745,7 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |
 | M18's registered reading (P62 to P65 on the 313 confirmatory instances and P65's 248) | Registered for 2027-01-11; on 2026-11-27 none of the outcomes existed (the first resolves 2026-11-28) | On 2027-01-11 (UTC): `make resolve-seasonal` (re-fetches the seven question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m18/later*`, runs `augur fbcompare` and `augur report`); the block then says "registered reading" and marks each prediction held or failed on the published instances, with the fraction covered. Before that date the same command gives a progress reading |
 | GitHub's push time of M18's registration (`e182539`) | No GitHub credentials on the build machine | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m18") \| [.timestamp, .after]'`; the registration counts only if the push is earlier than the first re-cut holding a confirmatory outcome |
 | A persistence term for the 7-day temperature horizon | Out of M18's scope by its plan: no unresolved 7-day temperature question exists to test it on | None until ForecastBench poses temperature questions again (none after the 2026-09-27 set) |

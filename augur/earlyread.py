@@ -43,7 +43,7 @@ from augur.statarm import BaseRates
 SNAPSHOT = Path("data/earlyread/m19-c4.json")
 M16_SNAPSHOT = Path("data/reader/m16-readers.json")
 M18_SNAPSHOT = Path("data/forecastbench/m18-seasonal.json")
-M14_SNAPSHOT = Path("data/pooled/m14-pooled.json")
+M14_SNAPSHOT = Path("data/runs/m14-pooled.json")
 """Where M14's pooled reading would be written; it does not exist before the rounds resolve."""
 
 PERCENTS: tuple[int, ...] = (10, 25, 50, 75)
