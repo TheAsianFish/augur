@@ -107,6 +107,77 @@ model is called.
    `augur report` renders RESULTS.md from it. No model call.
 <!-- augur:end m19-registration -->
 
+<!-- augur:begin earlyread -->
+C4's walk-forward set W, 671 instances in 7 sets, Augur's raw forecasts on `nvidia/nemotron-3-ultra-550b-a55b:free` (one draw, no retrieval, committed in M8); 670 dated, 1 undated and left out. Each set re-read on the first day by which the given share of its outcomes was public; *Augur − base rate* is the paired Brier difference against the walk-forward base rate with its 90% bootstrap interval (markets resampled, 10,000 resamples, seed 20261119); *gap* is that early value minus the set's final value; *covers* says whether the early interval holds the final value; *control* is the coverage of 500 random orders cut at the same count (normal interval). No model call; $0.
+
+| Set | At (reached) | Day | n | Yes share | Augur Brier | Augur − base rate [90%] | Gap | Covers | Control |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-07-19 | 10% (11.5%) | 2026-07-29 | 14 | 0.714 | 0.3104 | +0.0012 [-0.1019, +0.1154] | +0.0235 | yes | 87.6% |
+| 2026-07-19 | 25% (28.7%) | 2026-08-05 | 35 | 0.400 | 0.2631 | +0.0281 [-0.0501, +0.1120] | +0.0503 | yes | 94.0% |
+| 2026-07-19 | 50% (54.9%) | 2026-09-01 | 67 | 0.298 | 0.1881 | -0.0289 [-0.0812, +0.0266] | -0.0067 | yes | 97.4% |
+| 2026-07-19 | 75% (77.0%) | 2026-09-09 | 94 | 0.255 | 0.1679 | -0.0372 [-0.0761, +0.0053] | -0.0149 | yes | 99.6% |
+| **2026-07-19** | 100% | 2026-11-06 | 122 | 0.303 | 0.1947 | -0.0223 [-0.0592, +0.0164] | | | |
+| 2026-08-02 | 10% (10.4%) | 2026-08-14 | 13 | 0.538 | 0.2892 | +0.0206 [-0.1201, +0.1712] | +0.0146 | yes | 87.6% |
+| 2026-08-02 | 25% (25.6%) | 2026-08-31 | 32 | 0.438 | 0.2716 | +0.0235 [-0.0642, +0.1150] | +0.0175 | yes | 94.2% |
+| 2026-08-02 | 50% (56.8%) | 2026-09-08 | 71 | 0.225 | 0.1934 | -0.0094 [-0.0633, +0.0484] | -0.0155 | yes | 98.0% |
+| 2026-08-02 | 75% (77.6%) | 2026-09-21 | 97 | 0.247 | 0.2029 | -0.0058 [-0.0505, +0.0423] | -0.0118 | yes | 99.8% |
+| **2026-08-02** | 100% | 2026-11-12 | 125 | 0.312 | 0.2272 | +0.0061 [-0.0342, +0.0481] | | | |
+| 2026-08-16 | 10% (13.7%) | 2026-09-01 | 19 | 0.105 | 0.0825 | -0.0959 [-0.1566, -0.0268] | -0.0546 | yes | 89.0% |
+| 2026-08-16 | 25% (33.1%) | 2026-09-08 | 46 | 0.109 | 0.0983 | -0.0789 [-0.1199, -0.0331] | -0.0375 | yes | 96.0% |
+| 2026-08-16 | 50% (51.8%) | 2026-09-21 | 72 | 0.194 | 0.1594 | -0.0365 [-0.0841, +0.0144] | +0.0048 | yes | 97.0% |
+| 2026-08-16 | 75% (75.5%) | 2026-10-06 | 105 | 0.209 | 0.1714 | -0.0311 [-0.0713, +0.0110] | +0.0103 | yes | 99.2% |
+| **2026-08-16** | 100% | 2026-11-13 | 139 | 0.252 | 0.1678 | -0.0413 [-0.0755, -0.0056] | | | |
+| 2026-08-30 | 10% (11.5%) | 2026-09-04 | 9 | 0.556 | 0.3212 | +0.0611 [-0.0940, +0.2243] | +0.0637 | yes | 86.8% |
+| 2026-08-30 | 25% (28.2%) | 2026-09-23 | 22 | 0.455 | 0.2532 | +0.0000 [-0.0929, +0.1038] | +0.0026 | yes | 94.0% |
+| 2026-08-30 | 50% (53.8%) | 2026-10-05 | 42 | 0.500 | 0.2563 | -0.0074 [-0.0762, +0.0654] | -0.0048 | yes | 98.4% |
+| 2026-08-30 | 75% (75.6%) | 2026-11-02 | 59 | 0.525 | 0.2710 | +0.0016 [-0.0579, +0.0649] | +0.0042 | yes | 99.8% |
+| **2026-08-30** | 100% | 2026-11-14 | 78 | 0.487 | 0.2583 | -0.0027 [-0.0547, +0.0519] | | | |
+| 2026-09-13 | 10% (10.5%) | 2026-09-21 | 8 | 0.750 | 0.5075 | +0.1570 [-0.0405, +0.3459] | +0.1337 | yes | 86.0% |
+| 2026-09-13 | 25% (27.6%) | 2026-10-01 | 21 | 0.619 | 0.4459 | +0.1392 [+0.0351, +0.2463] | +0.1160 | **no** | 92.8% |
+| 2026-09-13 | 50% (50.0%) | 2026-10-15 | 38 | 0.474 | 0.3574 | +0.0874 [+0.0157, +0.1624] | +0.0641 | yes | 98.2% |
+| 2026-09-13 | 75% (75.0%) | 2026-11-03 | 57 | 0.421 | 0.2727 | +0.0232 [-0.0341, +0.0824] | +0.0000 | yes | 99.8% |
+| **2026-09-13** | 100% | 2026-11-15 | 76 | 0.382 | 0.2557 | +0.0233 [-0.0273, +0.0755] | | | |
+| 2026-09-27 | 10% (15.3%) | 2026-10-05 | 13 | 0.308 | 0.3113 | +0.1032 [-0.0136, +0.2269] | +0.0298 | yes | 86.6% |
+| 2026-09-27 | 25% (25.9%) | 2026-10-18 | 22 | 0.318 | 0.3111 | +0.1014 [+0.0188, +0.1891] | +0.0280 | yes | 92.6% |
+| 2026-09-27 | 50% (72.9%) | 2026-11-04 | 62 | 0.339 | 0.2850 | +0.0738 [+0.0112, +0.1388] | +0.0004 | yes | 99.8% |
+| 2026-09-27 | 75% (78.8%) | 2026-11-05 | 67 | 0.343 | 0.2817 | +0.0713 [+0.0134, +0.1312] | -0.0021 | yes | 99.6% |
+| **2026-09-27** | 100% | 2026-11-15 | 85 | 0.341 | 0.2852 | +0.0735 [+0.0174, +0.1309] | | | |
+| 2026-10-11 | 10% (11.1%) | 2026-10-27 | 5 | 0.800 | 0.3473 | -0.1000 [-0.3835, +0.1603] | -0.1170 | yes | 82.6% |
+| 2026-10-11 | 25% (33.3%) | 2026-11-03 | 15 | 0.333 | 0.1823 | -0.0448 [-0.1535, +0.0552] | -0.0618 | yes | 94.4% |
+| 2026-10-11 | 50% (71.1%) | 2026-11-04 | 32 | 0.344 | 0.1797 | -0.0353 [-0.1221, +0.0567] | -0.0523 | yes | 99.6% |
+| 2026-10-11 | 75% (77.8%) | 2026-11-05 | 35 | 0.343 | 0.2127 | +0.0000 [-0.0889, +0.0908] | -0.0171 | yes | 100.0% |
+| **2026-10-11** | 100% | 2026-11-14 | 45 | 0.356 | 0.2357 | +0.0170 [-0.0648, +0.0990] | | | |
+| pooled | 10% (12.1%) | — | 81 | 0.469 | 0.2766 | +0.0137 [-0.0380, +0.0676] | +0.0124 | yes |  |
+| pooled | 25% (28.8%) | — | 193 | 0.352 | 0.2432 | +0.0134 [-0.0223, +0.0497] | +0.0121 | yes |  |
+| pooled | 50% (57.3%) | — | 384 | 0.315 | 0.2228 | +0.0032 [-0.0247, +0.0309] | +0.0019 | yes |  |
+| pooled | 75% (76.7%) | — | 514 | 0.311 | 0.2166 | -0.0022 [-0.0259, +0.0224] | -0.0035 | yes |  |
+| **pooled** | 100% | — | 670 | 0.333 | 0.2238 | +0.0013 [-0.0223, +0.0250] | | | |
+
+Coverage by fraction resolved, over the seven sets (nominal 90%):
+
+| At | Bootstrap covers | Normal covers | Control coverage | Median abs gap | Control median abs gap | Pooled gap | Pooled yes share / final |
+|---|---|---|---|---|---|---|---|
+| 10% | 7 of 7 | 7 of 7 | 86.6% | 0.0546 | 0.0578 | +0.0124 | 1.409 |
+| 25% | 6 of 7 | 6 of 7 | 94.0% | 0.0375 | 0.0333 | +0.0121 | 1.059 |
+| 50% | 7 of 7 | 7 of 7 | 98.3% | 0.0067 | 0.0156 | +0.0019 | 0.947 |
+| 75% | 7 of 7 | 7 of 7 | 99.7% | 0.0103 | 0.0126 | -0.0035 | 0.935 |
+
+Predictions registered before the first run (PLAN.md, m19-registration):
+
+| Prediction | Statistic | Reading | Rule | Verdict |
+|---|---|---|---|---|
+| P67 | pooled yes share at 25% resolved / pooled final yes share | 0.3523 / 0.3328 = 1.059 | at least 1.5 | failed |
+| P68 | sets whose 25% interval misses the final paired difference | 1 of 7 | at least 3 of 7 | failed |
+| P69 | sets whose 75% interval misses the final paired difference | 0 of 7 | at most 1 of 7 | held |
+
+Each progress reading, at the fraction it was read at:
+
+- **M16** (2026-11-08 set, read 2026-11-26): read at 15 of 146 questions resolved (10.3%), matched to the 10% row: on C4 a reading there misses the set's final paired difference by a median 0.055 Brier over the seven sets (pooled gap +0.0124), and the early pooled yes share is 0.469 against 0.333 on the whole corpus. Its own yes share was 0.80.
+- **M16** (2026-11-22 set): no reading exists; none of its questions has resolved.
+- **M18** (confirmatory set, registered for 2027-01-11): no reading exists; 0 of its 313 instances had a published outcome as of 2026-11-27.
+- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled snapshot is committed (`data/pooled/m14-pooled.json`, written by `augur floor --pooled ... --json`), and no shadow forecast had resolved when M19 was built.
+<!-- augur:end earlyread -->
+
 ## M18: a day-of-year arm for temperature series (2026-11-27, $0)
 
 M15 found that its base rate loses to a coin on ForecastBench's daily
