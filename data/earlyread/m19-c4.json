@@ -1,0 +1,1228 @@
+{
+ "corpus": {
+  "dated": 670,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sets": 7,
+  "undated": 1,
+  "w_instances": 671
+ },
+ "coverage": [
+  {
+   "control_coverage": 0.866,
+   "control_median_abs_gap": 0.0578,
+   "covered": 7,
+   "median_abs_gap": 0.0546,
+   "normal_covered": 7,
+   "percent": 10,
+   "pooled_gap": 0.0124,
+   "pooled_yes_ratio": 1.4095,
+   "pooled_yes_share": 0.4691,
+   "sets": 7
+  },
+  {
+   "control_coverage": 0.94,
+   "control_median_abs_gap": 0.0333,
+   "covered": 6,
+   "median_abs_gap": 0.0375,
+   "normal_covered": 6,
+   "percent": 25,
+   "pooled_gap": 0.0121,
+   "pooled_yes_ratio": 1.0586,
+   "pooled_yes_share": 0.3523,
+   "sets": 7
+  },
+  {
+   "control_coverage": 0.9834,
+   "control_median_abs_gap": 0.0156,
+   "covered": 7,
+   "median_abs_gap": 0.0067,
+   "normal_covered": 7,
+   "percent": 50,
+   "pooled_gap": 0.0019,
+   "pooled_yes_ratio": 0.9467,
+   "pooled_yes_share": 0.3151,
+   "sets": 7
+  },
+  {
+   "control_coverage": 0.9969,
+   "control_median_abs_gap": 0.0126,
+   "covered": 7,
+   "median_abs_gap": 0.0103,
+   "normal_covered": 7,
+   "percent": 75,
+   "pooled_gap": -0.0035,
+   "pooled_yes_ratio": 0.9352,
+   "pooled_yes_share": 0.3113,
+   "sets": 7
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "P67",
+   "reading": "0.3523 / 0.3328 = 1.059",
+   "rule": "at least 1.5",
+   "statistic": "pooled yes share at 25% resolved / pooled final yes share",
+   "verdict": "failed"
+  },
+  {
+   "id": "P68",
+   "reading": "1 of 7",
+   "rule": "at least 3 of 7",
+   "statistic": "sets whose 25% interval misses the final paired difference",
+   "verdict": "failed"
+  },
+  {
+   "id": "P69",
+   "reading": "0 of 7",
+   "rule": "at most 1 of 7",
+   "statistic": "sets whose 75% interval misses the final paired difference",
+   "verdict": "held"
+  }
+ ],
+ "method": {
+  "bootstrap": "90% percentile, resampling markets, 10,000 resamples, seed 20261119",
+  "control": "500 seeded random orders per set and fraction, cut at the same count, normal interval (mean +- 1.645 SE)",
+  "difference": "Brier(Augur) - Brier(walk-forward base rate), clipped to [0.01, 0.99]",
+  "order": "each set by the day its outcome became public; a cut holds every instance known on or before the first day reaching the fraction"
+ },
+ "progress_readings": [
+  {
+   "c4_final_yes_share": 0.3328,
+   "date": "2026-11-26",
+   "earlier_than_measured": false,
+   "exists": true,
+   "fraction": 0.1027,
+   "matched_percent": 10,
+   "median_abs_gap": 0.0546,
+   "milestone": "M16",
+   "of": 146,
+   "pooled_gap": 0.0124,
+   "pooled_yes_share": 0.4691,
+   "resolved": 15,
+   "set": "2026-11-08",
+   "yes_share": 0.8
+  },
+  {
+   "exists": false,
+   "milestone": "M16",
+   "resolved": 0,
+   "set": "2026-11-22"
+  },
+  {
+   "as_of": "2026-11-27",
+   "exists": false,
+   "milestone": "M18",
+   "of": 313,
+   "resolved": 0,
+   "set": "confirmatory"
+  },
+  {
+   "exists": false,
+   "milestone": "M14",
+   "resolved": 0,
+   "set": "pooled"
+  }
+ ],
+ "table": {
+  "pooled": {
+   "early": [
+    {
+     "augur_brier": 0.2766,
+     "clusters": 79,
+     "covers": true,
+     "diff": 0.0137,
+     "gap": {
+      "augur_brier": 0.0529,
+      "diff": 0.0124,
+      "yes_share": 0.1363
+     },
+     "high": 0.0676,
+     "low": -0.038,
+     "n": 81,
+     "normal": [
+      -0.0385,
+      0.0659
+     ],
+     "normal_covers": true,
+     "percent": 10,
+     "reached": 0.1209,
+     "yes_ratio": 1.4095,
+     "yes_share": 0.4691
+    },
+    {
+     "augur_brier": 0.2432,
+     "clusters": 175,
+     "covers": true,
+     "diff": 0.0134,
+     "gap": {
+      "augur_brier": 0.0194,
+      "diff": 0.0121,
+      "yes_share": 0.0195
+     },
+     "high": 0.0497,
+     "low": -0.0223,
+     "n": 193,
+     "normal": [
+      -0.0189,
+      0.0458
+     ],
+     "normal_covers": true,
+     "percent": 25,
+     "reached": 0.2881,
+     "yes_ratio": 1.0586,
+     "yes_share": 0.3523
+    },
+    {
+     "augur_brier": 0.2228,
+     "clusters": 297,
+     "covers": true,
+     "diff": 0.0032,
+     "gap": {
+      "augur_brier": -0.0009,
+      "diff": 0.0019,
+      "yes_share": -0.0177
+     },
+     "high": 0.0309,
+     "low": -0.0247,
+     "n": 384,
+     "normal": [
+      -0.0206,
+      0.027
+     ],
+     "normal_covers": true,
+     "percent": 50,
+     "reached": 0.5731,
+     "yes_ratio": 0.9467,
+     "yes_share": 0.3151
+    },
+    {
+     "augur_brier": 0.2166,
+     "clusters": 360,
+     "covers": true,
+     "diff": -0.0022,
+     "gap": {
+      "augur_brier": -0.0072,
+      "diff": -0.0035,
+      "yes_share": -0.0216
+     },
+     "high": 0.0224,
+     "low": -0.0259,
+     "n": 514,
+     "normal": [
+      -0.0222,
+      0.0179
+     ],
+     "normal_covers": true,
+     "percent": 75,
+     "reached": 0.7672,
+     "yes_ratio": 0.9352,
+     "yes_share": 0.3113
+    }
+   ],
+   "final": {
+    "augur_brier": 0.2238,
+    "clusters": 424,
+    "diff": 0.0013,
+    "high": 0.025,
+    "low": -0.0223,
+    "n": 670,
+    "normal": [
+     -0.0165,
+     0.0191
+    ],
+    "yes_share": 0.3328
+   },
+   "instances": 671,
+   "undated": 1
+  },
+  "sets": {
+   "2026-07-19": {
+    "early": [
+     {
+      "augur_brier": 0.3104,
+      "clusters": 14,
+      "control": {
+       "coverage": 0.876,
+       "covered": 438,
+       "median_abs_gap": 0.0458,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-07-29",
+      "diff": 0.0012,
+      "gap": {
+       "augur_brier": 0.1157,
+       "diff": 0.0235,
+       "yes_share": 0.411
+      },
+      "high": 0.1154,
+      "low": -0.1019,
+      "n": 14,
+      "normal": [
+       -0.1116,
+       0.114
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1148,
+      "yes_ratio": 2.3552,
+      "yes_share": 0.7143
+     },
+     {
+      "augur_brier": 0.2631,
+      "clusters": 35,
+      "control": {
+       "coverage": 0.94,
+       "covered": 470,
+       "median_abs_gap": 0.0238,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-08-05",
+      "diff": 0.0281,
+      "gap": {
+       "augur_brier": 0.0684,
+       "diff": 0.0503,
+       "yes_share": 0.0967
+      },
+      "high": 0.112,
+      "low": -0.0501,
+      "n": 35,
+      "normal": [
+       -0.0543,
+       0.1104
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.2869,
+      "yes_ratio": 1.3189,
+      "yes_share": 0.4
+     },
+     {
+      "augur_brier": 0.1881,
+      "clusters": 67,
+      "control": {
+       "coverage": 0.974,
+       "covered": 487,
+       "median_abs_gap": 0.0156,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-01",
+      "diff": -0.0289,
+      "gap": {
+       "augur_brier": -0.0067,
+       "diff": -0.0067,
+       "yes_share": -0.0048
+      },
+      "high": 0.0266,
+      "low": -0.0812,
+      "n": 67,
+      "normal": [
+       -0.0825,
+       0.0246
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.5492,
+      "yes_ratio": 0.9843,
+      "yes_share": 0.2985
+     },
+     {
+      "augur_brier": 0.1679,
+      "clusters": 94,
+      "control": {
+       "coverage": 0.996,
+       "covered": 498,
+       "median_abs_gap": 0.0086,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-09",
+      "diff": -0.0372,
+      "gap": {
+       "augur_brier": -0.0269,
+       "diff": -0.0149,
+       "yes_share": -0.048
+      },
+      "high": 0.0053,
+      "low": -0.0761,
+      "n": 94,
+      "normal": [
+       -0.0779,
+       0.0035
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.7705,
+      "yes_ratio": 0.8419,
+      "yes_share": 0.2553
+     }
+    ],
+    "final": {
+     "augur_brier": 0.1947,
+     "clusters": 122,
+     "diff": -0.0223,
+     "high": 0.0164,
+     "low": -0.0592,
+     "n": 122,
+     "normal": [
+      -0.0599,
+      0.0153
+     ],
+     "yes_share": 0.3033
+    },
+    "first_day": "2026-07-20",
+    "instances": 123,
+    "last_day": "2026-11-06",
+    "undated": 1
+   },
+   "2026-08-02": {
+    "early": [
+     {
+      "augur_brier": 0.2892,
+      "clusters": 13,
+      "control": {
+       "coverage": 0.876,
+       "covered": 438,
+       "median_abs_gap": 0.0498,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-08-14",
+      "diff": 0.0206,
+      "gap": {
+       "augur_brier": 0.062,
+       "diff": 0.0146,
+       "yes_share": 0.2265
+      },
+      "high": 0.1712,
+      "low": -0.1201,
+      "n": 13,
+      "normal": [
+       -0.1313,
+       0.1726
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.104,
+      "yes_ratio": 1.7258,
+      "yes_share": 0.5385
+     },
+     {
+      "augur_brier": 0.2716,
+      "clusters": 32,
+      "control": {
+       "coverage": 0.942,
+       "covered": 471,
+       "median_abs_gap": 0.0292,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-08-31",
+      "diff": 0.0235,
+      "gap": {
+       "augur_brier": 0.0444,
+       "diff": 0.0175,
+       "yes_share": 0.1255
+      },
+      "high": 0.115,
+      "low": -0.0642,
+      "n": 32,
+      "normal": [
+       -0.0686,
+       0.1156
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.256,
+      "yes_ratio": 1.4022,
+      "yes_share": 0.4375
+     },
+     {
+      "augur_brier": 0.1934,
+      "clusters": 71,
+      "control": {
+       "coverage": 0.98,
+       "covered": 490,
+       "median_abs_gap": 0.0141,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-08",
+      "diff": -0.0094,
+      "gap": {
+       "augur_brier": -0.0338,
+       "diff": -0.0155,
+       "yes_share": -0.0866
+      },
+      "high": 0.0484,
+      "low": -0.0633,
+      "n": 71,
+      "normal": [
+       -0.065,
+       0.0461
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.568,
+      "yes_ratio": 0.7223,
+      "yes_share": 0.2254
+     },
+     {
+      "augur_brier": 0.2029,
+      "clusters": 97,
+      "control": {
+       "coverage": 0.998,
+       "covered": 499,
+       "median_abs_gap": 0.0097,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-21",
+      "diff": -0.0058,
+      "gap": {
+       "augur_brier": -0.0243,
+       "diff": -0.0118,
+       "yes_share": -0.0646
+      },
+      "high": 0.0423,
+      "low": -0.0505,
+      "n": 97,
+      "normal": [
+       -0.0525,
+       0.041
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.776,
+      "yes_ratio": 0.793,
+      "yes_share": 0.2474
+     }
+    ],
+    "final": {
+     "augur_brier": 0.2272,
+     "clusters": 125,
+     "diff": 0.0061,
+     "high": 0.0481,
+     "low": -0.0342,
+     "n": 125,
+     "normal": [
+      -0.0355,
+      0.0476
+     ],
+     "yes_share": 0.312
+    },
+    "first_day": "2026-08-04",
+    "instances": 125,
+    "last_day": "2026-11-12",
+    "undated": 0
+   },
+   "2026-08-16": {
+    "early": [
+     {
+      "augur_brier": 0.0825,
+      "clusters": 19,
+      "control": {
+       "coverage": 0.89,
+       "covered": 445,
+       "median_abs_gap": 0.0354,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-01",
+      "diff": -0.0959,
+      "gap": {
+       "augur_brier": -0.0853,
+       "diff": -0.0546,
+       "yes_share": -0.1465
+      },
+      "high": -0.0268,
+      "low": -0.1566,
+      "n": 19,
+      "normal": [
+       -0.1632,
+       -0.0287
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1367,
+      "yes_ratio": 0.418,
+      "yes_share": 0.1053
+     },
+     {
+      "augur_brier": 0.0983,
+      "clusters": 46,
+      "control": {
+       "coverage": 0.96,
+       "covered": 480,
+       "median_abs_gap": 0.0191,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-08",
+      "diff": -0.0789,
+      "gap": {
+       "augur_brier": -0.0695,
+       "diff": -0.0375,
+       "yes_share": -0.1431
+      },
+      "high": -0.0331,
+      "low": -0.1199,
+      "n": 46,
+      "normal": [
+       -0.1232,
+       -0.0345
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.3309,
+      "yes_ratio": 0.4317,
+      "yes_share": 0.1087
+     },
+     {
+      "augur_brier": 0.1594,
+      "clusters": 72,
+      "control": {
+       "coverage": 0.97,
+       "covered": 485,
+       "median_abs_gap": 0.014,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-21",
+      "diff": -0.0365,
+      "gap": {
+       "augur_brier": -0.0084,
+       "diff": 0.0048,
+       "yes_share": -0.0574
+      },
+      "high": 0.0144,
+      "low": -0.0841,
+      "n": 72,
+      "normal": [
+       -0.0866,
+       0.0135
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.518,
+      "yes_ratio": 0.7722,
+      "yes_share": 0.1944
+     },
+     {
+      "augur_brier": 0.1714,
+      "clusters": 105,
+      "control": {
+       "coverage": 0.992,
+       "covered": 496,
+       "median_abs_gap": 0.0088,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-06",
+      "diff": -0.0311,
+      "gap": {
+       "augur_brier": 0.0036,
+       "diff": 0.0103,
+       "yes_share": -0.0423
+      },
+      "high": 0.011,
+      "low": -0.0713,
+      "n": 105,
+      "normal": [
+       -0.0726,
+       0.0105
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.7554,
+      "yes_ratio": 0.8321,
+      "yes_share": 0.2095
+     }
+    ],
+    "final": {
+     "augur_brier": 0.1678,
+     "clusters": 139,
+     "diff": -0.0413,
+     "high": -0.0056,
+     "low": -0.0755,
+     "n": 139,
+     "normal": [
+      -0.0762,
+      -0.0065
+     ],
+     "yes_share": 0.2518
+    },
+    "first_day": "2026-08-19",
+    "instances": 139,
+    "last_day": "2026-11-13",
+    "undated": 0
+   },
+   "2026-08-30": {
+    "early": [
+     {
+      "augur_brier": 0.3212,
+      "clusters": 9,
+      "control": {
+       "coverage": 0.868,
+       "covered": 434,
+       "median_abs_gap": 0.0578,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-04",
+      "diff": 0.0611,
+      "gap": {
+       "augur_brier": 0.0629,
+       "diff": 0.0637,
+       "yes_share": 0.0684
+      },
+      "high": 0.2243,
+      "low": -0.094,
+      "n": 9,
+      "normal": [
+       -0.1071,
+       0.2292
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1154,
+      "yes_ratio": 1.1404,
+      "yes_share": 0.5556
+     },
+     {
+      "augur_brier": 0.2532,
+      "clusters": 22,
+      "control": {
+       "coverage": 0.94,
+       "covered": 470,
+       "median_abs_gap": 0.0333,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-23",
+      "diff": 0.0,
+      "gap": {
+       "augur_brier": -0.0051,
+       "diff": 0.0026,
+       "yes_share": -0.0326
+      },
+      "high": 0.1038,
+      "low": -0.0929,
+      "n": 22,
+      "normal": [
+       -0.1004,
+       0.1004
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.2821,
+      "yes_ratio": 0.933,
+      "yes_share": 0.4545
+     },
+     {
+      "augur_brier": 0.2563,
+      "clusters": 42,
+      "control": {
+       "coverage": 0.984,
+       "covered": 492,
+       "median_abs_gap": 0.0199,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-05",
+      "diff": -0.0074,
+      "gap": {
+       "augur_brier": -0.002,
+       "diff": -0.0048,
+       "yes_share": 0.0128
+      },
+      "high": 0.0654,
+      "low": -0.0762,
+      "n": 42,
+      "normal": [
+       -0.079,
+       0.0641
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.5385,
+      "yes_ratio": 1.0263,
+      "yes_share": 0.5
+     },
+     {
+      "augur_brier": 0.271,
+      "clusters": 59,
+      "control": {
+       "coverage": 0.998,
+       "covered": 499,
+       "median_abs_gap": 0.0127,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-02",
+      "diff": 0.0016,
+      "gap": {
+       "augur_brier": 0.0127,
+       "diff": 0.0042,
+       "yes_share": 0.0382
+      },
+      "high": 0.0649,
+      "low": -0.0579,
+      "n": 59,
+      "normal": [
+       -0.0607,
+       0.0638
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.7564,
+      "yes_ratio": 1.0785,
+      "yes_share": 0.5254
+     }
+    ],
+    "final": {
+     "augur_brier": 0.2583,
+     "clusters": 78,
+     "diff": -0.0027,
+     "high": 0.0519,
+     "low": -0.0547,
+     "n": 78,
+     "normal": [
+      -0.0561,
+      0.0508
+     ],
+     "yes_share": 0.4872
+    },
+    "first_day": "2026-08-31",
+    "instances": 78,
+    "last_day": "2026-11-14",
+    "undated": 0
+   },
+   "2026-09-13": {
+    "early": [
+     {
+      "augur_brier": 0.5075,
+      "clusters": 8,
+      "control": {
+       "coverage": 0.86,
+       "covered": 430,
+       "median_abs_gap": 0.068,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-09-21",
+      "diff": 0.157,
+      "gap": {
+       "augur_brier": 0.2517,
+       "diff": 0.1337,
+       "yes_share": 0.3684
+      },
+      "high": 0.3459,
+      "low": -0.0405,
+      "n": 8,
+      "normal": [
+       -0.0468,
+       0.3608
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1053,
+      "yes_ratio": 1.9655,
+      "yes_share": 0.75
+     },
+     {
+      "augur_brier": 0.4459,
+      "clusters": 21,
+      "control": {
+       "coverage": 0.928,
+       "covered": 464,
+       "median_abs_gap": 0.0369,
+       "orders": 500
+      },
+      "covers": false,
+      "day": "2026-10-01",
+      "diff": 0.1392,
+      "gap": {
+       "augur_brier": 0.1902,
+       "diff": 0.116,
+       "yes_share": 0.2375
+      },
+      "high": 0.2463,
+      "low": 0.0351,
+      "n": 21,
+      "normal": [
+       0.0303,
+       0.2482
+      ],
+      "normal_covers": false,
+      "percent": 25,
+      "reached": 0.2763,
+      "yes_ratio": 1.6223,
+      "yes_share": 0.619
+     },
+     {
+      "augur_brier": 0.3574,
+      "clusters": 38,
+      "control": {
+       "coverage": 0.982,
+       "covered": 491,
+       "median_abs_gap": 0.0215,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-15",
+      "diff": 0.0874,
+      "gap": {
+       "augur_brier": 0.1016,
+       "diff": 0.0641,
+       "yes_share": 0.0921
+      },
+      "high": 0.1624,
+      "low": 0.0157,
+      "n": 38,
+      "normal": [
+       0.0128,
+       0.162
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.5,
+      "yes_ratio": 1.2414,
+      "yes_share": 0.4737
+     },
+     {
+      "augur_brier": 0.2727,
+      "clusters": 57,
+      "control": {
+       "coverage": 0.998,
+       "covered": 499,
+       "median_abs_gap": 0.0128,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-03",
+      "diff": 0.0232,
+      "gap": {
+       "augur_brier": 0.017,
+       "diff": 0.0,
+       "yes_share": 0.0395
+      },
+      "high": 0.0824,
+      "low": -0.0341,
+      "n": 57,
+      "normal": [
+       -0.0361,
+       0.0826
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.75,
+      "yes_ratio": 1.1034,
+      "yes_share": 0.4211
+     }
+    ],
+    "final": {
+     "augur_brier": 0.2557,
+     "clusters": 76,
+     "diff": 0.0233,
+     "high": 0.0755,
+     "low": -0.0273,
+     "n": 76,
+     "normal": [
+      -0.0282,
+      0.0747
+     ],
+     "yes_share": 0.3816
+    },
+    "first_day": "2026-09-16",
+    "instances": 76,
+    "last_day": "2026-11-15",
+    "undated": 0
+   },
+   "2026-09-27": {
+    "early": [
+     {
+      "augur_brier": 0.3113,
+      "clusters": 13,
+      "control": {
+       "coverage": 0.866,
+       "covered": 433,
+       "median_abs_gap": 0.0597,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-05",
+      "diff": 0.1032,
+      "gap": {
+       "augur_brier": 0.0261,
+       "diff": 0.0298,
+       "yes_share": -0.0335
+      },
+      "high": 0.2269,
+      "low": -0.0136,
+      "n": 13,
+      "normal": [
+       -0.0216,
+       0.2281
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1529,
+      "yes_ratio": 0.9019,
+      "yes_share": 0.3077
+     },
+     {
+      "augur_brier": 0.3111,
+      "clusters": 22,
+      "control": {
+       "coverage": 0.926,
+       "covered": 463,
+       "median_abs_gap": 0.0423,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-18",
+      "diff": 0.1014,
+      "gap": {
+       "augur_brier": 0.0259,
+       "diff": 0.028,
+       "yes_share": -0.023
+      },
+      "high": 0.1891,
+      "low": 0.0188,
+      "n": 22,
+      "normal": [
+       0.0135,
+       0.1894
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.2588,
+      "yes_ratio": 0.9326,
+      "yes_share": 0.3182
+     },
+     {
+      "augur_brier": 0.285,
+      "clusters": 62,
+      "control": {
+       "coverage": 0.998,
+       "covered": 499,
+       "median_abs_gap": 0.0144,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-04",
+      "diff": 0.0738,
+      "gap": {
+       "augur_brier": -0.0002,
+       "diff": 0.0004,
+       "yes_share": -0.0025
+      },
+      "high": 0.1388,
+      "low": 0.0112,
+      "n": 62,
+      "normal": [
+       0.0092,
+       0.1385
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.7294,
+      "yes_ratio": 0.9928,
+      "yes_share": 0.3387
+     },
+     {
+      "augur_brier": 0.2817,
+      "clusters": 67,
+      "control": {
+       "coverage": 0.996,
+       "covered": 498,
+       "median_abs_gap": 0.0126,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-05",
+      "diff": 0.0713,
+      "gap": {
+       "augur_brier": -0.0035,
+       "diff": -0.0021,
+       "yes_share": 0.0021
+      },
+      "high": 0.1312,
+      "low": 0.0134,
+      "n": 67,
+      "normal": [
+       0.011,
+       0.1316
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.7882,
+      "yes_ratio": 1.0062,
+      "yes_share": 0.3433
+     }
+    ],
+    "final": {
+     "augur_brier": 0.2852,
+     "clusters": 85,
+     "diff": 0.0735,
+     "high": 0.1309,
+     "low": 0.0174,
+     "n": 85,
+     "normal": [
+      0.0174,
+      0.1295
+     ],
+     "yes_share": 0.3412
+    },
+    "first_day": "2026-09-30",
+    "instances": 85,
+    "last_day": "2026-11-15",
+    "undated": 0
+   },
+   "2026-10-11": {
+    "early": [
+     {
+      "augur_brier": 0.3473,
+      "clusters": 5,
+      "control": {
+       "coverage": 0.826,
+       "covered": 413,
+       "median_abs_gap": 0.0966,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-10-27",
+      "diff": -0.1,
+      "gap": {
+       "augur_brier": 0.1116,
+       "diff": -0.117,
+       "yes_share": 0.4444
+      },
+      "high": 0.1603,
+      "low": -0.3835,
+      "n": 5,
+      "normal": [
+       -0.4011,
+       0.2011
+      ],
+      "normal_covers": true,
+      "percent": 10,
+      "reached": 0.1111,
+      "yes_ratio": 2.25,
+      "yes_share": 0.8
+     },
+     {
+      "augur_brier": 0.1823,
+      "clusters": 15,
+      "control": {
+       "coverage": 0.944,
+       "covered": 472,
+       "median_abs_gap": 0.0509,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-03",
+      "diff": -0.0448,
+      "gap": {
+       "augur_brier": -0.0534,
+       "diff": -0.0618,
+       "yes_share": -0.0222
+      },
+      "high": 0.0552,
+      "low": -0.1535,
+      "n": 15,
+      "normal": [
+       -0.1516,
+       0.062
+      ],
+      "normal_covers": true,
+      "percent": 25,
+      "reached": 0.3333,
+      "yes_ratio": 0.9375,
+      "yes_share": 0.3333
+     },
+     {
+      "augur_brier": 0.1797,
+      "clusters": 32,
+      "control": {
+       "coverage": 0.996,
+       "covered": 498,
+       "median_abs_gap": 0.0226,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-04",
+      "diff": -0.0353,
+      "gap": {
+       "augur_brier": -0.056,
+       "diff": -0.0523,
+       "yes_share": -0.0118
+      },
+      "high": 0.0567,
+      "low": -0.1221,
+      "n": 32,
+      "normal": [
+       -0.1245,
+       0.054
+      ],
+      "normal_covers": true,
+      "percent": 50,
+      "reached": 0.7111,
+      "yes_ratio": 0.9668,
+      "yes_share": 0.3438
+     },
+     {
+      "augur_brier": 0.2127,
+      "clusters": 35,
+      "control": {
+       "coverage": 1.0,
+       "covered": 500,
+       "median_abs_gap": 0.0173,
+       "orders": 500
+      },
+      "covers": true,
+      "day": "2026-11-05",
+      "diff": 0.0,
+      "gap": {
+       "augur_brier": -0.023,
+       "diff": -0.0171,
+       "yes_share": -0.0127
+      },
+      "high": 0.0908,
+      "low": -0.0889,
+      "n": 35,
+      "normal": [
+       -0.0916,
+       0.0916
+      ],
+      "normal_covers": true,
+      "percent": 75,
+      "reached": 0.7778,
+      "yes_ratio": 0.9643,
+      "yes_share": 0.3429
+     }
+    ],
+    "final": {
+     "augur_brier": 0.2357,
+     "clusters": 45,
+     "diff": 0.017,
+     "high": 0.099,
+     "low": -0.0648,
+     "n": 45,
+     "normal": [
+      -0.0666,
+      0.1007
+     ],
+     "yes_share": 0.3556
+    },
+    "first_day": "2026-10-15",
+    "instances": 45,
+    "last_day": "2026-11-14",
+    "undated": 0
+   }
+  }
+ }
+}

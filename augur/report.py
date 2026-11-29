@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from augur import (
+    earlyread,
     fbcompare,
     fbdataset,
     fbdataset_eval,
@@ -2770,6 +2771,138 @@ def render_fbseason(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- M19: what reading early costs ------------------------------------------------------
+
+M19_REGISTRATION = re.compile(
+    r"<!-- m19-registration:begin -->\n(?P<body>.*?)<!-- m19-registration:end -->", re.S
+)
+
+
+def render_m19_registration(root: Path) -> str:
+    """M19's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M19_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m19-registration block")
+    return m.group("body")
+
+
+def _share(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def _er_line(label: str, at: str, day: str, r: dict[str, Any]) -> str:
+    """One row of the early-read table; a final row (no ``gap``) leaves the last cells empty."""
+    ci = f"{r['diff']:+.4f} [{r['low']:+.4f}, {r['high']:+.4f}]"
+    head = (
+        f"| {label} | {at} | {day} | {r['n']} | {r['yes_share']:.3f} | "
+        f"{r['augur_brier']:.4f} | {ci} |"
+    )
+    if "gap" not in r:
+        return head + " | | |"
+    covers = "yes" if r["covers"] else "**no**"
+    control = _share(r["control"]["coverage"]) if "control" in r else ""
+    return f"{head} {r['gap']['diff']:+.4f} | {covers} | {control} |"
+
+
+def _er_sentence(p: dict[str, Any]) -> str:
+    m = p["milestone"]
+    if m == "M14" and p["exists"] and not p.get("of"):
+        return (
+            f"- **M14** (pooled Q1, read {p['date']}): a pooled snapshot exists, but no question "
+            "was forecast by both Augur and the template, so no fraction resolved can be read."
+        )
+    if m == "M14" and not p["exists"]:
+        return (
+            "- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled "
+            f"snapshot is committed (`{earlyread.M14_SNAPSHOT}`, written by `augur floor "
+            "--pooled ... --json`), and no shadow forecast had resolved when M19 was built."
+        )
+    if m == "M18" and not p["exists"]:
+        return (
+            f"- **M18** (confirmatory set, registered for 2027-01-11): no reading exists; "
+            f"{p['resolved']} of its {p['of']} instances had a published outcome as of "
+            f"{p['as_of']}."
+        )
+    if not p["exists"]:
+        return f"- **{m}** ({p['set']} set): no reading exists; none of its questions has resolved."
+    when = (
+        "earlier than any measured fraction, so the 10% row is the closest"
+        if p["earlier_than_measured"]
+        else f"matched to the {p['matched_percent']}% row"
+    )
+    own = f" Its own yes share was {p['yes_share']:.2f}." if p.get("yes_share") is not None else ""
+    return (
+        f"- **{m}** ({p['set']} set, read {p.get('date', p.get('as_of'))}): read at "
+        f"{p['resolved']} of {p['of']} questions resolved ({_share(p['fraction'])}), {when}: on C4 "
+        f"a reading there misses the set's final paired difference by a median "
+        f"{p['median_abs_gap']:.3f} Brier over the seven sets (pooled gap "
+        f"{p['pooled_gap']:+.4f}), and the early pooled yes share is {p['pooled_yes_share']:.3f} "
+        f"against {p['c4_final_yes_share']:.3f} on the whole corpus.{own}"
+    )
+
+
+def render_earlyread(root: Path) -> str:
+    path = root / earlyread.SNAPSHOT
+    if not path.exists():
+        return "The early-read replay has not been run (`augur earlyread`).\n"
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    corpus, t = snap["corpus"], snap["table"]
+    out = [
+        f"C4's walk-forward set W, {corpus['w_instances']} instances in {corpus['sets']} sets, "
+        f"Augur's raw forecasts on `{corpus['model']}` (one draw, no retrieval, committed in "
+        f"M8); {corpus['dated']} dated, {corpus['undated']} undated and left out. Each set re-read "
+        "on the first day by which the given share of its outcomes was public; *Augur − base "
+        "rate* is the paired Brier difference against the walk-forward base rate with its 90% "
+        "bootstrap interval (markets resampled, 10,000 resamples, seed 20261119); *gap* is that "
+        "early value minus the set's final value; *covers* says whether the early interval holds "
+        f"the final value; *control* is the coverage of {earlyread.CONTROL_ORDERS} random orders "
+        "cut at the same count (normal interval). No model call; $0.",
+        "",
+        "| Set | At (reached) | Day | n | Yes share | Augur Brier | Augur − base rate [90%] "
+        "| Gap | Covers | Control |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    groups = [(qs, s) for qs, s in t["sets"].items()] + [("pooled", t["pooled"])]
+    for qs, s in groups:
+        for r in s["early"]:
+            out.append(
+                _er_line(qs, f"{r['percent']}% ({_share(r['reached'])})", r.get("day", "—"), r)
+            )
+        f = s["final"]
+        last = s.get("last_day", "—")
+        out.append(_er_line(f"**{qs}**", "100%", last, f))
+    out += [
+        "",
+        "Coverage by fraction resolved, over the seven sets (nominal 90%):",
+        "",
+        "| At | Bootstrap covers | Normal covers | Control coverage | Median abs gap "
+        "| Control median abs gap | Pooled gap | Pooled yes share / final |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for c in snap["coverage"]:
+        out.append(
+            f"| {c['percent']}% | {c['covered']} of {c['sets']} | {c['normal_covered']} of "
+            f"{c['sets']} | {_share(c['control_coverage'])} | {c['median_abs_gap']:.4f} | "
+            f"{c['control_median_abs_gap']:.4f} | {c['pooled_gap']:+.4f} | "
+            f"{c['pooled_yes_ratio']:.3f} |"
+        )
+    out += [
+        "",
+        "Predictions registered before the first run (PLAN.md, m19-registration):",
+        "",
+        "| Prediction | Statistic | Reading | Rule | Verdict |",
+        "|---|---|---|---|---|",
+    ]
+    for h in snap["hypotheses"]:
+        out.append(
+            f"| {h['id']} | {h['statistic']} | {h['reading']} | {h['rule']} | {h['verdict']} |"
+        )
+    out += ["", "Each progress reading, at the fraction it was read at:", ""]
+    out += [_er_sentence(p) for p in snap["progress_readings"]]
+    return "\n".join(out) + "\n"
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -2803,6 +2936,8 @@ BLOCKS: dict[str, Block] = {
         Block("readers", render_readers),
         Block("m18-registration", render_m18_registration),
         Block("fbseason", render_fbseason),
+        Block("m19-registration", render_m19_registration),
+        Block("earlyread", render_earlyread),
     )
 }
 

@@ -2546,6 +2546,89 @@ one sentence each with the measured early-read gap for their fraction
 resolved, and the 2027-01-11 readings state the fraction they were read
 at.
 
+**M19's registration, committed 2026-11-28 before any M19 code and before
+any C4 quantity has been computed in resolution order.** What had been
+seen when it was written: the counts of M8's walk-forward set W by set
+(`augur.stateval.rows`: 671 instances in seven sets, 2026-07-19 to
+2026-10-11, the earlier two sets having too little history to enter W;
+670 dated by `data/calibration/m8-resolution-times.json`, one INFER
+instance undated), the number of distinct resolution days per set (15 to
+48) and each set's first and last day. Every C4 result already in
+RESULTS.md (M8, M12) is on the full set; none is in this order. The draft
+above says "eight sets": W has seven, so the counts below are out of
+seven. RESULTS.md carries the block between these markers byte for byte.
+
+<!-- m19-registration:begin -->
+1. *Instances.* M8's walk-forward set W exactly as M12 builds it
+   (`augur.stateval.rows`), each set on its own. An instance whose outcome
+   has no public date (`known` is empty) is counted and left out, from the
+   early readings and from the final one alike.
+2. *The order and the cut.* Each set's dated instances are ordered by the
+   day their outcome became public (`known`: the later of ForecastBench's
+   resolution date and the market's own resolution time). The reading at
+   fraction f ∈ {10%, 25%, 50%, 75%} is taken on the first such day d on
+   which at least f of the set's dated instances are known, and it holds
+   every instance known on or before d: a reading is what a reader on day
+   d would see, so instances resolving the same day are never split. The
+   fraction actually reached is reported beside f. The *final* value is
+   the same quantity on all of the set's dated instances. Pooled: each
+   set cut on its own day, the cuts united.
+3. *The quantities.* At each cut and on the full set: the yes share;
+   Augur's Brier (the committed raw forecast, clipped to [0.01, 0.99]);
+   and the paired difference Brier(Augur) − Brier(base rate), the base
+   rate being the source's walk-forward rate M12 fits on outcomes public
+   before the instance opened (`BaseRates.rate`, so the cut never changes
+   it). The gap is the early value minus the final value.
+4. *The interval.* 90% percentile bootstrap of the paired difference,
+   resampling markets (a market appears once in a set; pooled, its
+   instances move together), 10,000 resamples, seed 20261119. The early
+   interval *covers* when the final value lies inside it, ends included.
+5. *The control (reported, not judged).* For each set and fraction, 500
+   seeded random orders of the set's dated instances, each cut at the
+   same count as the real cut, give the coverage a selection-free early
+   reading has. Because a bootstrap per order is too slow for `make eval`,
+   the control's interval is the normal one (mean ± 1.645 SE); the real
+   order's normal-interval coverage is printed beside it so the two
+   compare like for like. A random subset's interval covers the final
+   value more often than 90% (the subset is part of the whole), so the
+   control is the fair yardstick and 90% is the nominal one.
+6. *Hypotheses, as the draft has them, counted out of seven sets.*
+   - **P67.** At 25% resolved, the pooled yes share is at least 1.5 times
+     the pooled final yes share.
+   - **P68.** At 25% resolved, the early 90% interval of the paired
+     difference fails to cover the set's final value in at least 3 of
+     the 7 sets.
+   - **P69.** At 75% resolved, it fails to cover in at most 1 of the 7
+     sets.
+7. *The progress readings.* Each progress reading in RESULTS.md (M16's;
+   M14's and M18's once they exist) gets one sentence: the fraction of
+   its own questions resolved when it was read, and C4's measured gap at
+   the largest registered fraction not above it (10% when it was read
+   below 10%, stated as earlier than any measured fraction): the median
+   over the seven sets of |gap| in the paired difference, the pooled gap,
+   and the pooled yes share against the final one. A reading that does
+   not exist yet says so. No other registration block changes.
+8. *Snapshot.* `augur earlyread` writes `data/earlyread/m19-c4.json`;
+   `augur earlyread --check` re-runs and compares, as `make eval` does;
+   `augur report` renders RESULTS.md from it. No model call.
+<!-- m19-registration:end -->
+
+**M19's result (2026-11-28, $0, no model call; RESULTS.md, M19).** On
+C4's walk-forward set (671 instances, 670 dated, seven sets), the first
+10% of each set to resolve is yes-heavy (pooled yes share 0.469 against
+0.333) and Augur's Brier there is 0.2766 against 0.2238, but the paired
+difference against the walk-forward base rate moves only +0.0124, and
+the early 90% interval covered the final value in 27 of 28
+set-and-fraction cells, as often as random subsets of the same size.
+*P67 failed* (1.059 at 25%, not 1.5; it is 1.409 at 10%), *P68 failed*
+(1 of 7 sets missed at 25%, not 3), *P69 held* (0 of 7 at 75%). The one
+miss, 2026-09-13, read at 25% and 50% resolved, showed a loss to the base
+rate with an interval clear of 0 that the whole set does not have. M16's
+progress reading was taken at 10.3% of its set resolved (yes share 0.80);
+C4's median gap at 10% is 0.055, half its interval's width. M14 and M18
+have no reading yet. No registration block other than M19's own was
+added or changed.
+
 ### Changes on review (2026-11-27)
 
 - M18's leakage rule matches the direction: an observation is admitted
@@ -2633,7 +2716,7 @@ at.
 - [x] M16: A newer free reader on the same questions — the route rule and predictions committed before any call (the newer route becomes the Spring 2027 default only if the pooled paired interval excludes 0 in its favour, or its Brier difference's upper end is below +0.01 and its median latency is no higher; otherwise the default stays); `make backtest-reader`: `nvidia/nemotron-3.5-super-vl:free` and the current route, one draw, no retrieval, on the market questions of the ForecastBench sets that froze after 2026-10-15 (2026-11-08 and 2026-11-22; the 2026-10-25 set froze on 2026-10-09 and is excluded), forecast before their resolution sets are published, resumable, scored per set as its resolutions appear and analysed once on the registered date; a reported live arm from the 2026-12-14 round, three draws on the newer route from the brief and sources Augur's draws saw in the tick, written as a reference row after Augur, the template, `stat` and `blend`, only within what the day's free calls leave, behind its own repository variable and never the floor's candidate. Done when a fake-server test proves the arm is served last, makes no call once the day's budget is spent, reuses the tick's brief byte for byte and cannot become the floor's candidate; the release gate refuses either model on a set posed before its listing; both routes' forecasts on both qualifying sets are in a committed ledger dated before the set's resolution file was published; RESULTS.md holds the paired Brier difference on every qualifying set resolved by the merge with its interval, n and detectable effect (or states that none had resolved), calls and latency per route, the verdict under the registered rule (switched, kept or not decidable with the n needed), and the remaining sets and the live comparison under To measure with their commands; the pull request names the repository variable.
 - [x] M17: The shadow round on by default (Q1) — the tournament workflow computes one mode per run (`shadow`, `forecast` or `off`) in the poll job and every later job reads it; on scheduled and chained ticks on `main` the mode is `shadow` for MiniBench whenever `METACULUS_TOKEN` and `OPENROUTER_API_KEY` are present and `AUGUR_SUBMIT` is not `true` (`AUGUR_SHADOW=false` or `AUGUR_SCHEDULE=off` turn it off; a missing secret is checked in a step, logs which one and exits 0); the 30-minute chain on by default in shadow mode on a public repository, never following a poll that reported a missing secret or an off schedule; every refusal of `--submit` in shadow mode kept, the forecast job's own `AUGUR_SUBMIT` check kept, `AUGUR_SHADOW_READER` still opt-in; the floor rule's block, `m14-registration` and `m16-registration` byte-identical. Done when the fake-server test covers the new default (with every variable unset no path can post, and a second tick skips what the shadow ledger holds); the workflow runs two consecutive default ticks under `act` with no variable set, and one with a secret missing that exits 0 and dispatches nothing; the pull request is merged before the 2026-11-30 round's first question and states that no repository variable is needed (and that `AUGUR_SUBMIT` must never be set); and RESULTS.md records, from the public `ledger` branch only (`scripts/shadow_fetch.sh`), the first two ticks on GitHub, the chain spacing (`python3 scripts/chain_spacing.py`), per day of the round the questions opened against the questions holding Augur, template, `stat` and `blend` rows, and after resolution `augur floor --round R --ledger L --candidate blend`, each when it exists and until then under To measure with its exact command; if the round is missed, the cause and the count.
 - [x] M18: A day-of-year arm for temperature series, judged on outcomes that do not exist yet — the registration committed and pushed before any resolution dated after 2026-11-27 is fetched: arm S (the Laplace-smoothed share of earlier years in which the station's value within 3 days of the resolution day-of-year exceeded its value within 3 days of the freeze day-of-year), arm S′ (the share of past observations within 10 days of the resolution day-of-year above the freeze value), the control K (the sign of the station-pooled climatological change, as 0.9 or 0.1), S − K as the primary difference, the confirmatory set (the Meteo-France instances of the 2026 sets resolving from 2026-11-28 to 2027-01-11, read once on 2027-01-11, unpublished resolutions counted and left out), its strata and its clustering by (set, horizon) with the question-level interval beside it below eight clusters; a DBnomics series source for backtests (keyless v22 API; S and S′ read windows in earlier years only, every observation dated a day after its period, refused unless that date is at or before the freeze instant, and admitted through the leakage gate into a committed ledger; resumable); the extract extended to the 2026-10-11 and 2026-10-25 sets (ECB series only: M15's arms as registered, out-of-scope forms counted) and to the confirmatory instances as they resolve; S, S′ and K in `augur fbcompare` beside A, B, the Naive Forecaster, "stat-v1", "hybrid ensemble 1" and "model-4" on the same instances, pooled and DBnomics alone, with BLF's 59.1 against 50.0 quoted as a different sample and metric. Done when RESULTS.md holds, from `make eval` with no model call, the corpus row labelled a replication of a seen result (799 instances, by horizon, the 7-day stratum's loss to a coin stated), the two later sets' row, every confirmatory instance resolved by the merge as a progress reading with each hypothesis marked held, failed or not yet readable, and the 2027-01-11 reading under To measure with its command; `tests/test_leakage.py` passes on the new ledger and a fake-server test proves an observation dated after the freeze instant is refused; the pooled B-with-S gate against "stat-v1" is stated with its n and marked.
-- [ ] M19: What reading early costs — predictions committed first; `augur earlyread [--check]`: on C4's walk-forward instances, each set's questions ordered by when the outcome became public (`data/calibration/m8-resolution-times.json`; undated markets counted and left out), and at 10%, 25%, 50% and 75% resolved the yes share, Augur's Brier and the paired difference against the walk-forward base rate with its bootstrap interval, each against the full set's value; written to `data/earlyread/m19-c4.json`, rendered by `make results` and re-run by `make eval`; no model call. Done when RESULTS.md holds the table by fraction resolved, per set and pooled, how often the early interval covers the final value beside its nominal 90%, each hypothesis marked held or failed, and one sentence on every progress reading (M16's, and M14's and M18's when they exist) giving the fraction resolved it was read at and the measured early-read gap at that fraction; no registration block changes.
+- [x] M19: What reading early costs — predictions committed first; `augur earlyread [--check]`: on C4's walk-forward instances, each set's questions ordered by when the outcome became public (`data/calibration/m8-resolution-times.json`; undated markets counted and left out), and at 10%, 25%, 50% and 75% resolved the yes share, Augur's Brier and the paired difference against the walk-forward base rate with its bootstrap interval, each against the full set's value; written to `data/earlyread/m19-c4.json`, rendered by `make results` and re-run by `make eval`; no model call. Done when RESULTS.md holds the table by fraction resolved, per set and pooled, how often the early interval covers the final value beside its nominal 90%, each hypothesis marked held or failed, and one sentence on every progress reading (M16's, and M14's and M18's when they exist) giving the fraction resolved it was read at and the measured early-read gap at that fraction; no registration block changes.
 
 **Plan changes, 2026-11-22 (M8, decided while building it).**
 

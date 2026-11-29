@@ -16,6 +16,7 @@ import httpx
 from augur import (
     baseline,
     diagram,
+    earlyread,
     fbcompare,
     fbdataset,
     fbdataset_eval,
@@ -472,6 +473,16 @@ def _parser() -> argparse.ArgumentParser:
     )
     rr.add_argument("--out", type=Path, default=report.REREADS_PATH)
     rr.add_argument(
+        "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
+    )
+
+    er = sub.add_parser(
+        "earlyread",
+        help="M19: on C4, each set re-read at 10%%, 25%%, 50%% and 75%% resolved, against the "
+        "whole set (no model call)",
+    )
+    er.add_argument("--out", type=Path, default=earlyread.SNAPSHOT)
+    er.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
     )
 
@@ -1218,6 +1229,21 @@ def _score(args: argparse.Namespace) -> int:
     return 0
 
 
+def _earlyread(args: argparse.Namespace) -> int:
+    text = earlyread.dumps(earlyread.snapshot(Path.cwd()))
+    out: Path = args.out
+    if args.check:
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            print(f"{out} differs from a fresh run; run augur earlyread")
+            return 1
+        print(f"{out} matches a fresh run")
+        return 0
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(f"wrote {out}")
+    return 0
+
+
 def _rereads(args: argparse.Namespace) -> int:
     text = rereads.snapshot_text(rereads.snapshot())
     out: Path = args.out
@@ -1428,6 +1454,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _power(args)
         if args.command == "rereads":
             return _rereads(args)
+        if args.command == "earlyread":
+            return _earlyread(args)
         if args.command == "calibrate":
             return _calibrate(args)
         if args.command == "statarm":

@@ -4,7 +4,9 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M18 adds a day-of-year arm
+committed file differs from a fresh render. M19 replays C4 as if it had
+been read while only its first questions had resolved, to measure what an
+early reading costs. M18 adds a day-of-year arm
 for ForecastBench's temperature questions with no model in it, registered
 before any of the 313 outcomes it is judged on exists. M17 makes the shadow round
 the scheduled workflow's default, with no repository variable to set and
@@ -41,6 +43,181 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M19: what reading early costs (2026-11-28, $0)
+
+M14, M16 and M18 are all read on 2027-01-11 from sets that have only
+partly resolved, and every progress reading before then is earlier
+still. M19 measures what that costs on data that has fully resolved: C4's
+walk-forward instances, each set re-read as if only the questions that
+resolved first were known. The registration below was committed before
+any M19 code and before any C4 quantity was computed in that order. No
+model is called.
+
+<!-- augur:begin m19-registration -->
+1. *Instances.* M8's walk-forward set W exactly as M12 builds it
+   (`augur.stateval.rows`), each set on its own. An instance whose outcome
+   has no public date (`known` is empty) is counted and left out, from the
+   early readings and from the final one alike.
+2. *The order and the cut.* Each set's dated instances are ordered by the
+   day their outcome became public (`known`: the later of ForecastBench's
+   resolution date and the market's own resolution time). The reading at
+   fraction f ∈ {10%, 25%, 50%, 75%} is taken on the first such day d on
+   which at least f of the set's dated instances are known, and it holds
+   every instance known on or before d: a reading is what a reader on day
+   d would see, so instances resolving the same day are never split. The
+   fraction actually reached is reported beside f. The *final* value is
+   the same quantity on all of the set's dated instances. Pooled: each
+   set cut on its own day, the cuts united.
+3. *The quantities.* At each cut and on the full set: the yes share;
+   Augur's Brier (the committed raw forecast, clipped to [0.01, 0.99]);
+   and the paired difference Brier(Augur) − Brier(base rate), the base
+   rate being the source's walk-forward rate M12 fits on outcomes public
+   before the instance opened (`BaseRates.rate`, so the cut never changes
+   it). The gap is the early value minus the final value.
+4. *The interval.* 90% percentile bootstrap of the paired difference,
+   resampling markets (a market appears once in a set; pooled, its
+   instances move together), 10,000 resamples, seed 20261119. The early
+   interval *covers* when the final value lies inside it, ends included.
+5. *The control (reported, not judged).* For each set and fraction, 500
+   seeded random orders of the set's dated instances, each cut at the
+   same count as the real cut, give the coverage a selection-free early
+   reading has. Because a bootstrap per order is too slow for `make eval`,
+   the control's interval is the normal one (mean ± 1.645 SE); the real
+   order's normal-interval coverage is printed beside it so the two
+   compare like for like. A random subset's interval covers the final
+   value more often than 90% (the subset is part of the whole), so the
+   control is the fair yardstick and 90% is the nominal one.
+6. *Hypotheses, as the draft has them, counted out of seven sets.*
+   - **P67.** At 25% resolved, the pooled yes share is at least 1.5 times
+     the pooled final yes share.
+   - **P68.** At 25% resolved, the early 90% interval of the paired
+     difference fails to cover the set's final value in at least 3 of
+     the 7 sets.
+   - **P69.** At 75% resolved, it fails to cover in at most 1 of the 7
+     sets.
+7. *The progress readings.* Each progress reading in RESULTS.md (M16's;
+   M14's and M18's once they exist) gets one sentence: the fraction of
+   its own questions resolved when it was read, and C4's measured gap at
+   the largest registered fraction not above it (10% when it was read
+   below 10%, stated as earlier than any measured fraction): the median
+   over the seven sets of |gap| in the paired difference, the pooled gap,
+   and the pooled yes share against the final one. A reading that does
+   not exist yet says so. No other registration block changes.
+8. *Snapshot.* `augur earlyread` writes `data/earlyread/m19-c4.json`;
+   `augur earlyread --check` re-runs and compares, as `make eval` does;
+   `augur report` renders RESULTS.md from it. No model call.
+<!-- augur:end m19-registration -->
+
+<!-- augur:begin earlyread -->
+C4's walk-forward set W, 671 instances in 7 sets, Augur's raw forecasts on `nvidia/nemotron-3-ultra-550b-a55b:free` (one draw, no retrieval, committed in M8); 670 dated, 1 undated and left out. Each set re-read on the first day by which the given share of its outcomes was public; *Augur − base rate* is the paired Brier difference against the walk-forward base rate with its 90% bootstrap interval (markets resampled, 10,000 resamples, seed 20261119); *gap* is that early value minus the set's final value; *covers* says whether the early interval holds the final value; *control* is the coverage of 500 random orders cut at the same count (normal interval). No model call; $0.
+
+| Set | At (reached) | Day | n | Yes share | Augur Brier | Augur − base rate [90%] | Gap | Covers | Control |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-07-19 | 10% (11.5%) | 2026-07-29 | 14 | 0.714 | 0.3104 | +0.0012 [-0.1019, +0.1154] | +0.0235 | yes | 87.6% |
+| 2026-07-19 | 25% (28.7%) | 2026-08-05 | 35 | 0.400 | 0.2631 | +0.0281 [-0.0501, +0.1120] | +0.0503 | yes | 94.0% |
+| 2026-07-19 | 50% (54.9%) | 2026-09-01 | 67 | 0.298 | 0.1881 | -0.0289 [-0.0812, +0.0266] | -0.0067 | yes | 97.4% |
+| 2026-07-19 | 75% (77.0%) | 2026-09-09 | 94 | 0.255 | 0.1679 | -0.0372 [-0.0761, +0.0053] | -0.0149 | yes | 99.6% |
+| **2026-07-19** | 100% | 2026-11-06 | 122 | 0.303 | 0.1947 | -0.0223 [-0.0592, +0.0164] | | | |
+| 2026-08-02 | 10% (10.4%) | 2026-08-14 | 13 | 0.538 | 0.2892 | +0.0206 [-0.1201, +0.1712] | +0.0146 | yes | 87.6% |
+| 2026-08-02 | 25% (25.6%) | 2026-08-31 | 32 | 0.438 | 0.2716 | +0.0235 [-0.0642, +0.1150] | +0.0175 | yes | 94.2% |
+| 2026-08-02 | 50% (56.8%) | 2026-09-08 | 71 | 0.225 | 0.1934 | -0.0094 [-0.0633, +0.0484] | -0.0155 | yes | 98.0% |
+| 2026-08-02 | 75% (77.6%) | 2026-09-21 | 97 | 0.247 | 0.2029 | -0.0058 [-0.0505, +0.0423] | -0.0118 | yes | 99.8% |
+| **2026-08-02** | 100% | 2026-11-12 | 125 | 0.312 | 0.2272 | +0.0061 [-0.0342, +0.0481] | | | |
+| 2026-08-16 | 10% (13.7%) | 2026-09-01 | 19 | 0.105 | 0.0825 | -0.0959 [-0.1566, -0.0268] | -0.0546 | yes | 89.0% |
+| 2026-08-16 | 25% (33.1%) | 2026-09-08 | 46 | 0.109 | 0.0983 | -0.0789 [-0.1199, -0.0331] | -0.0375 | yes | 96.0% |
+| 2026-08-16 | 50% (51.8%) | 2026-09-21 | 72 | 0.194 | 0.1594 | -0.0365 [-0.0841, +0.0144] | +0.0048 | yes | 97.0% |
+| 2026-08-16 | 75% (75.5%) | 2026-10-06 | 105 | 0.209 | 0.1714 | -0.0311 [-0.0713, +0.0110] | +0.0103 | yes | 99.2% |
+| **2026-08-16** | 100% | 2026-11-13 | 139 | 0.252 | 0.1678 | -0.0413 [-0.0755, -0.0056] | | | |
+| 2026-08-30 | 10% (11.5%) | 2026-09-04 | 9 | 0.556 | 0.3212 | +0.0611 [-0.0940, +0.2243] | +0.0637 | yes | 86.8% |
+| 2026-08-30 | 25% (28.2%) | 2026-09-23 | 22 | 0.455 | 0.2532 | +0.0000 [-0.0929, +0.1038] | +0.0026 | yes | 94.0% |
+| 2026-08-30 | 50% (53.8%) | 2026-10-05 | 42 | 0.500 | 0.2563 | -0.0074 [-0.0762, +0.0654] | -0.0048 | yes | 98.4% |
+| 2026-08-30 | 75% (75.6%) | 2026-11-02 | 59 | 0.525 | 0.2710 | +0.0016 [-0.0579, +0.0649] | +0.0042 | yes | 99.8% |
+| **2026-08-30** | 100% | 2026-11-14 | 78 | 0.487 | 0.2583 | -0.0027 [-0.0547, +0.0519] | | | |
+| 2026-09-13 | 10% (10.5%) | 2026-09-21 | 8 | 0.750 | 0.5075 | +0.1570 [-0.0405, +0.3459] | +0.1337 | yes | 86.0% |
+| 2026-09-13 | 25% (27.6%) | 2026-10-01 | 21 | 0.619 | 0.4459 | +0.1392 [+0.0351, +0.2463] | +0.1160 | **no** | 92.8% |
+| 2026-09-13 | 50% (50.0%) | 2026-10-15 | 38 | 0.474 | 0.3574 | +0.0874 [+0.0157, +0.1624] | +0.0641 | yes | 98.2% |
+| 2026-09-13 | 75% (75.0%) | 2026-11-03 | 57 | 0.421 | 0.2727 | +0.0232 [-0.0341, +0.0824] | +0.0000 | yes | 99.8% |
+| **2026-09-13** | 100% | 2026-11-15 | 76 | 0.382 | 0.2557 | +0.0233 [-0.0273, +0.0755] | | | |
+| 2026-09-27 | 10% (15.3%) | 2026-10-05 | 13 | 0.308 | 0.3113 | +0.1032 [-0.0136, +0.2269] | +0.0298 | yes | 86.6% |
+| 2026-09-27 | 25% (25.9%) | 2026-10-18 | 22 | 0.318 | 0.3111 | +0.1014 [+0.0188, +0.1891] | +0.0280 | yes | 92.6% |
+| 2026-09-27 | 50% (72.9%) | 2026-11-04 | 62 | 0.339 | 0.2850 | +0.0738 [+0.0112, +0.1388] | +0.0004 | yes | 99.8% |
+| 2026-09-27 | 75% (78.8%) | 2026-11-05 | 67 | 0.343 | 0.2817 | +0.0713 [+0.0134, +0.1312] | -0.0021 | yes | 99.6% |
+| **2026-09-27** | 100% | 2026-11-15 | 85 | 0.341 | 0.2852 | +0.0735 [+0.0174, +0.1309] | | | |
+| 2026-10-11 | 10% (11.1%) | 2026-10-27 | 5 | 0.800 | 0.3473 | -0.1000 [-0.3835, +0.1603] | -0.1170 | yes | 82.6% |
+| 2026-10-11 | 25% (33.3%) | 2026-11-03 | 15 | 0.333 | 0.1823 | -0.0448 [-0.1535, +0.0552] | -0.0618 | yes | 94.4% |
+| 2026-10-11 | 50% (71.1%) | 2026-11-04 | 32 | 0.344 | 0.1797 | -0.0353 [-0.1221, +0.0567] | -0.0523 | yes | 99.6% |
+| 2026-10-11 | 75% (77.8%) | 2026-11-05 | 35 | 0.343 | 0.2127 | +0.0000 [-0.0889, +0.0908] | -0.0171 | yes | 100.0% |
+| **2026-10-11** | 100% | 2026-11-14 | 45 | 0.356 | 0.2357 | +0.0170 [-0.0648, +0.0990] | | | |
+| pooled | 10% (12.1%) | — | 81 | 0.469 | 0.2766 | +0.0137 [-0.0380, +0.0676] | +0.0124 | yes |  |
+| pooled | 25% (28.8%) | — | 193 | 0.352 | 0.2432 | +0.0134 [-0.0223, +0.0497] | +0.0121 | yes |  |
+| pooled | 50% (57.3%) | — | 384 | 0.315 | 0.2228 | +0.0032 [-0.0247, +0.0309] | +0.0019 | yes |  |
+| pooled | 75% (76.7%) | — | 514 | 0.311 | 0.2166 | -0.0022 [-0.0259, +0.0224] | -0.0035 | yes |  |
+| **pooled** | 100% | — | 670 | 0.333 | 0.2238 | +0.0013 [-0.0223, +0.0250] | | | |
+
+Coverage by fraction resolved, over the seven sets (nominal 90%):
+
+| At | Bootstrap covers | Normal covers | Control coverage | Median abs gap | Control median abs gap | Pooled gap | Pooled yes share / final |
+|---|---|---|---|---|---|---|---|
+| 10% | 7 of 7 | 7 of 7 | 86.6% | 0.0546 | 0.0578 | +0.0124 | 1.409 |
+| 25% | 6 of 7 | 6 of 7 | 94.0% | 0.0375 | 0.0333 | +0.0121 | 1.059 |
+| 50% | 7 of 7 | 7 of 7 | 98.3% | 0.0067 | 0.0156 | +0.0019 | 0.947 |
+| 75% | 7 of 7 | 7 of 7 | 99.7% | 0.0103 | 0.0126 | -0.0035 | 0.935 |
+
+Predictions registered before the first run (PLAN.md, m19-registration):
+
+| Prediction | Statistic | Reading | Rule | Verdict |
+|---|---|---|---|---|
+| P67 | pooled yes share at 25% resolved / pooled final yes share | 0.3523 / 0.3328 = 1.059 | at least 1.5 | failed |
+| P68 | sets whose 25% interval misses the final paired difference | 1 of 7 | at least 3 of 7 | failed |
+| P69 | sets whose 75% interval misses the final paired difference | 0 of 7 | at most 1 of 7 | held |
+
+Each progress reading, at the fraction it was read at:
+
+- **M16** (2026-11-08 set, read 2026-11-26): read at 15 of 146 questions resolved (10.3%), matched to the 10% row: on C4 a reading there misses the set's final paired difference by a median 0.055 Brier over the seven sets (pooled gap +0.0124), and the early pooled yes share is 0.469 against 0.333 on the whole corpus. Its own yes share was 0.80.
+- **M16** (2026-11-22 set): no reading exists; none of its questions has resolved.
+- **M18** (confirmatory set, registered for 2027-01-11): no reading exists; 0 of its 313 instances had a published outcome as of 2026-11-27.
+- **M14** (pooled Q1, registered for 2027-01-11): no reading exists; no pooled snapshot is committed (`data/runs/m14-pooled.json`, written by `augur floor --pooled ... --json`), and no shadow forecast had resolved when M19 was built.
+<!-- augur:end earlyread -->
+
+**What it says.** Reading early distorts the *level* of a score, and much
+less the *comparison*. The first 10% of a set to resolve is mostly
+markets that closed early on a yes: the pooled yes share there is 0.469
+against 0.333 on the whole corpus, and Augur's Brier is 0.277 against
+0.224. Both effects are mostly gone by 25% (0.352, so P67's 1.5 times
+failed; it would have needed the 10% row, at 1.41). The paired difference
+against the walk-forward base rate moves far less, because both forecasts
+are scored on the same early questions: its pooled gap is +0.012 at 10%
+and 25% and under 0.004 from 50% on. Its early 90% intervals covered the
+final value in 27 of 28 set-and-fraction cells, and the median
+absolute gap (0.055 at 10%, 0.0375 at 25%) is about what random subsets of
+the same size give (0.058, 0.033). So on C4 the early interval is honest
+about the comparison, and P68's "silent about selection" failed: 1 set
+of 7 missed at 25%, not 3. P69 held (0 of 7 at 75%). The one miss is
+worth reading: in the 2026-09-13 set the early reading said Augur trails
+the base rate by +0.139 [+0.035, +0.246] at 25% and still +0.087
+[+0.016, +0.162] at 50%, an interval clear of 0 both times, while the
+whole set gives +0.023 [−0.027, +0.076]. A reader who stopped at half
+resolved would have reported a loss that is not there. The control
+covers more often than 90% (94% at 25%, 99.7% at 75%) because a subset is
+part of the whole it is compared with; on that fairer yardstick the real
+order covered about as often as random order did.
+
+**What this means for M16's progress reading.** M16 was read at 15 of
+146 questions (10.3% of the 2026-11-08 set), with a yes share of 0.80,
+the kind of early sample this table shows. Its interval is ±0.110 wide,
+twice C4's median 10% gap, so the "not decidable" verdict it printed is
+the right one; its point estimate (+0.033) says nothing yet. The
+registered readings on 2027-01-11 state their own fraction resolved by
+the same rule when they are taken. This is one model, one corpus and
+seven sets; the comparison here is against a base rate that sees no
+question text, and a comparison of two readers of the same text (M16's)
+may cancel more or less of the selection.
+
+```sh
+uv run augur earlyread           # writes data/earlyread/m19-c4.json (about 5 s, no model call)
+uv run augur earlyread --check   # as make eval runs it
+```
 
 ## M18: a day-of-year arm for temperature series (2026-11-27, $0)
 
@@ -3568,6 +3745,7 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |
 | M18's registered reading (P62 to P65 on the 313 confirmatory instances and P65's 248) | Registered for 2027-01-11; on 2026-11-27 none of the outcomes existed (the first resolves 2026-11-28) | On 2027-01-11 (UTC): `make resolve-seasonal` (re-fetches the seven question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m18/later*`, runs `augur fbcompare` and `augur report`); the block then says "registered reading" and marks each prediction held or failed on the published instances, with the fraction covered. Before that date the same command gives a progress reading |
 | GitHub's push time of M18's registration (`e182539`) | No GitHub credentials on the build machine | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m18") \| [.timestamp, .after]'`; the registration counts only if the push is earlier than the first re-cut holding a confirmatory outcome |
 | A persistence term for the 7-day temperature horizon | Out of M18's scope by its plan: no unresolved 7-day temperature question exists to test it on | None until ForecastBench poses temperature questions again (none after the 2026-09-27 set) |
