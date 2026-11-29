@@ -8,3 +8,10 @@ fleet: one research pass; 5 forecasters (5 base); 1 question at a time
 {"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_4dfaf181fc794cc0bab9", "skipped": 0, "timestamp": "2026-11-29T05:26:10.378381Z"}
 coverage: 0 listed; 0 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
 ledger: run.sqlite (run run_4dfaf181fc794cc0bab9)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+shadow template on 0 question(s)
+ledger: run.sqlite: 0 recorded, 0 skipped, 0 failed
