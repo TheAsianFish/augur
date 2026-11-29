@@ -2765,6 +2765,61 @@ and any new rule for the live round. After resolution: `augur floor
 --round ROUND --ledger L --candidate blend` beside the round's public
 nemotron template score, under To measure until then.
 
+**M20's registration, committed 2026-11-29 before any M20 code and before
+the round's first question opened.** What had been seen when it was
+written: the public runs list (125 Tournament runs, the last at
+2026-11-29T15:31Z; the chain idle at a 30.3-minute median since M17's
+merge) and the `ledger` branch, whose `shadow/` tree holds one export, tick
+`20261129T052608Z-46229091614-1`, a chained run whose `shadow` job listed 0
+MiniBench questions and forecast none. No question of the 2026-11-30 round
+had opened, and no standings snapshot of it existed. The build machine has
+no GitHub credentials, so this commit reaches origin only with the pull
+request: each prediction counts as prior only if that push precedes the
+first tick holding a round question, and is otherwise reported as "not
+provably prior", never as held. RESULTS.md carries the block between these
+markers byte for byte.
+
+<!-- m20-registration:begin -->
+1. *The round.* The MiniBench round that starts 2026-11-30 (slug
+   `minibench` while it is current, `minibench-2026-11-30` after). Its
+   questions are those of the latest standings snapshot of that round on
+   the `ledger` branch (`standings/`), each opened at its `opens_at`.
+2. *A tick.* An export `shadow/<day>/<STAMP>-<RUN>-<ATTEMPT>.jsonl` on the
+   `ledger` branch: STAMP is its start, RUN the Actions run that wrote it.
+   A tick *forecast* a question if its ledger holds Augur's aggregate for
+   it (a run that is not `unrestricted`). A question *holds all four* if
+   the exports together hold Augur's aggregate and a `template`, a `stat`
+   and a `blend` row for its post.
+3. *The inputs.* Only public data, read with no token: the `ledger`
+   branch (`scripts/shadow_fetch.sh` and its `standings/` tree) and the
+   Tournament workflow's paged runs list. A reading is as of the later of
+   the snapshot's `fetched_at` and the newest run's start.
+4. **P70.** Augur's first aggregate on a round question is recorded
+   (its `recorded_at`, which the job pushes within seconds) within 60
+   minutes of the round's earliest `opens_at`. Readable once such a
+   forecast exists, or once the reading is more than 60 minutes past the
+   earliest `opens_at` (failed if none exists by then).
+5. **P71.** Over runs on `main` started since M17's merge
+   (2026-11-27T17:46:24Z) by `schedule` or `workflow_dispatch`, the median
+   gap from the start of a run whose tick forecast at least one question to
+   the next such run's start is at least 30 and at most 50 minutes.
+6. **P72.** Of the round's questions, at least 60% and at most 90% hold all
+   four rows, and at least 20 do.
+7. *When P71 and P72 are read.* Once every round question's `closes_at`
+   is before the reading and the snapshot was fetched after the last of
+   them; earlier readings print the running values marked "not yet
+   readable". P71 with fewer than five such gaps is "not readable".
+8. *Checks, not predictions.* The first two ticks whose `shadow` job wrote
+   an export, and whether the second holds any question the first
+   forecast; the leakage scan of the rebuilt shadow ledger (expected 0
+   violations); the rows that are not dry runs (runs whose mode is not
+   `dry_run`, submissions whose status is not `dry_run`; expected 0); for
+   each round question without all four, its cause from the exported
+   `question_outcomes` (the latest row's status and reason), else "no tick
+   while open". None of these changes the floor rule, M12's, M14's or
+   M16's registration.
+<!-- m20-registration:end -->
+
 ### M21: one rate per question template, pinned on outcomes that do not exist yet
 
 **Question.** How much of the no-model arm's distance to "stat-v1", and of
