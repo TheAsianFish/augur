@@ -543,7 +543,9 @@ rounds, registered before the first one opens; M15 (done) ForecastBench's datase
 leaderboard's own baselines on the same instances; M16 (done) a newer free model on the same questions, under a rule
 for choosing the default route (its registered reading is 2027-01-11); M17 (done) the shadow round on by
 default, with no repository variable to set; M18 (done) a day-of-year arm for temperature series, judged on
-outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs.
+outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 the 2026-11-30 shadow round read from
+outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 one base rate per question
+template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11).
 Details in [PLAN.md](PLAN.md).
 
 ## Development
