@@ -1,0 +1,10 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-29T05:26:09.786864Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_4dfaf181fc794cc0bab9", "source": "metaculus:minibench", "timestamp": "2026-11-29T05:26:10.106974Z"}
+shadow tick: 0 question(s) already held in shadow.sqlite
+run run_4dfaf181fc794cc0bab9 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_4dfaf181fc794cc0bab9", "skipped": 0, "timestamp": "2026-11-29T05:26:10.378381Z"}
+coverage: 0 listed; 0 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_4dfaf181fc794cc0bab9)
