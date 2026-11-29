@@ -124,7 +124,7 @@ reported as "not provably prior", never as held.
 - The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast).
 - The chain since M17's merge (2026-11-27T17:46Z): 80 runs, 79 gaps, median 30.3 min, largest 58.9 min, smallest 0.1 min; 70 of 79 within 10 minutes of 30. After a tick that forecast: 0 gaps, median none.
 - Rebuilt shadow ledger: 0 leakage violations; 0 runs and 0 submissions that are not dry runs.
-- Failed runs since the merge: 0.
+- Runs since the merge that failed or were cut off after starting: 0.
 
 | Prediction | Rule | Reading | Verdict |
 |---|---|---|---|

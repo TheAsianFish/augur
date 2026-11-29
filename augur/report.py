@@ -2967,11 +2967,11 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
     )
     failed = snap["failed_runs"]
     out.append(
-        f"- Failed runs since the merge: {len(failed)}"
+        f"- Runs since the merge that failed or were cut off after starting: {len(failed)}"
         + (
             ": "
             + "; ".join(
-                f"{f['run_id']} at {f['started'][:16]}Z ("
+                f"{f['run_id']} {f['conclusion']} at {f['started'][:16]}Z ("
                 + (
                     ", ".join(
                         f"{j['job']}: {', '.join(j['steps']) or 'no step named'}"

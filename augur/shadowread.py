@@ -201,19 +201,24 @@ def spacing(runs: list[dict[str, Any]], ticks: Sequence[Tick]) -> dict[str, Any]
 
 
 def _failures(runs: list[dict[str, Any]], jobs: dict[str, Any]) -> list[dict[str, Any]]:
+    """Failed runs, and cancelled runs a job of which was cut off after it started.
+
+    A job past its ``timeout-minutes`` is reported as cancelled, so a tick cut off by its
+    timeout is a cancelled run; a run the concurrency group replaced before it started
+    has no job with a step, and is not a failure."""
+    bad = ("failure", "timed_out", "cancelled")
     out = []
     for run in runs:
-        if run.get("conclusion") not in ("failure", "timed_out"):
+        conclusion = run.get("conclusion")
+        if conclusion not in bad:
             continue
         failed = []
         for job in jobs.get(str(run.get("id")), []):
-            if job.get("conclusion") in ("failure", "timed_out", "cancelled"):
-                steps = [
-                    s["name"]
-                    for s in job.get("steps") or []
-                    if s.get("conclusion") in ("failure", "timed_out", "cancelled")
-                ]
+            if job.get("conclusion") in bad:
+                steps = [s["name"] for s in job.get("steps") or [] if s.get("conclusion") in bad]
                 failed.append({"job": job.get("name"), "steps": steps})
+        if conclusion == "cancelled" and not any(f["steps"] for f in failed):
+            continue
         out.append(
             {
                 "run_id": run.get("id"),

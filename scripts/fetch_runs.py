@@ -5,7 +5,7 @@ Standard library only, no token: the repository is public, so GitHub's REST API
 answers anonymously (60 requests an hour). It pages
 ``actions/workflows/tournament.yml/runs`` until a page ends before ``--since``,
 keeps the fields ``augur shadowread`` and ``scripts/chain_spacing.py`` read, and,
-for at most ``--max-jobs`` runs that failed, the job and step conclusions from
+for at most ``--max-jobs`` runs that failed or were cancelled, the job and step conclusions from
 ``actions/runs/ID/jobs``, so a failing ``shadow`` job is diagnosed from its public
 steps. Logs need a token and are never fetched.
 
@@ -87,7 +87,10 @@ def fetch(repo: str, since: str, max_jobs: int, get: Any = get_json) -> dict[str
         (r for r in runs if str(r.get("created_at")) >= since), key=lambda r: str(r["created_at"])
     )
     jobs: dict[str, list[dict[str, Any]]] = {}
-    for run in [r for r in kept if r.get("conclusion") == "failure"][-max_jobs:]:
+    # A job past its ``timeout-minutes`` is reported as cancelled, so cancelled runs are
+    # fetched too; one the concurrency group replaced before it started has no jobs.
+    diagnosed = ("failure", "timed_out", "cancelled")
+    for run in [r for r in kept if r.get("conclusion") in diagnosed][-max_jobs:]:
         jobs[str(run["id"])] = _trim_jobs(get(f"{API}/{repo}/actions/runs/{run['id']}/jobs"))
     return {
         "fetched_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),

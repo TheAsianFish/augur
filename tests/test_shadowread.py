@@ -334,3 +334,40 @@ def test_the_results_block_renders_days_causes_and_verdicts(tmp_path: Path) -> N
     assert "- no template, stat, blend row: 1" in text
     assert "| P72 | 60% to 90% of the round's questions hold all four, and at least 20 |" in text
     assert report.render_shadowread(tmp_path / "empty").startswith("No shadow round")
+
+
+def test_a_shadow_job_past_its_timeout_is_listed_and_a_replaced_run_is_not(
+    tmp_path: Path,
+) -> None:
+    # GitHub reports a job past its timeout-minutes as cancelled, like a run the
+    # concurrency group replaced before it started; only the first ran any step.
+    opened = {0: DAY_A}
+    ticks = [TickSpec(DAY_A + timedelta(minutes=10), 970, forecast=[0])]
+
+    def cancelled(run_id: int, minute: int) -> dict[str, Any]:
+        at = (DAY_A + timedelta(minutes=minute)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return {"id": run_id, "name": "Tournament", "event": "schedule", "head_branch": "main",
+                "run_started_at": at, "created_at": at, "status": "completed",
+                "conclusion": "cancelled"}  # fmt: skip
+
+    runs = _runs(tmp_path, ticks, [cancelled(971, 40), cancelled(972, 41)])
+    body_runs = json.loads(runs.read_text())
+    body_runs["jobs"] = {
+        "971": [
+            {"name": "poll", "conclusion": "success", "steps": []},
+            {"name": "shadow", "conclusion": "cancelled", "steps": [
+                {"number": 7, "name": "Shadow template", "conclusion": "cancelled"}]},
+        ],
+        "972": [],
+    }  # fmt: skip
+    runs.write_text(json.dumps(body_runs))
+    branch = _branch(tmp_path, opened, ticks, fetched_at=datetime(2026, 12, 2, tzinfo=UTC))
+    body, _ = shadowread.read(SLUG, branch, runs)
+    assert body["failed_runs"] == [
+        {
+            "run_id": 971,
+            "started": "2026-11-30T00:45:00.000000Z",
+            "conclusion": "cancelled",
+            "failed": [{"job": "shadow", "steps": ["Shadow template"]}],
+        }
+    ]
