@@ -4,10 +4,14 @@
 # leaves DIR empty: nothing is held. Any other failure exits non-zero, because a
 # tick that cannot see the shadow ledger would forecast every question again.
 #
-#   scripts/shadow_fetch.sh DIR
+# With --with-standings it also copies the branch's standings/ tree (M20's
+# `augur shadowread` reads the round's question list from it).
+#
+#   scripts/shadow_fetch.sh DIR [--with-standings]
 set -euo pipefail
 
 dir="$1"
+standings="${2:-}"
 remote="${AUGUR_LEDGER_REMOTE:-origin}"
 mkdir -p "$dir"
 found=0
@@ -25,4 +29,7 @@ if ! git cat-file -e FETCH_HEAD:shadow 2> /dev/null; then
   exit 0
 fi
 git archive FETCH_HEAD shadow | tar -x -C "$dir"
+if [ "$standings" = "--with-standings" ] && git cat-file -e FETCH_HEAD:standings 2> /dev/null; then
+  git archive FETCH_HEAD standings | tar -x -C "$dir"
+fi
 echo "shadow ledger: $(find "$dir" -name '*.jsonl' | wc -l) export(s) in $dir/shadow"

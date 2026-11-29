@@ -1,4 +1,4 @@
-.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal
+.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal shadow-read
 
 UV ?= uv
 
@@ -52,6 +52,8 @@ eval: ## Offline and free: scan every committed ledger, re-score the backtest, c
 	$(UV) run augur statarm --check
 	$(UV) run augur readers --check
 	$(UV) run augur earlyread --check
+	for f in data/shadow/*.json; do [ -e "$$f" ] || continue; \
+		$(UV) run augur shadowread --round "$$(basename "$$f" .json)" --check || exit 1; done
 	$(UV) run augur report --check
 
 backtest: ## ForecastBench, no retrieval, local model; hours on a CPU (ARGS adds options)
@@ -155,6 +157,19 @@ backtest-reader: ## M16: both free routes, one draw, no retrieval, on the sets f
 		done; \
 	done; \
 	wait
+
+ROUND ?= minibench-2026-11-30
+SHADOW_SINCE = 2026-11-27T17:46:24Z
+SHADOW_TMP = .shadow-read
+
+shadow-read: ## M20: re-read a shadow round from the public ledger branch and runs list (no token), keep its inputs, render RESULTS.md
+	rm -rf $(SHADOW_TMP)
+	bash scripts/shadow_fetch.sh $(SHADOW_TMP)/branch --with-standings
+	python3 scripts/fetch_runs.py --since $(SHADOW_SINCE) --out $(SHADOW_TMP)/runs.json
+	$(UV) run augur shadowread --round $(ROUND) --branch $(SHADOW_TMP)/branch \
+		--runs $(SHADOW_TMP)/runs.json --keep data/shadow/$(ROUND) --json data/shadow/$(ROUND).json
+	rm -rf $(SHADOW_TMP)
+	$(UV) run augur report
 
 resolve-reader: ## M16: fetch each set's resolution file (only after both routes' forecasts are committed), resolve both ledgers, re-score
 	for s in $(READER_SETS); do \
