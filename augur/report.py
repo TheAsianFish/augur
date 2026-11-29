@@ -44,6 +44,7 @@ from augur import (
     replay,
     rereads,
     scorecard,
+    shadowread,
     standings,
 )
 from augur.clock import to_iso
@@ -2903,6 +2904,126 @@ def render_earlyread(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- M20: the shadow round read from outside ---------------------------------------------
+
+M20_REGISTRATION = re.compile(
+    r"<!-- m20-registration:begin -->\n(?P<body>.*?)<!-- m20-registration:end -->", re.S
+)
+
+
+def render_m20_registration(root: Path) -> str:
+    """M20's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M20_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m20-registration block")
+    return m.group("body")
+
+
+def _min(value: Any) -> str:
+    return "none" if value is None else f"{value:.1f} min"
+
+
+def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
+    st, tk, sp = snap["standings"], snap["ticks"], snap["spacing"]
+    after = sp["after_forecast"]
+    out = [
+        f"**{slug}**, read as of {snap['as_of'][:16]}Z (`augur shadowread --round {slug}`, "
+        f"inputs committed in `data/shadow/{slug}/`). Standings snapshot: "
+        + (
+            f"`{st['file']}`, fetched {st['fetched_at'][:16]}Z, {st['questions']} questions, "
+            f"first opened {st['first_opens_at']}, "
+            + ("every question closed." if st["complete"] else "not every question closed yet.")
+            if st["file"]
+            else "none of this round on the branch yet (the round has not opened)."
+        ),
+        "",
+        f"- Shadow exports on the branch: {tk['exports']}, of which {tk['forecasting']} forecast "
+        "a question.",
+    ]
+    for label, ticks in (
+        ("first two ticks", tk["first_two"]),
+        ("first two that forecast", tk["first_two_forecasting"]),
+    ):
+        if ticks:
+            names = "; ".join(f"`{t['name']}` ({len(t['forecast'])} forecast)" for t in ticks)
+            out.append(f"- The {label}: {names}.")
+    if tk["second_repeats_first"] is not None:
+        out.append(
+            f"- The second tick forecast {len(tk['second_repeats_first'])} of the "
+            "first's questions."
+        )
+    out.append(
+        f"- The chain since M17's merge ({sp['since'][:16]}Z): {sp['runs']} runs, "
+        f"{sp['gaps']} gaps, "
+        f"median {_min(sp['median'])}, largest {_min(sp['largest'])}, smallest "
+        f"{_min(sp['smallest'])}; {sp['within_10_of_30']} of {sp['gaps']} within 10 minutes of 30. "
+        f"After a tick that forecast: {after['gaps']} gaps, median {_min(after['median'])}."
+    )
+    nd = snap["not_dry_run"]
+    out.append(
+        f"- Rebuilt shadow ledger: {snap['leakage_violations']} leakage violations; "
+        f"{nd['runs']} runs and {nd['submissions']} submissions that are not dry runs."
+    )
+    failed = snap["failed_runs"]
+    out.append(
+        f"- Failed runs since the merge: {len(failed)}"
+        + (
+            ": "
+            + "; ".join(
+                f"{f['run_id']} at {f['started'][:16]}Z ("
+                + (
+                    ", ".join(
+                        f"{j['job']}: {', '.join(j['steps']) or 'no step named'}"
+                        for j in f["failed"]
+                    )
+                    if f["failed"] is not None
+                    else "jobs not fetched"
+                )
+                + ")"
+                for f in failed
+            )
+            if failed
+            else "."
+        )
+    )
+    if snap["by_day"]:
+        out += [
+            "",
+            "| Opened (UTC day) | Questions | Augur | Template | `stat` | `blend` | All four "
+            "| Ticks |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for d in snap["by_day"]:
+            out.append(
+                f"| {d['day']} | {d['opened']} | {d['augur']} | {d['template']} | {d['stat']} | "
+                f"{d['blend']} | {d['all_four']} | {d['ticks']} |"
+            )
+    if snap["without_all_four"]:
+        causes: dict[str, int] = {}
+        for w in snap["without_all_four"]:
+            causes[w["cause"]] = causes.get(w["cause"], 0) + 1
+        out += ["", "Questions without all four rows, by cause:", ""]
+        out += [f"- {cause}: {n}" for cause, n in sorted(causes.items())]
+    out += ["", "| Prediction | Rule | Reading | Verdict |", "|---|---|---|---|"]
+    for pr in snap["predictions"]:
+        out.append(f"| {pr['id']} | {pr['rule']} | {pr['reading']} | {pr['verdict']} |")
+    return out
+
+
+def render_shadowread(root: Path) -> str:
+    """Every committed ``data/shadow/SLUG.json``, newest round first."""
+    paths = sorted((root / shadowread.SNAPSHOT_DIR).glob("*.json"), reverse=True)
+    if not paths:
+        return "No shadow round has been read yet (`make shadow-read ROUND=SLUG`).\n"
+    out: list[str] = []
+    for path in paths:
+        if out:
+            out.append("")
+        out += _shadowread_one(path.stem, json.loads(path.read_text(encoding="utf-8")))
+    return "\n".join(out) + "\n"
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -2938,6 +3059,8 @@ BLOCKS: dict[str, Block] = {
         Block("fbseason", render_fbseason),
         Block("m19-registration", render_m19_registration),
         Block("earlyread", render_earlyread),
+        Block("m20-registration", render_m20_registration),
+        Block("shadowread", render_shadowread),
     )
 }
 

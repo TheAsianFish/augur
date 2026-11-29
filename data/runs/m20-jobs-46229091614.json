@@ -1,0 +1,334 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 141240643056,
+      "run_id": 46229091614,
+      "workflow_name": "Tournament",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/TheAsianFish/augur/actions/runs/46229091614",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVyIcbs8AAAAg4pkt8A",
+      "head_sha": "0aebd2657b1580f90486d01b6a171b32fde57ccc",
+      "url": "https://api.github.com/repos/TheAsianFish/augur/actions/jobs/141240643056",
+      "html_url": "https://github.com/TheAsianFish/augur/actions/runs/46229091614/job/141240643056",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:25:30Z",
+      "started_at": "2026-11-29T05:25:32Z",
+      "completed_at": "2026-11-29T05:25:56Z",
+      "name": "poll",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:25:33Z",
+          "completed_at": "2026-11-29T05:25:33Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:25:33Z",
+          "completed_at": "2026-11-29T05:25:34Z"
+        },
+        {
+          "name": "Decide this run's mode",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:25:34Z",
+          "completed_at": "2026-11-29T05:25:34Z"
+        },
+        {
+          "name": "Read the shadow ledger from the ledger branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:25:34Z",
+          "completed_at": "2026-11-29T05:25:34Z"
+        },
+        {
+          "name": "Poll for open questions not yet forecast",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:25:34Z",
+          "completed_at": "2026-11-29T05:25:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-29T05:25:54Z",
+          "completed_at": "2026-11-29T05:25:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-29T05:25:55Z",
+          "completed_at": "2026-11-29T05:25:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/TheAsianFish/augur/check-runs/141240643056",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000026675,
+      "runner_name": "GitHub Actions 1000026675",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141240739311,
+      "run_id": 46229091614,
+      "workflow_name": "Tournament",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/TheAsianFish/augur/actions/runs/46229091614",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVyIcbs8AAAAg4pql7w",
+      "head_sha": "0aebd2657b1580f90486d01b6a171b32fde57ccc",
+      "url": "https://api.github.com/repos/TheAsianFish/augur/actions/jobs/141240739311",
+      "html_url": "https://github.com/TheAsianFish/augur/actions/runs/46229091614/job/141240739311",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:25:56Z",
+      "started_at": "2026-11-29T05:25:58Z",
+      "completed_at": "2026-11-29T05:26:22Z",
+      "name": "shadow",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:25:59Z",
+          "completed_at": "2026-11-29T05:26:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:26:00Z",
+          "completed_at": "2026-11-29T05:26:03Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v10.3.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:26:03Z",
+          "completed_at": "2026-11-29T05:26:05Z"
+        },
+        {
+          "name": "Install, with the template bot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:26:05Z",
+          "completed_at": "2026-11-29T05:26:08Z"
+        },
+        {
+          "name": "Name this tick",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:26:08Z",
+          "completed_at": "2026-11-29T05:26:08Z"
+        },
+        {
+          "name": "Rebuild the shadow ledger from the ledger branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:26:08Z",
+          "completed_at": "2026-11-29T05:26:08Z"
+        },
+        {
+          "name": "Forecast (shadow, never submitted)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:26:08Z",
+          "completed_at": "2026-11-29T05:26:10Z"
+        },
+        {
+          "name": "Push Augur's forecasts to the ledger branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T05:26:10Z",
+          "completed_at": "2026-11-29T05:26:12Z"
+        },
+        {
+          "name": "Template bot on the same questions (unpublished)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:26:12Z",
+          "completed_at": "2026-11-29T05:26:18Z"
+        },
+        {
+          "name": "Push the template's forecasts to the ledger branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-29T05:26:18Z",
+          "completed_at": "2026-11-29T05:26:19Z"
+        },
+        {
+          "name": "Newer free reader (reported arm, M16)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-11-29T05:26:19Z",
+          "completed_at": "2026-11-29T05:26:19Z"
+        },
+        {
+          "name": "Push the reader's forecasts to the ledger branch",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-11-29T05:26:19Z",
+          "completed_at": "2026-11-29T05:26:19Z"
+        },
+        {
+          "name": "Summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T05:26:19Z",
+          "completed_at": "2026-11-29T05:26:19Z"
+        },
+        {
+          "name": "Fail if a step failed",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-11-29T05:26:19Z",
+          "completed_at": "2026-11-29T05:26:19Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v10.3.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-11-29T05:26:19Z",
+          "completed_at": "2026-11-29T05:26:20Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-11-29T05:26:20Z",
+          "completed_at": "2026-11-29T05:26:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-29T05:26:20Z",
+          "completed_at": "2026-11-29T05:26:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/TheAsianFish/augur/check-runs/141240739311",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000026676,
+      "runner_name": "GitHub Actions 1000026676",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141240740738,
+      "run_id": 46229091614,
+      "workflow_name": "Tournament",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/TheAsianFish/augur/actions/runs/46229091614",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVyIcbs8AAAAg4pqrgg",
+      "head_sha": "0aebd2657b1580f90486d01b6a171b32fde57ccc",
+      "url": "https://api.github.com/repos/TheAsianFish/augur/actions/jobs/141240740738",
+      "html_url": "https://github.com/TheAsianFish/augur/actions/runs/46229091614/job/141240740738",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-29T05:25:57Z",
+      "started_at": "2026-11-29T05:25:57Z",
+      "completed_at": "2026-11-29T05:25:56Z",
+      "name": "forecast",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/TheAsianFish/augur/check-runs/141240740738",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 141240837029,
+      "run_id": 46229091614,
+      "workflow_name": "Tournament",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/TheAsianFish/augur/actions/runs/46229091614",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVyIcbs8AAAAg4pwjpQ",
+      "head_sha": "0aebd2657b1580f90486d01b6a171b32fde57ccc",
+      "url": "https://api.github.com/repos/TheAsianFish/augur/actions/jobs/141240837029",
+      "html_url": "https://github.com/TheAsianFish/augur/actions/runs/46229091614/job/141240837029",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:26:23Z",
+      "started_at": "2026-11-29T05:26:24Z",
+      "completed_at": "2026-11-29T05:56:29Z",
+      "name": "chain",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:26:24Z",
+          "completed_at": "2026-11-29T05:26:24Z"
+        },
+        {
+          "name": "Wait, then dispatch the next run unless one is already waiting",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:26:24Z",
+          "completed_at": "2026-11-29T05:56:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:56:28Z",
+          "completed_at": "2026-11-29T05:56:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/TheAsianFish/augur/check-runs/141240837029",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000026677,
+      "runner_name": "GitHub Actions 1000026677",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

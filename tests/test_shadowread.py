@@ -315,3 +315,22 @@ def test_cli_keeps_its_inputs_and_check_rereads_them(
     snap = Path("data/shadow") / f"{SLUG}.json"
     snap.write_text(snap.read_text().replace('"P70"', '"P7O"'))
     assert main(["shadowread", "--round", SLUG, "--check"]) == 1
+
+
+def test_the_results_block_renders_days_causes_and_verdicts(tmp_path: Path) -> None:
+    from augur import report
+
+    opened = {0: DAY_A, 1: DAY_A, 2: DAY_B}
+    ticks = [TickSpec(DAY_A + timedelta(minutes=20), 990, forecast=[0], cut_off=[1])]
+    branch = _branch(tmp_path, opened, ticks, fetched_at=datetime(2026, 12, 2, tzinfo=UTC))
+    body, _ = shadowread.read(SLUG, branch, _runs(tmp_path, ticks))
+    root = tmp_path / "root"
+    (root / shadowread.SNAPSHOT_DIR).mkdir(parents=True)
+    (root / shadowread.SNAPSHOT_DIR / f"{SLUG}.json").write_text(shadowread.dumps(body))
+    text = report.render_shadowread(root)
+    assert "| 2026-11-30 | 2 | 2 | 1 | 1 | 1 | 1 | 1 |" in text
+    assert "| 2026-12-01 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |" in text
+    assert f"- {shadowread.NO_TICK}: 1" in text
+    assert "- no template, stat, blend row: 1" in text
+    assert "| P72 | 60% to 90% of the round's questions hold all four, and at least 20 |" in text
+    assert report.render_shadowread(tmp_path / "empty").startswith("No shadow round")
