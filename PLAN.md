@@ -2671,6 +2671,231 @@ added or changed.
   reader experiment.* M7's power curve says 40 questions cannot resolve
   it, and M16's reading is fixed for 2027-01-11.
 
+## Evolution round 4
+
+Written 2026-11-29, after M19. Nothing here is implemented yet; each
+milestone commits its numbered predictions and decision rule before its
+first run. The floor rule (M11), M12's candidate, M14's pooled
+registration, M16's route rule and M18's registration (P62 to P66) are not
+changed by anything below.
+
+### Where the project stands (commands run on 2026-11-29)
+
+| Command | Result |
+|---------|--------|
+| `make check` | 1591 passed, 2 xfailed, 5 deselected; tests 2 min 52 s |
+| `make eval` | exit 0, every snapshot and RESULTS.md equal to a fresh run; 3 min 19 s |
+| `git ls-remote --heads origin`, `bash scripts/shadow_fetch.sh DIR` | a `ledger` branch exists (one standings commit, 2026-11-28T16:12Z) with no `shadow/` tree: no shadow tick has run on GitHub yet, a day before the round |
+| `python3 scripts/chain_spacing.py runs.json --since 2026-11-27T17:46:24Z --target 30` on the public runs list | 56 runs, median gap 30.3 min, largest 58.9, 48 of 55 gaps within 10 minutes of 30; the list holds 100 of 101 runs, so a reader of a whole round must page it |
+| ForecastBench question sets 2026-01-04 to 2026-11-22 (GitHub raw, standard library; question sets hold no outcome), dataset questions by source | Every set to 2026-09-27: 50 each of `acled`, `dbnomics`, `fred`, `wikipedia`, `yfinance`. **From 2026-10-11 there is no `wikipedia` question**; a new source `serpapi` takes its place (50, 75, 75, 83 questions: a flight's departure delay against its own 14-day median, a Walmart or an Amazon price against its value on the due date), `yfinance` asks which of two tickers returns more, and the 2026-11-22 set has no `dbnomics` question |
+| The same sets, Wikipedia questions by template | Four templates on three pages: a vaccine developed by the date (149 instances resolve 2026-11-29 to 2027-01-11), FIDE rank as high or higher (76), FIDE Elo at least 1% higher (58), still holds a swimming world record (17): 300 instances of the 2026-01-04, 06-07, 06-21, 07-05, 09-13 and 09-27 sets whose outcomes do not exist yet |
+| The committed extract (`data/forecastbench/dataset/`, 20 sets) joined to those templates by a scratch script outside the repository | Yes share by template: vaccine 0 of 1,646, Elo 7 of 713 (0.010), swimming 0.982 of 165, rank 0.874, 0.677, 0.590 and 0.546 at 7, 30, 90 and 180 days (748). A walk-forward rate per template scores 0.0435 on the 882 Wikipedia instances of M15's corpus, against 0.158 for the source base rate and 0.0733 for the series' own rate (arm C) |
+| The same extract, ACLED questions by template | Two templates in every set to 2026-09-27: "more than ten times" (yes 3 of 1,812) and "more than the 30-day average" (yes 340 of 1,588, 0.214). From 2026-10-11 only the second is asked. On P66's hold-out the ACLED yes share was 0.38, so the template rate would have scored about 0.264 there against B's 0.3146: better, and still worse than a coin |
+| The committed extract and M18's hold-out, ECB series | 100 instances over 72 series, yes share 0.25 against the 0.602 the DBnomics source rate had learned from temperatures |
+
+What nineteen milestones add up to:
+
+- **Still no scored forecast, but the schedule now runs itself.** The
+  chain holds its 30 minutes. The `shadow` job, its install with the
+  `baseline` extra, both ledger pushes and the free route's daily
+  allowance have only ever run under `act`. The round that the floor rule,
+  P38 to P40 and half of M14's pooled sample depend on opens tomorrow, and
+  reading it takes six commands chained by hand, with a paragraph in
+  RESULTS.md (M17's "no `ledger` branch, median gap 118.9 min") that is
+  now wrong.
+- **The no-model arm loses where one rate is carried across different
+  questions.** B with S trails "stat-v1" by +0.031 [+0.009, +0.052] on 492
+  shared instances: +0.086 on Wikipedia, +0.135 on ECB series, level on
+  temperatures. Each loss is a base rate pooled over templates with yes
+  shares from 0.00 to 0.97, and P66 failed out of sample when the mix of
+  templates changed. BLF's LLM-free baseline uses one rate per Wikipedia
+  subtype (arXiv 2604.18576v5, Table 10).
+- **The sets named for the prospective test cannot test it.** The
+  2026-11-29 direction pins the composite on the 2026-11-08 and 2026-11-22
+  sets; they hold no Wikipedia and no temperature question. The outcomes
+  that can test a Wikipedia rule are the 300 long-horizon instances above,
+  found the way M18 found its 313.
+
+### M20: the 2026-11-30 round, read from outside by one command
+
+**Question.** Does the unattended tick reach a real round's questions, and
+where it does not, why?
+
+**Why now.** The round opens about 2026-11-30 and the 2026-11-16 round
+opened all 60 questions in three days, about three hours each. This is
+operations under existing registrations: it changes no rule.
+
+**Design.**
+
+- `augur shadowread --round SLUG --branch DIR --runs RUNS.json --json
+  data/shadow/SLUG.json [--check]`, from public data only (the `ledger`
+  branch through `scripts/shadow_fetch.sh`, and the Actions runs list,
+  paged): the first two ticks whose `shadow` job wrote an export, with the
+  check that the second holds none of the first's questions; the chain
+  spacing since M17's merge, all gaps and the gaps that follow a tick that
+  forecast at least one question; per UTC day the questions opened against
+  the questions holding Augur, template, `stat` and `blend` rows (M17's
+  `--by-day` count); for each question without all four rows, its cause
+  from the exported `question_outcomes` (cap, deadline, the day's calls, a
+  failed step) or "no tick while open"; the leakage scan and the count of
+  rows that are not dry runs (expected 0, a check and not a prediction).
+- `make shadow-read ROUND=...` fetches both inputs with no token and runs
+  it. A generated RESULTS.md block rendered from the snapshot replaces
+  M17's stale paragraph; `make eval` re-checks the snapshot against the
+  committed copy of the branch export and runs list it was built from.
+- If a `shadow` job fails or a day's coverage falls behind what opened:
+  the diagnosis from the job's public steps, and the fix as a small pull
+  request the same day. The floor rule and every registration stay as they
+  are.
+
+**Predictions (committed and pushed before the first tick's export; a
+prediction pushed later is reported as "not provably prior", never as
+held).**
+
+- P70. The first shadow export appears on the branch within 60 minutes of
+  the round's first `opens_at`.
+- P71. The median gap after a tick that forecast at least one question is
+  between 30 and 50 minutes (idle it is 30.3; a four-question tick took
+  about 16 minutes under `act`).
+- P72. Between 60% and 90% of the round's questions hold all four rows,
+  and at least 20 do (the floor rule's minimum n).
+
+**Not included.** A reading of the head-to-head before the round resolves,
+and any new rule for the live round. After resolution: `augur floor
+--round ROUND --ledger L --candidate blend` beside the round's public
+nemotron template score, under To measure until then.
+
+### M21: one rate per question template, pinned on outcomes that do not exist yet
+
+**Question.** How much of the no-model arm's distance to "stat-v1", and of
+P66's failure, comes from pooling different question templates under one
+base rate, and does a per-template rate hold on outcomes nobody has seen?
+
+**Why now.** The first of the 300 Wikipedia outcomes resolves on
+2026-11-29, and a later `serpapi` question set lists flight delays for
+days after an earlier set's freeze (for some instances the resolution
+day's own value), so a pin computed after the next question set is fetched
+is weaker than one computed before.
+
+**Design (the exact text, with the template patterns, is M21's first
+commit).**
+
+- *Arm T.* A template key per question, from the raw question text by a
+  fixed list of patterns (Wikipedia: vaccine, FIDE Elo, FIDE rank,
+  swimming record; ACLED: ten times, 30-day average; DBnomics: the
+  provider; `yfinance`: one ticker, two tickers; `serpapi`: the id's
+  family; anything unmatched: its source). T is the Laplace-smoothed
+  walk-forward yes share of the template, under M15's rule for which
+  outcomes are known at a freeze instant, once the template has 20; below
+  that the series' own rate (C), then the source rate (B), as the
+  direction states. T0, reported beside it: the same, but 0.5 instead of
+  B for a template with no history.
+- *The composite X.* S on Meteo-France temperatures (M18, unchanged), T
+  wherever a template has its 20 outcomes, B otherwise. T and X are new
+  arms on a new corpus: B, C, P65 and P66 are printed as registered.
+- *What the pin may read.* Only files committed before 2026-11-29 (the
+  dataset extract, fetched 2026-11-26, and M18's hold-out, 2026-11-27) and
+  question sets. No resolution file is fetched before the manifest is
+  committed. A template with no outcome in those files (the two-ticker
+  form and the three `serpapi` families, never extracted) is forecast
+  0.5 and counted.
+- *The prospective sets, by resolution date.* (a) The 300 Wikipedia
+  instances resolving 2026-11-29 to 2027-01-11; the 50 of the 2026-01-04
+  set have no earlier set in the corpus, get 0.5 and are counted alone.
+  (b) Every ACLED and ECB instance resolving 2026-11-30 to 2027-01-11, of
+  earlier sets and of 2026-11-08 and 2026-11-22. (c) Every other dataset
+  instance of the 2026-11-08 and 2026-11-22 sets resolving in that window,
+  where X is B or 0.5: reported, with no prediction. The 2026-11-08 set's
+  7-day instances are already published upstream and are left out. M18's
+  313 are unchanged.
+- *The manifest.* Every pinned forecast with its template, the history
+  count it used and a SHA-256 over the file, committed before any
+  resolution dated after 2026-11-28 is fetched; `make resolve-composite`
+  on 2027-01-11 re-cuts the outcomes and refuses a manifest whose hash
+  changed. Earlier it gives a progress reading with the fraction resolved
+  (M19's caution printed with it). The reading sets X, T, B and C beside
+  the Naive Forecaster, the Imputed Forecaster and every named entry that
+  published forecasts on the same pinned instances (from the processed
+  forecast sets, which hold no outcome the pin reads), with the n each
+  covers.
+- *The corpus.* T against B and C, and X against "stat-v1", "hybrid
+  ensemble 1" and "model-4" on the same instances, in `augur fbcompare`
+  and `make eval`, labelled a replication of seen data: the numbers in the
+  table above were computed before this registration and carry no
+  prediction, nor do the vaccine, Elo and swimming strata, which a reader
+  of the template can call.
+
+**Hypotheses (ranges; the registration fixes the numbers).**
+
+- On the Wikipedia instances T reaches (about 250), T is at most 0.10
+  Brier and T − B is below −0.04 with its interval below 0; T − C is the
+  primary difference and is at or below 0.
+- An expected failure: on the FIDE rank stratum T is no better than a
+  coin (at least 0.25). The rate it has learned is dominated by 7- and
+  30-day outcomes (0.87, 0.68) and the prospective instances are 90, 180
+  and 365 days out (0.59, 0.55 in the corpus). With 76 instances only a
+  difference of about 0.06 is detectable, which is stated with the result.
+- On the ACLED instances T − B is below −0.02 with its interval below 0,
+  and on the 30-day-average template T is still within 0.03 of a coin.
+- The gate the direction names: X − "stat-v1" on every pinned
+  prospective instance "stat-v1" published a forecast for, upper end of
+  the series-clustered interval below +0.01. Of the committed forecast
+  sets it published only the 2026-09-27 set, so the gate's floor is P65's
+  248 instances already pinned in `data/forecastbench/m18/gate.json`;
+  instances of the 2026-11-08 and 2026-11-22 sets join it only if its
+  processed forecasts for them are published by 2027-01-11, and the
+  registration states that this widening is fixed in advance, not chosen
+  after the reading. P65 alone still decides
+  M15's follow-up as M15 registered it (Augur with B). This gate decides
+  only a blend of Augur with X, a different candidate, and it is read
+  once, on 2027-01-11. Predicted: it fails narrowly (point between 0 and
+  +0.02), because T has no ECB history at that set's freeze.
+
+**Not included.** A horizon-specific rate for FIDE rank (no 180-day
+outcome is known at the freezes that need one, so it would fall back to
+T); a forecast for flight delays from the 14 delays each question lists
+(the largest gain a calibrated one could show over 0.5 on these sets is
+about 0.004, one standard error over 55 flights); any history for
+`serpapi` or the two-ticker form (it needs resolution files re-cut, which
+the pin must not read).
+
+### Considered and not planned
+
+- *Scoring a `serpapi` prior on "pseudo-outcomes"* (delays a later
+  question set lists): for 22 instances those are the real resolution
+  values, the listed median is not the question's threshold, and its
+  registered thresholds could not fail at this n.
+- *The free model on the `serpapi` questions*: about 160 calls from the
+  allowance the shadow round needs in the same two weeks, and a
+  detectable difference of about 0.03.
+- *Q6 at a resolving n, the stance ablation, calibration with research*:
+  2,400, 160 and 4,000 free calls, the same conflict with the round.
+- *Pinning the whole 2026-11-08 set*: its 7-day outcomes are published.
+- *An ECB series arm from the series' own values*: tuned to a loss already
+  seen; the template rate is the single registered line.
+- *An early-read rule for the live round*: a new registration on a round
+  that opens tomorrow; M19's caution is printed with every progress
+  reading instead.
+- *The five series-rule forecasts of the 2026-11-16 round*: n = 5.
+
+### Review of this round (2026-11-29)
+
+Re-run before merging: `make check` (1591 passed) and `make eval` (exit
+0); the chain spacing on the public runs list (57 runs, median 30.3 min,
+49 of 56 gaps within 10 minutes of 30); `scripts/shadow_fetch.sh` (no
+`shadow/` tree yet); the dataset sources of all 24 question sets from 2026-01-04
+to 2026-11-22 (no `wikipedia` from 2026-10-11, `serpapi` 50, 75, 75, 83,
+no `dbnomics` in 2026-11-22, only ECB series in the later `dbnomics`
+questions); the 300 prospective Wikipedia instances (149, 76, 58, 17 by
+template); the template yes shares; T at 0.0435 against B at 0.158 on
+M15's 882 Wikipedia instances; and the hold-out's ACLED yes share (0.38).
+Each matched except the Elo yes share, which is 7 of 713 (0.010), not
+0.013, corrected above. Two changes to M21: the gate reads every pinned
+instance "stat-v1" published on, not only P65's 248, with the widening
+fixed in advance; and the reading includes the Naive and Imputed
+Forecasters and every named entry on the same pinned instances, as the
+direction asks. Nothing was cut.
+
 ## Milestones
 
 **Plan changes, 2026-11-23 (M10, decided while building it).**
@@ -2717,6 +2942,8 @@ added or changed.
 - [x] M17: The shadow round on by default (Q1) — the tournament workflow computes one mode per run (`shadow`, `forecast` or `off`) in the poll job and every later job reads it; on scheduled and chained ticks on `main` the mode is `shadow` for MiniBench whenever `METACULUS_TOKEN` and `OPENROUTER_API_KEY` are present and `AUGUR_SUBMIT` is not `true` (`AUGUR_SHADOW=false` or `AUGUR_SCHEDULE=off` turn it off; a missing secret is checked in a step, logs which one and exits 0); the 30-minute chain on by default in shadow mode on a public repository, never following a poll that reported a missing secret or an off schedule; every refusal of `--submit` in shadow mode kept, the forecast job's own `AUGUR_SUBMIT` check kept, `AUGUR_SHADOW_READER` still opt-in; the floor rule's block, `m14-registration` and `m16-registration` byte-identical. Done when the fake-server test covers the new default (with every variable unset no path can post, and a second tick skips what the shadow ledger holds); the workflow runs two consecutive default ticks under `act` with no variable set, and one with a secret missing that exits 0 and dispatches nothing; the pull request is merged before the 2026-11-30 round's first question and states that no repository variable is needed (and that `AUGUR_SUBMIT` must never be set); and RESULTS.md records, from the public `ledger` branch only (`scripts/shadow_fetch.sh`), the first two ticks on GitHub, the chain spacing (`python3 scripts/chain_spacing.py`), per day of the round the questions opened against the questions holding Augur, template, `stat` and `blend` rows, and after resolution `augur floor --round R --ledger L --candidate blend`, each when it exists and until then under To measure with its exact command; if the round is missed, the cause and the count.
 - [x] M18: A day-of-year arm for temperature series, judged on outcomes that do not exist yet — the registration committed and pushed before any resolution dated after 2026-11-27 is fetched: arm S (the Laplace-smoothed share of earlier years in which the station's value within 3 days of the resolution day-of-year exceeded its value within 3 days of the freeze day-of-year), arm S′ (the share of past observations within 10 days of the resolution day-of-year above the freeze value), the control K (the sign of the station-pooled climatological change, as 0.9 or 0.1), S − K as the primary difference, the confirmatory set (the Meteo-France instances of the 2026 sets resolving from 2026-11-28 to 2027-01-11, read once on 2027-01-11, unpublished resolutions counted and left out), its strata and its clustering by (set, horizon) with the question-level interval beside it below eight clusters; a DBnomics series source for backtests (keyless v22 API; S and S′ read windows in earlier years only, every observation dated a day after its period, refused unless that date is at or before the freeze instant, and admitted through the leakage gate into a committed ledger; resumable); the extract extended to the 2026-10-11 and 2026-10-25 sets (ECB series only: M15's arms as registered, out-of-scope forms counted) and to the confirmatory instances as they resolve; S, S′ and K in `augur fbcompare` beside A, B, the Naive Forecaster, "stat-v1", "hybrid ensemble 1" and "model-4" on the same instances, pooled and DBnomics alone, with BLF's 59.1 against 50.0 quoted as a different sample and metric. Done when RESULTS.md holds, from `make eval` with no model call, the corpus row labelled a replication of a seen result (799 instances, by horizon, the 7-day stratum's loss to a coin stated), the two later sets' row, every confirmatory instance resolved by the merge as a progress reading with each hypothesis marked held, failed or not yet readable, and the 2027-01-11 reading under To measure with its command; `tests/test_leakage.py` passes on the new ledger and a fake-server test proves an observation dated after the freeze instant is refused; the pooled B-with-S gate against "stat-v1" is stated with its n and marked.
 - [x] M19: What reading early costs — predictions committed first; `augur earlyread [--check]`: on C4's walk-forward instances, each set's questions ordered by when the outcome became public (`data/calibration/m8-resolution-times.json`; undated markets counted and left out), and at 10%, 25%, 50% and 75% resolved the yes share, Augur's Brier and the paired difference against the walk-forward base rate with its bootstrap interval, each against the full set's value; written to `data/earlyread/m19-c4.json`, rendered by `make results` and re-run by `make eval`; no model call. Done when RESULTS.md holds the table by fraction resolved, per set and pooled, how often the early interval covers the final value beside its nominal 90%, each hypothesis marked held or failed, and one sentence on every progress reading (M16's, and M14's and M18's when they exist) giving the fraction resolved it was read at and the measured early-read gap at that fraction; no registration block changes.
+- [ ] M20: The 2026-11-30 shadow round, read from outside by one command (Q1) — P70 to P72 committed and pushed first; `augur shadowread --round SLUG --branch DIR --runs RUNS.json --json data/shadow/SLUG.json [--check]` and `make shadow-read ROUND=...`, from the public `ledger` branch and the paged public Actions runs list only: the first two ticks whose `shadow` job wrote an export (the second holding none of the first's questions), the chain spacing since M17's merge (all gaps, and the gaps after a tick that forecast), per UTC day the questions opened against the questions holding Augur, template, `stat` and `blend` rows, the cause of each question without all four from `question_outcomes`, the leakage scan and the count of rows that are not dry runs; a generated RESULTS.md block from the snapshot in place of M17's stale schedule paragraph, re-checked by `make eval` against the committed copy of its inputs; a failing `shadow` job or a day behind diagnosed from the job's public steps and fixed in a small pull request the same day, with no rule or registration touched. Done when a fixture-branch test covers a clean round, a tick cut off by a timeout and a day nothing ran; RESULTS.md holds the real snapshot of the day of the merge (the ticks and the first day's coverage if the round has opened, the idle spacing if not) with P70 to P72 marked held, failed or not yet readable; and the later days, `augur floor --round ROUND --ledger L --candidate blend` after resolution and the round's public nemotron template score are recorded when they exist, or under To measure with the one command that re-reads them.
+- [ ] M21: One rate per question template, pinned on outcomes that do not exist yet — the registration (the template patterns, arm T, T0, the composite X, the prospective sets, the gate and the predictions) committed and pushed before any resolution dated after 2026-11-28 and before any later question set is fetched; `scripts/extract_dataset_questions.py` writing a template key per question from the raw text; arm T in `augur/fbdataset.py` (the Laplace-smoothed walk-forward yes share per template under M15's known-outcome rule, from 20 outcomes, else C, else B) and X (S on Meteo-France temperatures, T where reached, B otherwise), with B, C, P65 and P66 printed as registered; a manifest of every pinned forecast with its template, history count and SHA-256, computed only from files committed before 2026-11-29 and question sets: the 300 Wikipedia instances resolving 2026-11-29 to 2027-01-11, every ACLED and ECB instance resolving 2026-11-30 to 2027-01-11, and the other dataset instances of the 2026-11-08 and 2026-11-22 sets in that window (the two-ticker and `serpapi` templates at 0.5, counted; the 2026-11-08 set's published 7-day instances left out); `make resolve-composite`, which re-cuts the outcomes, refuses a changed manifest and reads the predictions once on 2027-01-11 (earlier: a progress reading with the fraction resolved), beside the Naive Forecaster, the Imputed Forecaster and every named entry that published on the same pinned instances. Done when RESULTS.md holds, from `make eval` with no model call, the corpus table labelled a replication of seen data (T against B and C by template, X against "stat-v1", "hybrid ensemble 1" and "model-4" on the same instances, intervals clustered by series), the manifest's counts by template and by fallback, every prediction marked not yet readable or as a progress reading, the gate (X − "stat-v1" on the pinned instances it published, at least P65's 248) stated as deciding only a blend of Augur with X, and the 2027-01-11 reading under To measure with its command; a test proves the pin reads no outcome dated on or after an instance's freeze and that a manifest edited after the pin is refused.
 
 **Plan changes, 2026-11-22 (M8, decided while building it).**
 
