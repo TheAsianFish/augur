@@ -56,7 +56,7 @@ def _has_table(conn: sqlite3.Connection, name: str) -> bool:
     return row is not None
 
 
-def _held(paths: Sequence[Path]) -> tuple[dict[str, set[int]], dict[int, str]]:
+def held_posts(paths: Sequence[Path]) -> tuple[dict[str, set[int]], dict[int, str]]:
     """Post ids holding each role's row, and each post's recorded opening day.
 
     Keyed by post, as the floor rule reads a round (its snapshot lists posts)."""
@@ -93,7 +93,7 @@ def _held(paths: Sequence[Path]) -> tuple[dict[str, set[int]], dict[int, str]]:
 
 def by_day(snapshot: RoundStandings, ledger_paths: Sequence[Path]) -> list[DayRow]:
     """One row per opening day, in day order (``unknown`` last), then a ``total`` row."""
-    held, recorded = _held(ledger_paths)
+    held, recorded = held_posts(ledger_paths)
     rows: dict[str, DayRow] = {}
     total = DayRow("total")
     for q in snapshot.questions:
