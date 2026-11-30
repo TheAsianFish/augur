@@ -2931,6 +2931,136 @@ about 0.004, one standard error over 55 flights); any history for
 `serpapi` or the two-ticker form (it needs resolution files re-cut, which
 the pin must not read).
 
+**M21's registration, committed 2026-11-30 before any M21 code, before any
+arm below is computed on a prospective instance, before any resolution
+dated after 2026-11-28 is fetched and before any question set later than
+2026-11-22 is fetched.** What had been seen when it was written: the plan
+above (its scratch figures on M15's corpus: the template yes shares, T at
+0.0435 against B at 0.158 on the 882 Wikipedia instances, the hold-out's
+ACLED yes share of 0.38), M18's results, and the 24 question sets from
+2026-01-04 to 2026-11-22, fetched again today from GitHub raw (each of the
+22 the extract or M18's hold-out read is byte-identical to its committed
+SHA-256; 2026-11-08 and 2026-11-22 match M16's). Question sets hold no
+outcome. From them alone: the patterns below match every dataset question
+of those sets, and the prospective instances number 300 (a), 556 (b), 369
+(c) and 124 more of P65's 248 (d), 1,349 in all. No resolution file has
+been fetched since M18's of 2026-11-27, and the build machine has no
+GitHub credentials, so this commit reaches origin only with the pull
+request; GitHub's push time is recorded under To measure. RESULTS.md
+carries the block between these markers byte for byte.
+
+<!-- m21-registration:begin -->
+**M21's registration (2026-11-30).** No model is called anywhere in M21.
+
+1. *The template key.* Each dataset question's key comes from the first
+   line of its question text in the question set, by the first rule that
+   matches, in this order:
+   - `wikipedia`: contains "will a vaccine have been developed for" →
+     `wikipedia:vaccine`; "Elo rating" → `wikipedia:fide-elo`; "FIDE
+     ranking" → `wikipedia:fide-rank`; "still hold the world record" →
+     `wikipedia:swimming-record`;
+   - `acled`: "more than ten times as many" → `acled:ten-times`;
+     "30-day average" → `acled:30-day-average`;
+   - `dbnomics`: `dbnomics:` and the id up to its first `_` (the provider:
+     `dbnomics:meteofrance`, `dbnomics:ECB`);
+   - `yfinance`: "rate of return than" → `yfinance:two-tickers`, else
+     `yfinance:one-ticker`;
+   - `serpapi`: `serpapi:` and the id up to its first `__` (the family);
+   - anything else, or a question no rule matches: its source (`fred`).
+   `scripts/extract_dataset_questions.py` writes the key into every cut it
+   makes from now on, and `--templates` writes the keys of every dataset
+   question of the question sets alone (no resolution file) to
+   `data/forecastbench/m21/templates.json`, with each set's SHA-256.
+2. *Known outcomes.* M15's rule (`m15-registration`, item 2): an outcome
+   dated D is known at freeze instant F only if D + 14 days is on or
+   before F's day. The pin reads outcomes only from the files committed
+   before 2026-11-29: M15's extract (`data/forecastbench/dataset`, fetched
+   2026-11-26) and M18's hold-out (`data/forecastbench/m18/holdout`,
+   fetched 2026-11-27), plus M18's observations ledger for S. A later
+   re-cut is read only for the outcomes being scored, never for a forecast.
+3. *Arm T.* With (yes, n) the template's known outcomes at F: T = (yes + 1)
+   / (n + 2) if n ≥ 20; otherwise M15's arm C (the series' own rate shrunk
+   toward B, `m15-registration`, item 5), which is B when the series has
+   no known outcome. *T0*, reported beside it: T, except 0.5 where the
+   template has no known outcome at F.
+4. *A template with no outcome.* A template with no outcome anywhere in
+   item 2's files (`yfinance:two-tickers` and the three `serpapi`
+   families) is forecast 0.5 by T, T0 and X, and counted. B and C keep
+   M15's definitions everywhere (on those templates B is still the
+   source's rate).
+5. *The composite X.* M18's arm S on Meteo-France temperatures (unchanged,
+   from M18's observations ledger); T where the template has n ≥ 20 at F;
+   0.5 under item 4; B otherwise. B, C, P65 and P66 are M15's and M18's,
+   printed as they registered them.
+6. *The prospective instances*, (set, source, id, resolution date r) from
+   the question sets, each with its freeze instant, template and group:
+   (a) every `wikipedia` instance with r from 2026-11-29 to 2027-01-11 (300;
+   the 50 of the 2026-01-04 set have no earlier set, every arm is 0.5
+   there, and they are counted alone); (b) every `acled:*` and
+   `dbnomics:ECB` instance with r from 2026-11-30 to 2027-01-11, of every
+   set (556); (c) every other dataset instance of the 2026-11-08 and
+   2026-11-22 sets with r in that window (369: `fred`, the two-ticker
+   form, `serpapi`; the 2026-11-08 set's 7-day instances, already
+   published, fall outside it); (d) the rest of P65's 248
+   (`data/forecastbench/m18/gate.json`: the 2026-09-27 set's `fred`,
+   one-ticker and Meteo-France instances, 124). M18's 313 are unchanged.
+7. *The manifest.* `data/forecastbench/m21/manifest.json`: every
+   prospective instance with T, T0, X, B and C, the template, the
+   template's and the series' known-outcome counts and which rule X used.
+   Its SHA-256 is written into `augur/fbtemplate.py` in the commit that
+   adds it; every reading recomputes the file's hash and refuses a
+   mismatch, and recomputes every forecast from item 2's files and refuses
+   any difference.
+8. *Outcomes and the reading.* `make resolve-composite` re-fetches the
+   manifest's question and resolution sets and the processed forecast
+   sets, re-cuts them into `data/forecastbench/m21/later` and
+   `later-forecasts` (every dataset form kept), and re-scores. The reading
+   is once, on 2027-01-11; earlier readings are progress readings with the
+   fraction resolved and M19's caution, and every prediction is "not yet
+   readable" in them; an instance not resolved to 0 or 1 by the reading is
+   counted as unpublished and left out. The reading sets X, T, T0, B and C
+   beside the Naive Forecaster, the Imputed Forecaster and every named
+   entry that published a forecast that is not imputed on the same pinned
+   instances, with the n each covers.
+9. *The statistic.* Brier (p − y)²; differences Brier(first) −
+   Brier(second), paired by instance, 95% bootstrap interval (10,000
+   resamples, seed 20261119) over series (source and id); with fewer than
+   eight series the question-level interval is printed beside it. "Below
+   0" means the upper end is below 0.
+10. *The predictions.*
+    - **P73.** On the instances of (a) where T has n ≥ 20 (250), Brier(T)
+      ≤ 0.10, and T − B ≤ −0.04 with its interval below 0. T − C is the
+      primary difference: its point estimate is at most 0.
+    - **P74 (an expected failure of T).** On the `wikipedia:fide-rank`
+      instances of (a) where T has n ≥ 20 (66), Brier(T) ≥ 0.25. A
+      difference of about 0.06 is the smallest this n detects.
+    - **P75.** On the `acled:*` instances of (b) (506), T − B ≤ −0.02 with
+      its interval below 0; and on the `acled:30-day-average` ones,
+      |Brier(T) − 0.25| ≤ 0.03.
+    - **P76 (the gate, predicted to fail narrowly).** The gate is X −
+      "stat-v1" on every pinned instance on which "stat-v1" published a
+      forecast that is not imputed: at least P65's 248, and instances of
+      the 2026-11-08 and 2026-11-22 sets (or any other manifest set) only
+      if its processed forecasts for them are published by 2027-01-11, a
+      widening fixed here, not chosen after the reading. The gate opens
+      if the upper end of its interval is below +0.01. Predicted: it does
+      not open, with the point estimate from 0 to +0.02.
+11. *What the gate decides.* Only whether a blend of Augur with X (a
+    different candidate from M15's) may be registered next. P65 alone
+    still decides M15's follow-up (Augur with B), as M15 registered it.
+12. *Reported, with no prediction.* (c) and (d) by template; the vaccine,
+    Elo and swimming strata (a reader of the template can call them);
+    T0 beside T; the 50 instances of the 2026-01-04 set; (b)'s ECB
+    instances.
+13. *The corpus.* On M15's seven corpus sets (4,398 instances) and M18's
+    hold-out (393): T against B and C by template, X against "stat-v1",
+    "hybrid ensemble 1", "model-4" and the Naive Forecaster on the same
+    instances, series-clustered, labelled a replication of seen data with
+    no verdict.
+14. *The label.* A backtest row in raw Brier on matched instances, never a
+    Brier Index.
+<!-- m21-registration:end -->
+
 ### Considered and not planned
 
 - *Scoring a `serpapi` prior on "pseudo-outcomes"* (delays a later
