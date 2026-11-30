@@ -86,6 +86,12 @@ read once, on 2027-01-11.
    `make resolve-composite` has re-cut into `data/forecastbench/m21/later`.
    Today nothing has been re-cut.
 
+On M18's hold-out, X is set beside the Naive and Imputed Forecasters only.
+Item 13 also names "stat-v1", "hybrid ensemble 1" and "model-4". But
+M18's cut of the processed forecast sets (`data/forecastbench/m18/forecast-sets`,
+archive last modified 2026-11-27) holds no forecast from any of the three
+on those two sets' dataset instances, so there is nothing to pair them with.
+
 One slip in the registration: P75's parenthesis says 506 ACLED instances,
 but (b) holds 456, plus 100 ECB instances (not 50). The rule names the
 instances, so it reads the same ones. It is noted beside the block in
