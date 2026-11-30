@@ -45,6 +45,7 @@ from augur import (
     readercmp,
     replay,
     rereads,
+    roundcov,
     scorecard,
     shadowread,
     standings,
@@ -3146,7 +3147,12 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             f"first opened {st['first_opens_at']}, "
             + ("every question closed." if st["complete"] else "not every question closed yet.")
             if st["file"]
-            else "none of this round on the branch yet (the round has not opened)."
+            else "none of this round on the branch yet "
+            + (
+                "(the round has not opened)."
+                if roundcov.is_minibench(slug)
+                else "(the Standings job reads this project only under `AUGUR_SCHEDULE=all`)."
+            )
         ),
         "",
         f"- Shadow exports on the branch: {tk['exports']}, of which {tk['forecasting']} forecast "
@@ -3198,6 +3204,27 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             else "."
         )
     )
+    sw = snap["switch"]
+    if sw is not None:
+        keys = ", ".join(f"`{k}`" for k in sw["keys"])
+        out.append(
+            f"- The switch (the first export holding a run of {keys}): "
+            + (
+                f"`{sw['tick']}` at {sw['at'][:16]}Z. Questions that opened before it are "
+                "the table's first line, never misses."
+                if sw["tick"]
+                else "none yet, so every question of the round is on the table's first line "
+                "(the schedule has not polled this project)."
+            )
+        )
+    ft = snap["free_template"]
+    if ft is not None:
+        avg = "none" if ft["average"] is None else f"{ft['average']:.2f}"
+        out.append(
+            f"- The round's public score of `{ft['name']}` (the template on Augur's free "
+            f"model), from the snapshot: {ft['score']:.1f} on {ft['coverage']:g} questions, "
+            f"{avg} a question, rank {ft['rank']}."
+        )
     if snap["by_day"]:
         out += [
             "",
@@ -3206,8 +3233,9 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             "|---|---|---|---|---|---|---|---|",
         ]
         for d in snap["by_day"]:
+            day = "before the switch" if d["day"] == "before switch" else d["day"]
             out.append(
-                f"| {d['day']} | {d['opened']} | {d['augur']} | {d['template']} | {d['stat']} | "
+                f"| {day} | {d['opened']} | {d['augur']} | {d['template']} | {d['stat']} | "
                 f"{d['blend']} | {d['all_four']} | {d['ticks']} |"
             )
     if snap["without_all_four"]:
@@ -3216,6 +3244,22 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             causes[w["cause"]] = causes.get(w["cause"], 0) + 1
         out += ["", "Questions without all four rows, by cause:", ""]
         out += [f"- {cause}: {n}" for cause, n in sorted(causes.items())]
+    if snap["calls_by_day"]:
+        out += [
+            "",
+            "The day's calls by project (model calls from the exports, template forecasts "
+            "counted at 15 calls each, an estimate):",
+            "",
+            "| UTC day | Project | Model calls | Template forecasts | About |",
+            "|---|---|---|---|---|",
+        ]
+        for c in snap["calls_by_day"]:
+            out.append(
+                f"| {c['day']} | `{c['project']}` | {c['augur_calls']} | {c['templates']} | "
+                f"{c['calls']} |"
+            )
+    if not snap["predictions"]:
+        return [*out, "", "No prediction is registered for this round."]
     out += ["", "| Prediction | Rule | Reading | Verdict |", "|---|---|---|---|"]
     for pr in snap["predictions"]:
         out.append(f"| {pr['id']} | {pr['rule']} | {pr['reading']} | {pr['verdict']} |")
