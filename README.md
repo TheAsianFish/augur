@@ -1,6 +1,6 @@
 # Augur
 
-**Status: 0.1.0, release candidate; M1 to M21 built.** Fall 2026 was the shakedown season: the bot
+**Status: 0.1.0, release candidate; M1 to M22 built.** Fall 2026 was the shakedown season: the bot
 posted no scored forecast, because the submit floor admits only frontier-tier models and
 no billed model was called (the key's spend was never approved), and the [postmortem](docs/postmortem-fall-2026.md) says
 what the backtests found instead. The 2026-11-30 MiniBench round runs as
@@ -120,7 +120,12 @@ already holds. Since M17 this is the scheduled workflow's default: with no
 repository variable set, every scheduled or chained tick on `main` is a
 MiniBench shadow tick, chained every 30 minutes, decided once per run by
 `scripts/run_mode.py`. A missing secret is named and stops the run and the
-chain; `AUGUR_SCHEDULE=off` or `AUGUR_SHADOW=false` turns it off. No path in
+chain; `AUGUR_SCHEDULE=off` or `AUGUR_SHADOW=false` turns it off. With
+`AUGUR_SCHEDULE=all` a tick that finds no MiniBench work shadows Fall
+FutureEval instead (M22: MiniBench is always served first, and FutureEval
+waits when a run would pass the day's free calls), and `make shadow-read
+ROUND=fall-futureeval-2026` reads it per day from the first tick sent
+there. No path in
 shadow mode can pass `--submit`, and only `AUGUR_SUBMIT=true`, which must
 not be set while the floor stands, makes a scheduled run post.
 
@@ -216,6 +221,20 @@ and the `shadow` job had run on GitHub once, with every step green.
 ```sh
 make shadow-read ROUND=minibench-2026-11-30   # fetch branch + runs list, keep inputs, write data/shadow/ROUND.json
 uv run augur shadowread --round minibench-2026-11-30 --check   # what make eval runs
+```
+
+The same command reads a round that is not MiniBench (M22). Fall
+FutureEval is shadowed only after MiniBench, so its reading starts at
+*the switch*, the first export holding a FutureEval run: questions that
+opened before any tick was sent there are counted on one line rather than
+listed as misses. Every reading also shows each UTC day's model calls by
+project, so a MiniBench question lost to the day's free calls on a
+FutureEval day would be visible, and the round's public score of the
+template on Augur's free model.
+
+```sh
+make shadow-read ROUND=fall-futureeval-2026   # needs AUGUR_SCHEDULE=all to have anything to read
+uv run augur floor --round fall-futureeval-2026 --ledger L --by-day   # the same count from a rebuilt ledger
 ```
 
 ### A newer free reader on the same questions (M16)
@@ -468,6 +487,7 @@ Details, commands and raw output are in [RESULTS.md](RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M22, Fall FutureEval in the shadow, read per day (`make shadow-read ROUND=fall-futureeval-2026`, no token, $0; P77 to P79 registered first) | A fake-server test of four whole ticks with both projects open: every MiniBench question served before any FutureEval one, each question and template once, nothing posted, FutureEval left unpolled when a run would pass `AUGUR_SHADOW_DAILY_CALLS`. Read 2026-11-30: no export holds a FutureEval run yet (`AUGUR_SCHEDULE=all` not in effect), so there is no switch and P77 to P79 are not yet readable; the refreshed snapshot has `opens_at` on all 203 questions, 50 opened in the 15 days from 2026-11-16 |
 | M21, one base rate per question template on ForecastBench's dataset questions, and the composite X, pinned on 1,349 unresolved instances (no model, $0; registered 2026-11-30 before the pin) | Replication on seen data: the template rate scores 0.0435 on the corpus's 882 Wikipedia instances against 0.158 for the source rate; X scores 0.1643 on 4,398 instances against 0.1904 for M18's composite, and trails "stat-v1" by +0.0091 [−0.0029, +0.0209] on its 492 (was +0.031). On M18's hold-out X is still level with the Naive Forecaster (+0.0014), and on its ECB instances 0.5 beats T's fallback to the source rate by 0.112. 0 of the 1,349 pinned instances resolved yet; P73 to P76 read on 2027-01-11 |
 | M20, the 2026-11-30 shadow round read from public data only (`make shadow-read`, no token, $0; P70 to P72 registered first) | Read 2026-11-29, before the round opened: chain since M17's merge 80 runs, median gap 30.3 min, 70 of 79 within 10 min of 30; one `shadow` job ran on GitHub (every step green, 0 questions listed); 0 leakage violations, 0 rows that are not dry runs; P70 to P72 not yet readable |
 | M19, what a reading taken while only part of a set has resolved costs (C4's walk-forward set, 670 dated instances in 7 sets, Augur's committed raw forecasts, no model call, $0) | At 10% resolved the pooled yes share is 0.469 against 0.333 overall and Augur's Brier 0.2766 against 0.2238; Augur − base rate moves only +0.0124. The early 90% interval covered the final value in 27 of 28 cells (random order of the same size: 86.6% at 10%, 94.0% at 25%). P67 and P68 failed, P69 held. M16's progress reading was taken at 10.3% resolved, where C4's median gap is 0.055, half its own interval's width |
@@ -587,7 +607,7 @@ for choosing the default route (its registered reading is 2027-01-11); M17 (done
 default, with no repository variable to set; M18 (done) a day-of-year arm for temperature series, judged on
 outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 (done) the 2026-11-30 shadow round read from
 outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 (done) one base rate per question
-template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (planned) Fall
+template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (done) Fall
 FutureEval in the shadow schedule's reading, per day; M23 (planned) whether a market's price two weeks after the freeze can
 stand in for the outcome when two forecasters are compared; M24 (planned) a no-model numeric anchor from the series a
 question resolves on, as a reference row.
