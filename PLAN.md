@@ -3061,6 +3061,13 @@ carries the block between these markers byte for byte.
     Brier Index.
 <!-- m21-registration:end -->
 
+**A counting slip in the registration, noted 2026-11-30 after the pin and
+before any outcome of it exists.** P75's parenthesis says 506 ACLED
+instances; (b) holds 456 ACLED instances and 100 ECB ones (25 of the
+2026-09-27 set, 50 of 2026-10-11, 25 of 2026-11-08), not 50. The rule
+names the instances ("the `acled:*` instances of (b)"), so the count does
+not change which ones P75 reads. The block above is left as committed.
+
 ### Considered and not planned
 
 - *Scoring a `serpapi` prior on "pseudo-outcomes"* (delays a later
