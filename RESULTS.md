@@ -1817,11 +1817,13 @@ In RESULTS.md it will be set beside: each round's own floor line (`augur
 floor --round R --candidate blend`); `augur score L --mode live --cluster
 week` on the pooled ledger; the public template on the same free model,
 `metac-nemotron-3-ultra+asknews`, which averaged −7.66 on MiniBench
-2026-11-02 and −12.19 so far in Fall FutureEval (standings above); and the
+2026-11-02 and −12.19 in Fall FutureEval as read on 2026-11-25 (−11.28 on
+55 questions in the 2026-11-30 re-read, standings above); and the
 outside agent-against-template gaps on the same model: 10 of 10 pairs
 ahead by 7.7 to 16.2 points on MiniBench 2026-11-02, but 7 of 9 ahead by a
-median of +1.5 in Fall FutureEval, every interval overlapping (the
-agent-pairs table above). None of those exist for Augur yet; the commands
+median of +1.5 in Fall FutureEval as read on 2026-11-25 (8 of 10 in the
+2026-11-30 re-read), every interval overlapping (the agent-pairs table
+above). None of those exist for Augur yet; the commands
 are under To measure.
 
 ## M13: dated news in the backtest: is the limit the evidence or the model?
@@ -2352,7 +2354,7 @@ interval on the sum divided by the same count.
 <!-- augur:begin season -->
 | Round | Status, as read | Entries | Questions scored | Rank 1 | Best template bot | `metac-nemotron-3-ultra+asknews` (Augur's free model) | Community (unweighted) | Augur | Questions Augur submitted |
 |---|---|---|---|---|---|---|---|---|---|
-| Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`, project 33121) | open, 2026-11-25 | 610 | 51 | Panshul42 20.91 [11.89, 30.53], rank 1 | metac-claude-fable-5-1-high+asknews 12.59 [5.39, 20.36], rank 50 | -12.19 [-23.66, -1.52], rank 456 | 13.48 [10.67, 16.52], rank 43 | no entry | 0 of 182 |
+| Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`, project 33121) | open, 2026-11-30 | 688 | 55 | Panshul42 20.74 [11.63, 29.50], rank 1 | metac-claude-fable-5-1-high+asknews 12.75 [5.85, 19.83], rank 47 | -11.28 [-21.99, -1.06], rank 527 | 12.79 [10.13, 15.59], rank 47 | no entry | 0 of 203 |
 | MiniBench - 2026-10-19 (`minibench-2026-10-19`, project 33132) | finalized, 2026-11-23 | 410 | 59 | notatrollBotV1 14.47 [7.33, 22.22], rank 1 | metac-claude-opus-5-5-high+asknews 3.10 [-4.97, 10.01], rank 106 | -2.55 [-9.12, 3.53], rank 222 | 7.58 [5.31, 10.44], rank 37 | no entry | 0 of 60 |
 | MiniBench - 2026-11-02 (`minibench-2026-11-02`, project 33135) | finalized, 2026-11-20 | 435 | 59 | takeoff.watch 22.77 [17.36, 29.05], rank 1 | metac-claude-opus-5-5-high+asknews 3.66 [-0.97, 7.94], rank 107 | -7.66 [-14.51, -0.73], rank 295 | 5.06 [4.08, 6.12], rank 80 | no entry | 0 of 60 |
 | MiniBench (`minibench`, project 33169) | open, 2026-11-23 | 0 | 0 | none | none | none | none | no entry | 0 of 60 |
@@ -3635,24 +3637,24 @@ needs about 300 resolved questions to be detected four times in five; Fall
 <!-- augur:begin standings -->
 #### Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`)
 
-Finalized: no. Leaderboard entries: 610. Most questions any entry covers: 51. Score type: spot_peer_tournament. Fetched 2026-11-25T04:17:48.984745Z from https://www.metaculus.com/api/leaderboards/project/33121/.
+Finalized: no. Leaderboard entries: 688. Most questions any entry covers: 55. Score type: spot_peer_tournament. Fetched 2026-11-30T17:50:02.184951Z from https://www.metaculus.com/api/leaderboards/project/33121/.
 
 | Row | Rank | Name | Kind | Questions | Avg spot peer score / question [interval] | Summed score |
 |---|---|---|---|---|---|---|
-| Rank 1 | 1 | Panshul42 | open-source bot | 51 | 20.91 [11.89, 30.53] | 1066.5 |
-| Best template bot | 50 | metac-claude-fable-5-1-high+asknews | Metaculus template bot | 51 | 12.59 [5.39, 20.36] | 641.9 |
-| Best Metaculus house bot (not the template) | 29 | metac-asknews-deepnews[research-only] | Metaculus house bot (not the template) | 51 | 15.26 [8.81, 22.37] | 778.2 |
-| Best listed open-source bot | 1 | Panshul42 | open-source bot | 51 | 20.91 [11.89, 30.53] | 1066.5 |
-| Community prediction | 43 | community prediction (unweighted) | community prediction | 51 | 13.48 [10.67, 16.52] | 687.3 |
-| Community prediction | 54 | community prediction (recency_weighted) | community prediction | 51 | 11.84 [9.41, 14.46] | 603.9 |
-| Community prediction | 43 | community prediction (reputation_weighted) | community prediction | 51 | 13.34 [10.27, 16.79] | 680.6 |
+| Rank 1 | 1 | Panshul42 | open-source bot | 55 | 20.74 [11.63, 29.50] | 1140.9 |
+| Best template bot | 47 | metac-claude-fable-5-1-high+asknews | Metaculus template bot | 55 | 12.75 [5.85, 19.83] | 701.4 |
+| Best Metaculus house bot (not the template) | 24 | metac-asknews-deepnews[research-only] | Metaculus house bot (not the template) | 55 | 15.96 [9.46, 22.73] | 877.7 |
+| Best listed open-source bot | 1 | Panshul42 | open-source bot | 55 | 20.74 [11.63, 29.50] | 1140.9 |
+| Community prediction | 47 | community prediction (unweighted) | community prediction | 55 | 12.79 [10.13, 15.59] | 703.3 |
+| Community prediction | 54 | community prediction (recency_weighted) | community prediction | 55 | 11.45 [9.12, 13.83] | 630.0 |
+| Community prediction | 44 | community prediction (reputation_weighted) | community prediction | 55 | 13.00 [9.99, 15.99] | 715.2 |
 
 - Augur (Augur-bot-1) is not on this round's leaderboard: it has no scored forecast here.
 - Average = summed score / questions covered; the interval is Metaculus's interval on the sum divided by the same count (their method is not verified here). Rank is Metaculus's, by summed score; ties share a rank. Template variants (`+asknews[...]`, `+asknews(...)`) are Metaculus's experiments on the template. Open-source bots are matched against a short sourced list: nostreambot (https://www.lesswrong.com/posts/wZBbDqzfBjYG58CxK (Spring 2026 results, MIT)); Panshul42 (https://www.metaculus.com/notebooks/39140/ (Q2 2025 winner, open source)).
 
-Median bot by summed score (the line Q5 predicts Augur clears): 26.7 over 1 questions, 26.71 a question (rank 255; the middle of 606 bot entries, many of which covered only part of the round, which a summed score punishes).
+Median bot by summed score (the line Q5 predicts Augur clears): 20.8 over 7 questions, 2.98 a question (rank 292; the middle of 684 bot entries, many of which covered only part of the round, which a summed score punishes).
 
-Questions in the round: 182; forecast and submitted by Augur: 0; not forecast: 182 no run saw it (from the committed ledgers; `augur standings --from data/standings/fall-futureeval-2026.json --ledger ...` lists each one).
+Questions in the round: 203; forecast and submitted by Augur: 0; not forecast: 203 no run saw it (from the committed ledgers; `augur standings --from data/standings/fall-futureeval-2026.json --ledger ...` lists each one).
 
 #### MiniBench - 2026-10-19 (`minibench-2026-10-19`)
 
@@ -3714,21 +3716,22 @@ with enough questions (M13).
 <!-- augur:begin agent-pairs -->
 `metac-agent-X` against the plain template `metac-X+asknews` (or `metac-X-<effort>+asknews`) on the same model, from the committed snapshots in `data/standings` (`augur standings --from PATH` prints the same). Averages are Metaculus's summed spot peer score divided by questions covered (n); each interval is Metaculus's own on that entry, rescaled the same way. Overlapping intervals are not a paired test: the per-question scores are not in the snapshot.
 
-**Fall 2026 FutureEval Bot Tournament** (`fall-futureeval-2026`, project 33121; not finalized, read 2026-11-25; 51 questions scored at most).
+**Fall 2026 FutureEval Bot Tournament** (`fall-futureeval-2026`, project 33121; not finalized, read 2026-11-30; 55 questions scored at most).
 
 | Model | Agent | Agent avg [interval] | Agent n | Template | Template avg [interval] | Template n | Ahead |
 |---|---|---|---|---|---|---|---|
-| grok-4-7 | `metac-agent-grok-4-7` | 8.55 [-2.94, 19.70] | 51 | `metac-grok-4-7-high+asknews` | -2.27 [-12.20, 6.89] | 51 | agent |
-| gpt-6-1-sol | `metac-agent-gpt-6-1-sol` | 9.31 [-2.47, 20.68] | 51 | `metac-gpt-6-1-sol-high+asknews` | 4.21 [-4.03, 12.04] | 51 | agent |
-| gpt-6-astra | `metac-agent-gpt-6-astra` | 11.16 [0.77, 21.59] | 51 | `metac-gpt-6-astra-high+asknews` | 6.99 [-1.99, 15.88] | 51 | agent |
-| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 12.81 [1.33, 24.06] | 51 | `metac-claude-opus-5-5-high+asknews` | 10.34 [3.46, 18.42] | 51 | agent |
-| qwen-3-8-max | `metac-agent-qwen-3-8-max` | 0.64 [-15.99, 15.22] | 51 | `metac-qwen-3-8-max+asknews` | -0.84 [-8.25, 6.43] | 51 | agent |
-| gemini-3-8-flash | `metac-agent-gemini-3-8-flash` | 6.52 [-7.18, 19.02] | 51 | `metac-gemini-3-8-flash+asknews` | 5.31 [-4.39, 14.30] | 51 | agent |
-| claude-fable-5-1 | `metac-agent-claude-fable-5-1` | 12.68 [2.81, 22.10] | 51 | `metac-claude-fable-5-1-high+asknews` | 12.59 [5.39, 20.36] | 51 | agent |
-| kimi-k3 | `metac-agent-kimi-k3` | -0.42 [-14.94, 12.75] | 51 | `metac-kimi-k3+asknews` | 1.27 [-8.20, 9.92] | 49 | template |
-| glm-5-3 | `metac-agent-glm-5-3` | -0.57 [-14.70, 11.24] | 51 | `metac-glm-5-3+asknews` | 4.16 [-6.34, 13.54] | 50 | template |
+| grok-4-7 | `metac-agent-grok-4-7` | 6.87 [-5.77, 18.19] | 55 | `metac-grok-4-7-high+asknews` | -3.52 [-13.15, 5.56] | 55 | agent |
+| gpt-6-1-sol | `metac-agent-gpt-6-1-sol` | 9.73 [-1.51, 20.21] | 55 | `metac-gpt-6-1-sol-high+asknews` | 4.39 [-3.40, 11.72] | 55 | agent |
+| gpt-6-astra | `metac-agent-gpt-6-astra` | 12.02 [2.11, 21.54] | 55 | `metac-gpt-6-astra-high+asknews` | 6.69 [-1.63, 14.86] | 55 | agent |
+| gemini-4-argon | `metac-agent-gemini-4-argon` | 15.26 [0.02, 30.08] | 31 | `metac-gemini-4-argon-high+asknews` | 10.96 [4.88, 17.55] | 33 | agent |
+| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 13.09 [1.93, 23.51] | 55 | `metac-claude-opus-5-5-high+asknews` | 9.76 [3.25, 17.04] | 55 | agent |
+| qwen-3-8-max | `metac-agent-qwen-3-8-max` | 1.57 [-14.41, 15.43] | 55 | `metac-qwen-3-8-max+asknews` | -1.69 [-9.29, 5.45] | 55 | agent |
+| gemini-3-8-flash | `metac-agent-gemini-3-8-flash` | 7.08 [-5.50, 18.67] | 55 | `metac-gemini-3-8-flash+asknews` | 4.99 [-4.08, 13.33] | 55 | agent |
+| claude-fable-5-1 | `metac-agent-claude-fable-5-1` | 13.07 [3.34, 21.69] | 55 | `metac-claude-fable-5-1-high+asknews` | 12.75 [5.85, 19.83] | 55 | agent |
+| kimi-k3 | `metac-agent-kimi-k3` | -1.19 [-15.39, 11.47] | 55 | `metac-kimi-k3+asknews` | 1.34 [-7.69, 9.83] | 52 | template |
+| glm-5-3 | `metac-agent-glm-5-3` | 0.67 [-12.04, 11.51] | 55 | `metac-glm-5-3+asknews` | 3.86 [-5.39, 12.57] | 54 | template |
 
-Agent ahead in 7 of 9 pairs; intervals overlap in 9. Pairs with both entries at 30 or more scored questions only; left out: claude-fable-5-2 (agent 3, template 3), gemini-4-argon (agent 27, template 29), muse-spark-1-3 (agent 28, template 46), muse-wonder (agent 4, template 24).
+Agent ahead in 8 of 10 pairs; intervals overlap in 10. Pairs with both entries at 30 or more scored questions only; left out: claude-fable-5-2 (agent 4, template 4), muse-spark-1-3 (agent 28, template 49), muse-wonder (agent 4, template 27).
 
 **MiniBench - 2026-10-19** (`minibench-2026-10-19`, project 33132; finalized, read 2026-11-23; 59 questions scored at most).
 
