@@ -3258,7 +3258,7 @@ disclosed in the registration and committed nowhere.
 **Design.**
 
 - `augur backtest prices ... --at-days 14`: for each Polymarket and
-  Manifold instance of C4 (438 of its 541 dated markets), the price as of
+  Manifold instance of C4 (438 of its 541 markets; 536 are dated), the price as of
   freeze + 14 days through `exact_quote`, written as a dated quote in its
   own ledger. No model call.
 - `augur surrogate [--check]`, in `make eval`: on the instances still
@@ -3308,9 +3308,15 @@ change Augur's aggregate, `stat` or `blend`.
   open) and ALFRED vintages for US macro prints (the horizon is the next
   release, not a count of days). Every other title is counted as
   unreached under its class: non-US macro print, other keyless API,
-  counter on a page, one-off. Counters read from Wayback captures of the
-  resolution page are the next step, not this one: each page needs its
-  own parser and an opened question's criteria to name the page.
+  counter on a page, one-off. Counters on a page are 40 of the 97, so
+  the registry also takes the counter families that recur in at least
+  three of the 97 titles (a committed count; at most three families, such
+  as the hormuz.now crossings or a health ministry's measles count), each
+  with one registered page URL and one parser: the values are read from
+  Wayback captures of that page dated at or before the open (the existing
+  Wayback dating rule and leakage gate), and the captured values are the
+  series. Every other counter is counted unreached; a parser per page for
+  the rest is the next step, judged by what this one reaches.
 - *The CDF.* The last value at or before the open plus the empirical
   distribution of the series' own changes over the same horizon, placed
   on Metaculus's 201 points with at least 2% outside each open bound and
@@ -3336,7 +3342,9 @@ change Augur's aggregate, `stat` or `blend`.
 
 **Hypotheses (ranges; the registration fixes the numbers).**
 
-- In-sample reach is 16 to 25 of 97 (today's rule: 10).
+- In-sample reach is 16 to 25 of 97 from quoted and vintaged series
+  (today's rule: 10), and the registered counter families add to it
+  (the registration fixes how many, from the committed family count).
 - Reach on the 2026-12-14 round is lower as a share than in-sample, and
   between 10% and 25% of its numeric and discrete questions.
 - On scored questions the mean baseline score is above the uniform
@@ -3346,7 +3354,7 @@ change Augur's aggregate, `stat` or `blend`.
 
 **Not included.** Any change to `stat`, whose series rule keeps its
 registered form; the model reading the anchor as a source (it would
-change the aggregate before 2026-12-14); pages read through Wayback.
+change the aggregate before 2026-12-14); counter pages beyond the registered families.
 
 ### Considered and not planned
 
@@ -3373,6 +3381,18 @@ change the aggregate before 2026-12-14); pages read through Wayback.
 - *Reserving part of the day's calls for MiniBench in the poll*: it would
   change which questions the schedule serves in the middle of M14's
   sample; M22 measures whether the problem occurs first.
+
+**Review of this round (2026-11-30).** Re-ran `make check` (1640 passed,
+2 xfailed, 5 deselected, 1 min 7 s) and `make eval` (exit 0, 2 min 8 s)
+and re-counted from the committed files: 31, 35 and 31 numeric or discrete
+questions in the three rounds' snapshots, `opens_at` on 0 of the 182
+FutureEval questions, M16's 275 instances left out as unresolved, and 330
+Polymarket and 108 Manifold markets in C4's resolution times. Two changes:
+M24 now reads the counter families that recur in the 97 titles from
+Wayback captures of their page, because the direction it answers names
+those counters as most of the gap and deferring all 40 left the anchor a
+ticker rule with a ceiling near 25; and M23's market count names the 541
+markets and the 536 dated ones. Nothing was cut.
 
 ## Milestones
 
@@ -3424,7 +3444,7 @@ change the aggregate before 2026-12-14); pages read through Wayback.
 - [x] M21: One rate per question template, pinned on outcomes that do not exist yet — the registration (the template patterns, arm T, T0, the composite X, the prospective sets, the gate and the predictions) committed and pushed before any resolution dated after 2026-11-28 and before any later question set is fetched; `scripts/extract_dataset_questions.py` writing a template key per question from the raw text; arm T in `augur/fbdataset.py` (the Laplace-smoothed walk-forward yes share per template under M15's known-outcome rule, from 20 outcomes, else C, else B) and X (S on Meteo-France temperatures, T where reached, B otherwise), with B, C, P65 and P66 printed as registered; a manifest of every pinned forecast with its template, history count and SHA-256, computed only from files committed before 2026-11-29 and question sets: the 300 Wikipedia instances resolving 2026-11-29 to 2027-01-11, every ACLED and ECB instance resolving 2026-11-30 to 2027-01-11, and the other dataset instances of the 2026-11-08 and 2026-11-22 sets in that window (the two-ticker and `serpapi` templates at 0.5, counted; the 2026-11-08 set's published 7-day instances left out); `make resolve-composite`, which re-cuts the outcomes, refuses a changed manifest and reads the predictions once on 2027-01-11 (earlier: a progress reading with the fraction resolved), beside the Naive Forecaster, the Imputed Forecaster and every named entry that published on the same pinned instances. Done when RESULTS.md holds, from `make eval` with no model call, the corpus table labelled a replication of seen data (T against B and C by template, X against "stat-v1", "hybrid ensemble 1" and "model-4" on the same instances, intervals clustered by series), the manifest's counts by template and by fallback, every prediction marked not yet readable or as a progress reading, the gate (X − "stat-v1" on the pinned instances it published, at least P65's 248) stated as deciding only a blend of Augur with X, and the 2027-01-11 reading under To measure with its command; a test proves the pin reads no outcome dated on or after an instance's freeze and that a manifest edited after the pin is refused.
 - [ ] M22: Fall FutureEval in the shadow, read per day (Q1) — predictions committed before the first FutureEval export exists; a fake-server test of a whole tick with open questions in both projects (every MiniBench question served first, the tick inside `AUGUR_SHADOW_DAILY_CALLS`, nothing posted, a second tick skipping what the first holds), with the poll's order unchanged; `augur shadowread --round fall-futureeval-2026` and `augur floor --by-day` for a round that is not MiniBench (no P70 to P72, the per-day table from the first tick that polled FutureEval, earlier questions on one line, each miss's cause, the day's calls by project, the round's public free-model template score from the snapshot, never a floor verdict); a FutureEval snapshot with `opens_at`. Done when the test passes; a fixture-branch test covers a FutureEval round with questions before and after the switch; RESULTS.md holds the reading of the day of the merge from `make shadow-read ROUND=fall-futureeval-2026` (the per-day coverage if the maintainer has set `AUGUR_SCHEDULE=all`, the idle reading and the exact command under To measure if not) with each prediction marked held, failed or not yet readable; `m14-registration` and `m20-registration` are byte-identical; and the pull request names the repository variable.
 - [ ] M23: Can a market price two weeks on stand in for the outcome? — the registration committed first (the pairs, the endpoints, the hypotheses, what the scratch run on M16's set showed, and the refusal below); `augur backtest prices ... --at-days 14` recording each C4 Polymarket and Manifold instance's price as of freeze + 14 days as a dated quote in its own ledger, no model call, resumable; `augur surrogate [--check]` scoring each price-blind recorded pair (Augur's raw forecast against the walk-forward base rate on C4; C2's head-count and research-depth arms where no recorded source is a market source) against the later price and against the outcome on the instances unresolved at freeze + 14 days, clustered by market, with the price-as-source arm as a reported control; the command refuses the ledgers of M14, M16, M18 and M21 before 2027-01-11. Done when RESULTS.md holds, from `make eval`, each pair's difference under both endpoints with intervals, the interval of their gap, the ratio of per-question SDs, the n each endpoint needs for 0.01 Brier, the days saved, the instances left out by reason, and each hypothesis marked held or failed; `tests/test_leakage.py` passes on the new ledger; a test proves the refusal and that a price dated after freeze + 14 days is not read.
-- [ ] M24: A numeric anchor from the series a question resolves on — not started before every question of the MiniBench round that follows `minibench-2026-11-16` has closed with its shadow forecasts recorded (`make shadow-read`); the registration committed first with the hashed title registry (Yahoo closes and ALFRED vintages only; every other title counted as unreached by class); the `anchor` arm (the last value dated at or before the open plus the series' own same-horizon changes on the 201-point CDF, at least 2% outside each open bound, no tail widening, abstaining below a fixed history), credited to nostreambot in NOTICE and the README; `augur anchor [--check]` in `make eval`: reach on the 97 numeric and discrete questions of the 2026-10-19, 11-02 and 11-16 rounds labelled in-sample, and on reached questions whose outcome the source publishes the baseline score against a uniform CDF and the share inside the 10% to 90% band, labelled descriptive; an `anchor` reference row in shadow ticks, written after the tick's other rows are pushed and under a time cap, never read by Augur, `stat` or `blend`. Done when a fake-server test proves a value dated after the open is refused, that the row is written last and that a slow source cannot delay or remove another row; `tests/test_leakage.py` passes on the anchor's ledger; RESULTS.md holds the reach table by class, the scored table with its n, each hypothesis marked, and under To measure the reach on the 2026-12-14 round from the frozen registry and the `anchor` row against the shadow template's CDF there, each with its command; the floor rule and every registration block are byte-identical.
+- [ ] M24: A numeric anchor from the series a question resolves on — not started before every question of the MiniBench round that follows `minibench-2026-11-16` has closed with its shadow forecasts recorded (`make shadow-read`); the registration committed first with the hashed title registry (Yahoo closes, ALFRED vintages, and at most three counter families recurring in at least three of the 97 titles, each one page read through Wayback captures dated at or before the open; every other title counted as unreached by class); the `anchor` arm (the last value dated at or before the open plus the series' own same-horizon changes on the 201-point CDF, at least 2% outside each open bound, no tail widening, abstaining below a fixed history), credited to nostreambot in NOTICE and the README; `augur anchor [--check]` in `make eval`: reach on the 97 numeric and discrete questions of the 2026-10-19, 11-02 and 11-16 rounds labelled in-sample, and on reached questions whose outcome the source publishes the baseline score against a uniform CDF and the share inside the 10% to 90% band, labelled descriptive; an `anchor` reference row in shadow ticks, written after the tick's other rows are pushed and under a time cap, never read by Augur, `stat` or `blend`. Done when a fake-server test proves a value dated after the open is refused, that the row is written last and that a slow source cannot delay or remove another row; `tests/test_leakage.py` passes on the anchor's ledger; RESULTS.md holds the reach table by class, the scored table with its n, each hypothesis marked, and under To measure the reach on the 2026-12-14 round from the frozen registry and the `anchor` row against the shadow template's CDF there, each with its command; the floor rule and every registration block are byte-identical.
 
 **Plan changes, 2026-11-22 (M8, decided while building it).**
 
