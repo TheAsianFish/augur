@@ -150,3 +150,18 @@ coverage: 10 listed; 4 forecast in time (0 submitted), 0 missed, 6 skipped, 0 fa
   skipped: https://www.metaculus.com/questions/46846/ over the cap of 4 questions per run
   skipped: https://www.metaculus.com/questions/46847/ over the cap of 4 questions per run
 ledger: run.sqlite (run run_384408eef3924a38b072)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46839, "question_id": 47097, "question_type": "numeric", "timestamp": "2026-11-30T21:47:19.192204Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46843, "question_id": 47101, "question_type": "binary", "timestamp": "2026-11-30T21:48:39.247685Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46844, "question_id": 47102, "question_type": "discrete", "timestamp": "2026-11-30T21:49:55.075760Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46845, "question_id": 47103, "question_type": "numeric", "timestamp": "2026-11-30T21:51:27.897111Z"}
+shadow template on 4 question(s)
+post 46839 (numeric): template CDF of 201 points; p10=3179, p20=3209, p40=3240, p60=3280, p80=3317, p90=3362
+post 46843 (binary): template 75.0%
+post 46844 (discrete): template CDF of 82 points; p10=11.64, p20=11.75, p40=11.9, p60=12, p80=12.1, p90=12.22
+post 46845 (numeric): template CDF of 201 points; p10=3.084, p20=9.078, p40=16.15, p60=22.27, p80=29.71, p90=42.21
+ledger: run.sqlite: 4 recorded, 0 skipped, 0 failed
