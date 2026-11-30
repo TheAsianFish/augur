@@ -1,0 +1,103 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T19:59:32.459124Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_d917f8ac76ea4e808aa6", "source": "metaculus:minibench", "timestamp": "2026-11-30T19:59:32.786670Z"}
+shadow tick: 6 question(s) already held in shadow.sqlite
+run run_d917f8ac76ea4e808aa6 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46840/", "retry_after": 10.0, "run_id": "run_d917f8ac76ea4e808aa6", "status_code": 429, "timestamp": "2026-11-30T19:59:39.815129Z"}
+{"event": "question skipped", "level": "info", "question_id": 47090, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.013834Z"}
+{"event": "question skipped", "level": "info", "question_id": 47091, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.013958Z"}
+{"event": "question skipped", "level": "info", "question_id": 47092, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014040Z"}
+{"event": "question skipped", "level": "info", "question_id": 47093, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014133Z"}
+{"event": "question skipped", "level": "info", "question_id": 47094, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014220Z"}
+{"event": "question skipped", "level": "info", "question_id": 47095, "reason": "already in the shadow ledger", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014303Z"}
+{"event": "question skipped", "level": "info", "question_id": 47100, "reason": "over the cap of 4 questions per run", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014383Z"}
+{"event": "question skipped", "level": "info", "question_id": 47101, "reason": "over the cap of 4 questions per run", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014432Z"}
+{"event": "question skipped", "level": "info", "question_id": 47102, "reason": "over the cap of 4 questions per run", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.014481Z"}
+{"event": "probe: route answered", "latency_ms": 749, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T19:59:54.763859Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        749 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+
+== What will be the overall bid-to-cover ratio of Spain's Bonos y Obligaciones auction on 10 December 2026?
+   https://www.metaculus.com/questions/46838/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 2 (80% between 1.55 and 2.45) | median 2.05 (80% between 1.55 and 2.55) | median 2.08 (80% between 1.6 and 2.7) | median 2.13 (80% between 1.75 and 2.5) | median 2 (80% between 1.55 and 2.45)
+   combined: median 2.05 (80% between 1.59 and 2.52)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47096, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0157252737, 0.0167182776, 0.0177754812, 0.0189011353, 0.0200997798, 0.0213762631, 0.0227357641, 0.0241838152, 0.0257263275, 0.0273696169, 0.0291204331, 0.0309859902, 0.0329739997, 0.0350927056, 0.0373509224, 0.0397580763, 0.0423242484, 0.0450602221, 0.0479775334, 0.0510885254,  …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 2.05 (80% between 1.59 and 2.52)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 19:59 UTC):
+   | 
+   | The five provided sources are entirely unrelated to Spain's Bonos y Obligaciones auction or its bid-to-cover ratio. They cover: the presidency of Javier Milei in Argentina [S1], tennis player Carlos Alcaraz [S2], the 2009–2018 eurozone crisis [S3], neoliberalism in Peru [S4], and proposed Eurobonds [S5]. None contain data on Spanish Treasury auction schedules, results, coverage ratios, or the 10 December 2026 operation. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 2 (80% between 1.55 and 2.45)) (a) The auction is 10 days away (10 Dec 2026); the question closes in 2 hours but resolves after the auction results are published. (b) Recent auctions show a wide range: 19 Nov was strong (~2.21), 15 Oct was ~2.09, while early Nov and 1 Oct were weaker (1.6–1.8). Year-end liquidity and dealer balance-sheet constraints could dampen demand, but new benchmark issuance and coupon flows could support it. (c) No explicit market forecast exists for this specific auction; the Treasury’s own issuance target range and dealer surveys are not public. (d) Low scenario: poor sentiment, heavy supply, or a market shock pushes coverage to ~1.5. High scenario: strong demand for new benchmarks, favorable …
+   | 2. (median 2.05 (80% between 1.55 and 2.55)) (a) The auction is 10 days away (10 Dec 2026), but this forecast must be made now (30 Nov). (b) Recent aggregates: 15 Oct 2.09, 19 Nov ~2.21; early autumn lines 1.64–1.82. Trend slightly up, but year-end liquidity often compresses dealer balance-sheet capacity. (c) No explicit market consensus; implied expectation from recent prints centers near 2.1. (d) Low surprise: poor sentiment after a weak CPI print or a sovereign risk flare-up pushes coverage to ~1.5. High surprise: a new benchmark line plus strong real-money demand lifts aggregate to ~2.6.
+   | 3. (median 2.08 (80% between 1.6 and 2.7)) The auction is 10 days away (10 Dec 2026). Recent aggregates: 15 Oct 2.09, 19 Nov ~2.21; early-autumn individual lines 1.64–1.82. Macro: Nov CPI 4.1% y/y, core 2.6%, yields 3.4–3.9%. Year-end liquidity may tighten, but the last auction was strong. New benchmarks could boost demand; weak secondary-market concession could suppress it. Base case ~2.1; wide tails for unknown lines and dealer capacity.
+   | 4. (median 2.13 (80% between 1.75 and 2.5)) The auction is 10 days away (10 Dec 2026); the question closes in 2 hours but resolves after the auction results are published. Recent aggregate bid-to-cover ratios: 2.09 (15 Oct), ~2.21 (19 Nov). Individual lines in early autumn weakened to 1.64–1.82. Macro backdrop: CPI 4.1% YoY, core 2.6%, yields 3.4–3.9% across 5–15y. Year-end liquidity and dealer balance-sheet constraints could dampen demand; a new benchmark line could boost it. Base case ~2.15 with wide tails for unknown unknowns.
+   | 5. (median 2 (80% between 1.55 and 2.45)) The auction is 10 days away (10 Dec 2026). Recent aggregates: 19 Nov ~2.21, 15 Oct ~2.09, with individual lines in early autumn at 1.64–1.82. The 19 Nov strength likely reflected a new 7-year benchmark and attractive yields (3.49–3.85%). Year-end liquidity may tighten dealer capacity, but December auctions often see decent demand from investors deploying cash. Macro: CPI falling (4.1% → 2.6% core), yields 3.4–3.9%. Base case near 2.0–2.1; low scenario ~1.6 if lines are unattractive or balance-sheets constrained; high scenario ~2.4 if a new benchmark draws extra bids.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Presidency of Javier Milei](https://en.wikipedia.org/w/index.php?oldid=1387740887) (wikipedia, revision of 2026-11-25)
+   | - [S2] [Carlos Alcaraz](https://en.wikipedia.org/w/index.php?oldid=1388851491) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Eurozone crisis](https://en.wikipedia.org/w/index.php?oldid=1388392470) (wikipedia, revision of 2026-11-28)
+   | - [S4] [Neoliberalism in Peru](https://en.wikipedia.org/w/index.php?oldid=1382448041) (wikipedia, revision of 2026-10-28)
+   | - [S5] [Eurobond (eurozone)](https://en.wikipedia.org/w/index.php?oldid=1386113701) (wikipedia, revision of 2026-11-17)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:10.323042Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47097, "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:10.323973Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:11.022710Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47097, "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:11.023343Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:15.311905Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47097, "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:15.312486Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:21.250555Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47097, "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:05:21.251262Z"}
+{"error": "only 1 of 5 forecasters answered (need 3): member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "question failed", "level": "error", "question_id": 47097, "run_id": "run_d917f8ac76ea4e808aa6", "timestamp": "2026-11-30T20:06:22.319257Z"}
+
+== Will Oracle's 5-year CDS spread be at or above 400 basis points on 10 December 2026?
+   https://www.metaculus.com/questions/46840/ (binary)
+   sources: 4 admitted, 0 rejected; members: 60% | 60% | 38% | 25% | 42%
+   combined: 42%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47098, "source": "api", "probability_yes": 0.42, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 42%**, the median of 5 independent forecasts (60%, 60%, 38%, 25%, 42%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 20:06 UTC):
+   | 
+   | The four provided sources contain minimal information directly relevant to Oracle's 5-year CDS spread. Source [S1] discusses the broader context of AI infrastructure financing, noting that by September 2026 "the bond market came to dominate the financing" of AI data-center build-outs and that "the surge in new AI debt increased borrowing costs across other sectors of the economy." It also cites the Bank of England's November 2026 statement that "major cloud companies were expected to issue over $305 billion in bonds that year, about 8% of global investment-grade issuance." However, [S1] does not name Oracle specifically, nor does it provide any CDS spread data for Oracle or its peers. Sources [S2], [S3], and [S4] concern Chubb Limited, Linux, and the U.S. economy respectively, and contain no information about Oracle's credit spreads, debt levels, or rating-agency actions. In short, the numbered sources offer only general background on AI-related debt issuance trends and do not address the specific level or trajectory of Oracle's 5-year CDS spread near the resolution date.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (60%) The question resolves in 10 days (10 Dec 2026). Oracle’s 5‑year CDS on Investing.com closed at 364.25 bp on 26 Nov, after a sharp run from ~296 bp on 13 Nov (~71 bp in 13 sessions, ~5.5 bp/day). At that pace the spread would clear 400 bp well before 10 Dec, but the last print showed a modest pullback (‑3 bp), suggesting momentum may be fading. No Oracle‑specific catalyst is scheduled before resolution (earnings 14 Dec); moves will reflect broader AI‑credit sentiment, equity markets, and any rating‑agency chatter. Peers show extreme dispersion (CoreWeave ~1,314 bp, SoftBank 501 bp, Nvidia 129 bp), and Oracle already trades at high‑yield levels despite IG ratings (Moody’s Baa2 negative, S&P …
+   | 2. (60%) The question resolves in 10 days (10 Dec 2026). As of 26 Nov, Investing.com shows Oracle’s 5y CDS at 364.25 bp, after a record close of 367.5 bp on 25 Nov (intraday high 372.5 bp). The spread has surged from ~296 bp on 13 Nov and ~154 bp at end-2025, driven by massive AI capex funding, rising leverage (~$156bn debt), and sector-wide credit anxiety (CoreWeave ~1,314 bp, SoftBank 501 bp). No Oracle-specific catalyst is scheduled before 10 Dec (earnings 14 Dec); moves will reflect broader AI-credit sentiment, equity markets, and any rating-agency commentary. All three major agencies affirmed investment-grade ratings on 2 Nov (Moody’s Baa2 negative, S&P BBB-, Fitch BBB), yet the CDS trades at …
+   | 3. (38%) (a) Time left: 10 calendar days until the resolution date (10 Dec 2026); about 7–8 trading days. The forecast window is extremely short. (b) Status quo: As of 26 Nov the Investing.com 5Y CDS price was 364.250 bp, with an intraday high of 372.500 bp on 25 Nov. The spread has risen ~68 bp in the prior 13 sessions (~5.2 bp/day), an unusually steep, near-parabolic climb. (c) Base rate: CDS spreads on IG names rarely sustain >5 bp/day moves for long; after sharp widening they typically consolidate or mean-revert for several sessions. A further 27.5–36 bp move in 7–8 trading days (~3.5–5 bp/day) is possible but not the modal outcome. (d) Research: Fundamentals remain negative (high leverage, …
+   | 4. (25%) The Oracle 5‑year CDS closed at 364.25 bp on 26 Nov, after a sharp but decelerating rally (intraday high 372.5 bp). Reaching ≥400 bp by 10 Dec requires a further ~36 bp move in roughly eight trading days—a new all‑time high. Recent daily volatility has been elevated (≈10–15 bp), but the pace has slowed markedly (+5 bp, –3 bp last two sessions). With no Oracle‑specific catalyst before 10 Dec (earnings 14 Dec), ratings affirmed (though negative outlooks), and the spread already pricing at high‑yield levels, the base‑rate for a 10% jump in this window is low. Broad AI‑credit sentiment could surprise, but the status quo (slow drift) dominates over short horizons.
+   | 5. (42%) The question resolves in 10 calendar days (Dec 10). As of Nov 26, Oracle’s 5‑yr CDS stood at 364–367 bp after a steep climb from ~296 bp on Nov 13 (~6 bp/day average). To hit 400 bp requires a further ~33–36 bp rise, which at the recent pace is plausible but would need the momentum to persist through a typically quiet holiday period with no Oracle‑specific catalyst (earnings are Dec 14). The spread is already pricing well inside its investment‑grade ratings (Baa2/BBB‑/BBB), near US high‑yield index levels, and peers show a wide range (CoreWeave 1,314 bp, SoftBank 501 bp, Nvidia 129 bp). Broader AI‑credit sentiment, equity moves, or rating‑agency commentary could push it higher, but …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [AI build-out financing](https://en.wikipedia.org/w/index.php?oldid=1388585968) (wikipedia, revision of 2026-11-28)
+   | - [S2] [Chubb Limited](https://en.wikipedia.org/w/index.php?oldid=1379766976) (wikipedia, revision of 2026-10-11)
+   | - [S3] [Linux](https://en.wikipedia.org/w/index.php?oldid=1388670069) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Economy of the United States](https://en.wikipedia.org/w/index.php?oldid=1388552164) (wikipedia, revision of 2026-11-28)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 2, "level": "info", "missed": 1, "run_id": "run_d917f8ac76ea4e808aa6", "skipped": 9, "timestamp": "2026-11-30T20:10:44.698734Z"}
+coverage: 13 listed; 2 forecast in time (0 submitted), 1 missed, 9 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46832/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46833/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46834/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46835/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46836/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46837/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46842/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46843/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46844/ over the cap of 4 questions per run
+  failed: https://www.metaculus.com/questions/46839/ only 1 of 5 forecasters answered (need 3): member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later
+  missed: https://www.metaculus.com/questions/46841/ too little time left (2.8 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_d917f8ac76ea4e808aa6)
