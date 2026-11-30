@@ -32,6 +32,7 @@ from augur import (
     rereads,
     scorecard,
     shadow,
+    shadowread,
     standings,
     stateval,
 )
@@ -484,6 +485,33 @@ def _parser() -> argparse.ArgumentParser:
     er.add_argument("--out", type=Path, default=earlyread.SNAPSHOT)
     er.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
+    )
+
+    sr = sub.add_parser(
+        "shadowread",
+        help="M20: a shadow round read from outside (the ledger branch and the public runs "
+        "list): ticks, chain spacing, coverage by day, causes, P70 to P72",
+    )
+    sr.add_argument("--round", required=True, dest="round_slug", help="e.g. minibench-2026-11-30")
+    sr.add_argument(
+        "--branch", type=Path, help="a copy of the ledger branch (default data/shadow/SLUG/branch)"
+    )
+    sr.add_argument(
+        "--runs",
+        type=Path,
+        help="scripts/fetch_runs.py output (default data/shadow/SLUG/runs.json)",
+    )
+    sr.add_argument("--json", type=Path, dest="out", help="default data/shadow/SLUG.json")
+    sr.add_argument(
+        "--keep",
+        type=Path,
+        help="copy the inputs read to this directory first and read them from there "
+        "(make shadow-read keeps them in data/shadow/SLUG)",
+    )
+    sr.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 if the committed snapshot differs from a re-read",
     )
 
     cal = sub.add_parser(
@@ -1229,6 +1257,30 @@ def _score(args: argparse.Namespace) -> int:
     return 0
 
 
+def _shadowread(args: argparse.Namespace) -> int:
+    slug: str = args.round_slug
+    home = shadowread.SNAPSHOT_DIR / slug
+    branch: Path = args.branch or home / "branch"
+    runs: Path = args.runs or home / "runs.json"
+    out: Path = args.out or shadowread.SNAPSHOT_DIR / f"{slug}.json"
+    body, standings_path = shadowread.read(slug, branch, runs)
+    if args.keep is not None and not args.check:
+        branch, runs = shadowread.keep_inputs(branch, runs, standings_path, args.keep)
+        body, _ = shadowread.read(slug, branch, runs)
+    text = shadowread.dumps(body)
+    if args.check:
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            print(f"{out} differs from a re-read of {branch} and {runs}; run augur shadowread")
+            return 1
+        print(f"{out} matches a re-read of its committed inputs")
+        return 0
+    print("\n".join(shadowread.lines(body)))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(f"wrote {out}")
+    return 0
+
+
 def _earlyread(args: argparse.Namespace) -> int:
     text = earlyread.dumps(earlyread.snapshot(Path.cwd()))
     out: Path = args.out
@@ -1456,6 +1508,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _rereads(args)
         if args.command == "earlyread":
             return _earlyread(args)
+        if args.command == "shadowread":
+            return _shadowread(args)
         if args.command == "calibrate":
             return _calibrate(args)
         if args.command == "statarm":

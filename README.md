@@ -1,6 +1,6 @@
 # Augur
 
-**Status: 0.1.0, release candidate; M1 to M19 built.** Fall 2026 was the shakedown season: the bot
+**Status: 0.1.0, release candidate; M1 to M20 built.** Fall 2026 was the shakedown season: the bot
 posted no scored forecast, because the submit floor admits only frontier-tier models and
 no billed model was called (the key's spend was never approved), and the [postmortem](docs/postmortem-fall-2026.md) says
 what the backtests found instead. The 2026-11-30 MiniBench round runs as
@@ -176,6 +176,25 @@ in 11.8% of simulated seasons, not 5%.
 ```sh
 uv run augur floor --pooled --round R1 --round R2 --round fall-futureeval-2026 --ledger shadow.sqlite
 uv run augur rereads --check            # the synthetic re-read table, as make eval runs it
+```
+
+### The round read from outside (M20)
+
+A shadow round is only useful if the ticks actually reach the round's
+questions, and the evidence for that lives in two public places: the
+`ledger` branch and the workflow's runs list. `augur shadowread` reads
+both with no token. It reports the first ticks, the chain's spacing, each
+UTC day's opened questions against those holding all four rows (Augur,
+template, `stat`, `blend`), why each missing question was missed, a
+leakage scan, and P70 to P72, which were registered before the round
+opened. It keeps a copy of what it read, so `make eval` can re-check the
+committed snapshot. On 2026-11-29, before the round opened, the chain's
+median gap was 30.3 minutes (70 of 79 gaps within 10 minutes of target),
+and the `shadow` job had run on GitHub once, with every step green.
+
+```sh
+make shadow-read ROUND=minibench-2026-11-30   # fetch branch + runs list, keep inputs, write data/shadow/ROUND.json
+uv run augur shadowread --round minibench-2026-11-30 --check   # what make eval runs
 ```
 
 ### A newer free reader on the same questions (M16)
@@ -428,6 +447,7 @@ Details, commands and raw output are in [RESULTS.md](RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M20, the 2026-11-30 shadow round read from public data only (`make shadow-read`, no token, $0; P70 to P72 registered first) | Read 2026-11-29, before the round opened: chain since M17's merge 80 runs, median gap 30.3 min, 70 of 79 within 10 min of 30; one `shadow` job ran on GitHub (every step green, 0 questions listed); 0 leakage violations, 0 rows that are not dry runs; P70 to P72 not yet readable |
 | M19, what a reading taken while only part of a set has resolved costs (C4's walk-forward set, 670 dated instances in 7 sets, Augur's committed raw forecasts, no model call, $0) | At 10% resolved the pooled yes share is 0.469 against 0.333 overall and Augur's Brier 0.2766 against 0.2238; Augur − base rate moves only +0.0124. The early 90% interval covered the final value in 27 of 28 cells (random order of the same size: 86.6% at 10%, 94.0% at 25%). P67 and P68 failed, P69 held. M16's progress reading was taken at 10.3% resolved, where C4's median gap is 0.055, half its own interval's width |
 | M18, a day-of-year arm for ForecastBench's Meteo-France temperature questions (no model, $0; registered 2026-11-27 before any confirmatory outcome existed) | Replication on 799 seen instances: S 0.1771 against 0.25 for a coin, 0.3402 for M15's base rate and 0.2206 for the Naive Forecaster; level with "stat-v1" on its 48 temperature instances (−0.0002), behind "hybrid ensemble 1" (+0.072) and "model-4" (+0.096). Pooled over 4,398 corpus instances the base rate with S scores 0.1904 against 0.2200, but trails "stat-v1" by +0.031 on its 492, all of it on other sources. On the two later sets, never scored before, M15's base rate is worse than the Naive Forecaster (+0.0207, P66 failed). The 313 confirmatory instances: 0 resolved on 2026-11-27, read on 2027-01-11 |
 | M16, the newer free reader against the current route on the same ForecastBench questions (2026-11-08 and 2026-11-22 sets, one draw, no retrieval, $0; progress reading of 2026-11-26) | On the 15 questions resolved so far the newer route is +0.033 Brier worse with an interval from −0.073 to +0.147: not decidable, and a 0.01 difference would need about 3,800 questions. It is twice as fast (median 19.3 s a call against 40.1 s). Both trail the freeze price on the same questions (0.279 against 0.431 and 0.464). The rule binds on 2027-01-11 |
@@ -543,7 +563,7 @@ rounds, registered before the first one opens; M15 (done) ForecastBench's datase
 leaderboard's own baselines on the same instances; M16 (done) a newer free model on the same questions, under a rule
 for choosing the default route (its registered reading is 2027-01-11); M17 (done) the shadow round on by
 default, with no repository variable to set; M18 (done) a day-of-year arm for temperature series, judged on
-outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 the 2026-11-30 shadow round read from
+outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 (done) the 2026-11-30 shadow round read from
 outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 one base rate per question
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11).
 Details in [PLAN.md](PLAN.md).

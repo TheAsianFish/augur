@@ -4,7 +4,8 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M19 replays C4 as if it had
+committed file differs from a fresh render. M20 reads the 2026-11-30
+shadow round from public data only, with one command. M19 replays C4 as if it had
 been read while only its first questions had resolved, to measure what an
 early reading costs. M18 adds a day-of-year arm
 for ForecastBench's temperature questions with no model in it, registered
@@ -43,6 +44,124 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M20: the 2026-11-30 round, read from outside by one command (2026-11-29, $0)
+
+M20 adds one command that reads a shadow round from public data only. It
+uses a copy of the `ledger` branch (its `shadow/` exports and its
+`standings/` snapshots) and the Tournament workflow's runs list, paged,
+with no token (`scripts/fetch_runs.py`). From those it reports:
+
+- the first ticks;
+- the chain's spacing since M17's merge;
+- per UTC day, the questions that opened against the questions holding
+  Augur, template, `stat` and `blend` rows;
+- the cause of every question without all four;
+- the leakage scan and the rows that are not dry runs;
+- any failed run, with its failed jobs and steps.
+
+`make shadow-read ROUND=minibench-2026-11-30` fetches both inputs, keeps a
+copy of exactly what it read in `data/shadow/ROUND/` and writes
+`data/shadow/ROUND.json`. The block below is rendered from that file, and
+`make eval` re-reads the kept copy and fails if the snapshot differs. No
+rule or registration changes: the floor rule and M12's, M14's and M16's
+blocks are byte-identical.
+
+The predictions were committed first (`9bd2831`, PLAN.md,
+`m20-registration`), before any M20 code and before the round opened. The
+build machine has no GitHub credentials, so the commit reaches origin only
+with the pull request. The predictions count as prior only if that push
+precedes the first tick holding a round question; otherwise they are
+reported as "not provably prior", never as held.
+
+<!-- augur:begin m20-registration -->
+1. *The round.* The MiniBench round that starts 2026-11-30 (slug
+   `minibench` while it is current, `minibench-2026-11-30` after). Its
+   questions are those of the latest standings snapshot of that round on
+   the `ledger` branch (`standings/`), each opened at its `opens_at`.
+2. *A tick.* An export `shadow/<day>/<STAMP>-<RUN>-<ATTEMPT>.jsonl` on the
+   `ledger` branch: STAMP is its start, RUN the Actions run that wrote it.
+   A tick *forecast* a question if its ledger holds Augur's aggregate for
+   it (a run that is not `unrestricted`). A question *holds all four* if
+   the exports together hold Augur's aggregate and a `template`, a `stat`
+   and a `blend` row for its post.
+3. *The inputs.* Only public data, read with no token: the `ledger`
+   branch (`scripts/shadow_fetch.sh` and its `standings/` tree) and the
+   Tournament workflow's paged runs list. A reading is as of the later of
+   the snapshot's `fetched_at` and the newest run's start.
+4. **P70.** Augur's first aggregate on a round question is recorded
+   (its `recorded_at`, which the job pushes within seconds) within 60
+   minutes of the round's earliest `opens_at`. Readable once such a
+   forecast exists, or once the reading is more than 60 minutes past the
+   earliest `opens_at` (failed if none exists by then).
+5. **P71.** Over runs on `main` started since M17's merge
+   (2026-11-27T17:46:24Z) by `schedule` or `workflow_dispatch`, the median
+   gap from the start of a run whose tick forecast at least one question to
+   the next such run's start is at least 30 and at most 50 minutes.
+6. **P72.** Of the round's questions, at least 60% and at most 90% hold all
+   four rows, and at least 20 do.
+7. *When P71 and P72 are read.* Once every round question's `closes_at`
+   is before the reading and the snapshot was fetched after the last of
+   them; earlier readings print the running values marked "not yet
+   readable". P71 with fewer than five such gaps is "not readable".
+8. *Checks, not predictions.* The first two ticks whose `shadow` job wrote
+   an export, and whether the second holds any question the first
+   forecast; the leakage scan of the rebuilt shadow ledger (expected 0
+   violations); the rows that are not dry runs (runs whose mode is not
+   `dry_run`, submissions whose status is not `dry_run`; expected 0); for
+   each round question without all four, its cause from the exported
+   `question_outcomes` (the latest row's status and reason), else "no tick
+   while open". None of these changes the floor rule, M12's, M14's or
+   M16's registration.
+<!-- augur:end m20-registration -->
+
+### The reading on the day of the merge
+
+<!-- augur:begin shadowread -->
+**minibench-2026-11-30**, read as of 2026-11-29T15:31Z (`augur shadowread --round minibench-2026-11-30`, inputs committed in `data/shadow/minibench-2026-11-30/`). Standings snapshot: none of this round on the branch yet (the round has not opened).
+
+- Shadow exports on the branch: 1, of which 0 forecast a question.
+- The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast).
+- The chain since M17's merge (2026-11-27T17:46Z): 80 runs, 79 gaps, median 30.3 min, largest 58.9 min, smallest 0.1 min; 70 of 79 within 10 minutes of 30. After a tick that forecast: 0 gaps, median none.
+- Rebuilt shadow ledger: 0 leakage violations; 0 runs and 0 submissions that are not dry runs.
+- Runs since the merge that failed or were cut off after starting: 0.
+
+| Prediction | Rule | Reading | Verdict |
+|---|---|---|---|
+| P70 | first aggregate within 60 min of the first opens_at | the round has not opened | not yet readable |
+| P71 | median gap after a forecasting tick in [30, 50] min | 0 gap(s) after a forecasting tick | not yet readable |
+| P72 | 60% to 90% of the round's questions hold all four, and at least 20 | no question yet | not yet readable |
+<!-- augur:end shadowread -->
+
+On the day of the merge, the round has not opened. MiniBench listed no open
+question, and the `standings/` tree holds no snapshot of the new round. So
+the reading is the idle chain, and P70 to P72 are not yet readable. Two
+further results come from public data:
+
+- **The `shadow` job has now run on GitHub once.** It ran in run
+  46229091614, a chained dispatch at 2026-11-29T05:25Z. Its public job
+  record (`data/runs/m20-jobs-46229091614.json`) shows every step
+  succeeded: the install with the `baseline` extra, the shadow-ledger
+  rebuild, the forecast step, both pushes to the `ledger` branch and the
+  summary. The reader steps were skipped (`AUGUR_SHADOW_READER` is unset).
+  Its poll reported work, but the forecast step listed 0 MiniBench
+  questions and the export holds one `runs` row and no question. Why the
+  poll saw work cannot be read without a token (job logs are not public).
+  It cost one empty tick, not a missed question.
+- **The chain holds its spacing.** 70 of 79 gaps are within 10 minutes of
+  30, the median is 30.3 minutes and the largest is 58.9 minutes. The
+  smallest gap, 0.1 minutes, is a cron run that queued 5 seconds before a
+  chained dispatch at 2026-11-28T18:19Z. The concurrency group (`tournament`,
+  no cancel-in-progress) cancelled the cron run, so the two never ran at
+  once. `scripts/chain_spacing.py` on the same committed runs file gives the
+  same 80 runs, 79 gaps, 30.3 median, 58.9 largest and 70 of 79.
+
+The later readings re-run the same command: after each round day, and
+once every question has closed. That covers the first ticks with round
+questions, coverage by day, the causes and P70 to P72. After resolution
+comes `augur floor --round minibench-2026-11-30 --ledger L --candidate
+blend`, beside the round's public nemotron template score. These are under
+To measure.
 
 ## M19: what reading early costs (2026-11-28, $0)
 
@@ -599,21 +718,13 @@ holds 6 questions, each with Augur's aggregate, a template row and a
 `augur ledger check` finds 0 violations. Raw output:
 `data/runs/m17-act-{a1,a2,c-missing-secret,b1,b2,b3,d-shadow-false}.txt`.
 
-### The schedule on GitHub, read 2026-11-27 (no token, $0)
+### The schedule on GitHub
 
-Origin still has no `ledger` branch, and every one of the Tournament
-workflow's 43 runs (2026-11-19T13:38Z to 2026-11-27T04:21Z) is a `schedule`
-event, so the chain has never fired. On cron alone since 2026-11-25:
-`python3 scripts/chain_spacing.py data/runs/m17-tournament-runs-2026-11-27.json
---since 2026-11-25T00:00:00Z --target 30` gives 11 gaps with a median of
-118.9 minutes, a largest of 649.7 and a smallest of 47.3, and 0 of 11
-within 10 minutes of the 30-minute target
-(`data/runs/m17-chain-spacing-cron-only.txt`). The first two ticks on
-GitHub, the chain's spacing, the round's coverage by day (`augur floor
---by-day`, new in M17) and the `--candidate blend` reading do not exist
-yet. They are under To measure with their commands, read from the public
-`ledger` branch only. If the round is missed, its cause and count go
-there too.
+The 2026-11-27 reading here (no `ledger` branch; a 118.9-minute median gap
+on cron alone, 0 of 11 gaps on target) was taken before the chain first
+fired. It is replaced by M20's reading from the public branch and runs
+list (M20, above): the chain's median gap since M17's merge is 30.3
+minutes, and the `shadow` job has run on GitHub once.
 
 ## M16: a newer free reader on the same questions
 
@@ -3747,6 +3858,7 @@ works against the real API; they say nothing yet about accuracy.
 |------|-------------|---------|
 | M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |
 | M18's registered reading (P62 to P65 on the 313 confirmatory instances and P65's 248) | Registered for 2027-01-11; on 2026-11-27 none of the outcomes existed (the first resolves 2026-11-28) | On 2027-01-11 (UTC): `make resolve-seasonal` (re-fetches the seven question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m18/later*`, runs `augur fbcompare` and `augur report`); the block then says "registered reading" and marks each prediction held or failed on the published instances, with the fraction covered. Before that date the same command gives a progress reading |
+| GitHub's push time of M20's registration (`9bd2831`), against the first tick holding a round question | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m20") \| [.timestamp, .after]'` (the earliest push containing the commit), against the `first aggregate` instant `make shadow-read` prints; later means "not provably prior" |
 | GitHub's push time of M18's registration (`e182539`) | No GitHub credentials on the build machine | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m18") \| [.timestamp, .after]'`; the registration counts only if the push is earlier than the first re-cut holding a confirmatory outcome |
 | A persistence term for the 7-day temperature horizon | Out of M18's scope by its plan: no unresolved 7-day temperature question exists to test it on | None until ForecastBench poses temperature questions again (none after the 2026-09-27 set) |
 | M16's registered reading (route rule, P58 to P60 on the full sets) | Registered for 2027-01-11; on 2026-11-26 only 15 of the 2026-11-08 set's questions had resolved and the 2026-11-22 file did not exist | `make resolve-reader` whenever ForecastBench publishes or updates either file (it re-fetches, records the SHA-256 and upstream commit time, resolves both ledgers, re-renders); on 2027-01-11 the same, then `augur readers --live L` with the live ledger below, and the verdict in the block is the registered one |
@@ -3754,12 +3866,11 @@ works against the real API; they say nothing yet about accuracy.
 | GitHub's push time of M16's registration (`5a6850f`) | No GitHub credentials on the build machine | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m16") \| [.timestamp, .after]'` (the earliest push containing the commit) |
 | GitHub's push time of M14's registration (`7469604`), against the 2026-11-30 round's first question | No GitHub credentials on the build machine (`git push` refused); the branch is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.after == "7469604e7ef4d8295f36d6454ad7d10251fe16e9" or .ref == "refs/heads/dev/m14") \| [.timestamp, .activity_type, .ref, .after]'` (the earliest push containing the commit), and the round's first `open_time`: `augur standings --round minibench --out /tmp/mb.json` once the round is listed, then `python3 -c "import json; print(min(q['open_time'] for q in json.load(open('/tmp/mb.json'))['questions'] if q.get('open_time')))"` or the question pages; the registration counts only if the push is earlier |
 | M14's pooled Q1 analysis (P47 to P49) | Registered for 2027-01-11, after the 2026-12-14 round's last scheduled resolution; no shadow question exists yet | On 2027-01-11 (UTC): `scripts/shadow_fetch.sh branch && augur ledger import branch --out data/ledgers/m14-shadow-pooled.sqlite`; `augur standings --round R --out data/standings/R.json` for both rounds and `fall-futureeval-2026`; `augur resolve --ledger data/ledgers/m14-shadow-pooled.sqlite` (or `--manual-file`); then `augur floor --pooled --round R1 --round R2 --round fall-futureeval-2026 --ledger data/ledgers/m14-shadow-pooled.sqlite --json data/runs/m14-pooled.json`, beside `augur floor --round R --ledger data/ledgers/m14-shadow-pooled.sqlite --candidate blend` per round and `augur score data/ledgers/m14-shadow-pooled.sqlite --mode live --cluster week`; label it an unsubmitted shadow comparison on a below-floor model |
-| The 2026-11-30 round's coverage by day, and the registered candidate's floor reading (M17) | The round opens about 2026-11-30, after this milestone; no shadow tick exists on GitHub yet | From the public branch only, after each round day and again once the round closes: `bash scripts/shadow_fetch.sh branch && augur ledger import branch/shadow --out data/ledgers/m17-shadow-2026-11-30.sqlite`, `augur standings --round ROUND --out data/standings/ROUND.json` (snapshots written since M17 carry each question's `opens_at`), then `augur floor --round ROUND --ledger data/ledgers/m17-shadow-2026-11-30.sqlite --standings data/standings/ROUND.json --by-day` (per UTC day: questions opened, and how many hold Augur, template, `stat` and `blend` rows). After resolution (`augur resolve --ledger L`, or `--manual-file` where the token is blind): `augur floor --round ROUND --ledger L --standings data/standings/ROUND.json --candidate blend`. If the round is missed, record the cause and the count of questions opened against held |
-| The first two-tick check on GitHub and the measured chain spacing (M14, M17) | Before M17 the shadow schedule waited on repository variables nobody set (read 2026-11-25 and 2026-11-27: no `ledger` branch, 0 dispatched runs); from M17's merge it is the default | Once M17 is on `main`, the next scheduled tick starts the chain (or `gh workflow run tournament.yml --ref main -f chained=true`). From the public branch only: `bash scripts/shadow_fetch.sh /tmp/shadow && ls /tmp/shadow/shadow/*/` (the first two ticks' exports; the second lists none of the first's questions), and after a day `curl -s "https://api.github.com/repos/TheAsianFish/augur/actions/workflows/tournament.yml/runs?per_page=100" > runs.json && python3 scripts/chain_spacing.py runs.json --since MERGE_TIME --target 30`; if most gaps are not within 10 minutes of 30, fix the chain before the 2026-12-14 round |
+| The 2026-11-30 round from outside: the first ticks with round questions, coverage by day, the causes, P70 to P72 (M20; M14 and M17's rows) | On 2026-11-29 the round had not opened: no standings snapshot of it and no export holding a round question | After each round day, and once every question has closed: `make shadow-read ROUND=minibench-2026-11-30` (no token; it fetches the branch and the runs list, keeps the inputs in `data/shadow/minibench-2026-11-30/`, rewrites the snapshot and RESULTS.md), then commit both. If a `shadow` job failed (the block lists it with its failed steps) or a day's all-four count falls behind what opened, fix it in a small pull request that day, with no rule touched |
 | M12's live comparison: the primary candidate (`blend`) and the arm (`stat`) against Augur and the template on the 2026-11-30 round, P38's second half, P39 and P40 | The round opens about 2026-11-30; every shadow tick from M12's merge writes the `stat` and `blend` rows (on by default with `--shadow-ledger`) | After the round resolves, with the round's ledger and snapshot built as in the M11 row below: `augur floor --round ROUND --ledger L --standings data/standings/ROUND.json --candidate blend` (the registered candidate, if M12 merged before the round's first question opened; otherwise without `--candidate`, as M11 registered); `augur floor ... --candidate augur` beside it (reported); the `--candidate blend` run also prints P39 (the blend against Augur alone, the same 90% bootstrap); `augur score L --mode dry_run --cluster week` prints Augur against `stat`, `blend` and `template` at 95%; P38's count: `sqlite3 L "SELECT count(DISTINCT question_id) FROM reference_forecasts WHERE forecaster = 'stat' AND detail LIKE 'series:%'"` |
 | Arm G through GDELT's DOC 2.0 API (full-text search, 90 days) rather than the local GKG title index | The API answered every request from the build machine with 429, a timeout or a dropped connection on 2026-11-23, -24 and -25 (one 200 in about 15 tries); the run used registration item 7's fallback | From an address GDELT does not refuse, with a fresh cache directory so no index answer is reused: `augur backtest forecastbench --questions data/forecastbench/2026-06-21-llm.subset.json --resolutions data/forecastbench/2026-06-21_resolution_set.subset.json --sample 64 --retrieval open --searchers gdelt --add-to data/ledgers/m6-c2-open.sqlite --queries data/backtest/m6-c2-queries.json --gdelt-cache data/backtest/gdelt-cache-api --ledger data/ledgers/m13-c2-news-api.sqlite` (move the GKG index aside so the searcher cannot fall back), then the judge as in `make backtest-q2-news`; about 4 minutes of API pacing for 192 queries |
 | The series rule's five forecasts on the 2026-11-16 round, scored | Those questions resolve on 2026-11-26 and 2026-11-27; nothing was forecast or written for them (a coverage run, not a tick) | After 2026-11-27: read each close from the question page and score the committed percentiles in `data/statarm/m12-coverage-minibench-2026-11-16.json` (or re-run the arm in a dry-run ledger and `augur resolve --manual POST VALUE --evidence URL`); five questions, so a reading, not a test |
-| The 2026-11-30 shadow round, its resolution and the floor verdict (Q1, M11) | The round opens about 2026-11-30; since M17 the schedule runs it with no repository variable | Unattended once M17 is on `main` (never set `AUGUR_SUBMIT`). After the round resolves: `git fetch origin ledger && git archive FETCH_HEAD shadow \| tar -x -C branch && augur ledger import branch/shadow --out data/ledgers/m11-shadow-2026-11-30.sqlite`; `augur standings --round ROUND --out data/standings/ROUND.json`; `augur resolve --ledger data/ledgers/m11-shadow-2026-11-30.sqlite` (or `--manual-file round.csv --standings data/standings/ROUND.json` where the token is blind); `augur floor --round ROUND --ledger data/ledgers/m11-shadow-2026-11-30.sqlite --standings data/standings/ROUND.json`; `augur score data/ledgers/m11-shadow-2026-11-30.sqlite --mode dry_run --cluster week` |
+| The 2026-11-30 round's floor reading on the registered candidate, beside the round's public nemotron template score (Q1, M11, M12, M20) | The round opens about 2026-11-30 and its questions resolve after it | After the round resolves: `bash scripts/shadow_fetch.sh branch && augur ledger import branch/shadow --out data/ledgers/m20-shadow-2026-11-30.sqlite`; `augur standings --round minibench-2026-11-30 --out data/standings/minibench-2026-11-30.json`; `augur resolve --ledger data/ledgers/m20-shadow-2026-11-30.sqlite` (or `--manual-file round.csv --standings data/standings/minibench-2026-11-30.json` where the token is blind); `augur floor --round minibench-2026-11-30 --ledger data/ledgers/m20-shadow-2026-11-30.sqlite --standings data/standings/minibench-2026-11-30.json --candidate blend` (and without `--candidate`); the template score is the `metac-nemotron-3-ultra+asknews` row `augur standings` prints |
 | The season's final ranks and any prize (Q5) | Fall FutureEval and the last MiniBench rounds are still open on 2026-11-23, and Augur has no scored forecast in any of them | Nothing to run by hand: the `Standings` workflow re-reads them daily onto the `ledger` branch; to render one here, `augur standings --round SLUG --out data/standings/SLUG.json && make results` |
 | Publishing 0.1.0 to PyPI and the first real run of the publish job | Publishing is the maintainer's step (trusted publisher, `pypi` environment) | RELEASE.md, "Releasing 0.1.0": `gh workflow run release.yml -f dry_run=true`, then `git tag v0.1.0 && git push origin v0.1.0` |
 | The release and standings workflows on GitHub itself | No GitHub credentials here; both ran under `act` or step by step locally (`data/runs/m10-standings-step.txt`) | `gh workflow run release.yml -f dry_run=true`; `gh workflow run standings.yml` and check `standings/` on the `ledger` branch |
@@ -3775,7 +3886,6 @@ works against the real API; they say nothing yet about accuracy.
 | Augur against the same-model shadow template and the community prediction on resolved live questions (Q1) | No live MiniBench forecast yet (the floor), and a bot token sees no resolution on scored tournaments | After each forecast run: `uv sync --extra baseline && augur baseline --ledger L` (same model as Augur, AskNews keys set so the template searches as it does on the leaderboard); after resolution: `augur resolve --ledger L` (or `--manual POST VALUE --evidence URL` read from the question page), then `augur score L data/ledgers/m4-shadow-template.sqlite --mode live --cluster week` |
 | Augur's score beside Metaculus's own for one resolved question of each type | The API hides resolutions and scores from this bot account (0 of 80) | `augur resolve` records `my_forecasts.score_data` whenever the API returns it, and `augur score` prints each `check` line; with a personal (non-bot) token, `python3 scripts/resolution_visibility.py` first shows whether that account sees them |
 | The ForecastBench number with five draws, as the pipeline runs live | About 15 hours of CPU on 4 cores (five times the measured 3.1 h) | `AUGUR_FORECASTERS=5 make backtest FB_LEDGER=data/ledgers/m4-forecastbench-qwen-5.sqlite`, then `make results` after adding the ledger to the report |
-| The ledger-branch push and the dispatch chain on GitHub | Need the repository's own token; since M17 the chain runs by default in shadow mode (30 minutes) | Read from outside, as in the M14/M17 row above: `scripts/shadow_fetch.sh` for the branch and `scripts/chain_spacing.py` for the spacing |
 | The replay evaluation (arms b and d on C2) on the frontier model the floor requires live | Nothing paid without the maintainer's say-so; C2 ran on the free model that answered live in M3 | `AUGUR_FORECAST_MODELS=openrouter:openai/gpt-5.4@high AUGUR_FORECASTERS=3 augur backtest forecastbench --questions data/forecastbench/2026-06-21-llm.subset.json --resolutions data/forecastbench/2026-06-21_resolution_set.subset.json --ledger data/ledgers/m5-replay-c2-gpt54.sqlite`, then the same with `--prices data/ledgers/m5-replay-c2-prices.sqlite` (into a copy of that ledger). C2's free run used 430,222 input and 727,642 output tokens over 717 draws: about $12 at GPT-5.4's listed $2.50/$15 per million, more at high effort. The listing date (2026-03) is before the 2026-06-11 freeze, so the gate admits it |
 | Research depth, and the similar-market (search) half of the markets searcher, on replayed live research (C3) | No live question with an Augur forecast has resolved (C3 = 0); C1 and C2 have no retrieval, and their price is exact by construction | Once live questions resolve: `augur resolve --ledger L` (or `--manual`), then the replay arms on the ledger's recorded sources (M7's harness) |
 | The judge against labels made by hand (P9 as planned) | The 40 labels in `data/judge/m6-reference-labels.json` are a second, blind model rating; no one has yet scored them by hand | `uv run python scripts/judge_sample.py --per-arm 20 --sheet sheet.md --out /tmp/labels.json` (the same 40 sources, in the same order), score each by hand on the rubric in `augur/judge.py` by filling `score` in `/tmp/labels.json` (the sheet shows neither the judge's scores nor the provisional rating), then `uv run python scripts/apply_hand_labels.py /tmp/labels.json --rater NAME` (refuses a different sample or a missing or out-of-range score; sets `by_hand`, which is what lets P9 read held or failed) and `make results`; free; about half an hour. A model cannot stand in: its scores are another model's rating, which P9 does not test |

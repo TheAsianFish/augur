@@ -1,0 +1,69 @@
+{
+ "as_of": "2026-11-29T15:31:45.000000Z",
+ "by_day": [],
+ "failed_runs": [],
+ "leakage_violations": 0,
+ "not_dry_run": {
+  "runs": 0,
+  "submissions": 0
+ },
+ "predictions": [
+  {
+   "id": "P70",
+   "reading": "the round has not opened",
+   "rule": "first aggregate within 60 min of the first opens_at",
+   "verdict": "not yet readable"
+  },
+  {
+   "id": "P71",
+   "reading": "0 gap(s) after a forecasting tick",
+   "rule": "median gap after a forecasting tick in [30, 50] min",
+   "verdict": "not yet readable"
+  },
+  {
+   "id": "P72",
+   "reading": "no question yet",
+   "rule": "60% to 90% of the round's questions hold all four, and at least 20",
+   "verdict": "not yet readable"
+  }
+ ],
+ "round": "minibench-2026-11-30",
+ "runs_fetched_at": "2026-11-29T16:01:49Z",
+ "spacing": {
+  "after_forecast": {
+   "gaps": 0,
+   "median": null,
+   "values": []
+  },
+  "gaps": 79,
+  "largest": 58.9,
+  "median": 30.3,
+  "runs": 80,
+  "since": "2026-11-27T17:46:24.000000Z",
+  "smallest": 0.1,
+  "within_10_of_30": 70
+ },
+ "standings": {
+  "complete": false,
+  "fetched_at": null,
+  "file": null,
+  "first_opens_at": null,
+  "questions": 0
+ },
+ "ticks": {
+  "exports": 1,
+  "first_two": [
+   {
+    "forecast": [],
+    "name": "20261129T052608Z-46229091614-1",
+    "run_id": 46229091614,
+    "started": "2026-11-29T05:26:08.000000Z"
+   }
+  ],
+  "first_two_forecasting": [],
+  "forecasting": 0,
+  "second_repeats_first": null
+ },
+ "version": 1,
+ "without_all_four": []
+}
