@@ -263,7 +263,7 @@ def test_a_round_neither_minibench_nor_registered_reads_no_prediction(tmp_path: 
     (root / shadowread.SNAPSHOT_DIR / "spring-futureeval-2027.json").write_text(
         shadowread.dumps(body)
     )
-    assert "No prediction is registered for this round." in report.render_shadowread(root)
+    assert "No prediction is registered for this round." in report.render_shadowread_other(root)
 
 
 def test_the_results_block_names_the_switch_and_the_template(tmp_path: Path) -> None:
@@ -276,13 +276,15 @@ def test_the_results_block_names_the_switch_and_the_template(tmp_path: Path) -> 
     root = tmp_path / "root"
     (root / shadowread.SNAPSHOT_DIR).mkdir(parents=True)
     (root / shadowread.SNAPSHOT_DIR / f"{SLUG}.json").write_text(shadowread.dumps(body))
-    text = report.render_shadowread(root)
+    text = report.render_shadowread_other(root)
     assert "| before the switch | 2 | 1 | 1 | 1 | 1 | 1 | 1 |" in text
     assert f"`{SAME_MODEL_TEMPLATE}`" in text
     assert "-11.28 a question" in text
     assert f"| 2026-12-01 | `{PROJECT}` | 21 | 3 | 66 |" in text
     assert "| P77 |" in text
     assert "| P70 |" not in text
+    # M20's block holds MiniBench rounds only; this round renders in M22's.
+    assert report.render_shadowread(root).startswith("No shadow round")
 
 
 def test_floor_by_day_cuts_at_the_ledgers_first_futureeval_run(

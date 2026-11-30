@@ -4,7 +4,8 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M21 gives each ForecastBench
+committed file differs from a fresh render. M22 shadows Fall FutureEval
+after MiniBench and reads it per day from the first tick sent there. M21 gives each ForecastBench
 dataset question template its own base rate and pins the forecasts on
 1,349 instances before any of their outcomes exists. M20 reads the 2026-11-30
 shadow round from public data only, with one command. M19 replays C4 as if it had
@@ -46,6 +47,162 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M22: Fall FutureEval in the shadow, read per day (2026-11-30, $0)
+
+With the repository variable `AUGUR_SCHEDULE=all`, each shadow tick that
+finds no MiniBench work shadows the Fall 2026 FutureEval project (33121)
+instead. M22 asks whether that reaches FutureEval's questions without
+costing MiniBench one, and builds the reading that would show it: `augur
+shadowread --round fall-futureeval-2026` and `augur floor --round
+fall-futureeval-2026 --by-day`. A round that is not MiniBench is read from
+*the switch*, the first export holding a FutureEval run: the 50 or so
+questions FutureEval opened before any tick was sent there are one line,
+not 50 misses. Every reading now also carries the day's model calls by
+project and the round's public score of the template on Augur's free
+model. M20's predictions (P70 to P72) stay with the MiniBench round they
+were registered for, and no floor verdict is read on FutureEval.
+
+### The whole tick on the fake server
+
+`tests/test_shadow_futureeval.py` runs the poll (`scripts/poll.py`,
+unchanged), `augur forecast --shadow-ledger` on each tournament the poll
+names, the template, and the push to a fixture ledger branch, for four
+ticks in a row on the fake Metaculus server with two questions open in
+each project:
+
+- Tick 1 serves MiniBench's two questions. The poll does not even list
+  FutureEval ("not polled, minibench comes first this tick").
+- Tick 2 finds MiniBench held and serves FutureEval's two.
+- A question then opens in each project. Tick 3 serves MiniBench's, tick 4
+  FutureEval's, and the next poll finds no work.
+- Every question and its template are forecast exactly once; no
+  FutureEval question is served while a MiniBench question is open and
+  unheld; no write reaches the server.
+- With `AUGUR_SHADOW_DAILY_CALLS` set one call short of what a full
+  FutureEval run would add after MiniBench's tick, the poll skips
+  FutureEval, and a MiniBench question that opens later is still served.
+  The budget never holds MiniBench back.
+
+The ordering was already in the poll (M11): M22 tests it end to end and
+does not change it.
+
+### The registration
+
+The predictions were committed first (`e5958f7`, PLAN.md,
+`m22-registration`), before any M22 code and before any export held a
+FutureEval run. The build machine has no GitHub credentials, so the commit
+reaches origin with the pull request. The predictions count as prior only
+if that push precedes the first export holding a FutureEval run;
+otherwise they are reported as "not provably prior".
+
+<!-- augur:begin m22-registration -->
+1. *The round.* The Fall 2026 FutureEval project (id 33121, slug
+   `fall-futureeval-2026`). Its questions are those of the latest standings
+   snapshot of that project on the `ledger` branch (`standings/`), each
+   opened at its `opens_at`. A *FutureEval run* is a `runs` row whose
+   tournament is `33121` or `fall-futureeval-2026`, with or without M16's
+   `+reader` suffix; a *MiniBench run* is one whose tournament is
+   `minibench` or starts with `minibench-`.
+2. *Ticks, rows, inputs.* As items 2 and 3 of `m20-registration`: an
+   export on the `ledger` branch is a tick, a question holds all four when
+   the exports hold Augur's aggregate and a `template`, a `stat` and a
+   `blend` row for its post, the inputs are public and read with no token,
+   and a reading is as of the later of the snapshot's `fetched_at` and the
+   newest run's start.
+3. *The switch.* The stamp of the first export on the branch that holds a
+   FutureEval run (the first tick the poll sent to FutureEval). Questions
+   whose `opens_at` is before the switch are counted on one line (how
+   many, how many hold all four) and are never listed as misses; questions
+   with no `opens_at` are a row of their own. With no switch, every
+   question is on that line.
+4. *The day's calls.* Per UTC day and project: the exports' `llm_calls`
+   rows (each `call_id` once) by the day of `started_at`, the project named
+   by the run's tournament, plus 15 for each `template` row recorded that
+   day on a question of that project (the poll's
+   `AUGUR_SHADOW_TEMPLATE_CALLS` default; an estimate, since the template's
+   calls are not in the ledger). A day is *complete* once the reading is
+   after its end.
+5. **P77.** Of the questions whose `opens_at` falls in the seven days
+   (168 hours) from the switch, at least 70% hold all four rows. Readable
+   once the reading is at least seven days after the switch and every such
+   question's `closes_at` is before it; earlier readings print the running
+   value as "not yet readable"; fewer than 10 such questions is "not
+   readable".
+6. **P78.** On no complete UTC day on which the exports hold Augur's
+   aggregate from a FutureEval run does a question of a MiniBench run have
+   a latest `question_outcomes` row whose status is not `forecast` and
+   whose reason names the free route's refusal (contains `HTTP 429`, `out
+   of credit` or `answered the probe`). Held once there is at least one
+   such complete day and no such question; failed by one such question;
+   otherwise "not yet readable".
+7. **P79.** On every complete UTC day from the switch on on which a
+   FutureEval run made a call, FutureEval's calls (item 4) are fewer than
+   150. Held once there is at least one such day and every one is under
+   150; failed by one day at 150 or more; otherwise "not yet readable".
+8. *Checks, not predictions.* The first export holding a FutureEval run;
+   the leakage scan of the rebuilt shadow ledger (expected 0 violations);
+   the rows that are not dry runs (expected 0); each question opened from
+   the switch on without all four, with its cause as item 8 of
+   `m20-registration` reads it; the day's calls of every project; and the
+   round's public score of `metac-nemotron-3-ultra+asknews` (sum and
+   coverage) from the snapshot's leaderboard. No floor verdict is read on
+   FutureEval. Nothing here changes the floor rule or the registrations of
+   M12, M14, M16, M20 or M21; FutureEval questions enter only M14's pooled
+   reading, as its item 1 says.
+<!-- augur:end m22-registration -->
+
+### The reading on the day of the merge
+
+`make shadow-read ROUND=fall-futureeval-2026` (no token), the runs list fetched at
+17:54Z; a reading is as of the newest run's start:
+
+<!-- augur:begin shadowread-other -->
+**fall-futureeval-2026**, read as of 2026-11-30T17:47Z (`augur shadowread --round fall-futureeval-2026`, inputs committed in `data/shadow/fall-futureeval-2026/`). Standings snapshot: none of this round on the branch yet (the Standings job reads this project only under `AUGUR_SCHEDULE=all`).
+
+- Shadow exports on the branch: 1, of which 0 forecast a question.
+- The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast).
+- The chain since M17's merge (2026-11-27T17:46Z): 132 runs, 131 gaps, median 30.3 min, largest 58.9 min, smallest 0.1 min; 114 of 131 within 10 minutes of 30. After a tick that forecast: 0 gaps, median none.
+- Rebuilt shadow ledger: 0 leakage violations; 0 runs and 0 submissions that are not dry runs.
+- Runs since the merge that failed or were cut off after starting: 0.
+- The switch (the first export holding a run of `33121`, `fall-futureeval-2026`): none yet: the schedule has not sent a tick to this project, so every question of the round counts as opened before the switch.
+
+| Prediction | Rule | Reading | Verdict |
+|---|---|---|---|
+| P77 | at least 70% of the questions opened in the 7 days from the switch hold all four | no export holds a run of the project yet | not yet readable |
+| P78 | no MiniBench question refused by the free route on a day FutureEval was forecast | 0 complete day(s) with a FutureEval forecast; 0 MiniBench question(s) refused by the free route on them | not yet readable |
+| P79 | FutureEval under 150 calls on every complete day | no complete day with a FutureEval call | not yet readable |
+<!-- augur:end shadowread-other -->
+
+**The idle reading.** No export on the `ledger` branch holds a FutureEval
+run, and the branch's `standings/` tree holds no FutureEval snapshot.
+The Standings workflow reads FutureEval only under `AUGUR_SCHEDULE=all`,
+so as of 17:54Z the variable had not taken effect. There is no switch, so
+every FutureEval question is on the "before" line, and P77 to P79 are
+not yet readable. The chain itself holds its spacing: 132 runs since
+M17's merge, median gap 30.3 minutes, 114 of 131 gaps within 10 minutes
+of 30. The one cancelled run (46175201585) is the cron run the
+concurrency group replaced on 2026-11-28, as M20 found.
+
+**Read with the token, outside the registered reading.** The refreshed
+snapshot `data/standings/fall-futureeval-2026.json` (17:50Z, `augur
+standings --round fall-futureeval-2026`) holds 203 questions, every one
+with its `opens_at` (the 2026-11-25 snapshot had none). 50 opened in the
+15 days from 2026-11-16, 2 to 6 a day; 4 opened on 2026-11-30 and 2 were
+open while it was read, each for 3 hours. `augur floor --round
+fall-futureeval-2026 --ledger L --by-day` on the rebuilt shadow ledger
+prints the same idle state: no switch, 203 questions before it, 0 per
+day. The template on the free model scores −11.28 a question on 55
+(rank 527 of 688), against Panshul42's 20.74 at rank 1.
+
+**The MiniBench round opened late.** The `minibench` slug moved to
+project 33204, which started at 2026-11-30T17:45Z; its first two
+questions opened at 17:48:26Z and 17:48:53Z (read from the API at about
+17:57Z). M20's registered reading of that round is `make shadow-read
+ROUND=minibench-2026-11-30`, under To measure; M22 changes nothing in it.
+
+The per-day reading, P77 after seven days from the switch, and P78 and
+P79 after each complete day are under To measure.
 
 ## M21: one rate per question template, pinned on outcomes that do not exist yet (2026-11-30, $0)
 
@@ -4274,6 +4431,8 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M22's per-day FutureEval reading: coverage from the switch, the causes, the day's calls by project, P77 to P79 | On 2026-11-30 no export held a FutureEval run: the maintainer had not set `AUGUR_SCHEDULE=all` (or it had not yet taken effect) | Maintainer: set the repository variable `AUGUR_SCHEDULE=all` (never `AUGUR_SUBMIT`). Then after each UTC day: `make shadow-read ROUND=fall-futureeval-2026` (no token; keeps its inputs in `data/shadow/fall-futureeval-2026/`, rewrites the snapshot and RESULTS.md), and commit both. P78 and P79 read after the first complete day with a FutureEval forecast; P77 seven days after the switch. If a MiniBench question's cause reads as the free route's refusal on a FutureEval day, the remedy is a lower `AUGUR_SHADOW_DAILY_CALLS`, not a change to the order. `augur floor --round fall-futureeval-2026 --ledger L --by-day` prints the same count from a rebuilt ledger |
+| GitHub's push time of M22's registration (`e5958f7`), against the first export holding a FutureEval run | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m22") \| [.timestamp, .after]'` (the earliest push containing the commit), against the switch's stamp `make shadow-read ROUND=fall-futureeval-2026` prints; later means "not provably prior" |
 | M21's registered reading (P73 to P76 and the gate on the 1,349 pinned instances) | Registered for 2027-01-11; on 2026-11-30 none of the pinned outcomes had been fetched (the first Wikipedia instances resolve 2026-11-29, the ACLED and ECB ones from 2026-11-30) | On 2027-01-11 (UTC): `make resolve-composite` (it refuses a changed manifest, re-fetches the nine sets' question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m21/later*`, runs `augur fbcompare` and `augur report`); commit the re-cuts and the snapshot. Earlier runs give progress readings |
 | GitHub's push time of M21's registration (`7a6971c`) and pin (`cb2f356`) | No GitHub credentials on the build machine; both reach origin with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m21") \| [.timestamp, .after]'`; the pin counts as prior only if that push precedes the first `make resolve-composite` re-cut holding a pinned outcome |
 | M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |

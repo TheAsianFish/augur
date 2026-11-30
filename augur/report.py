@@ -3213,8 +3213,8 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
                 f"`{sw['tick']}` at {sw['at'][:16]}Z. Questions that opened before it are "
                 "the table's first line, never misses."
                 if sw["tick"]
-                else "none yet, so every question of the round is on the table's first line "
-                "(the schedule has not polled this project)."
+                else "none yet: the schedule has not sent a tick to this project, so every "
+                "question of the round counts as opened before the switch."
             )
         )
     ft = snap["free_template"]
@@ -3266,9 +3266,12 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
     return out
 
 
-def render_shadowread(root: Path) -> str:
-    """Every committed ``data/shadow/SLUG.json``, newest round first."""
-    paths = sorted((root / shadowread.SNAPSHOT_DIR).glob("*.json"), reverse=True)
+def _render_rounds(root: Path, minibench: bool) -> str:
+    paths = [
+        p
+        for p in sorted((root / shadowread.SNAPSHOT_DIR).glob("*.json"), reverse=True)
+        if roundcov.is_minibench(p.stem) == minibench
+    ]
     if not paths:
         return "No shadow round has been read yet (`make shadow-read ROUND=SLUG`).\n"
     out: list[str] = []
@@ -3277,6 +3280,32 @@ def render_shadowread(root: Path) -> str:
             out.append("")
         out += _shadowread_one(path.stem, json.loads(path.read_text(encoding="utf-8")))
     return "\n".join(out) + "\n"
+
+
+def render_shadowread(root: Path) -> str:
+    """Every committed MiniBench ``data/shadow/SLUG.json`` (M20), newest round first."""
+    return _render_rounds(root, minibench=True)
+
+
+def render_shadowread_other(root: Path) -> str:
+    """Every committed reading of a round that is not MiniBench (M22: Fall FutureEval)."""
+    return _render_rounds(root, minibench=False)
+
+
+# -- M22: Fall FutureEval in the shadow ---------------------------------------------------
+
+M22_REGISTRATION = re.compile(
+    r"<!-- m22-registration:begin -->\n(?P<body>.*?)<!-- m22-registration:end -->", re.S
+)
+
+
+def render_m22_registration(root: Path) -> str:
+    """M22's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M22_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m22-registration block")
+    return m.group("body")
 
 
 BLOCKS: dict[str, Block] = {
@@ -3318,6 +3347,8 @@ BLOCKS: dict[str, Block] = {
         Block("earlyread", render_earlyread),
         Block("m20-registration", render_m20_registration),
         Block("shadowread", render_shadowread),
+        Block("m22-registration", render_m22_registration),
+        Block("shadowread-other", render_shadowread_other),
     )
 }
 
