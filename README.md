@@ -1,6 +1,6 @@
 # Augur
 
-**Status: 0.1.0, release candidate; M1 to M20 built.** Fall 2026 was the shakedown season: the bot
+**Status: 0.1.0, release candidate; M1 to M21 built.** Fall 2026 was the shakedown season: the bot
 posted no scored forecast, because the submit floor admits only frontier-tier models and
 no billed model was called (the key's spend was never approved), and the [postmortem](docs/postmortem-fall-2026.md) says
 what the backtests found instead. The 2026-11-30 MiniBench round runs as
@@ -178,6 +178,27 @@ uv run augur floor --pooled --round R1 --round R2 --round fall-futureeval-2026 -
 uv run augur rereads --check            # the synthetic re-read table, as make eval runs it
 ```
 
+### One rate per question template, pinned before the outcomes (M21)
+
+ForecastBench's dataset questions come in a few fixed templates per source, and
+their yes shares run from 0.00 (a vaccine developed by the date) to 0.98 (a
+swimming record still standing). M15's base rate pooled them per source, so it
+could not tell them apart. M21 keys every question by its template, from the
+question text alone, and gives each template its own walk-forward rate (T). The
+composite X is M18's day-of-year arm on temperatures, T where a template has 20
+known outcomes, and the source rate otherwise. On seen data, X closes most of
+the gap to the no-model leaderboard entry "stat-v1": +0.0091 [−0.0029,
++0.0209] on its 492 corpus instances, against +0.031 for M18's composite.
+That is a replication, not a result. The test is 1,349 instances whose
+outcomes did not exist when they were pinned. The forecasts sit in a hashed
+manifest that `make eval` recomputes from the committed inputs and refuses if
+it was edited. They are read once, on 2027-01-11.
+
+```sh
+uv run augur composite-pin              # the pin's hash, and every forecast recomputed
+make resolve-composite                  # re-cut the published outcomes and every entry's forecasts
+```
+
 ### The round read from outside (M20)
 
 A shadow round is only useful if the ticks actually reach the round's
@@ -233,7 +254,7 @@ walk-forward rate built over spring points the wrong way in autumn.
 
 ```sh
 uv run augur backtest dataset-closes    # the stocks' closes as of each freeze instant (Yahoo, keyless)
-uv run augur fbcompare --check          # M10's, M15's and M18's same-instance rows, as make eval runs them
+uv run augur fbcompare --check          # M10's, M15's, M18's and M21's same-instance rows, as make eval runs them
 ```
 
 ### What reading early costs (M19)
@@ -447,6 +468,7 @@ Details, commands and raw output are in [RESULTS.md](RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M21, one base rate per question template on ForecastBench's dataset questions, and the composite X, pinned on 1,349 unresolved instances (no model, $0; registered 2026-11-30 before the pin) | Replication on seen data: the template rate scores 0.0435 on the corpus's 882 Wikipedia instances against 0.158 for the source rate; X scores 0.1643 on 4,398 instances against 0.1904 for M18's composite, and trails "stat-v1" by +0.0091 [−0.0029, +0.0209] on its 492 (was +0.031). On M18's hold-out X is still level with the Naive Forecaster (+0.0014), and on its ECB instances 0.5 beats T's fallback to the source rate by 0.112. 0 of the 1,349 pinned instances resolved yet; P73 to P76 read on 2027-01-11 |
 | M20, the 2026-11-30 shadow round read from public data only (`make shadow-read`, no token, $0; P70 to P72 registered first) | Read 2026-11-29, before the round opened: chain since M17's merge 80 runs, median gap 30.3 min, 70 of 79 within 10 min of 30; one `shadow` job ran on GitHub (every step green, 0 questions listed); 0 leakage violations, 0 rows that are not dry runs; P70 to P72 not yet readable |
 | M19, what a reading taken while only part of a set has resolved costs (C4's walk-forward set, 670 dated instances in 7 sets, Augur's committed raw forecasts, no model call, $0) | At 10% resolved the pooled yes share is 0.469 against 0.333 overall and Augur's Brier 0.2766 against 0.2238; Augur − base rate moves only +0.0124. The early 90% interval covered the final value in 27 of 28 cells (random order of the same size: 86.6% at 10%, 94.0% at 25%). P67 and P68 failed, P69 held. M16's progress reading was taken at 10.3% resolved, where C4's median gap is 0.055, half its own interval's width |
 | M18, a day-of-year arm for ForecastBench's Meteo-France temperature questions (no model, $0; registered 2026-11-27 before any confirmatory outcome existed) | Replication on 799 seen instances: S 0.1771 against 0.25 for a coin, 0.3402 for M15's base rate and 0.2206 for the Naive Forecaster; level with "stat-v1" on its 48 temperature instances (−0.0002), behind "hybrid ensemble 1" (+0.072) and "model-4" (+0.096). Pooled over 4,398 corpus instances the base rate with S scores 0.1904 against 0.2200, but trails "stat-v1" by +0.031 on its 492, all of it on other sources. On the two later sets, never scored before, M15's base rate is worse than the Naive Forecaster (+0.0207, P66 failed). The 313 confirmatory instances: 0 resolved on 2026-11-27, read on 2027-01-11 |
@@ -564,7 +586,7 @@ leaderboard's own baselines on the same instances; M16 (done) a newer free model
 for choosing the default route (its registered reading is 2027-01-11); M17 (done) the shadow round on by
 default, with no repository variable to set; M18 (done) a day-of-year arm for temperature series, judged on
 outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 (done) the 2026-11-30 shadow round read from
-outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 one base rate per question
+outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 (done) one base rate per question
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11).
 Details in [PLAN.md](PLAN.md).
 

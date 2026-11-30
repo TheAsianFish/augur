@@ -1,0 +1,2468 @@
+{
+ "corpus": {
+  "comparisons": [
+   {
+    "clusters": 1016,
+    "first": "T",
+    "group": "pooled",
+    "high": -0.01925436280679179,
+    "low": -0.03380738300552819,
+    "mean": -0.026036794660896246,
+    "n": 4398,
+    "question_level": {
+     "high": -0.02250530016407055,
+     "low": -0.02961073819086595
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 1016,
+    "first": "T",
+    "group": "pooled",
+    "high": -0.020563995738261794,
+    "low": -0.03300470824181905,
+    "mean": -0.026673599159653182,
+    "n": 4398,
+    "question_level": {
+     "high": -0.022947220221709468,
+     "low": -0.030588198341807833
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 1016,
+    "first": "T0",
+    "group": "pooled",
+    "high": -0.0007438742287478693,
+    "low": -0.0024142790389921147,
+    "mean": -0.0015223926351894087,
+    "n": 4398,
+    "question_level": {
+     "high": -0.0008886259241927198,
+     "low": -0.002170001916384231
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 1016,
+    "first": "X",
+    "group": "pooled",
+    "high": -0.04519734994454206,
+    "low": -0.06641706903669596,
+    "mean": -0.05567156353047485,
+    "n": 4398,
+    "question_level": {
+     "high": -0.0500765869527026,
+     "low": -0.06128166276272905
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 335,
+    "first": "T",
+    "group": "acled",
+    "high": -0.008857881922899498,
+    "low": -0.021524255642290508,
+    "mean": -0.01501947762085723,
+    "n": 900,
+    "question_level": {
+     "high": -0.010544640091425323,
+     "low": -0.019760364703453267
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 335,
+    "first": "T",
+    "group": "acled",
+    "high": -0.004715053013110971,
+    "low": -0.01712732210229995,
+    "mean": -0.010849373962402225,
+    "n": 900,
+    "question_level": {
+     "high": -0.006377548128780648,
+     "low": -0.0154504696443808
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 335,
+    "first": "T0",
+    "group": "acled",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 900,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 335,
+    "first": "X",
+    "group": "acled",
+    "high": -0.008857881922899498,
+    "low": -0.021524255642290508,
+    "mean": -0.01501947762085723,
+    "n": 900,
+    "question_level": {
+     "high": -0.010544640091425323,
+     "low": -0.019760364703453267
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 77,
+    "first": "T",
+    "group": "dbnomics",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 849,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 77,
+    "first": "T",
+    "group": "dbnomics",
+    "high": -0.04316145808401821,
+    "low": -0.07264574187407231,
+    "mean": -0.05821809142079905,
+    "n": 849,
+    "question_level": {
+     "high": -0.0488832874037348,
+     "low": -0.06735775933350432
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 77,
+    "first": "T0",
+    "group": "dbnomics",
+    "high": -0.003739128092030348,
+    "low": -0.013400611818805808,
+    "mean": -0.007886316619037714,
+    "n": 849,
+    "question_level": {
+     "high": -0.004519212841344504,
+     "low": -0.011349828642743644
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 77,
+    "first": "X",
+    "group": "dbnomics",
+    "high": -0.12552109714173318,
+    "low": -0.180278005972729,
+    "mean": -0.15351438573428353,
+    "n": 849,
+    "question_level": {
+     "high": -0.13146097900774054,
+     "low": -0.17470819965799436
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 149,
+    "first": "T",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 873,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 149,
+    "first": "T",
+    "group": "fred",
+    "high": 0.010172729227756057,
+    "low": -0.02355561780654213,
+    "mean": -0.00676614442925242,
+    "n": 873,
+    "question_level": {
+     "high": 0.004515269897696107,
+     "low": -0.018356736350536564
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 149,
+    "first": "T0",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 873,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 149,
+    "first": "X",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 873,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 199,
+    "first": "T",
+    "group": "wikipedia",
+    "high": -0.08507068231124947,
+    "low": -0.14543359694875257,
+    "mean": -0.11450373362794805,
+    "n": 882,
+    "question_level": {
+     "high": -0.09859318422594053,
+     "low": -0.13064739535996678
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 199,
+    "first": "T",
+    "group": "wikipedia",
+    "high": -0.016951237243013853,
+    "low": -0.044423503791003856,
+    "mean": -0.02981665272014173,
+    "n": 882,
+    "question_level": {
+     "high": -0.022536243026536357,
+     "low": -0.03723596305657807
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 199,
+    "first": "T0",
+    "group": "wikipedia",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 882,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 199,
+    "first": "X",
+    "group": "wikipedia",
+    "high": -0.08507068231124947,
+    "low": -0.14543359694875257,
+    "mean": -0.11450373362794805,
+    "n": 882,
+    "question_level": {
+     "high": -0.09859318422594053,
+     "low": -0.13064739535996678
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 256,
+    "first": "T",
+    "group": "yfinance",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 894,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 256,
+    "first": "T",
+    "group": "yfinance",
+    "high": -0.016523399563416682,
+    "low": -0.04176822345891293,
+    "mean": -0.02898630999533773,
+    "n": 894,
+    "question_level": {
+     "high": -0.01968941137390353,
+     "low": -0.03790277359317974
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 256,
+    "first": "T0",
+    "group": "yfinance",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 894,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 256,
+    "first": "X",
+    "group": "yfinance",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 894,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 166,
+    "first": "T",
+    "group": "acled:30-day-average",
+    "high": -0.007497089409056328,
+    "low": -0.03392212221145128,
+    "mean": -0.020419422316840227,
+    "n": 441,
+    "question_level": {
+     "high": -0.011406640192281428,
+     "low": -0.02986658680563721
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 166,
+    "first": "T",
+    "group": "acled:30-day-average",
+    "high": -0.0010013869873699648,
+    "low": -0.02600429523782353,
+    "mean": -0.013319792114683569,
+    "n": 441,
+    "question_level": {
+     "high": -0.004194632916318824,
+     "low": -0.022788235295177293
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 166,
+    "first": "T0",
+    "group": "acled:30-day-average",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 441,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 166,
+    "first": "X",
+    "group": "acled:30-day-average",
+    "high": -0.007497089409056328,
+    "low": -0.03392212221145128,
+    "mean": -0.020419422316840227,
+    "n": 441,
+    "question_level": {
+     "high": -0.011406640192281428,
+     "low": -0.02986658680563721
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 169,
+    "first": "T",
+    "group": "acled:ten-times",
+    "high": -0.009809558693625155,
+    "low": -0.00985291290052514,
+    "mean": -0.009831295461971607,
+    "n": 459,
+    "question_level": {
+     "high": -0.009817653522970612,
+     "low": -0.009844925043287357
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 169,
+    "first": "T",
+    "group": "acled:ten-times",
+    "high": -0.008074401749123616,
+    "low": -0.008853440172928804,
+    "mean": -0.008475834953347602,
+    "n": 459,
+    "question_level": {
+     "high": -0.008228038213725862,
+     "low": -0.008714263649331646
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 169,
+    "first": "T0",
+    "group": "acled:ten-times",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 459,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 169,
+    "first": "X",
+    "group": "acled:ten-times",
+    "high": -0.009809558693625155,
+    "low": -0.00985291290052514,
+    "mean": -0.009831295461971607,
+    "n": 459,
+    "question_level": {
+     "high": -0.009817653522970612,
+     "low": -0.009844925043287357
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 25,
+    "first": "T",
+    "group": "dbnomics:ECB",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 25,
+    "first": "T",
+    "group": "dbnomics:ECB",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 25,
+    "first": "T0",
+    "group": "dbnomics:ECB",
+    "high": -0.0810181407839155,
+    "low": -0.18680117159860526,
+    "mean": -0.13390965619126038,
+    "n": 50,
+    "question_level": {
+     "high": -0.08857407155639335,
+     "low": -0.17924524082612742
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 25,
+    "first": "X",
+    "group": "dbnomics:ECB",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 52,
+    "first": "T",
+    "group": "dbnomics:meteofrance",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 799,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 52,
+    "first": "T",
+    "group": "dbnomics:meteofrance",
+    "high": -0.04633454247567378,
+    "low": -0.07740541316416431,
+    "mean": -0.06186127611546732,
+    "n": 799,
+    "question_level": {
+     "high": -0.0521678490579844,
+     "low": -0.07181252424155889
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 52,
+    "first": "T0",
+    "group": "dbnomics:meteofrance",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 799,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 52,
+    "first": "X",
+    "group": "dbnomics:meteofrance",
+    "high": -0.134169523811165,
+    "low": -0.1903497893323361,
+    "mean": -0.16312104316446396,
+    "n": 799,
+    "question_level": {
+     "high": -0.14043427564765887,
+     "low": -0.18530988620964942
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 37,
+    "first": "T",
+    "group": "wikipedia:fide-elo",
+    "high": -0.05434306084465248,
+    "low": -0.055334202627287936,
+    "mean": -0.054849778932787134,
+    "n": 214,
+    "question_level": {
+     "high": -0.05448276439327924,
+     "low": -0.0551991219966043
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 37,
+    "first": "T",
+    "group": "wikipedia:fide-elo",
+    "high": -0.00812455656091773,
+    "low": -0.014800664871697159,
+    "mean": -0.011149027750145863,
+    "n": 214,
+    "question_level": {
+     "high": -0.009552399640112182,
+     "low": -0.01287894521341197
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 37,
+    "first": "T0",
+    "group": "wikipedia:fide-elo",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 214,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 37,
+    "first": "X",
+    "group": "wikipedia:fide-elo",
+    "high": -0.05434306084465248,
+    "low": -0.055334202627287936,
+    "mean": -0.054849778932787134,
+    "n": 214,
+    "question_level": {
+     "high": -0.05448276439327924,
+     "low": -0.0551991219966043
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 36,
+    "first": "T",
+    "group": "wikipedia:fide-rank",
+    "high": -0.14859330472871832,
+    "low": -0.33413268203983676,
+    "mean": -0.24356633588391308,
+    "n": 194,
+    "question_level": {
+     "high": -0.1768115657099313,
+     "low": -0.30611764978956985
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 36,
+    "first": "T",
+    "group": "wikipedia:fide-rank",
+    "high": 0.014252257472251574,
+    "low": -0.07533151198127581,
+    "mean": -0.02928700216441331,
+    "n": 194,
+    "question_level": {
+     "high": -0.0006735213827853765,
+     "low": -0.05771292931055008
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 36,
+    "first": "T0",
+    "group": "wikipedia:fide-rank",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 194,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 36,
+    "first": "X",
+    "group": "wikipedia:fide-rank",
+    "high": -0.14859330472871832,
+    "low": -0.33413268203983676,
+    "mean": -0.24356633588391308,
+    "n": 194,
+    "question_level": {
+     "high": -0.1768115657099313,
+     "low": -0.30611764978956985
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 4,
+    "first": "T",
+    "group": "wikipedia:swimming-record",
+    "high": -0.5830489943305586,
+    "low": -0.5931707744084558,
+    "mean": -0.5862806614381211,
+    "n": 30,
+    "question_level": {
+     "high": -0.5834043192232709,
+     "low": -0.5892976315115313
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 4,
+    "first": "T",
+    "group": "wikipedia:swimming-record",
+    "high": -0.1497490301631101,
+    "low": -0.4610390139263625,
+    "mean": -0.27426502366841105,
+    "n": 30,
+    "question_level": {
+     "high": -0.21170200053554908,
+     "low": -0.33979160793937646
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 4,
+    "first": "T0",
+    "group": "wikipedia:swimming-record",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 30,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 4,
+    "first": "X",
+    "group": "wikipedia:swimming-record",
+    "high": -0.5830489943305586,
+    "low": -0.5931707744084558,
+    "mean": -0.5862806614381211,
+    "n": 30,
+    "question_level": {
+     "high": -0.5834043192232709,
+     "low": -0.5892976315115313
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 122,
+    "first": "T",
+    "group": "wikipedia:vaccine",
+    "high": -0.054589368858593695,
+    "low": -0.05536966451863866,
+    "mean": -0.054986827395520195,
+    "n": 444,
+    "question_level": {
+     "high": -0.054708084190203544,
+     "low": -0.05526127177884748
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 122,
+    "first": "T",
+    "group": "wikipedia:vaccine",
+    "high": -0.019171237354151684,
+    "low": -0.026075685852183193,
+    "mean": -0.022528753672714587,
+    "n": 444,
+    "question_level": {
+     "high": -0.02085527344684814,
+     "low": -0.024251565695730885
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 122,
+    "first": "T0",
+    "group": "wikipedia:vaccine",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 444,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 122,
+    "first": "X",
+    "group": "wikipedia:vaccine",
+    "high": -0.054589368858593695,
+    "low": -0.05536966451863866,
+    "mean": -0.054986827395520195,
+    "n": 444,
+    "question_level": {
+     "high": -0.054708084190203544,
+     "low": -0.05526127177884748
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 1016,
+    "first": "X",
+    "group": "pooled",
+    "high": -0.01925436280679179,
+    "low": -0.03380738300552819,
+    "mean": -0.026036794660896246,
+    "n": 4398,
+    "question_level": {
+     "high": -0.02250530016407055,
+     "low": -0.02961073819086595
+    },
+    "second": "B+S"
+   },
+   {
+    "clusters": 1016,
+    "first": "X",
+    "group": "pooled",
+    "high": -0.09754943047083073,
+    "low": -0.1337262079598157,
+    "mean": -0.1151179514921509,
+    "n": 4398,
+    "question_level": {
+     "high": -0.10561796703925026,
+     "low": -0.12443017934350406
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 335,
+    "first": "X",
+    "group": "acled",
+    "high": -0.020493860035427598,
+    "low": -0.06376297546425616,
+    "mean": -0.04191010211573501,
+    "n": 900,
+    "question_level": {
+     "high": -0.025245761117866496,
+     "low": -0.058975346398748095
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 77,
+    "first": "X",
+    "group": "dbnomics",
+    "high": -0.023771327166968566,
+    "low": -0.059369518018401325,
+    "mean": -0.0416359848961858,
+    "n": 849,
+    "question_level": {
+     "high": -0.02569391518037541,
+     "low": -0.058212749778517286
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 149,
+    "first": "X",
+    "group": "fred",
+    "high": -0.005536290641622227,
+    "low": -0.011284552220617921,
+    "mean": -0.008432664918368688,
+    "n": 873,
+    "question_level": {
+     "high": -0.006327206199653995,
+     "low": -0.010526977918198857
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 199,
+    "first": "X",
+    "group": "wikipedia",
+    "high": -0.42168312207564124,
+    "low": -0.5617038324124511,
+    "mean": -0.4895876473325079,
+    "n": 882,
+    "question_level": {
+     "high": -0.46024914114048665,
+     "low": -0.51952053902716
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 256,
+    "first": "X",
+    "group": "yfinance",
+    "high": 0.010048530863955652,
+    "low": 0.0032584032790002565,
+    "mean": 0.006663662012921083,
+    "n": 894,
+    "question_level": {
+     "high": 0.009502776646726501,
+     "low": 0.003807892186861939
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 248,
+    "first": "X",
+    "group": "pooled",
+    "high": 0.02088595489734101,
+    "low": -0.0028799773479979253,
+    "mean": 0.009076936412759017,
+    "n": 492,
+    "question_level": {
+     "high": 0.018646331176940496,
+     "low": -0.0005131101201565232
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "acled",
+    "high": 0.044680966692229866,
+    "low": -0.0026654824225658003,
+    "mean": 0.019837641590450737,
+    "n": 100,
+    "question_level": {
+     "high": 0.040478560747855205,
+     "low": 9.018673483866647e-05
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.10251575084978412,
+    "low": 0.0351442290344767,
+    "mean": 0.0685816818940145,
+    "n": 98,
+    "question_level": {
+     "high": 0.09662645112851558,
+     "low": 0.040087363925972105
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 49,
+    "first": "X",
+    "group": "fred",
+    "high": -0.0001251627706381017,
+    "low": -0.06772090466195213,
+    "mean": -0.0333615740339152,
+    "n": 96,
+    "question_level": {
+     "high": -0.007456525509835118,
+     "low": -0.05996753421789789
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 49,
+    "first": "X",
+    "group": "wikipedia",
+    "high": 0.0012003182228823512,
+    "low": -0.02179545870523462,
+    "mean": -0.00940632055880561,
+    "n": 98,
+    "question_level": {
+     "high": 0.0028286875771988094,
+     "low": -0.02316534534425441
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "yfinance",
+    "high": -0.00016984867210110082,
+    "low": -0.0019906698005524694,
+    "mean": -0.0011438574756225048,
+    "n": 100,
+    "question_level": {
+     "high": -0.00023045090787541855,
+     "low": -0.002035255239848189
+    },
+    "second": "stat-v1"
+   },
+   {
+    "clusters": 248,
+    "first": "X",
+    "group": "pooled",
+    "high": 0.0711495348278992,
+    "low": 0.03753808592117859,
+    "mean": 0.05406735348918381,
+    "n": 492,
+    "question_level": {
+     "high": 0.06734560516016093,
+     "low": 0.04045561612477549
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "acled",
+    "high": 0.08998653191265746,
+    "low": 0.0068356325237007905,
+    "mean": 0.04651637519089073,
+    "n": 100,
+    "question_level": {
+     "high": 0.07992707224196816,
+     "low": 0.0148151363837418
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.16280239295665422,
+    "low": 0.07076279000938279,
+    "mean": 0.11695993806518798,
+    "n": 98,
+    "question_level": {
+     "high": 0.15408192037591925,
+     "low": 0.07716108623039025
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 49,
+    "first": "X",
+    "group": "fred",
+    "high": 0.06266925036543544,
+    "low": 0.0070607475743668605,
+    "mean": 0.03516885804941813,
+    "n": 96,
+    "question_level": {
+     "high": 0.0586329273134874,
+     "low": 0.01096573304941812
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 49,
+    "first": "X",
+    "group": "wikipedia",
+    "high": 0.11193038734471167,
+    "low": 0.02848681024924854,
+    "mean": 0.06691520246958214,
+    "n": 98,
+    "question_level": {
+     "high": 0.09891224111491563,
+     "low": 0.03915281922722875
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "yfinance",
+    "high": 0.014574878370716035,
+    "low": -0.003504353321961027,
+    "mean": 0.005535262524377504,
+    "n": 100,
+    "question_level": {
+     "high": 0.015579280131420317,
+     "low": -0.0045087550826653075
+    },
+    "second": "hybrid ensemble 1"
+   },
+   {
+    "clusters": 246,
+    "first": "X",
+    "group": "pooled",
+    "high": 0.06236576470935112,
+    "low": 0.02523777105854711,
+    "mean": 0.043338460033134796,
+    "n": 485,
+    "question_level": {
+     "high": 0.05971046434843481,
+     "low": 0.026834211319347323
+    },
+    "second": "model-4"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "acled",
+    "high": 0.0540668213292045,
+    "low": -0.00873666860916497,
+    "mean": 0.022588409708924125,
+    "n": 100,
+    "question_level": {
+     "high": 0.05211309362445737,
+     "low": -0.00528985361352712
+    },
+    "second": "model-4"
+   },
+   {
+    "clusters": 47,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.162523672578296,
+    "low": 0.02446428816643637,
+    "mean": 0.09610326323679712,
+    "n": 91,
+    "question_level": {
+     "high": 0.15996129227011868,
+     "low": 0.02616271655671542
+    },
+    "second": "model-4"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "fred",
+    "high": 0.05218960746774324,
+    "low": 0.0033272525931611033,
+    "mean": 0.027271401222407496,
+    "n": 96,
+    "question_level": {
+     "high": 0.04995518410774294,
+     "low": 0.004013396290658551
+    },
+    "second": "model-4"
+   },
+   {
+    "clusters": 49,
+    "first": "X",
+    "group": "wikipedia",
+    "high": 0.11255894944449564,
+    "low": 0.014948403298298696,
+    "mean": 0.06075995801264464,
+    "n": 98,
+    "question_level": {
+     "high": 0.09829523648532057,
+     "low": 0.027552900590724714
+    },
+    "second": "model-4"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "yfinance",
+    "high": 0.02242584588238934,
+    "low": 0.005532738989282448,
+    "mean": 0.014423847880391338,
+    "n": 100,
+    "question_level": {
+     "high": 0.02242584588238934,
+     "low": 0.0064218498783933375
+    },
+    "second": "model-4"
+   }
+  ],
+  "entrants": [
+   {
+    "brier": {
+     "B": 0.22,
+     "Naive": 0.2795,
+     "T": 0.194,
+     "X": 0.1643
+    },
+    "entrant": "Naive",
+    "group": "pooled",
+    "n": 4398
+   },
+   {
+    "brier": {
+     "B": 0.106,
+     "Naive": 0.1329,
+     "T": 0.091,
+     "X": 0.091
+    },
+    "entrant": "Naive",
+    "group": "acled",
+    "n": 900
+   },
+   {
+    "brier": {
+     "B": 0.3428,
+     "Naive": 0.2309,
+     "T": 0.3428,
+     "X": 0.1893
+    },
+    "entrant": "Naive",
+    "group": "dbnomics",
+    "n": 849
+   },
+   {
+    "brier": {
+     "B": 0.2426,
+     "Naive": 0.251,
+     "T": 0.2426,
+     "X": 0.2426
+    },
+    "entrant": "Naive",
+    "group": "fred",
+    "n": 873
+   },
+   {
+    "brier": {
+     "B": 0.158,
+     "Naive": 0.5331,
+     "T": 0.0435,
+     "X": 0.0435
+    },
+    "entrant": "Naive",
+    "group": "wikipedia",
+    "n": 882
+   },
+   {
+    "brier": {
+     "B": 0.2573,
+     "Naive": 0.2507,
+     "T": 0.2573,
+     "X": 0.2573
+    },
+    "entrant": "Naive",
+    "group": "yfinance",
+    "n": 894
+   },
+   {
+    "brier": {
+     "B": 0.2318,
+     "T": 0.2102,
+     "X": 0.183,
+     "stat-v1": 0.1739
+    },
+    "entrant": "stat-v1",
+    "group": "pooled",
+    "n": 492
+   },
+   {
+    "brier": {
+     "B": 0.1061,
+     "T": 0.0934,
+     "X": 0.0934,
+     "stat-v1": 0.0735
+    },
+    "entrant": "stat-v1",
+    "group": "acled",
+    "n": 100
+   },
+   {
+    "brier": {
+     "B": 0.4013,
+     "T": 0.4013,
+     "X": 0.2649,
+     "stat-v1": 0.1963
+    },
+    "entrant": "stat-v1",
+    "group": "dbnomics",
+    "n": 98
+   },
+   {
+    "brier": {
+     "B": 0.2355,
+     "T": 0.2355,
+     "X": 0.2355,
+     "stat-v1": 0.2688
+    },
+    "entrant": "stat-v1",
+    "group": "fred",
+    "n": 96
+   },
+   {
+    "brier": {
+     "B": 0.1627,
+     "T": 0.0672,
+     "X": 0.0672,
+     "stat-v1": 0.0766
+    },
+    "entrant": "stat-v1",
+    "group": "wikipedia",
+    "n": 98
+   },
+   {
+    "brier": {
+     "B": 0.2555,
+     "T": 0.2555,
+     "X": 0.2555,
+     "stat-v1": 0.2567
+    },
+    "entrant": "stat-v1",
+    "group": "yfinance",
+    "n": 100
+   },
+   {
+    "brier": {
+     "B": 0.2318,
+     "T": 0.2102,
+     "X": 0.183,
+     "hybrid ensemble 1": 0.1289
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "pooled",
+    "n": 492
+   },
+   {
+    "brier": {
+     "B": 0.1061,
+     "T": 0.0934,
+     "X": 0.0934,
+     "hybrid ensemble 1": 0.0469
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "acled",
+    "n": 100
+   },
+   {
+    "brier": {
+     "B": 0.4013,
+     "T": 0.4013,
+     "X": 0.2649,
+     "hybrid ensemble 1": 0.1479
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "dbnomics",
+    "n": 98
+   },
+   {
+    "brier": {
+     "B": 0.2355,
+     "T": 0.2355,
+     "X": 0.2355,
+     "hybrid ensemble 1": 0.2003
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "fred",
+    "n": 96
+   },
+   {
+    "brier": {
+     "B": 0.1627,
+     "T": 0.0672,
+     "X": 0.0672,
+     "hybrid ensemble 1": 0.0002
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "wikipedia",
+    "n": 98
+   },
+   {
+    "brier": {
+     "B": 0.2555,
+     "T": 0.2555,
+     "X": 0.2555,
+     "hybrid ensemble 1": 0.25
+    },
+    "entrant": "hybrid ensemble 1",
+    "group": "yfinance",
+    "n": 100
+   },
+   {
+    "brier": {
+     "B": 0.2015,
+     "T": 0.1857,
+     "X": 0.198,
+     "model-4": 0.1547
+    },
+    "entrant": "model-4",
+    "group": "pooled",
+    "n": 485
+   },
+   {
+    "brier": {
+     "B": 0.1381,
+     "T": 0.116,
+     "X": 0.116,
+     "model-4": 0.0934
+    },
+    "entrant": "model-4",
+    "group": "acled",
+    "n": 100
+   },
+   {
+    "brier": {
+     "B": 0.2268,
+     "T": 0.2268,
+     "X": 0.2924,
+     "model-4": 0.1963
+    },
+    "entrant": "model-4",
+    "group": "dbnomics",
+    "n": 91
+   },
+   {
+    "brier": {
+     "B": 0.2392,
+     "T": 0.2392,
+     "X": 0.2392,
+     "model-4": 0.2119
+    },
+    "entrant": "model-4",
+    "group": "fred",
+    "n": 96
+   },
+   {
+    "brier": {
+     "B": 0.1415,
+     "T": 0.0859,
+     "X": 0.0859,
+     "model-4": 0.0252
+    },
+    "entrant": "model-4",
+    "group": "wikipedia",
+    "n": 98
+   },
+   {
+    "brier": {
+     "B": 0.2644,
+     "T": 0.2644,
+     "X": 0.2644,
+     "model-4": 0.25
+    },
+    "entrant": "model-4",
+    "group": "yfinance",
+    "n": 100
+   }
+  ],
+  "instances": 4398,
+  "label": "a replication of seen data: M15's corpus and M18's hold-out had been looked at before the registration (the plan's scratch run put T at 0.0435 against B at 0.158 on the corpus's 882 Wikipedia instances), so no verdict is read on them",
+  "series": 1016,
+  "t_rules": {
+   "B": 50,
+   "T": 4348
+  },
+  "table": [
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.22,
+     "C": 0.2206,
+     "T": 0.194,
+     "T0": 0.1925,
+     "X": 0.1643
+    },
+    "group": "pooled",
+    "n": 4398,
+    "series": 1016,
+    "yes_share": 0.3522
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.106,
+     "C": 0.1019,
+     "T": 0.091,
+     "T0": 0.091,
+     "X": 0.091
+    },
+    "group": "acled",
+    "n": 900,
+    "series": 335,
+    "yes_share": 0.12
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.3428,
+     "C": 0.401,
+     "T": 0.3428,
+     "T0": 0.3349,
+     "X": 0.1893
+    },
+    "group": "dbnomics",
+    "n": 849,
+    "series": 77,
+    "yes_share": 0.3746
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.2426,
+     "C": 0.2493,
+     "T": 0.2426,
+     "T0": 0.2426,
+     "X": 0.2426
+    },
+    "group": "fred",
+    "n": 873,
+    "series": 149,
+    "yes_share": 0.6529
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.158,
+     "C": 0.0733,
+     "T": 0.0435,
+     "T0": 0.0435,
+     "X": 0.0435
+    },
+    "group": "wikipedia",
+    "n": 882,
+    "series": 199,
+    "yes_share": 0.1939
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.2573,
+     "C": 0.2863,
+     "T": 0.2573,
+     "T0": 0.2573,
+     "X": 0.2573
+    },
+    "group": "yfinance",
+    "n": 894,
+    "series": 256,
+    "yes_share": 0.4273
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.2061,
+     "C": 0.199,
+     "T": 0.1857,
+     "T0": 0.1857,
+     "X": 0.1857
+    },
+    "group": "acled:30-day-average",
+    "n": 441,
+    "series": 166,
+    "yes_share": 0.2449
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.0098,
+     "C": 0.0085,
+     "T": 0.0,
+     "T0": 0.0,
+     "X": 0.0
+    },
+    "group": "acled:ten-times",
+    "n": 459,
+    "series": 169,
+    "yes_share": 0.0
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.3839,
+     "C": 0.3839,
+     "T": 0.3839,
+     "T0": 0.25,
+     "X": 0.3839
+    },
+    "group": "dbnomics:ECB",
+    "n": 50,
+    "series": 25,
+    "yes_share": 0.24
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.3402,
+     "C": 0.4021,
+     "T": 0.3402,
+     "T0": 0.3402,
+     "X": 0.1771
+    },
+    "group": "dbnomics:meteofrance",
+    "n": 799,
+    "series": 52,
+    "yes_share": 0.383
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.0551,
+     "C": 0.0114,
+     "T": 0.0002,
+     "T0": 0.0002,
+     "X": 0.0002
+    },
+    "group": "wikipedia:fide-elo",
+    "n": 214,
+    "series": 37,
+    "yes_share": 0.0
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.441,
+     "C": 0.2267,
+     "T": 0.1974,
+     "T0": 0.1974,
+     "X": 0.1974
+    },
+    "group": "wikipedia:fide-rank",
+    "n": 194,
+    "series": 36,
+    "yes_share": 0.7268
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.5869,
+     "C": 0.2749,
+     "T": 0.0006,
+     "T0": 0.0006,
+     "X": 0.0006
+    },
+    "group": "wikipedia:swimming-record",
+    "n": 30,
+    "series": 4,
+    "yes_share": 1.0
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.055,
+     "C": 0.0225,
+     "T": 0.0,
+     "T0": 0.0,
+     "X": 0.0
+    },
+    "group": "wikipedia:vaccine",
+    "n": 444,
+    "series": 122,
+    "yes_share": 0.0
+   }
+  ]
+ },
+ "holdout": {
+  "comparisons": [
+   {
+    "clusters": 236,
+    "first": "T",
+    "group": "pooled",
+    "high": -0.010729337709925707,
+    "low": -0.02868755008651724,
+    "mean": -0.019363211725667354,
+    "n": 393,
+    "question_level": {
+     "high": -0.01230168715781833,
+     "low": -0.026553129827226327
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 236,
+    "first": "T",
+    "group": "pooled",
+    "high": -0.010136082449501232,
+    "low": -0.05230287561495482,
+    "mean": -0.030913695228091537,
+    "n": 393,
+    "question_level": {
+     "high": -0.014384592654237829,
+     "low": -0.04718399725066029
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 236,
+    "first": "T0",
+    "group": "pooled",
+    "high": -0.007778127577952455,
+    "low": -0.02105327150594616,
+    "mean": -0.01423315694194649,
+    "n": 393,
+    "question_level": {
+     "high": -0.008029563895945713,
+     "low": -0.020736706893684075
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 236,
+    "first": "X",
+    "group": "pooled",
+    "high": -0.010729337709925707,
+    "low": -0.02868755008651724,
+    "mean": -0.019363211725667354,
+    "n": 393,
+    "question_level": {
+     "high": -0.01230168715781833,
+     "low": -0.026553129827226327
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 97,
+    "first": "T",
+    "group": "acled",
+    "high": -0.028776735414726827,
+    "low": -0.07318561398868782,
+    "mean": -0.050731614721248465,
+    "n": 150,
+    "question_level": {
+     "high": -0.034174625362429545,
+     "low": -0.06879378493086911
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 97,
+    "first": "T",
+    "group": "acled",
+    "high": 0.006127830233919717,
+    "low": -0.04768618180627532,
+    "mean": -0.021276596895774477,
+    "n": 150,
+    "question_level": {
+     "high": -0.00017689552543552264,
+     "low": -0.04209790226443988
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 97,
+    "first": "T0",
+    "group": "acled",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 150,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 97,
+    "first": "X",
+    "group": "acled",
+    "high": -0.028776735414726827,
+    "low": -0.07318561398868782,
+    "mean": -0.050731614721248465,
+    "n": 150,
+    "question_level": {
+     "high": -0.034174625362429545,
+     "low": -0.06879378493086911
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 50,
+    "first": "T",
+    "group": "dbnomics",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 50,
+    "first": "T",
+    "group": "dbnomics",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 50,
+    "first": "T0",
+    "group": "dbnomics",
+    "high": -0.07067168977617054,
+    "low": -0.15307353735122828,
+    "mean": -0.11187261356369942,
+    "n": 50,
+    "question_level": {
+     "high": -0.07067168977617054,
+     "low": -0.15307353735122828
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 50,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 89,
+    "first": "T",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 193,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 89,
+    "first": "T",
+    "group": "fred",
+    "high": -0.00783541944728729,
+    "low": -0.08536203710453241,
+    "mean": -0.04641239735893162,
+    "n": 193,
+    "question_level": {
+     "high": -0.018412298672148126,
+     "low": -0.07470393147858818
+    },
+    "second": "C"
+   },
+   {
+    "clusters": 89,
+    "first": "T0",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 193,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "T"
+   },
+   {
+    "clusters": 89,
+    "first": "X",
+    "group": "fred",
+    "high": 0.0,
+    "low": 0.0,
+    "mean": 0.0,
+    "n": 193,
+    "question_level": {
+     "high": 0.0,
+     "low": 0.0
+    },
+    "second": "B"
+   },
+   {
+    "clusters": 236,
+    "first": "X",
+    "group": "pooled",
+    "high": 0.03412734258897971,
+    "low": -0.030909238599771773,
+    "mean": 0.001366914109609227,
+    "n": 393,
+    "question_level": {
+     "high": 0.028356379653397604,
+     "low": -0.02584337198325019
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 97,
+    "first": "X",
+    "group": "acled",
+    "high": 0.04195789211268443,
+    "low": -0.11174897056677352,
+    "mean": -0.035829213945917746,
+    "n": 150,
+    "question_level": {
+     "high": 0.027401466054082255,
+     "low": -0.099457326681621
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.18665336097855303,
+    "low": -0.0017364673756174343,
+    "mean": 0.09554988567802537,
+    "n": 50,
+    "question_level": {
+     "high": 0.18665336097855303,
+     "low": -0.0017364673756174343
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 89,
+    "first": "X",
+    "group": "fred",
+    "high": 0.015342409782920582,
+    "low": -0.0037146687055433125,
+    "mean": 0.005876088357838443,
+    "n": 193,
+    "question_level": {
+     "high": 0.013396296514586539,
+     "low": -0.001735204189877671
+    },
+    "second": "Naive"
+   },
+   {
+    "clusters": 236,
+    "first": "X",
+    "group": "pooled",
+    "high": 0.045582702732948,
+    "low": -0.00011576475276057036,
+    "mean": 0.022217881007007265,
+    "n": 393,
+    "question_level": {
+     "high": 0.040862750687683115,
+     "low": 0.003942951495068611
+    },
+    "second": "Imputed"
+   },
+   {
+    "clusters": 97,
+    "first": "X",
+    "group": "acled",
+    "high": 0.07124403401650806,
+    "low": -0.04215109878274198,
+    "mean": 0.01390923272074892,
+    "n": 150,
+    "question_level": {
+     "high": 0.060029789134968384,
+     "low": -0.02836794399228559
+    },
+    "second": "Imputed"
+   },
+   {
+    "clusters": 50,
+    "first": "X",
+    "group": "dbnomics",
+    "high": 0.15307353735122828,
+    "low": 0.07067168977617054,
+    "mean": 0.11187261356369942,
+    "n": 50,
+    "question_level": {
+     "high": 0.15307353735122828,
+     "low": 0.07067168977617054
+    },
+    "second": "Imputed"
+   },
+   {
+    "clusters": 89,
+    "first": "X",
+    "group": "fred",
+    "high": 0.014445354479502372,
+    "low": -0.0037000685924626106,
+    "mean": 0.0054487650230909184,
+    "n": 193,
+    "question_level": {
+     "high": 0.01226914881807348,
+     "low": -0.0018962636791979921
+    },
+    "second": "Imputed"
+   }
+  ],
+  "entrants": [
+   {
+    "brier": {
+     "B": 0.2916,
+     "Naive": 0.2709,
+     "T": 0.2722,
+     "X": 0.2722
+    },
+    "entrant": "Naive",
+    "group": "pooled",
+    "n": 393
+   },
+   {
+    "brier": {
+     "B": 0.3146,
+     "Naive": 0.2997,
+     "T": 0.2639,
+     "X": 0.2639
+    },
+    "entrant": "Naive",
+    "group": "acled",
+    "n": 150
+   },
+   {
+    "brier": {
+     "B": 0.3619,
+     "Naive": 0.2663,
+     "T": 0.3619,
+     "X": 0.3619
+    },
+    "entrant": "Naive",
+    "group": "dbnomics",
+    "n": 50
+   },
+   {
+    "brier": {
+     "B": 0.2554,
+     "Naive": 0.2496,
+     "T": 0.2554,
+     "X": 0.2554
+    },
+    "entrant": "Naive",
+    "group": "fred",
+    "n": 193
+   },
+   {
+    "brier": {
+     "B": 0.2916,
+     "Imputed": 0.25,
+     "T": 0.2722,
+     "X": 0.2722
+    },
+    "entrant": "Imputed",
+    "group": "pooled",
+    "n": 393
+   },
+   {
+    "brier": {
+     "B": 0.3146,
+     "Imputed": 0.25,
+     "T": 0.2639,
+     "X": 0.2639
+    },
+    "entrant": "Imputed",
+    "group": "acled",
+    "n": 150
+   },
+   {
+    "brier": {
+     "B": 0.3619,
+     "Imputed": 0.25,
+     "T": 0.3619,
+     "X": 0.3619
+    },
+    "entrant": "Imputed",
+    "group": "dbnomics",
+    "n": 50
+   },
+   {
+    "brier": {
+     "B": 0.2554,
+     "Imputed": 0.25,
+     "T": 0.2554,
+     "X": 0.2554
+    },
+    "entrant": "Imputed",
+    "group": "fred",
+    "n": 193
+   }
+  ],
+  "instances": 393,
+  "label": "a replication of seen data: M15's corpus and M18's hold-out had been looked at before the registration (the plan's scratch run put T at 0.0435 against B at 0.158 on the corpus's 882 Wikipedia instances), so no verdict is read on them",
+  "series": 236,
+  "t_rules": {
+   "B": 50,
+   "T": 343
+  },
+  "table": [
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.2916,
+     "C": 0.3031,
+     "T": 0.2722,
+     "T0": 0.258,
+     "X": 0.2722
+    },
+    "group": "pooled",
+    "n": 393,
+    "series": 236,
+    "yes_share": 0.4097
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.3146,
+     "C": 0.2852,
+     "T": 0.2639,
+     "T0": 0.2639,
+     "X": 0.2639
+    },
+    "group": "acled",
+    "n": 150,
+    "series": 97,
+    "yes_share": 0.38
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.3619,
+     "C": 0.3619,
+     "T": 0.3619,
+     "T0": 0.25,
+     "X": 0.3619
+    },
+    "group": "dbnomics",
+    "n": 50,
+    "series": 50,
+    "yes_share": 0.26
+   },
+   {
+    "brier": {
+     "A": 0.25,
+     "B": 0.2554,
+     "C": 0.3019,
+     "T": 0.2554,
+     "T0": 0.2554,
+     "X": 0.2554
+    },
+    "group": "fred",
+    "n": 193,
+    "series": 89,
+    "yes_share": 0.4715
+   }
+  ]
+ },
+ "label": "a backtest row in raw Brier on matched instances, never a Brier Index (item 14)",
+ "manifest": {
+  "by_template": [
+   {
+    "groups": {
+     "b": 305
+    },
+    "mean_b": 0.1338,
+    "mean_x": 0.2413,
+    "median_template_n": 1292,
+    "n": 305,
+    "t_rule": {
+     "B": 24,
+     "T": 281
+    },
+    "template": "acled:30-day-average",
+    "x_rule": {
+     "B": 24,
+     "T": 281
+    }
+   },
+   {
+    "groups": {
+     "b": 151
+    },
+    "mean_b": 0.1694,
+    "mean_x": 0.0893,
+    "median_template_n": 633,
+    "n": 151,
+    "t_rule": {
+     "B": 26,
+     "T": 125
+    },
+    "template": "acled:ten-times",
+    "x_rule": {
+     "B": 26,
+     "T": 125
+    }
+   },
+   {
+    "groups": {
+     "b": 100
+    },
+    "mean_b": 0.6706,
+    "mean_x": 0.5729,
+    "median_template_n": 0,
+    "n": 100,
+    "t_rule": {
+     "B": 75,
+     "T": 25
+    },
+    "template": "dbnomics:ECB",
+    "x_rule": {
+     "B": 75,
+     "T": 25
+    }
+   },
+   {
+    "groups": {
+     "d": 25
+    },
+    "mean_b": 0.6889,
+    "mean_x": 0.1357,
+    "median_template_n": 2367,
+    "n": 25,
+    "t_rule": {
+     "T": 25
+    },
+    "template": "dbnomics:meteofrance",
+    "x_rule": {
+     "S": 25
+    }
+   },
+   {
+    "groups": {
+     "c": 106,
+     "d": 49
+    },
+    "mean_b": 0.5623,
+    "mean_x": 0.5623,
+    "median_template_n": 2947,
+    "n": 155,
+    "t_rule": {
+     "T": 155
+    },
+    "template": "fred",
+    "x_rule": {
+     "T": 155
+    }
+   },
+   {
+    "groups": {
+     "c": 51
+    },
+    "mean_b": 0.5,
+    "mean_x": 0.5,
+    "median_template_n": 0,
+    "n": 51,
+    "t_rule": {
+     "0.5": 51
+    },
+    "template": "serpapi:amazon_minimum_product_price",
+    "x_rule": {
+     "0.5": 51
+    }
+   },
+   {
+    "groups": {
+     "c": 56
+    },
+    "mean_b": 0.5,
+    "mean_x": 0.5,
+    "median_template_n": 0,
+    "n": 56,
+    "t_rule": {
+     "0.5": 56
+    },
+    "template": "serpapi:flight_departure_delay",
+    "x_rule": {
+     "0.5": 56
+    }
+   },
+   {
+    "groups": {
+     "c": 51
+    },
+    "mean_b": 0.5,
+    "mean_x": 0.5,
+    "median_template_n": 0,
+    "n": 51,
+    "t_rule": {
+     "0.5": 51
+    },
+    "template": "serpapi:walmart_food_drink_price",
+    "x_rule": {
+     "0.5": 51
+    }
+   },
+   {
+    "groups": {
+     "a": 58
+    },
+    "mean_b": 0.2669,
+    "mean_x": 0.0654,
+    "median_template_n": 245,
+    "n": 58,
+    "t_rule": {
+     "B": 6,
+     "T": 52
+    },
+    "template": "wikipedia:fide-elo",
+    "x_rule": {
+     "B": 6,
+     "T": 52
+    }
+   },
+   {
+    "groups": {
+     "a": 76
+    },
+    "mean_b": 0.273,
+    "mean_x": 0.7108,
+    "median_template_n": 272,
+    "n": 76,
+    "t_rule": {
+     "B": 10,
+     "T": 66
+    },
+    "template": "wikipedia:fide-rank",
+    "x_rule": {
+     "B": 10,
+     "T": 66
+    }
+   },
+   {
+    "groups": {
+     "a": 17
+    },
+    "mean_b": 0.391,
+    "mean_x": 0.6951,
+    "median_template_n": 0,
+    "n": 17,
+    "t_rule": {
+     "B": 10,
+     "T": 7
+    },
+    "template": "wikipedia:swimming-record",
+    "x_rule": {
+     "B": 10,
+     "T": 7
+    }
+   },
+   {
+    "groups": {
+     "a": 149
+    },
+    "mean_b": 0.2811,
+    "mean_x": 0.0818,
+    "median_template_n": 618,
+    "n": 149,
+    "t_rule": {
+     "B": 24,
+     "T": 125
+    },
+    "template": "wikipedia:vaccine",
+    "x_rule": {
+     "B": 24,
+     "T": 125
+    }
+   },
+   {
+    "groups": {
+     "d": 50
+    },
+    "mean_b": 0.5502,
+    "mean_x": 0.5502,
+    "median_template_n": 2497,
+    "n": 50,
+    "t_rule": {
+     "T": 50
+    },
+    "template": "yfinance:one-ticker",
+    "x_rule": {
+     "T": 50
+    }
+   },
+   {
+    "groups": {
+     "c": 105
+    },
+    "mean_b": 0.5228,
+    "mean_x": 0.5,
+    "median_template_n": 0,
+    "n": 105,
+    "t_rule": {
+     "0.5": 105
+    },
+    "template": "yfinance:two-tickers",
+    "x_rule": {
+     "0.5": 105
+    }
+   }
+  ],
+  "first_set_wikipedia": 50,
+  "gate": 248,
+  "groups": {
+   "a": {
+    "label": "Wikipedia, r 2026-11-29 to 2027-01-11",
+    "n": 300
+   },
+   "b": {
+    "label": "ACLED and ECB, r 2026-11-30 to 2027-01-11",
+    "n": 556
+   },
+   "c": {
+    "label": "other dataset instances of the 2026-11-08 and 2026-11-22 sets",
+    "n": 369
+   },
+   "d": {
+    "label": "the rest of P65's 248 (2026-09-27 set)",
+    "n": 124
+   }
+  },
+  "instances": 1349,
+  "registration_commit": "7a6971c",
+  "sha256": "8e8252fefc70e8462b65cb9d52598c6376a1b5b5c30e52fa8680873d482866bf",
+  "t_rule": {
+   "0.5": 263,
+   "B": 175,
+   "T": 911
+  },
+  "x_rule": {
+   "0.5": 263,
+   "B": 175,
+   "S": 25,
+   "T": 886
+  }
+ },
+ "method": {
+  "arms": {
+   "B+S": "M18's composite: S on Meteo-France, B elsewhere",
+   "T": "the template's (yes + 1) / (n + 2) once it has 20 known outcomes, else M15's C, else B",
+   "T0": "T, with 0.5 where the template has no known outcome",
+   "X": "M18's S on Meteo-France temperatures, T where it has 20, 0.5 for a template with no outcome in the pin's files, B otherwise"
+  },
+  "bootstrap": "95%, 10,000 resamples, seed 20261119, over series; the question-level interval beside it",
+  "statistic": "Brier(first) − Brier(second), paired by instance; negative: first is better"
+ },
+ "reading": {
+  "caution": "M19's caution: on C4 an early subset's level (yes share, Brier) was far from the full set's while its paired comparisons moved little; a progress reading is not the registered reading and marks nothing held or failed",
+  "comparisons": [],
+  "entrants": [],
+  "fraction": 0.0,
+  "gate": {
+   "floor": 248,
+   "n": 0
+  },
+  "hypotheses": [
+   {
+    "id": "P73",
+    "n": 0,
+    "reading": "no instance of (a) with T resolved yet",
+    "verdict": "not yet readable"
+   },
+   {
+    "id": "P74",
+    "n": 0,
+    "reading": "no FIDE rank instance resolved yet",
+    "verdict": "not yet readable"
+   },
+   {
+    "id": "P75",
+    "n": 0,
+    "reading": "no ACLED instance of (b) resolved yet",
+    "verdict": "not yet readable"
+   },
+   {
+    "id": "P76",
+    "n": 0,
+    "reading": "no pinned instance with an outcome and a stat-v1 forecast",
+    "verdict": "not yet readable"
+   },
+   {
+    "id": "gate",
+    "n": 0,
+    "reading": "decides only whether a blend of Augur with X may be registered (item 11)",
+    "verdict": "not yet readable"
+   }
+  ],
+  "kind": "progress reading",
+  "outcomes_as_of": null,
+  "planned": 1349,
+  "progress": [
+   {
+    "fraction": 0.0,
+    "group": "a",
+    "planned": 300,
+    "resolved": 0
+   },
+   {
+    "fraction": 0.0,
+    "group": "b",
+    "planned": 556,
+    "resolved": 0
+   },
+   {
+    "fraction": 0.0,
+    "group": "c",
+    "planned": 369,
+    "resolved": 0
+   },
+   {
+    "fraction": 0.0,
+    "group": "d",
+    "planned": 124,
+    "resolved": 0
+   }
+  ],
+  "reading_day": "2027-01-11",
+  "resolved": 0,
+  "table": []
+ }
+}

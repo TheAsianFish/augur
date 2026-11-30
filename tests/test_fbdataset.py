@@ -341,6 +341,7 @@ def test_cut_counts_every_reason() -> None:
             "freeze_value": 187.5,
             "url": "https://finance.yahoo.com/AAPL",
             "resolutions": {"2026-07-12": 1, "2026-08-04": 0},
+            "template": "yfinance:one-ticker",
         }
     ]
     assert doc["removed"] == {

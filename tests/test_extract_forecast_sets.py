@@ -179,3 +179,36 @@ def test_main_writes_a_byte_stable_file_with_provenance(tree: Path) -> None:
     assert doc["question_set"] == SET
     # One entrant and one question per line.
     assert sum(1 for line in first.splitlines() if line.startswith('  {"file"')) == 4
+
+
+def test_the_dataset_cut_keeps_every_entry_only_when_asked(tmp_path: Path) -> None:
+    set_dir = tmp_path / "2026-11-08"
+    set_dir.mkdir()
+
+    def entry(file: str, org: str, model: str) -> None:
+        rows = [
+            {
+                "id": "BAA10Y",
+                "source": "fred",
+                "resolution_date": "2026-12-08T00:00:00.000",
+                "forecast": 0.6,
+                "resolved_to": 1.0,
+                "imputed": False,
+            }
+        ]
+        doc = {
+            "organization": org,
+            "model": model,
+            "question_set": "2026-11-08-llm.json",
+            "forecasts": rows,
+        }
+        (set_dir / f"2026-11-08.{file}").write_text(json.dumps(doc))
+
+    entry("ForecastBench.naive-forecaster.json", "ForecastBench", "Naive Forecaster")
+    entry("external.Lab.1.json", "Lab", "m-1")
+    keys = [("fred", "BAA10Y", "2026-12-08")]
+    named = ex.extract_dataset_set(set_dir, "2026-11-08", keys)
+    assert [e["model"] for e in named["entrants"]] == ["Naive Forecaster"]
+    every = ex.extract_dataset_set(set_dir, "2026-11-08", keys, every=True)
+    assert [e["model"] for e in every["entrants"]] == ["Naive Forecaster", "m-1"]
+    assert every["instances"][0]["forecasts"] == [0.6, 0.6]

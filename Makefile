@@ -1,4 +1,4 @@
-.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal shadow-read
+.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read
 
 UV ?= uv
 
@@ -43,6 +43,7 @@ results: ## Re-render RESULTS.md's generated blocks from the committed ledgers a
 
 eval: ## Offline and free: scan every committed ledger, re-score the backtest, check RESULTS.md
 	$(UV) run augur ledger check data/ledgers/*.sqlite
+	$(UV) run augur composite-pin
 	$(UV) run augur score $(FB_LEDGER) --mode backtest
 	$(UV) run augur power --check
 	$(UV) run augur rereads --check
@@ -205,5 +206,30 @@ resolve-seasonal: ## M18: re-cut the confirmatory sets' published resolutions an
 		--last-modified "$$(grep -i '^last-modified:' $(SEASONAL_RAW)/archive/headers | cut -d' ' -f2- | tr -d '\r')" \
 		--dataset data/forecastbench/m18/later --dataset-out data/forecastbench/m18/later-forecasts \
 		--dataset-role later --dataset-only
+	$(UV) run augur fbcompare
+	$(UV) run augur report
+
+COMPOSITE_SETS ?= 2026-01-04 2026-06-07 2026-06-21 2026-07-05 2026-09-13 2026-09-27 2026-10-11 2026-11-08 2026-11-22
+COMPOSITE_RAW ?= /tmp/augur-m21-raw
+COMPOSITE_DAY ?= $(shell date -u +%F)
+
+resolve-composite: ## M21: refuse a changed pin, re-cut the pinned instances' outcomes and every entry's forecasts, re-score (a progress reading before 2027-01-11)
+	$(UV) run augur composite-pin
+	mkdir -p $(COMPOSITE_RAW)/sets $(COMPOSITE_RAW)/archive
+	got=""; for s in $(COMPOSITE_SETS); do \
+		curl -fsS -o $(COMPOSITE_RAW)/sets/$$s-llm.json $(FB_RAW)/question_sets/$$s-llm.json || exit 1; \
+		if curl -fsS -o $(COMPOSITE_RAW)/sets/$$s-res.json $(FB_RAW)/resolution_sets/$${s}_resolution_set.json; \
+		then got="$$got,$$s"; else echo "$$s: no resolution set yet; skipped"; fi; \
+	done; \
+	python3 -I scripts/extract_dataset_questions.py $(COMPOSITE_RAW)/sets data/forecastbench/m21/later \
+		--fetched $(COMPOSITE_DAY) --sets $${got#,} --role later --all-forms
+	curl -fsS -D $(COMPOSITE_RAW)/archive/headers -o $(COMPOSITE_RAW)/archive/pfs.tar.gz $(FB_ARCHIVE)
+	tar -xzf $(COMPOSITE_RAW)/archive/pfs.tar.gz -C $(COMPOSITE_RAW)/archive
+	python3 -I scripts/extract_forecast_sets.py \
+		$(COMPOSITE_RAW)/archive/forecastbench-processed-forecast-sets $(COMPOSITE_RAW)/archive/pfs.tar.gz \
+		$(COMPOSITE_RAW)/unused --fetched $(COMPOSITE_DAY) \
+		--last-modified "$$(grep -i '^last-modified:' $(COMPOSITE_RAW)/archive/headers | cut -d' ' -f2- | tr -d '\r')" \
+		--dataset data/forecastbench/m21/later --dataset-out data/forecastbench/m21/later-forecasts \
+		--dataset-role later --dataset-only --all-entrants
 	$(UV) run augur fbcompare
 	$(UV) run augur report
