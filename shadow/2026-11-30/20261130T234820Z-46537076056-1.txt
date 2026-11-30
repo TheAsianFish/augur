@@ -1,0 +1,83 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T23:48:23.978946Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_16c101325fab420d8499", "source": "metaculus:minibench", "timestamp": "2026-11-30T23:48:24.157847Z"}
+shadow tick: 18 question(s) already held in shadow.sqlite
+run run_16c101325fab420d8499 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47105, "reason": "already in the shadow ledger", "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:48:28.418989Z"}
+{"event": "question skipped", "level": "info", "question_id": 47106, "reason": "already in the shadow ledger", "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:48:28.419123Z"}
+{"event": "question skipped", "level": "info", "question_id": 47107, "reason": "already in the shadow ledger", "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:48:28.419184Z"}
+{"event": "probe: route answered", "latency_ms": 981, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:48:29.400939Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        981 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== Will the 10-year Treasury par yield be at or above 5.00% on December 11, 2026?
+   https://www.metaculus.com/questions/46850/ (binary)
+   sources: 6 admitted, 0 rejected; members: 45% | 48% | 62% | 55% | 55%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47108, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (45%, 48%, 62%, 55%, 55%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 23:48 UTC):
+   | 
+   | The provided sources offer limited direct evidence bearing on the December 11, 2026 10-year Treasury par yield. Two prediction markets give related but distinct signals: a Manifold market (S1) priced a 41.3% chance of the yield exceeding 6% before 2028 as of November 8, 2026; a Polymarket (S2) priced only a 0.4% chance of the yield dipping below 4.82% during November as of November 30, 2026. The remaining sources (S3–S6) are general Wikipedia articles on the Biden presidency, inflation, the 2023 banking crisis, and the 2021–2023 inflation surge, none of which address the current yield level, near-term economic calendar, or Federal Reserve policy outlook. No source provides the latest published par yield, the schedule of upcoming data releases (payrolls, CPI, FOMC), or market-implied rate-hike probabilities. Consequently, the sources say little that is specifically relevant to whether the 10-year par yield will be at or above 5.00% on December 11, 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (45%) (a) **Time left**: ~3 hours until the Treasury publishes the Dec 11 par yield (afternoon ET Dec 11). The Nov 27 print was 4.94%; Nov 30 trading ~4.93%. (b) **Status quo**: Yield sits 6–7 bp below the 5.00% threshold. Without fresh catalysts, inertia favors staying sub-5%. (c) **Base rate**: In 2026 the 10y has spent ~40% of days ≥5.00% (range 3.97–5.31%). Near a round number with major event risk, a 50/50 split is a reasonable prior. (d) **Research adjustment**: The Dec 9 FOMC (96% priced for +25 bp) and Dec 10 CPI/30y auction are the only catalysts before publication. A hike is largely priced; an upside CPI surprise or poor auction could add 5–10 bp, but a soft CPI or dovish dot plot could …
+   | 2. (48%) (a) Time left: 11 calendar days until the Dec 11 publication (the Dec 9 FOMC and Dec 10 CPI/auction are the only scheduled catalysts). (b) Status quo: the 10‑yr par yield sits at ~4.93‑4.94%, 6‑7 bp below the 5.00% threshold, after rebounding from 4.85% on Nov 25. (c) Base rate: in 2026 the 10‑yr has moved ±30 bp in a week several times; a 7 bp rise over 11 days is well within recent volatility (daily moves of 5‑10 bp are common). (d) Research: the provided sources add no specific forward‑looking signal; they only confirm the current level and the heavy calendar (payrolls, FOMC, CPI, 30‑yr auction). Market pricing shows a 96 % chance of a 25 bp Dec hike, which is largely discounted, but the …
+   | 3. (62%) (a) Time left: 11 calendar days until the December 11 publication date; three high-impact catalysts (Nov payrolls Dec 4, FOMC Dec 9, Nov CPI + 30-yr auction Dec 10) occur before resolution. (b) Status quo: The last official par yield (Nov 27) was 4.94%; intraday Nov 30 traded ~4.93% — 6–7 bp below the 5.00% threshold. (c) Base rate: In 2026 the 10-yr spent ~40% of trading days ≥5.00% (most of Oct, parts of Sep/Nov). When within 10 bp of 5.00% ahead of an FOMC + CPI window, it crossed the round number roughly 60% of the time in comparable post-2020 cycles. (d) Research adjustment: The Fed is in a hiking cycle (96% priced for +25 bp Dec 9), Warsh/Waller rhetoric is hawkish, headline CPI 3.7%, …
+   | 4. (55%) (a) Time left: 11 calendar days (9 business days) until the December 11 publication. (b) Status quo: The latest official par yield (Nov 27) is 4.94%; intraday Nov 30 ~4.93%. Without new shocks, the yield would likely hover just below 5.00%. (c) Base rate: Over similar 10‑day windows in 2026, the 10‑yr yield moved ≥6 bp in roughly 45‑50% of periods. The current level is only 6 bp below the threshold, so a modest positive drift or noise could breach it. (d) Research: The December 8‑9 FOMC hike (≈96% priced) is largely discounted, but the updated dot plot and Warsh press conference could add hawkish tilt. The November CPI (Dec 10) and payrolls (Dec 4) are key catalysts; a 0.1 pp core CPI …
+   | 5. (55%) (a) Time until resolution: 11 days (Dec 11, 2026), with two major catalysts – the FOMC decision (Dec 9) and November CPI (Dec 10) – occurring just before the resolution date. (b) Status quo: The 10‑year par yield sits at ~4.94% (Nov 27), 6 bp below the 5.00% threshold. If nothing changed, the answer would be NO. (c) Base rate: Daily 10‑year yield moves average ~5 bp; over 9 trading days the typical range is ~15 bp (1σ). A 6 bp rise is a 0.4σ move, which would occur ~35% of the time in a quiet period. However, FOMC/CPI days often see 10‑20 bp moves, raising the probability of a ≥6 bp shift. (d) Research: Prediction markets show a hawkish bias (Manifold 41% chance of >6% before 2028; …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Will US 10-year treasury yield exceed 6 percent before 2028?](https://manifold.markets/Xiphias/will-us-10year-treasury-yield-excee) (markets, price set by a trade on 2026-11-08)
+   | - [S2] [Will the 10-year Treasury yield dip below 4.82% in November?](https://polymarket.com/market/will-the-10-year-treasury-yield-dip-below-4pt82-in-november) (markets, price as of 2026-11-30)
+   | - [S3] [Presidency of Joe Biden](https://en.wikipedia.org/w/index.php?oldid=1388925916) (wikipedia, revision of 2026-11-30)
+   | - [S4] [Inflation](https://en.wikipedia.org/w/index.php?oldid=1386476474) (wikipedia, revision of 2026-11-18)
+   | - [S5] [2023 United States banking crisis](https://en.wikipedia.org/w/index.php?oldid=1387444014) (wikipedia, revision of 2026-11-23)
+   | - [S6] [2021–2023 inflation surge](https://en.wikipedia.org/w/index.php?oldid=1387286522) (wikipedia, revision of 2026-11-23)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47109, "reason": "empty", "role": "forecaster", "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:52:42.127220Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47109, "run_id": "run_16c101325fab420d8499", "timestamp": "2026-11-30T23:52:42.127854Z"}
+
+== How many combat clashes will Ukraine's General Staff report for 10 December 2026?
+   https://www.metaculus.com/questions/46851/ (discrete)
+   sources: 6 admitted, 0 rejected; members: median 168.0 clashes (80% between 70.0 and 260.0) | median 145.0 clashes (80% between 70.0 and 240.0) | median 165.0 clashes (80% between 70.0 and 260.0) | median 160.0 clashes (80% between 60.0 and 260.0)
+   combined: median 159.0 clashes (80% between 64.0 and 260.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47109, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0901158169, 0.0922365049, 0.0944053133, 0.0966236912, 0.0988931316, 0.1012151732, 0.1035914018, 0.1060234515, 0.1085130064, 0.1110618022, 0.1136716274, 0.1163363095, 0.1190089286, 0.1216815476, 0.1243541667, 0.1270267857, 0.1296994048, 0.1323720238, 0.1350446428, 0.1377172619,  …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 159.0 clashes (80% between 64.0 and 260.0)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 23:50 UTC):
+   | 
+   | The provided sources offer general context on the Russo-Ukrainian war but contain no specific data on daily combat clash counts reported by Ukraine’s General Staff, nor on the late‑November 2026 baseline figures, reporting patterns, or the diplomatic developments (Zelensky’s ceasefire offer, Trump’s response, Kremlin statements) described in the question background. [S2] confirms the war is ongoing as of 2026‑11‑30 but gives no operational detail for early December. [S6] notes renewed negotiations in 2025 and that Zelensky has proposed an unconditional ceasefire since March 2025, while Putin has refused, but it does not mention the late‑November 2026 diplomatic moves. [S1] and [S3] discuss North Korean troop deployments and a European “coalition of the willing” but do not link these to near‑term clash counts. [S4] and [S5] describe the Armed Forces of Ukraine and casualty estimates without daily engagement data. In short, the sources say little that is directly relevant to forecasting the 10 December 2026 clash figure; the necessary baseline rates and current diplomatic/military dynamics are absent from the provided documents.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 168.0 clashes (80% between 70.0 and 260.0)) The forecast must account for two competing forces: the November baseline (median ~160, range 131–278) and the diplomatic wildcard. A ceasefire before 10 December would collapse counts toward zero; absent one, freezing ground and Russian pressure around Pokrovsk/Lyman could sustain or lift the November rate. The 3-hour window before question close adds no new data. I assign ~20% probability to a ceasefire cutting clashes below 100, ~50% to continuation in the 130–220 band, and ~30% to escalation pushing above 220. This yields a left-skewed distribution with a long right tail.
+   | 2. (median 145.0 clashes (80% between 70.0 and 240.0)) The forecast is made on 30 Nov for 10 Dec (10 days out). Recent full‑day counts (131–146) suggest a baseline near 140 if current fighting persists. No explicit expert/market consensus is available. A ceasefire taking effect before 10 Dec could push the count below 100, while frozen ground enabling a Russian offensive could lift it above 250. Given the wide uncertainty, intervals are set broadly.
+   | 3. (median 165.0 clashes (80% between 70.0 and 260.0)) The question resolves in 11 days (10 Dec clashes reported 11 Dec 08:00 Kyiv). November baseline shows high day-to-day volatility (131–278, median ~160, mean ~180). Two strong, opposing forces operate over the next 10 days: (1) freezing ground in the Lyman sector and continued Russian concentration near Pokrovsk/Kostiantynivka tend to push engagements up; (2) active ceasefire talks (Zelensky offer, Trump endorsement, Kremlin openness) could slash counts if a truce takes effect before 10 Dec, or briefly spike them if both sides intensify attacks to improve bargaining position. The evening provisional figures are unreliable (sometimes <⅓ of final). Given the short horizon but high …
+   | 5. (median 160.0 clashes (80% between 60.0 and 260.0)) (a) The target date is 10 December 2026, ten days from now; the question closes in three hours. (b) Late-November full-day counts averaged ~180 (median ~160, range 131–278). Freezing ground may lift activity, so a continuation of current intensity points to the 160–200 band. (c) No explicit market/expert forecast is available, but the recent baseline is the best anchor. (d) Low scenario: a ceasefire agreed in the next few days cuts clashes to near zero. High scenario: a pre-talks Russian surge or expanded offensive pushes daily engagements above 300.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [North Korean involvement in the Russo-Ukrainian war (2022–present)](https://en.wikipedia.org/w/index.php?oldid=1387327415) (wikipedia, revision of 2026-11-23)
+   | - [S2] [Russo-Ukrainian war](https://en.wikipedia.org/w/index.php?oldid=1388912927) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Coalition of the willing (Russo-Ukrainian war)](https://en.wikipedia.org/w/index.php?oldid=1387388520) (wikipedia, revision of 2026-11-23)
+   | - [S4] [Armed Forces of Ukraine](https://en.wikipedia.org/w/index.php?oldid=1387084122) (wikipedia, revision of 2026-11-22)
+   | - [S5] [Casualties of the Russo-Ukrainian war](https://en.wikipedia.org/w/index.php?oldid=1388713884) (wikipedia, revision of 2026-11-29)
+   | - [S6] [Peace negotiations in the Russo-Ukrainian war (2022–present)](https://en.wikipedia.org/w/index.php?oldid=1387809129) (wikipedia, revision of 2026-11-25)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_16c101325fab420d8499", "skipped": 3, "timestamp": "2026-11-30T23:52:42.134549Z"}
+coverage: 5 listed; 2 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46847/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46848/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46849/ already in the shadow ledger
+ledger: run.sqlite (run run_16c101325fab420d8499)
