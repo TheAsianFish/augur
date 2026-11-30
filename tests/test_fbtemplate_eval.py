@@ -208,3 +208,51 @@ def test_the_reading_is_as_old_as_its_oldest_re_cut(tmp_path: Path) -> None:
     _got, as_of = fbtemplate_eval.later_outcomes(tmp_path)
     assert as_of == "2026-12-20"
     assert fbtemplate_eval.kind(as_of) == "progress reading"
+
+
+def test_the_gate_widens_only_to_forecasts_published_by_the_reading_day() -> None:
+    doc = _doc()
+    # Ten more vaccine instances outside P65's list, each with a stat-v1 forecast.
+    extra = [_row(400 + i, "a", "wikipedia:vaccine", t=0.02) for i in range(10)]
+    doc["instances"] += extra
+    forecasts = _stat(doc, 0.1)
+    forecasts.update({_key(r): {"stat-v1": 0.1} for r in extra})
+    outcomes = _outcomes(doc)
+    on_time = fbtemplate_eval.reading(doc, outcomes, forecasts, "2027-01-11")
+    assert on_time["gate"]["n"] == 20
+    # The same forecasts from an archive last modified after 2027-01-11: P65's ten stay in
+    # the gate, the ten widening instances drop out of it (but are still reported beside X).
+    late = frozenset(_key(r) for r in doc["instances"])
+    snap = fbtemplate_eval.reading(doc, outcomes, forecasts, "2027-01-11", late)
+    assert snap["gate"]["n"] == 10
+    assert {e["entrant"]: e["n"] for e in snap["entrants"]}["stat-v1"] == 20
+
+
+def test_an_archive_is_on_time_only_if_last_modified_by_the_reading_day(tmp_path: Path) -> None:
+    directory = tmp_path / "data/forecastbench/m21/later-forecasts"
+    directory.mkdir(parents=True)
+    for s, modified in (
+        ("2026-11-08", "Mon, 11 Jan 2027 23:59:59 GMT"),
+        ("2026-11-22", "Tue, 12 Jan 2027 00:00:01 GMT"),
+        ("2026-09-27", None),
+    ):
+        doc = {
+            "question_set": s,
+            "entrants": [],
+            "instances": [
+                {
+                    "source": "fred",
+                    "id": "x",
+                    "resolution_date": "2026-12-31",
+                    "forecasts": [],
+                    "imputed": [],
+                }
+            ],
+            "provenance": {} if modified is None else {"last_modified": modified},
+        }
+        (directory / f"{s}.json").write_text(json.dumps(doc))
+    late = fbtemplate_eval.late_forecast_keys(tmp_path)
+    assert late == {
+        ("2026-11-22", "fred", "x", "2026-12-31"),
+        ("2026-09-27", "fred", "x", "2026-12-31"),
+    }

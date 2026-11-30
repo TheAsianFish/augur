@@ -25,7 +25,8 @@ import statistics
 from collections import Counter
 from collections.abc import Callable, Hashable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -354,6 +355,40 @@ def later_forecasts(root: Path) -> dict[tuple[str, str, str, str], dict[str, flo
     return out
 
 
+def late_forecast_keys(root: Path) -> frozenset[tuple[str, str, str, str]]:
+    """Instances whose forecasts come from an archive last modified after the reading day.
+
+    Item 10 (P76) widens the gate beyond P65's 248 only to "stat-v1" forecasts published
+    by 2027-01-11. The archive gives no per-forecast date, so a forecast counts as published
+    by then only if the archive it was cut from was last modified on or before that day
+    (UTC); an archive without a readable ``Last-Modified`` is treated as late.
+    """
+    directory = root / fbtemplate.LATER_FORECASTS
+    late: set[tuple[str, str, str, str]] = set()
+    if not directory.exists():
+        return frozenset()
+    for path in sorted(directory.glob("2026-*.json")):
+        fs = fbdataset_eval._Set.model_validate_json(path.read_text(encoding="utf-8"))
+        if _published_by_reading_day(fs.provenance.get("last_modified")):
+            continue
+        late.update(
+            (fs.question_set, raw.source, raw.id, raw.resolution_date) for raw in fs.instances
+        )
+    return frozenset(late)
+
+
+def _published_by_reading_day(last_modified: object) -> bool:
+    if not isinstance(last_modified, str) or not last_modified.strip():
+        return False
+    try:
+        when = parsedate_to_datetime(last_modified)
+    except (TypeError, ValueError):
+        return False
+    if when.tzinfo is None:
+        return False
+    return when.astimezone(UTC).date() <= fbtemplate.READING_DAY
+
+
 def _readable(as_of: str | None) -> bool:
     return as_of is not None and date.fromisoformat(as_of) >= fbtemplate.READING_DAY
 
@@ -374,9 +409,17 @@ def reading(
     outcomes: Mapping[tuple[str, str, str, str], int],
     forecasts: Mapping[tuple[str, str, str, str], Mapping[str, float]],
     as_of: str | None,
+    late: frozenset[tuple[str, str, str, str]] = frozenset(),
 ) -> dict[str, Any]:
-    """The pinned instances scored as their outcomes appear, and P73 to P76."""
+    """The pinned instances scored as their outcomes appear, and P73 to P76.
+
+    ``late`` (:func:`late_forecast_keys`): instances whose forecasts were cut from an
+    archive last modified after 2027-01-11; outside P65's 248 they stay out of the gate.
+    """
     rows: list[dict[str, Any]] = list(doc["instances"])
+    p65 = {
+        (r["question_set"], r["source"], r["id"], r["resolution_date"]) for r in rows if r["gate"]
+    }
     items: list[Item] = []
     for r in rows:
         key = (r["question_set"], r["source"], r["id"], r["resolution_date"])
@@ -410,7 +453,7 @@ def reading(
     rank = [i for i in a_t if i.template == "wikipedia:fide-rank"]
     acled = [i for i in items if i.group == "b" and i.template.startswith("acled:")]
     acled30 = [i for i in acled if i.template == "acled:30-day-average"]
-    gate = _with(items, "stat-v1")
+    gate = [i for i in _with(items, "stat-v1") if i.key in p65 or i.key not in late]
     named: dict[str, list[Item]] = {}
     for i in items:
         for n in i.values:
@@ -565,7 +608,7 @@ def snapshot(root: Path) -> dict[str, Any]:
         "manifest": manifest_summary(doc),
         "corpus": corpus(root, obs),
         "holdout": holdout(root),
-        "reading": reading(doc, outcomes, later_forecasts(root), as_of),
+        "reading": reading(doc, outcomes, later_forecasts(root), as_of, late_forecast_keys(root)),
     }
 
 
