@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from augur import cli, fbcompare, q4
+from augur import cli, fbcompare, fbdataset_eval, fbseason_eval, fbtemplate_eval, q4
 from augur.fbcompare import (
     Corpus,
     FBCompareError,
@@ -293,14 +293,25 @@ def test_check_fails_on_a_tampered_snapshot(
 ) -> None:
     snap = {"corpora": [], "verdicts": [{"id": "P30", "held": False}]}
     monkeypatch.setattr(fbcompare, "snapshot", lambda root: snap)
+    # The other rows are re-run by their own tests; here they are fixed and kept out of the repo.
+    for module in (fbdataset_eval, fbseason_eval, fbtemplate_eval):
+        monkeypatch.setattr(module, "snapshot", lambda root: {"rows": []})
     out = tmp_path / "snap.json"
-    assert cli.main(["fbcompare", "--out", str(out)]) == 0
-    assert cli.main(["fbcompare", "--out", str(out), "--check"]) == 0
+    others = [
+        "--dataset-out",
+        str(tmp_path / "m15.json"),
+        "--seasonal-out",
+        str(tmp_path / "m18.json"),
+        "--composite-out",
+        str(tmp_path / "m21.json"),
+    ]
+    assert cli.main(["fbcompare", "--out", str(out), *others]) == 0
+    assert cli.main(["fbcompare", "--out", str(out), *others, "--check"]) == 0
     out.write_text(out.read_text(encoding="utf-8").replace("false", "true"), encoding="utf-8")
-    assert cli.main(["fbcompare", "--out", str(out), "--check"]) == 1
+    assert cli.main(["fbcompare", "--out", str(out), *others, "--check"]) == 1
     assert "differs" in capsys.readouterr().out
     out.unlink()
-    assert cli.main(["fbcompare", "--out", str(out), "--check"]) == 1
+    assert cli.main(["fbcompare", "--out", str(out), *others, "--check"]) == 1
 
 
 def test_committed_extract_loads_and_covers_every_corpus_set() -> None:
