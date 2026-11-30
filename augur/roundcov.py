@@ -43,9 +43,9 @@ def is_minibench(slug: str) -> bool:
 
 def project(tournament: str) -> str:
     """The project a run's tournament names: M16's reader suffix dropped, every MiniBench
-    slug as ``minibench``."""
+    slug as ``minibench``, a registered round's slug as its project id."""
     name = tournament.removesuffix(READER_SUFFIX)
-    return MINIBENCH if is_minibench(name) else name
+    return MINIBENCH if is_minibench(name) else PROJECTS.get(name, name)
 
 
 def round_keys(slug: str, snapshot: RoundStandings | None = None) -> frozenset[str]:
@@ -230,7 +230,9 @@ def by_day(
     total = DayRow(TOTAL)
     before = DayRow(BEFORE)
     for q in snapshot.questions:
-        day, _ = opened_at(q, recorded)
+        day, at = opened_at(q, recorded)
+        if cut and at is None:
+            day = UNKNOWN  # registration item 3: no opens_at is a row of its own
         early = cut and before_switch(q, recorded, switch)
         row = before if early else rows.setdefault(day, DayRow(day))
         has = {role: q.post_id in held[role] for role in ROLES}

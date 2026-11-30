@@ -489,6 +489,8 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
     )
     ticks_by_day: dict[str, int] = {}
     for t in ticks:
+        if not minibench and (switch is None or t.stamp < switch):
+            continue  # counted on the "before switch" line
         ticks_by_day[t.stamp.date().isoformat()] = (
             ticks_by_day.get(t.stamp.date().isoformat(), 0) + 1
         )
@@ -515,8 +517,8 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
     covered = 0
     for q in snapshot.questions if snapshot else []:
         has = held[q.post_id]
-        if not minibench and before_switch(q, recorded, switch):
-            continue
+        if not minibench and (not q.opens_at or before_switch(q, recorded, switch)):
+            continue  # only questions opened from the switch on are listed (item 8)
         if all(has.values()):
             covered += 1
             continue

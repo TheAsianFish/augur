@@ -306,3 +306,29 @@ def test_floor_by_day_cuts_at_the_ledgers_first_futureeval_run(
     assert "total: opened 11; augur 10, template 9, stat 9, blend 9; all four 9" in out
     assert f"calls 2026-12-01 {PROJECT}: 21 model calls, 3 template forecasts" in out
     assert "admitted" not in out
+
+
+def test_no_opens_at_is_its_own_row_and_the_slug_is_the_project(tmp_path: Path) -> None:
+    fetched = SWITCH + timedelta(days=2)
+    opened = {0: SWITCH + timedelta(hours=1), 1: SWITCH - timedelta(days=9)}
+    ticks = [
+        Tick(SWITCH, 101, forecast=[0], calls=10),
+        # A run named by the slug, not the id, is the same project.
+        Tick(SWITCH + timedelta(hours=2), 102, tournament=SLUG, calls=5),
+    ]
+    branch = _branch(tmp_path, opened, ticks, fetched_at=fetched)
+    for path in (branch / "standings").rglob("*.json"):
+        body = json.loads(path.read_text())
+        for q in body["questions"]:
+            if q["post_id"] == 3001:
+                q["opens_at"] = None
+        path.write_text(json.dumps(body))
+    body, _ = shadowread.read(SLUG, branch, _runs(tmp_path, ticks))
+    rows = {d["day"]: d for d in body["by_day"]}
+    # Question 1 has no opens_at: a row of its own (though a ledger could date it),
+    # and it is not listed as a miss.
+    assert rows[roundcov.UNKNOWN]["opened"] == 1
+    assert rows[roundcov.BEFORE]["opened"] == 0
+    assert body["without_all_four"] == []
+    switch_day = [c for c in body["calls_by_day"] if c["day"] == "2026-12-01"]
+    assert [(c["project"], c["augur_calls"]) for c in switch_day] == [(PROJECT, 15)]
