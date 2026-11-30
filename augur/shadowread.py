@@ -16,7 +16,13 @@ reads only public data: a copy of the ``ledger`` branch (its ``shadow/`` exports
   ``question_outcomes``, or "no tick while open";
 - the leakage scan of the rebuilt shadow ledger and the rows that are not dry runs;
 - failed runs with their failed jobs and steps, where the runs list carries them;
-- P70 to P72 as PLAN.md's ``m20-registration`` block defines them.
+- P70 to P72 as PLAN.md's ``m20-registration`` block defines them, for a MiniBench round.
+
+A round that is not MiniBench (M22, ``--round fall-futureeval-2026``) is read from *the
+switch*, the first export holding a run of its project: questions that opened before it
+are one line, never misses. Every reading also carries the day's calls by project and the
+round's public score of the template on Augur's free model; the Fall FutureEval reading
+carries P77 to P79 as PLAN.md's ``m22-registration`` block defines them.
 
 It decides nothing about the floor: the floor rule is ``augur floor``.
 """
@@ -41,8 +47,25 @@ from augur.errors import ConfigError
 from augur.export import read_jsonl
 from augur.importer import import_exports
 from augur.leakage import scan_ledger
-from augur.roundcov import ROLES, by_day, held_posts, utc_day
-from augur.standings import RoundStandings, load_snapshot, read_outcomes
+from augur.roundcov import (
+    BEFORE,
+    ROLES,
+    TOTAL,
+    before_switch,
+    by_day,
+    calls_by_day,
+    held_posts,
+    is_minibench,
+    project,
+    round_keys,
+    utc_day,
+)
+from augur.standings import (
+    SAME_MODEL_TEMPLATE,
+    RoundStandings,
+    load_snapshot,
+    read_outcomes,
+)
 
 SNAPSHOT_DIR = Path("data/shadow")
 SNAPSHOT_VERSION = 1
@@ -55,6 +78,13 @@ P71_MIN_GAPS = 5
 P72_RANGE = (0.60, 0.90)
 P72_MIN_N = 20
 NO_TICK = "no tick while open"
+# M22 (PLAN.md, m22-registration): the rounds it registers, and its thresholds.
+M22_ROUNDS = ("fall-futureeval-2026",)
+P77_WINDOW = timedelta(hours=168)
+P77_SHARE = 0.70
+P77_MIN_N = 10
+P79_CEILING = 150
+REFUSALS = ("HTTP 429", "out of credit", "answered the probe")
 
 
 # -- inputs ---------------------------------------------------------------------------
@@ -69,6 +99,7 @@ class Tick:
     run_id: int | None
     path: Path
     forecast: dict[int, str] = field(default_factory=dict)  # question id -> recorded_at
+    projects: set[str] = field(default_factory=set)  # the projects its runs named
 
     def summary(self) -> dict[str, Any]:
         return {
@@ -109,6 +140,7 @@ def read_tick(path: Path) -> Tick:
     for table, row in read_jsonl(path):
         if table == "runs":
             modes[str(row["run_id"])] = str(row["mode"])
+            tick.projects.add(project(str(row.get("tournament") or "")))
         elif table == "forecasts" and row.get("kind") == "aggregate":
             aggregates.append(
                 (str(row["run_id"]), int(row["question_id"]), str(row["recorded_at"]))
@@ -295,6 +327,125 @@ def predictions(
     ]  # fmt: skip
 
 
+def _complete(day: str, as_of: datetime) -> bool:
+    """Whether the reading is after the end of a UTC day."""
+    start = datetime.fromisoformat(day).replace(tzinfo=UTC)
+    return as_of >= start + timedelta(days=1)
+
+
+def _refusals(db: Path) -> list[tuple[int, str]]:
+    """MiniBench questions whose latest outcome is the free route's refusal, with its day."""
+    latest: dict[int, tuple[str, str, str, str]] = {}
+    with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as conn:
+        rows = conn.execute(
+            "SELECT o.question_id, o.recorded_at, o.run_id, o.status, o.reason, r.tournament "
+            "FROM question_outcomes o JOIN runs r ON r.run_id = o.run_id"
+        ).fetchall()
+    for qid, recorded, run_id, status, reason, tournament in rows:
+        if project(str(tournament)) != "minibench":
+            continue
+        key = (str(recorded), str(run_id), str(status), str(reason))
+        if int(qid) not in latest or key[:2] > latest[int(qid)][:2]:
+            latest[int(qid)] = key
+    return sorted(
+        (qid, utc_day(recorded))
+        for qid, (recorded, _run, status, reason) in latest.items()
+        if status != "forecast" and any(marker in reason for marker in REFUSALS)
+    )
+
+
+def _forecast_days(db: Path, keys: frozenset[str]) -> set[str]:
+    """UTC days on which the exports hold Augur's aggregate from a run of the project."""
+    with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as conn:
+        rows = conn.execute(
+            "SELECT f.recorded_at, r.tournament FROM forecasts f "
+            "JOIN runs r ON r.run_id = f.run_id "
+            "WHERE f.kind = 'aggregate' AND r.mode != 'unrestricted'"
+        ).fetchall()
+    return {utc_day(str(at)) for at, tournament in rows if project(str(tournament)) in keys}
+
+
+def m22_predictions(
+    snapshot: RoundStandings | None,
+    held: dict[int, dict[str, bool]],
+    switch: datetime | None,
+    as_of: datetime,
+    calls: list[dict[str, Any]],
+    refusals: list[tuple[int, str]],
+    project_days: set[str],
+    keys: frozenset[str],
+) -> list[dict[str, str]]:
+    """P77 to P79 under PLAN.md's ``m22-registration`` block."""
+    if switch is None:
+        p77 = ("not yet readable", "no export holds a run of the project yet")
+    else:
+        window = [
+            q
+            for q in (snapshot.questions if snapshot else [])
+            if q.opens_at and switch <= parse_iso(q.opens_at) < switch + P77_WINDOW
+        ]
+        covered = sum(1 for q in window if all(held[q.post_id].values()))
+        n = len(window)
+        reading = f"{covered} of {n} hold all four" + (f" ({100 * covered / n:.1f}%)" if n else "")
+        closed = all(q.closes_at and parse_iso(q.closes_at) < as_of for q in window)
+        if as_of < switch + P77_WINDOW or not closed:
+            p77 = ("not yet readable", reading)
+        elif n < P77_MIN_N:
+            p77 = ("not readable", reading)
+        else:
+            p77 = ("held" if covered / n >= P77_SHARE else "failed", reading)
+    complete_days = sorted(d for d in project_days if _complete(d, as_of))
+    bad = [(qid, day) for qid, day in refusals if day in complete_days]
+    reading = (
+        f"{len(complete_days)} complete day(s) with a FutureEval forecast; "
+        f"{len(bad)} MiniBench question(s) refused by the free route on them"
+    )
+    if bad:
+        p78 = ("failed", reading)
+    elif complete_days:
+        p78 = ("held", reading)
+    else:
+        p78 = ("not yet readable", reading)
+    first_day = switch.date().isoformat() if switch else None
+    days = [
+        c
+        for c in calls
+        if c["project"] in keys and first_day is not None and str(c["day"]) >= first_day
+        and int(c["augur_calls"]) > 0 and _complete(str(c["day"]), as_of)
+    ]  # fmt: skip
+    if days:
+        top = max(days, key=lambda c: (int(c["calls"]), str(c["day"])))
+        reading = f"{len(days)} complete day(s); most {top['calls']} calls on {top['day']}"
+        verdict = "failed" if int(top["calls"]) >= P79_CEILING else "held"
+        p79 = (verdict, reading)
+    else:
+        p79 = ("not yet readable", "no complete day with a FutureEval call")
+    return [
+        {"id": "P77", "rule": "at least 70% of the questions opened in the 7 days from the "
+         "switch hold all four", "verdict": p77[0], "reading": p77[1]},
+        {"id": "P78", "rule": "no MiniBench question refused by the free route on a day "
+         "FutureEval was forecast", "verdict": p78[0], "reading": p78[1]},
+        {"id": "P79", "rule": "FutureEval under 150 calls on every complete day",
+         "verdict": p79[0], "reading": p79[1]},
+    ]  # fmt: skip
+
+
+def free_template(snapshot: RoundStandings | None) -> dict[str, Any] | None:
+    """The round's public score of the template on Augur's free model, if listed."""
+    if snapshot is None:
+        return None
+    for e in snapshot.board().entries:
+        if e.user is not None and e.user.username == SAME_MODEL_TEMPLATE:
+            return {
+                "name": SAME_MODEL_TEMPLATE,
+                "score": e.score,
+                "coverage": e.coverage,
+                "average": e.average,
+                "rank": e.rank,
+            }
+    return None
+
+
 def _cause(has: dict[str, bool], rows: list[Any], question_id: int | None) -> str:
     if question_id is not None and rows:
         latest = max(rows, key=lambda r: (r.recorded_at, r.run_id))
@@ -310,6 +461,10 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
     """The snapshot, and the standings file it read (for ``--keep``)."""
     ticks = [read_tick(p) for p in exports(branch)]
     snapshot, snapshot_path = round_snapshot(branch, slug)
+    minibench = is_minibench(slug)
+    keys = round_keys(slug, snapshot)
+    switch_tick = None if minibench else next((t for t in ticks if t.projects & keys), None)
+    switch = switch_tick.stamp if switch_tick else None
     runs_body = load_runs(runs_path)
     runs = kept_runs(runs_body)
     newest = max((r["_start"] for r in runs), default=None)
@@ -321,8 +476,12 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
         violations = scan_ledger(db)
         non_dry = _non_dry(db)
         outcomes = read_outcomes([db])
-        days = by_day(snapshot, [db]) if snapshot else []
+        days = by_day(snapshot, [db], cut=not minibench, switch=switch) if snapshot else []
         held = _held_by_post(snapshot, db) if snapshot else {}
+        _, recorded = held_posts([db])
+        calls = calls_by_day([db])
+        refusals = _refusals(db)
+        project_days = _forecast_days(db, keys)
     round_qids = {q.question_id for q in snapshot.questions} if snapshot else set()
     first_forecast = min(
         (parse_iso(at) for t in ticks for q, at in t.forecast.items() if q in round_qids),
@@ -330,16 +489,27 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
     )
     ticks_by_day: dict[str, int] = {}
     for t in ticks:
+        if not minibench and (switch is None or t.stamp < switch):
+            continue  # counted on the "before switch" line
         ticks_by_day[t.stamp.date().isoformat()] = (
             ticks_by_day.get(t.stamp.date().isoformat(), 0) + 1
         )
+    early_ticks = sum(1 for t in ticks if switch is None or t.stamp < switch)
+
+    def tick_count(day: str) -> int:
+        if day == BEFORE:
+            return early_ticks
+        if day == TOTAL:
+            return len(ticks) - (0 if minibench else early_ticks)
+        return ticks_by_day.get(day, 0)
+
     day_rows = [
         {
             "day": d.day,
             "opened": d.opened,
             **{role: d.held[role] for role in ROLES},
             "all_four": d.all_four,
-            "ticks": ticks_by_day.get(d.day, 0) if d.day != "total" else len(ticks),
+            "ticks": tick_count(d.day),
         }
         for d in days
     ]
@@ -347,6 +517,8 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
     covered = 0
     for q in snapshot.questions if snapshot else []:
         has = held[q.post_id]
+        if not minibench and (not q.opens_at or before_switch(q, recorded, switch)):
+            continue  # only questions opened from the switch on are listed (item 8)
         if all(has.values()):
             covered += 1
             continue
@@ -399,13 +571,28 @@ def read(slug: str, branch: Path, runs_path: Path) -> tuple[dict[str, Any], Path
             "first_two_forecasting": [t.summary() for t in ticks if t.forecast][:2],
         },
         "spacing": space,
+        "switch": (
+            None
+            if minibench
+            else {
+                "tick": switch_tick.name if switch_tick else None,
+                "at": to_iso(switch) if switch else None,
+                "keys": sorted(keys),
+            }
+        ),
         "by_day": day_rows,
+        "calls_by_day": calls,
+        "free_template": free_template(snapshot),
         "without_all_four": without,
         "leakage_violations": len(violations),
         "not_dry_run": non_dry,
         "failed_runs": _failures(runs, runs_body.get("jobs") or {}),
-        "predictions": predictions(
-            snapshot, as_of, first_forecast, space["after_forecast"], complete, covered
+        "predictions": (
+            predictions(snapshot, as_of, first_forecast, space["after_forecast"], complete, covered)
+            if minibench
+            else m22_predictions(snapshot, held, switch, as_of, calls, refusals, project_days, keys)
+            if slug in M22_ROUNDS
+            else []
         ),
     }
     return body, snapshot_path
@@ -466,6 +653,13 @@ def lines(body: dict[str, Any]) -> list[str]:
         f"after a forecasting tick {sp['after_forecast']['gaps']} gaps, median "
         f"{sp['after_forecast']['median']}"
     )
+    sw = body["switch"]
+    if sw is not None:
+        out.append(
+            f"switch (first export holding a run of {', '.join(sw['keys'])}): "
+            + (f"{sw['tick']} at {sw['at']}" if sw["tick"] else "none yet")
+            + "; questions opened before it are one line, never misses"
+        )
     for d in body["by_day"]:
         cells = ", ".join(f"{role} {d[role]}" for role in ROLES)
         out.append(
@@ -474,6 +668,17 @@ def lines(body: dict[str, Any]) -> list[str]:
         )
     for w in body["without_all_four"]:
         out.append(f"  post {w['post_id']} ({w['opened']}): {w['cause']}")
+    for c in body["calls_by_day"]:
+        out.append(
+            f"  calls {c['day']} {c['project']}: {c['augur_calls']} model calls, "
+            f"{c['templates']} template forecasts, about {c['calls']} in all"
+        )
+    ft = body["free_template"]
+    if ft is not None:
+        avg = "none" if ft["average"] is None else f"{ft['average']:.2f}"
+        out.append(
+            f"{ft['name']}: {ft['score']:.1f} on {ft['coverage']:g} question(s), {avg} a question"
+        )
     nd = body["not_dry_run"]
     out.append(
         f"leakage violations {body['leakage_violations']}; not dry runs: {nd['runs']} run(s), "

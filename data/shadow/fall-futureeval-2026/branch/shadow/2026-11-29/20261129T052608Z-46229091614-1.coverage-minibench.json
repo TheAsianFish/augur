@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 0,
+ "listed": 0,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {}
+ },
+ "run_id": "run_4dfaf181fc794cc0bab9",
+ "skipped": 0,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}

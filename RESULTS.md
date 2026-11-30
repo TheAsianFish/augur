@@ -4,7 +4,8 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M21 gives each ForecastBench
+committed file differs from a fresh render. M22 shadows Fall FutureEval
+after MiniBench and reads it per day from the first tick sent there. M21 gives each ForecastBench
 dataset question template its own base rate and pins the forecasts on
 1,349 instances before any of their outcomes exists. M20 reads the 2026-11-30
 shadow round from public data only, with one command. M19 replays C4 as if it had
@@ -46,6 +47,162 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M22: Fall FutureEval in the shadow, read per day (2026-11-30, $0)
+
+With the repository variable `AUGUR_SCHEDULE=all`, each shadow tick that
+finds no MiniBench work shadows the Fall 2026 FutureEval project (33121)
+instead. M22 asks whether that reaches FutureEval's questions without
+costing MiniBench one, and builds the reading that would show it: `augur
+shadowread --round fall-futureeval-2026` and `augur floor --round
+fall-futureeval-2026 --by-day`. A round that is not MiniBench is read from
+*the switch*, the first export holding a FutureEval run: the 50 or so
+questions FutureEval opened before any tick was sent there are one line,
+not 50 misses. Every reading now also carries the day's model calls by
+project and the round's public score of the template on Augur's free
+model. M20's predictions (P70 to P72) stay with the MiniBench round they
+were registered for, and no floor verdict is read on FutureEval.
+
+### The whole tick on the fake server
+
+`tests/test_shadow_futureeval.py` runs the poll (`scripts/poll.py`,
+unchanged), `augur forecast --shadow-ledger` on each tournament the poll
+names, the template, and the push to a fixture ledger branch, for four
+ticks in a row on the fake Metaculus server with two questions open in
+each project:
+
+- Tick 1 serves MiniBench's two questions. The poll does not even list
+  FutureEval ("not polled, minibench comes first this tick").
+- Tick 2 finds MiniBench held and serves FutureEval's two.
+- A question then opens in each project. Tick 3 serves MiniBench's, tick 4
+  FutureEval's, and the next poll finds no work.
+- Every question and its template are forecast exactly once; no
+  FutureEval question is served while a MiniBench question is open and
+  unheld; no write reaches the server.
+- With `AUGUR_SHADOW_DAILY_CALLS` set one call short of what a full
+  FutureEval run would add after MiniBench's tick, the poll skips
+  FutureEval, and a MiniBench question that opens later is still served.
+  The budget never holds MiniBench back.
+
+The ordering was already in the poll (M11): M22 tests it end to end and
+does not change it.
+
+### The registration
+
+The predictions were committed first (`e5958f7`, PLAN.md,
+`m22-registration`), before any M22 code and before any export held a
+FutureEval run. The build machine has no GitHub credentials, so the commit
+reaches origin with the pull request. The predictions count as prior only
+if that push precedes the first export holding a FutureEval run;
+otherwise they are reported as "not provably prior".
+
+<!-- augur:begin m22-registration -->
+1. *The round.* The Fall 2026 FutureEval project (id 33121, slug
+   `fall-futureeval-2026`). Its questions are those of the latest standings
+   snapshot of that project on the `ledger` branch (`standings/`), each
+   opened at its `opens_at`. A *FutureEval run* is a `runs` row whose
+   tournament is `33121` or `fall-futureeval-2026`, with or without M16's
+   `+reader` suffix; a *MiniBench run* is one whose tournament is
+   `minibench` or starts with `minibench-`.
+2. *Ticks, rows, inputs.* As items 2 and 3 of `m20-registration`: an
+   export on the `ledger` branch is a tick, a question holds all four when
+   the exports hold Augur's aggregate and a `template`, a `stat` and a
+   `blend` row for its post, the inputs are public and read with no token,
+   and a reading is as of the later of the snapshot's `fetched_at` and the
+   newest run's start.
+3. *The switch.* The stamp of the first export on the branch that holds a
+   FutureEval run (the first tick the poll sent to FutureEval). Questions
+   whose `opens_at` is before the switch are counted on one line (how
+   many, how many hold all four) and are never listed as misses; questions
+   with no `opens_at` are a row of their own. With no switch, every
+   question is on that line.
+4. *The day's calls.* Per UTC day and project: the exports' `llm_calls`
+   rows (each `call_id` once) by the day of `started_at`, the project named
+   by the run's tournament, plus 15 for each `template` row recorded that
+   day on a question of that project (the poll's
+   `AUGUR_SHADOW_TEMPLATE_CALLS` default; an estimate, since the template's
+   calls are not in the ledger). A day is *complete* once the reading is
+   after its end.
+5. **P77.** Of the questions whose `opens_at` falls in the seven days
+   (168 hours) from the switch, at least 70% hold all four rows. Readable
+   once the reading is at least seven days after the switch and every such
+   question's `closes_at` is before it; earlier readings print the running
+   value as "not yet readable"; fewer than 10 such questions is "not
+   readable".
+6. **P78.** On no complete UTC day on which the exports hold Augur's
+   aggregate from a FutureEval run does a question of a MiniBench run have
+   a latest `question_outcomes` row whose status is not `forecast` and
+   whose reason names the free route's refusal (contains `HTTP 429`, `out
+   of credit` or `answered the probe`). Held once there is at least one
+   such complete day and no such question; failed by one such question;
+   otherwise "not yet readable".
+7. **P79.** On every complete UTC day from the switch on on which a
+   FutureEval run made a call, FutureEval's calls (item 4) are fewer than
+   150. Held once there is at least one such day and every one is under
+   150; failed by one day at 150 or more; otherwise "not yet readable".
+8. *Checks, not predictions.* The first export holding a FutureEval run;
+   the leakage scan of the rebuilt shadow ledger (expected 0 violations);
+   the rows that are not dry runs (expected 0); each question opened from
+   the switch on without all four, with its cause as item 8 of
+   `m20-registration` reads it; the day's calls of every project; and the
+   round's public score of `metac-nemotron-3-ultra+asknews` (sum and
+   coverage) from the snapshot's leaderboard. No floor verdict is read on
+   FutureEval. Nothing here changes the floor rule or the registrations of
+   M12, M14, M16, M20 or M21; FutureEval questions enter only M14's pooled
+   reading, as its item 1 says.
+<!-- augur:end m22-registration -->
+
+### The reading on the day of the merge
+
+`make shadow-read ROUND=fall-futureeval-2026` (no token), the runs list fetched at
+17:54Z; a reading is as of the newest run's start:
+
+<!-- augur:begin shadowread-other -->
+**fall-futureeval-2026**, read as of 2026-11-30T17:47Z (`augur shadowread --round fall-futureeval-2026`, inputs committed in `data/shadow/fall-futureeval-2026/`). Standings snapshot: none of this round on the branch yet (the Standings job reads this project only under `AUGUR_SCHEDULE=all`).
+
+- Shadow exports on the branch: 1, of which 0 forecast a question.
+- The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast).
+- The chain since M17's merge (2026-11-27T17:46Z): 132 runs, 131 gaps, median 30.3 min, largest 58.9 min, smallest 0.1 min; 114 of 131 within 10 minutes of 30. After a tick that forecast: 0 gaps, median none.
+- Rebuilt shadow ledger: 0 leakage violations; 0 runs and 0 submissions that are not dry runs.
+- Runs since the merge that failed or were cut off after starting: 0.
+- The switch (the first export holding a run of `33121`, `fall-futureeval-2026`): none yet: the schedule has not sent a tick to this project, so every question of the round counts as opened before the switch.
+
+| Prediction | Rule | Reading | Verdict |
+|---|---|---|---|
+| P77 | at least 70% of the questions opened in the 7 days from the switch hold all four | no export holds a run of the project yet | not yet readable |
+| P78 | no MiniBench question refused by the free route on a day FutureEval was forecast | 0 complete day(s) with a FutureEval forecast; 0 MiniBench question(s) refused by the free route on them | not yet readable |
+| P79 | FutureEval under 150 calls on every complete day | no complete day with a FutureEval call | not yet readable |
+<!-- augur:end shadowread-other -->
+
+**The idle reading.** No export on the `ledger` branch holds a FutureEval
+run, and the branch's `standings/` tree holds no FutureEval snapshot.
+The Standings workflow reads FutureEval only under `AUGUR_SCHEDULE=all`,
+so as of 17:54Z the variable had not taken effect. There is no switch, so
+every FutureEval question is on the "before" line, and P77 to P79 are
+not yet readable. The chain itself holds its spacing: 132 runs since
+M17's merge, median gap 30.3 minutes, 114 of 131 gaps within 10 minutes
+of 30. The one cancelled run (46175201585) is the cron run the
+concurrency group replaced on 2026-11-28, as M20 found.
+
+**Read with the token, outside the registered reading.** The refreshed
+snapshot `data/standings/fall-futureeval-2026.json` (17:50Z, `augur
+standings --round fall-futureeval-2026`) holds 203 questions, every one
+with its `opens_at` (the 2026-11-25 snapshot had none). 50 opened in the
+15 days from 2026-11-16, 2 to 6 a day; 4 opened on 2026-11-30 and 2 were
+open while it was read, each for 3 hours. `augur floor --round
+fall-futureeval-2026 --ledger L --by-day` on the rebuilt shadow ledger
+prints the same idle state: no switch, 203 questions before it, 0 per
+day. The template on the free model scores −11.28 a question on 55
+(rank 527 of 688), against Panshul42's 20.74 at rank 1.
+
+**The MiniBench round opened late.** The `minibench` slug moved to
+project 33204, which started at 2026-11-30T17:45Z; its first two
+questions opened at 17:48:26Z and 17:48:53Z (read from the API at about
+17:57Z). M20's registered reading of that round is `make shadow-read
+ROUND=minibench-2026-11-30`, under To measure; M22 changes nothing in it.
+
+The per-day reading, P77 after seven days from the switch, and P78 and
+P79 after each complete day are under To measure.
 
 ## M21: one rate per question template, pinned on outcomes that do not exist yet (2026-11-30, $0)
 
@@ -1817,11 +1974,13 @@ In RESULTS.md it will be set beside: each round's own floor line (`augur
 floor --round R --candidate blend`); `augur score L --mode live --cluster
 week` on the pooled ledger; the public template on the same free model,
 `metac-nemotron-3-ultra+asknews`, which averaged −7.66 on MiniBench
-2026-11-02 and −12.19 so far in Fall FutureEval (standings above); and the
+2026-11-02 and −12.19 in Fall FutureEval as read on 2026-11-25 (−11.28 on
+55 questions in the 2026-11-30 re-read, standings above); and the
 outside agent-against-template gaps on the same model: 10 of 10 pairs
 ahead by 7.7 to 16.2 points on MiniBench 2026-11-02, but 7 of 9 ahead by a
-median of +1.5 in Fall FutureEval, every interval overlapping (the
-agent-pairs table above). None of those exist for Augur yet; the commands
+median of +1.5 in Fall FutureEval as read on 2026-11-25 (8 of 10 in the
+2026-11-30 re-read), every interval overlapping (the agent-pairs table
+above). None of those exist for Augur yet; the commands
 are under To measure.
 
 ## M13: dated news in the backtest: is the limit the evidence or the model?
@@ -2352,7 +2511,7 @@ interval on the sum divided by the same count.
 <!-- augur:begin season -->
 | Round | Status, as read | Entries | Questions scored | Rank 1 | Best template bot | `metac-nemotron-3-ultra+asknews` (Augur's free model) | Community (unweighted) | Augur | Questions Augur submitted |
 |---|---|---|---|---|---|---|---|---|---|
-| Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`, project 33121) | open, 2026-11-25 | 610 | 51 | Panshul42 20.91 [11.89, 30.53], rank 1 | metac-claude-fable-5-1-high+asknews 12.59 [5.39, 20.36], rank 50 | -12.19 [-23.66, -1.52], rank 456 | 13.48 [10.67, 16.52], rank 43 | no entry | 0 of 182 |
+| Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`, project 33121) | open, 2026-11-30 | 688 | 55 | Panshul42 20.74 [11.63, 29.50], rank 1 | metac-claude-fable-5-1-high+asknews 12.75 [5.85, 19.83], rank 47 | -11.28 [-21.99, -1.06], rank 527 | 12.79 [10.13, 15.59], rank 47 | no entry | 0 of 203 |
 | MiniBench - 2026-10-19 (`minibench-2026-10-19`, project 33132) | finalized, 2026-11-23 | 410 | 59 | notatrollBotV1 14.47 [7.33, 22.22], rank 1 | metac-claude-opus-5-5-high+asknews 3.10 [-4.97, 10.01], rank 106 | -2.55 [-9.12, 3.53], rank 222 | 7.58 [5.31, 10.44], rank 37 | no entry | 0 of 60 |
 | MiniBench - 2026-11-02 (`minibench-2026-11-02`, project 33135) | finalized, 2026-11-20 | 435 | 59 | takeoff.watch 22.77 [17.36, 29.05], rank 1 | metac-claude-opus-5-5-high+asknews 3.66 [-0.97, 7.94], rank 107 | -7.66 [-14.51, -0.73], rank 295 | 5.06 [4.08, 6.12], rank 80 | no entry | 0 of 60 |
 | MiniBench (`minibench`, project 33169) | open, 2026-11-23 | 0 | 0 | none | none | none | none | no entry | 0 of 60 |
@@ -3635,24 +3794,24 @@ needs about 300 resolved questions to be detected four times in five; Fall
 <!-- augur:begin standings -->
 #### Fall 2026 FutureEval Bot Tournament (`fall-futureeval-2026`)
 
-Finalized: no. Leaderboard entries: 610. Most questions any entry covers: 51. Score type: spot_peer_tournament. Fetched 2026-11-25T04:17:48.984745Z from https://www.metaculus.com/api/leaderboards/project/33121/.
+Finalized: no. Leaderboard entries: 688. Most questions any entry covers: 55. Score type: spot_peer_tournament. Fetched 2026-11-30T17:50:02.184951Z from https://www.metaculus.com/api/leaderboards/project/33121/.
 
 | Row | Rank | Name | Kind | Questions | Avg spot peer score / question [interval] | Summed score |
 |---|---|---|---|---|---|---|
-| Rank 1 | 1 | Panshul42 | open-source bot | 51 | 20.91 [11.89, 30.53] | 1066.5 |
-| Best template bot | 50 | metac-claude-fable-5-1-high+asknews | Metaculus template bot | 51 | 12.59 [5.39, 20.36] | 641.9 |
-| Best Metaculus house bot (not the template) | 29 | metac-asknews-deepnews[research-only] | Metaculus house bot (not the template) | 51 | 15.26 [8.81, 22.37] | 778.2 |
-| Best listed open-source bot | 1 | Panshul42 | open-source bot | 51 | 20.91 [11.89, 30.53] | 1066.5 |
-| Community prediction | 43 | community prediction (unweighted) | community prediction | 51 | 13.48 [10.67, 16.52] | 687.3 |
-| Community prediction | 54 | community prediction (recency_weighted) | community prediction | 51 | 11.84 [9.41, 14.46] | 603.9 |
-| Community prediction | 43 | community prediction (reputation_weighted) | community prediction | 51 | 13.34 [10.27, 16.79] | 680.6 |
+| Rank 1 | 1 | Panshul42 | open-source bot | 55 | 20.74 [11.63, 29.50] | 1140.9 |
+| Best template bot | 47 | metac-claude-fable-5-1-high+asknews | Metaculus template bot | 55 | 12.75 [5.85, 19.83] | 701.4 |
+| Best Metaculus house bot (not the template) | 24 | metac-asknews-deepnews[research-only] | Metaculus house bot (not the template) | 55 | 15.96 [9.46, 22.73] | 877.7 |
+| Best listed open-source bot | 1 | Panshul42 | open-source bot | 55 | 20.74 [11.63, 29.50] | 1140.9 |
+| Community prediction | 47 | community prediction (unweighted) | community prediction | 55 | 12.79 [10.13, 15.59] | 703.3 |
+| Community prediction | 54 | community prediction (recency_weighted) | community prediction | 55 | 11.45 [9.12, 13.83] | 630.0 |
+| Community prediction | 44 | community prediction (reputation_weighted) | community prediction | 55 | 13.00 [9.99, 15.99] | 715.2 |
 
 - Augur (Augur-bot-1) is not on this round's leaderboard: it has no scored forecast here.
 - Average = summed score / questions covered; the interval is Metaculus's interval on the sum divided by the same count (their method is not verified here). Rank is Metaculus's, by summed score; ties share a rank. Template variants (`+asknews[...]`, `+asknews(...)`) are Metaculus's experiments on the template. Open-source bots are matched against a short sourced list: nostreambot (https://www.lesswrong.com/posts/wZBbDqzfBjYG58CxK (Spring 2026 results, MIT)); Panshul42 (https://www.metaculus.com/notebooks/39140/ (Q2 2025 winner, open source)).
 
-Median bot by summed score (the line Q5 predicts Augur clears): 26.7 over 1 questions, 26.71 a question (rank 255; the middle of 606 bot entries, many of which covered only part of the round, which a summed score punishes).
+Median bot by summed score (the line Q5 predicts Augur clears): 20.8 over 7 questions, 2.98 a question (rank 292; the middle of 684 bot entries, many of which covered only part of the round, which a summed score punishes).
 
-Questions in the round: 182; forecast and submitted by Augur: 0; not forecast: 182 no run saw it (from the committed ledgers; `augur standings --from data/standings/fall-futureeval-2026.json --ledger ...` lists each one).
+Questions in the round: 203; forecast and submitted by Augur: 0; not forecast: 203 no run saw it (from the committed ledgers; `augur standings --from data/standings/fall-futureeval-2026.json --ledger ...` lists each one).
 
 #### MiniBench - 2026-10-19 (`minibench-2026-10-19`)
 
@@ -3714,21 +3873,22 @@ with enough questions (M13).
 <!-- augur:begin agent-pairs -->
 `metac-agent-X` against the plain template `metac-X+asknews` (or `metac-X-<effort>+asknews`) on the same model, from the committed snapshots in `data/standings` (`augur standings --from PATH` prints the same). Averages are Metaculus's summed spot peer score divided by questions covered (n); each interval is Metaculus's own on that entry, rescaled the same way. Overlapping intervals are not a paired test: the per-question scores are not in the snapshot.
 
-**Fall 2026 FutureEval Bot Tournament** (`fall-futureeval-2026`, project 33121; not finalized, read 2026-11-25; 51 questions scored at most).
+**Fall 2026 FutureEval Bot Tournament** (`fall-futureeval-2026`, project 33121; not finalized, read 2026-11-30; 55 questions scored at most).
 
 | Model | Agent | Agent avg [interval] | Agent n | Template | Template avg [interval] | Template n | Ahead |
 |---|---|---|---|---|---|---|---|
-| grok-4-7 | `metac-agent-grok-4-7` | 8.55 [-2.94, 19.70] | 51 | `metac-grok-4-7-high+asknews` | -2.27 [-12.20, 6.89] | 51 | agent |
-| gpt-6-1-sol | `metac-agent-gpt-6-1-sol` | 9.31 [-2.47, 20.68] | 51 | `metac-gpt-6-1-sol-high+asknews` | 4.21 [-4.03, 12.04] | 51 | agent |
-| gpt-6-astra | `metac-agent-gpt-6-astra` | 11.16 [0.77, 21.59] | 51 | `metac-gpt-6-astra-high+asknews` | 6.99 [-1.99, 15.88] | 51 | agent |
-| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 12.81 [1.33, 24.06] | 51 | `metac-claude-opus-5-5-high+asknews` | 10.34 [3.46, 18.42] | 51 | agent |
-| qwen-3-8-max | `metac-agent-qwen-3-8-max` | 0.64 [-15.99, 15.22] | 51 | `metac-qwen-3-8-max+asknews` | -0.84 [-8.25, 6.43] | 51 | agent |
-| gemini-3-8-flash | `metac-agent-gemini-3-8-flash` | 6.52 [-7.18, 19.02] | 51 | `metac-gemini-3-8-flash+asknews` | 5.31 [-4.39, 14.30] | 51 | agent |
-| claude-fable-5-1 | `metac-agent-claude-fable-5-1` | 12.68 [2.81, 22.10] | 51 | `metac-claude-fable-5-1-high+asknews` | 12.59 [5.39, 20.36] | 51 | agent |
-| kimi-k3 | `metac-agent-kimi-k3` | -0.42 [-14.94, 12.75] | 51 | `metac-kimi-k3+asknews` | 1.27 [-8.20, 9.92] | 49 | template |
-| glm-5-3 | `metac-agent-glm-5-3` | -0.57 [-14.70, 11.24] | 51 | `metac-glm-5-3+asknews` | 4.16 [-6.34, 13.54] | 50 | template |
+| grok-4-7 | `metac-agent-grok-4-7` | 6.87 [-5.77, 18.19] | 55 | `metac-grok-4-7-high+asknews` | -3.52 [-13.15, 5.56] | 55 | agent |
+| gpt-6-1-sol | `metac-agent-gpt-6-1-sol` | 9.73 [-1.51, 20.21] | 55 | `metac-gpt-6-1-sol-high+asknews` | 4.39 [-3.40, 11.72] | 55 | agent |
+| gpt-6-astra | `metac-agent-gpt-6-astra` | 12.02 [2.11, 21.54] | 55 | `metac-gpt-6-astra-high+asknews` | 6.69 [-1.63, 14.86] | 55 | agent |
+| gemini-4-argon | `metac-agent-gemini-4-argon` | 15.26 [0.02, 30.08] | 31 | `metac-gemini-4-argon-high+asknews` | 10.96 [4.88, 17.55] | 33 | agent |
+| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 13.09 [1.93, 23.51] | 55 | `metac-claude-opus-5-5-high+asknews` | 9.76 [3.25, 17.04] | 55 | agent |
+| qwen-3-8-max | `metac-agent-qwen-3-8-max` | 1.57 [-14.41, 15.43] | 55 | `metac-qwen-3-8-max+asknews` | -1.69 [-9.29, 5.45] | 55 | agent |
+| gemini-3-8-flash | `metac-agent-gemini-3-8-flash` | 7.08 [-5.50, 18.67] | 55 | `metac-gemini-3-8-flash+asknews` | 4.99 [-4.08, 13.33] | 55 | agent |
+| claude-fable-5-1 | `metac-agent-claude-fable-5-1` | 13.07 [3.34, 21.69] | 55 | `metac-claude-fable-5-1-high+asknews` | 12.75 [5.85, 19.83] | 55 | agent |
+| kimi-k3 | `metac-agent-kimi-k3` | -1.19 [-15.39, 11.47] | 55 | `metac-kimi-k3+asknews` | 1.34 [-7.69, 9.83] | 52 | template |
+| glm-5-3 | `metac-agent-glm-5-3` | 0.67 [-12.04, 11.51] | 55 | `metac-glm-5-3+asknews` | 3.86 [-5.39, 12.57] | 54 | template |
 
-Agent ahead in 7 of 9 pairs; intervals overlap in 9. Pairs with both entries at 30 or more scored questions only; left out: claude-fable-5-2 (agent 3, template 3), gemini-4-argon (agent 27, template 29), muse-spark-1-3 (agent 28, template 46), muse-wonder (agent 4, template 24).
+Agent ahead in 8 of 10 pairs; intervals overlap in 10. Pairs with both entries at 30 or more scored questions only; left out: claude-fable-5-2 (agent 4, template 4), muse-spark-1-3 (agent 28, template 49), muse-wonder (agent 4, template 27).
 
 **MiniBench - 2026-10-19** (`minibench-2026-10-19`, project 33132; finalized, read 2026-11-23; 59 questions scored at most).
 
@@ -4271,6 +4431,8 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M22's per-day FutureEval reading: coverage from the switch, the causes, the day's calls by project, P77 to P79 | On 2026-11-30 no export held a FutureEval run: the maintainer had not set `AUGUR_SCHEDULE=all` (or it had not yet taken effect) | Maintainer: set the repository variable `AUGUR_SCHEDULE=all` (never `AUGUR_SUBMIT`). Then after each UTC day: `make shadow-read ROUND=fall-futureeval-2026` (no token; keeps its inputs in `data/shadow/fall-futureeval-2026/`, rewrites the snapshot and RESULTS.md), and commit both. P78 and P79 read after the first complete day with a FutureEval forecast; P77 seven days after the switch. If a MiniBench question's cause reads as the free route's refusal on a FutureEval day, the remedy is a lower `AUGUR_SHADOW_DAILY_CALLS`, not a change to the order. `augur floor --round fall-futureeval-2026 --ledger L --by-day` prints the same count from a rebuilt ledger |
+| GitHub's push time of M22's registration (`e5958f7`), against the first export holding a FutureEval run | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m22") \| [.timestamp, .after]'` (the earliest push containing the commit), against the switch's stamp `make shadow-read ROUND=fall-futureeval-2026` prints; later means "not provably prior" |
 | M21's registered reading (P73 to P76 and the gate on the 1,349 pinned instances) | Registered for 2027-01-11; on 2026-11-30 none of the pinned outcomes had been fetched (the first Wikipedia instances resolve 2026-11-29, the ACLED and ECB ones from 2026-11-30) | On 2027-01-11 (UTC): `make resolve-composite` (it refuses a changed manifest, re-fetches the nine sets' question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m21/later*`, runs `augur fbcompare` and `augur report`); commit the re-cuts and the snapshot. Earlier runs give progress readings |
 | GitHub's push time of M21's registration (`7a6971c`) and pin (`cb2f356`) | No GitHub credentials on the build machine; both reach origin with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m21") \| [.timestamp, .after]'`; the pin counts as prior only if that push precedes the first `make resolve-composite` re-cut holding a pinned outcome |
 | M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |

@@ -45,6 +45,7 @@ from augur import (
     readercmp,
     replay,
     rereads,
+    roundcov,
     scorecard,
     shadowread,
     standings,
@@ -3146,7 +3147,12 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             f"first opened {st['first_opens_at']}, "
             + ("every question closed." if st["complete"] else "not every question closed yet.")
             if st["file"]
-            else "none of this round on the branch yet (the round has not opened)."
+            else "none of this round on the branch yet "
+            + (
+                "(the round has not opened)."
+                if roundcov.is_minibench(slug)
+                else "(the Standings job reads this project only under `AUGUR_SCHEDULE=all`)."
+            )
         ),
         "",
         f"- Shadow exports on the branch: {tk['exports']}, of which {tk['forecasting']} forecast "
@@ -3198,6 +3204,27 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             else "."
         )
     )
+    sw = snap["switch"]
+    if sw is not None:
+        keys = ", ".join(f"`{k}`" for k in sw["keys"])
+        out.append(
+            f"- The switch (the first export holding a run of {keys}): "
+            + (
+                f"`{sw['tick']}` at {sw['at'][:16]}Z. Questions that opened before it are "
+                "the table's first line, never misses."
+                if sw["tick"]
+                else "none yet: the schedule has not sent a tick to this project, so every "
+                "question of the round counts as opened before the switch."
+            )
+        )
+    ft = snap["free_template"]
+    if ft is not None:
+        avg = "none" if ft["average"] is None else f"{ft['average']:.2f}"
+        out.append(
+            f"- The round's public score of `{ft['name']}` (the template on Augur's free "
+            f"model), from the snapshot: {ft['score']:.1f} on {ft['coverage']:g} questions, "
+            f"{avg} a question, rank {ft['rank']}."
+        )
     if snap["by_day"]:
         out += [
             "",
@@ -3206,8 +3233,9 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             "|---|---|---|---|---|---|---|---|",
         ]
         for d in snap["by_day"]:
+            day = "before the switch" if d["day"] == "before switch" else d["day"]
             out.append(
-                f"| {d['day']} | {d['opened']} | {d['augur']} | {d['template']} | {d['stat']} | "
+                f"| {day} | {d['opened']} | {d['augur']} | {d['template']} | {d['stat']} | "
                 f"{d['blend']} | {d['all_four']} | {d['ticks']} |"
             )
     if snap["without_all_four"]:
@@ -3216,15 +3244,34 @@ def _shadowread_one(slug: str, snap: dict[str, Any]) -> list[str]:
             causes[w["cause"]] = causes.get(w["cause"], 0) + 1
         out += ["", "Questions without all four rows, by cause:", ""]
         out += [f"- {cause}: {n}" for cause, n in sorted(causes.items())]
+    if snap["calls_by_day"]:
+        out += [
+            "",
+            "The day's calls by project (model calls from the exports, template forecasts "
+            "counted at 15 calls each, an estimate):",
+            "",
+            "| UTC day | Project | Model calls | Template forecasts | About |",
+            "|---|---|---|---|---|",
+        ]
+        for c in snap["calls_by_day"]:
+            out.append(
+                f"| {c['day']} | `{c['project']}` | {c['augur_calls']} | {c['templates']} | "
+                f"{c['calls']} |"
+            )
+    if not snap["predictions"]:
+        return [*out, "", "No prediction is registered for this round."]
     out += ["", "| Prediction | Rule | Reading | Verdict |", "|---|---|---|---|"]
     for pr in snap["predictions"]:
         out.append(f"| {pr['id']} | {pr['rule']} | {pr['reading']} | {pr['verdict']} |")
     return out
 
 
-def render_shadowread(root: Path) -> str:
-    """Every committed ``data/shadow/SLUG.json``, newest round first."""
-    paths = sorted((root / shadowread.SNAPSHOT_DIR).glob("*.json"), reverse=True)
+def _render_rounds(root: Path, minibench: bool) -> str:
+    paths = [
+        p
+        for p in sorted((root / shadowread.SNAPSHOT_DIR).glob("*.json"), reverse=True)
+        if roundcov.is_minibench(p.stem) == minibench
+    ]
     if not paths:
         return "No shadow round has been read yet (`make shadow-read ROUND=SLUG`).\n"
     out: list[str] = []
@@ -3233,6 +3280,32 @@ def render_shadowread(root: Path) -> str:
             out.append("")
         out += _shadowread_one(path.stem, json.loads(path.read_text(encoding="utf-8")))
     return "\n".join(out) + "\n"
+
+
+def render_shadowread(root: Path) -> str:
+    """Every committed MiniBench ``data/shadow/SLUG.json`` (M20), newest round first."""
+    return _render_rounds(root, minibench=True)
+
+
+def render_shadowread_other(root: Path) -> str:
+    """Every committed reading of a round that is not MiniBench (M22: Fall FutureEval)."""
+    return _render_rounds(root, minibench=False)
+
+
+# -- M22: Fall FutureEval in the shadow ---------------------------------------------------
+
+M22_REGISTRATION = re.compile(
+    r"<!-- m22-registration:begin -->\n(?P<body>.*?)<!-- m22-registration:end -->", re.S
+)
+
+
+def render_m22_registration(root: Path) -> str:
+    """M22's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M22_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m22-registration block")
+    return m.group("body")
 
 
 BLOCKS: dict[str, Block] = {
@@ -3274,6 +3347,8 @@ BLOCKS: dict[str, Block] = {
         Block("earlyread", render_earlyread),
         Block("m20-registration", render_m20_registration),
         Block("shadowread", render_shadowread),
+        Block("m22-registration", render_m22_registration),
+        Block("shadowread-other", render_shadowread_other),
     )
 }
 

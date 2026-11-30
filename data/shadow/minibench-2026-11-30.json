@@ -1,7 +1,9 @@
 {
  "as_of": "2026-11-29T15:31:45.000000Z",
  "by_day": [],
+ "calls_by_day": [],
  "failed_runs": [],
+ "free_template": null,
  "leakage_violations": 0,
  "not_dry_run": {
   "runs": 0,
@@ -50,6 +52,7 @@
   "first_opens_at": null,
   "questions": 0
  },
+ "switch": null,
  "ticks": {
   "exports": 1,
   "first_two": [
