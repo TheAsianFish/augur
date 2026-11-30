@@ -320,6 +320,10 @@ def _check_inputs(root: Path, loaded: fbdataset.Loaded) -> None:
     for s, prov in loaded.provenance.items():
         if hashes.get(s) != prov.get("questions_sha256"):
             raise TemplateError(f"{TEMPLATES} keys a different {s} question set than the extract")
+    for path in sorted((root / HOLDOUT_DIR).glob("2026-*.json")):
+        held = json.loads(path.read_text(encoding="utf-8"))["provenance"]["questions"]["sha256"]
+        if hashes.get(path.stem) != held:
+            raise TemplateError(f"{TEMPLATES} keys a different {path.stem} set than the hold-out")
 
 
 def pin(root: Path) -> dict[str, Any]:

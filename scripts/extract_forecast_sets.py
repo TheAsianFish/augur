@@ -184,16 +184,25 @@ def dataset_keys(extract: Path) -> list[tuple[str, str, str]]:
     ]
 
 
-def _wanted(file: str, data: dict[str, Any]) -> bool:
+def _wanted(file: str, data: dict[str, Any], *, every: bool = False) -> bool:
     if file.startswith("ForecastBench."):
         return file[len("ForecastBench.") : -5] in DATASET_BASELINES
+    if every:
+        return True
     return (str(data.get("organization")), str(data.get("model"))) in DATASET_ENTRANTS
 
 
 def extract_dataset_set(
-    set_dir: Path, question_set: str, keys: Sequence[tuple[str, str, str]]
+    set_dir: Path,
+    question_set: str,
+    keys: Sequence[tuple[str, str, str]],
+    *,
+    every: bool = False,
 ) -> dict[str, Any]:
-    """One set's baseline and named-entrant forecasts on the dataset instances ``keys``."""
+    """One set's baseline and named-entrant forecasts on the dataset instances ``keys``.
+
+    With ``every`` (M21) every external entry is kept, not only M15's named ones.
+    """
     wanted = set(keys)
     entrants: list[dict[str, Any]] = []
     rows: dict[tuple[str, str, str], dict[str, Any]] = {
@@ -208,7 +217,7 @@ def extract_dataset_set(
         if not (file.startswith("ForecastBench.") or file.startswith("external.")):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        if not _wanted(file, data):
+        if not _wanted(file, data, every=every):
             continue
         if data.get("question_set") != f"{question_set}-llm.json":
             raise ExtractError(f"{path.name} is for {data.get('question_set')!r}")
@@ -291,6 +300,12 @@ def main(argv: Sequence[str]) -> int:
         help="cut the extract files of this role (M18: holdout, later); default corpus",
     )
     parser.add_argument("--dataset-only", action="store_true", help="skip the market subsets (M18)")
+    parser.add_argument(
+        "--all-entrants",
+        action="store_true",
+        help="M21: keep every external entry in the dataset cut, and skip a set the archive "
+        "does not hold yet",
+    )
     args = parser.parse_args(argv)
     if (args.dataset is None) != (args.dataset_out is None):
         raise ExtractError("--dataset and --dataset-out go together")
@@ -316,8 +331,13 @@ def main(argv: Sequence[str]) -> int:
             question_set = extract.stem
             set_dir = args.sets_dir / question_set
             if not set_dir.is_dir():
+                if args.all_entrants:
+                    print(f"{question_set}: no forecast set in {args.sets_dir} yet; skipped")
+                    continue
                 raise ExtractError(f"{question_set}: no forecast set in {args.sets_dir}")
-            doc = extract_dataset_set(set_dir, question_set, dataset_keys(extract))
+            doc = extract_dataset_set(
+                set_dir, question_set, dataset_keys(extract), every=args.all_entrants
+            )
             doc["provenance"] = head
             (args.dataset_out / f"{question_set}.json").write_text(dumps(doc), encoding="utf-8")
             names = ", ".join(e["model"] for e in doc["entrants"])

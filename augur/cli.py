@@ -22,6 +22,8 @@ from augur import (
     fbdataset_eval,
     fbseason,
     fbseason_eval,
+    fbtemplate,
+    fbtemplate_eval,
     floor,
     livecal,
     q4,
@@ -581,7 +583,10 @@ def _parser() -> argparse.ArgumentParser:
             "P52 to P57. M18: the day-of-year arms S, S' and K on the Meteo-France instances "
             "(the observations ledger), the 2026-10-11 and 2026-10-25 sets, and the "
             "confirmatory set as its outcomes appear in data/forecastbench/m18/later; P62 to "
-            "P66. No model call; offline, free, deterministic."
+            "P66. M21: arm T and the composite X on the corpus (seen), and the 1,349 pinned "
+            "instances as their outcomes appear in data/forecastbench/m21/later (P73 to P76); "
+            "refuses a manifest the pin does not reproduce. No model call; offline, free, "
+            "deterministic."
         ),
     )
     fbc.add_argument("--out", type=Path, default=fbcompare.SNAPSHOT)
@@ -598,10 +603,29 @@ def _parser() -> argparse.ArgumentParser:
         help=f"M18's day-of-year rows (default {fbseason_eval.SNAPSHOT})",
     )
     fbc.add_argument(
+        "--composite-out",
+        type=Path,
+        default=fbtemplate_eval.SNAPSHOT,
+        help=f"M21's template rows (default {fbtemplate_eval.SNAPSHOT})",
+    )
+    fbc.add_argument(
         "--check",
         action="store_true",
         help="exit 1 if the committed snapshot differs from a re-run",
     )
+
+    pin = sub.add_parser(
+        "composite-pin",
+        help="M21: check the pinned manifest of arm T and the composite X (or write it once)",
+        description=(
+            "Recompute M21's pinned forecasts (arm T, T0 and the composite X on the 1,349 "
+            f"prospective instances) from the files committed before 2026-11-29 and check "
+            f"{fbtemplate.MANIFEST}: its SHA-256 must be the one recorded in augur/fbtemplate.py "
+            "and its forecasts must be what the pin computes; exit 2 if either is not. "
+            "--write writes the manifest when none exists and never replaces one. No model call."
+        ),
+    )
+    pin.add_argument("--write", action="store_true", help="write the manifest if none exists")
 
     standings.add_parser(sub)
     baseline.add_parser(sub)
@@ -1351,6 +1375,7 @@ def _fbcompare(args: argparse.Namespace) -> int:
         args.out: fbcompare.dumps(fbcompare.snapshot(root)),
         args.dataset_out: fbdataset_eval.dumps(fbdataset_eval.snapshot(root)),
         args.seasonal_out: fbseason_eval.dumps(fbseason_eval.snapshot(root)),
+        args.composite_out: fbtemplate_eval.dumps(fbtemplate_eval.snapshot(root)),
     }
     if args.check:
         stale = [p for p, t in files.items() if not p.exists() or p.read_text("utf-8") != t]
@@ -1364,6 +1389,20 @@ def _fbcompare(args: argparse.Namespace) -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
         print(f"wrote {p}")
+    return 0
+
+
+def _composite_pin(args: argparse.Namespace) -> int:
+    root = Path.cwd()
+    if args.write:
+        digest = fbtemplate.write(root)
+        print(f"wrote {fbtemplate.MANIFEST} (SHA-256 {digest}); record it as MANIFEST_SHA256")
+        return 0
+    doc = fbtemplate.verify(root)
+    print(
+        f"{fbtemplate.MANIFEST}: SHA-256 {fbtemplate.MANIFEST_SHA256} as pinned; "
+        f"{len(doc['instances'])} forecasts recomputed from the committed inputs, all equal"
+    )
     return 0
 
 
@@ -1518,6 +1557,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _q6(args)
         if args.command == "fbcompare":
             return _fbcompare(args)
+        if args.command == "composite-pin":
+            return _composite_pin(args)
         if args.ledger_command == "import":
             result = import_exports(args.paths, args.out, SystemClock())
             dupes = sum(result.duplicates.values())
