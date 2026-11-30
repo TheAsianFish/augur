@@ -3235,6 +3235,76 @@ schedule alone decides which questions are forecast.
 committed reading is the idle one, and the live reading is under To
 measure with its command.
 
+**M22's registration, committed 2026-11-30 before any M22 code and before
+the first FutureEval export exists.** What had been seen when it was
+written (17:40Z): the `ledger` branch holds one shadow export, tick
+`20261129T052608Z-46229091614-1`, a MiniBench dry run that forecast
+nothing; no export holds a FutureEval run and the `standings/` tree holds
+no FutureEval snapshot, so `AUGUR_SCHEDULE=all` had not taken effect. The
+committed FutureEval snapshot (`data/standings/fall-futureeval-2026.json`,
+fetched 2026-11-25) has `opens_at` on none of its 182 questions. The build
+machine has no GitHub credentials, so this commit reaches origin only with
+the pull request: each prediction counts as prior only if that push
+precedes the first export holding a FutureEval run, and is otherwise
+reported as "not provably prior", never as held. RESULTS.md carries the
+block between these markers byte for byte.
+
+<!-- m22-registration:begin -->
+1. *The round.* The Fall 2026 FutureEval project (id 33121, slug
+   `fall-futureeval-2026`). Its questions are those of the latest standings
+   snapshot of that project on the `ledger` branch (`standings/`), each
+   opened at its `opens_at`. A *FutureEval run* is a `runs` row whose
+   tournament is `33121` or `fall-futureeval-2026`, with or without M16's
+   `+reader` suffix; a *MiniBench run* is one whose tournament is
+   `minibench` or starts with `minibench-`.
+2. *Ticks, rows, inputs.* As items 2 and 3 of `m20-registration`: an
+   export on the `ledger` branch is a tick, a question holds all four when
+   the exports hold Augur's aggregate and a `template`, a `stat` and a
+   `blend` row for its post, the inputs are public and read with no token,
+   and a reading is as of the later of the snapshot's `fetched_at` and the
+   newest run's start.
+3. *The switch.* The stamp of the first export on the branch that holds a
+   FutureEval run (the first tick the poll sent to FutureEval). Questions
+   whose `opens_at` is before the switch are counted on one line (how
+   many, how many hold all four) and are never listed as misses; questions
+   with no `opens_at` are a row of their own. With no switch, every
+   question is on that line.
+4. *The day's calls.* Per UTC day and project: the exports' `llm_calls`
+   rows (each `call_id` once) by the day of `started_at`, the project named
+   by the run's tournament, plus 15 for each `template` row recorded that
+   day on a question of that project (the poll's
+   `AUGUR_SHADOW_TEMPLATE_CALLS` default; an estimate, since the template's
+   calls are not in the ledger). A day is *complete* once the reading is
+   after its end.
+5. **P77.** Of the questions whose `opens_at` falls in the seven days
+   (168 hours) from the switch, at least 70% hold all four rows. Readable
+   once the reading is at least seven days after the switch and every such
+   question's `closes_at` is before it; earlier readings print the running
+   value as "not yet readable"; fewer than 10 such questions is "not
+   readable".
+6. **P78.** On no complete UTC day on which the exports hold Augur's
+   aggregate from a FutureEval run does a question of a MiniBench run have
+   a latest `question_outcomes` row whose status is not `forecast` and
+   whose reason names the free route's refusal (contains `HTTP 429`, `out
+   of credit` or `answered the probe`). Held once there is at least one
+   such complete day and no such question; failed by one such question;
+   otherwise "not yet readable".
+7. **P79.** On every complete UTC day from the switch on on which a
+   FutureEval run made a call, FutureEval's calls (item 4) are fewer than
+   150. Held once there is at least one such day and every one is under
+   150; failed by one day at 150 or more; otherwise "not yet readable".
+8. *Checks, not predictions.* The first export holding a FutureEval run;
+   the leakage scan of the rebuilt shadow ledger (expected 0 violations);
+   the rows that are not dry runs (expected 0); each question opened from
+   the switch on without all four, with its cause as item 8 of
+   `m20-registration` reads it; the day's calls of every project; and the
+   round's public score of `metac-nemotron-3-ultra+asknews` (sum and
+   coverage) from the snapshot's leaderboard. No floor verdict is read on
+   FutureEval. Nothing here changes the floor rule or the registrations of
+   M12, M14, M16, M20 or M21; FutureEval questions enter only M14's pooled
+   reading, as its item 1 says.
+<!-- m22-registration:end -->
+
 ### M23: can a market price two weeks on stand in for the outcome?
 
 **Question.** For a comparison between two forecasters that did not read
