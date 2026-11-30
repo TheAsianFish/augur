@@ -4,7 +4,9 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M20 reads the 2026-11-30
+committed file differs from a fresh render. M21 gives each ForecastBench
+dataset question template its own base rate and pins the forecasts on
+1,349 instances before any of their outcomes exists. M20 reads the 2026-11-30
 shadow round from public data only, with one command. M19 replays C4 as if it had
 been read while only its first questions had resolved, to measure what an
 early reading costs. M18 adds a day-of-year arm
@@ -44,6 +46,413 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M21: one rate per question template, pinned on outcomes that do not exist yet (2026-11-30, $0)
+
+M15's no-model arm gives every ForecastBench dataset question its source's
+base rate (B). But a source asks several fixed question templates with yes
+shares from 0.00 to 0.98: a Wikipedia vaccine list, a FIDE ranking, ACLED
+counts against ten times their average. M21 keys each question by its
+template, taken from the question text alone, and gives each template its
+own walk-forward rate (T). The composite X is M18's day-of-year arm S on
+temperatures, T where a template has 20 known outcomes, and B otherwise.
+On seen data both are only a replication. The test is prospective: X, T,
+T0, B and C were pinned on 1,349 instances whose outcomes did not exist
+when the pin was computed. The pin is a hashed manifest that `make eval`
+recomputes from the committed inputs and refuses if it was edited. It is
+read once, on 2027-01-11.
+
+### How it was run (2026-11-30, $0, no model call)
+
+1. The registration (`7a6971c`, 02:30 UTC) was committed before any M21
+   code. It came before any resolution dated after 2026-11-28 was fetched
+   and before any question set later than 2026-11-22. The build machine
+   has no GitHub credentials, so its push time is under To measure.
+2. `python -I scripts/extract_dataset_questions.py RAW - --fetched
+   2026-11-30 --templates data/forecastbench/m21` read the 24 question
+   sets from 2026-01-04 to 2026-11-22 and no resolution set. It keyed all
+   6,000 dataset questions and listed the 1,349 instances. Each of the 22
+   sets the extract or M18's hold-out had read matched its committed
+   SHA-256, and the 2026-11-08 and 2026-11-22 sets matched M16's.
+3. `augur composite-pin --write` computed the forecasts from M15's
+   extract (fetched 2026-11-26), M18's hold-out (2026-11-27) and M18's
+   observations ledger, and wrote `data/forecastbench/m21/manifest.json`
+   once. Its SHA-256, `8e8252fe…`, is recorded in `augur/fbtemplate.py`.
+   `augur composite-pin` and `augur fbcompare` check that hash, recompute
+   every forecast and refuse any difference. A test edits one forecast and
+   is refused both ways.
+4. `augur fbcompare` (`make eval` runs `--check`) scores the corpus and
+   the hold-out, and reads the pinned instances against whatever
+   `make resolve-composite` has re-cut into `data/forecastbench/m21/later`.
+   Today nothing has been re-cut.
+
+One slip in the registration: P75's parenthesis says 506 ACLED instances,
+but (b) holds 456, plus 100 ECB instances (not 50). The rule names the
+instances, so it reads the same ones. It is noted beside the block in
+PLAN.md, and the block is unchanged.
+
+<!-- augur:begin m21-registration -->
+**M21's registration (2026-11-30).** No model is called anywhere in M21.
+
+1. *The template key.* Each dataset question's key comes from the first
+   line of its question text in the question set, by the first rule that
+   matches, in this order:
+   - `wikipedia`: contains "will a vaccine have been developed for" →
+     `wikipedia:vaccine`; "Elo rating" → `wikipedia:fide-elo`; "FIDE
+     ranking" → `wikipedia:fide-rank`; "still hold the world record" →
+     `wikipedia:swimming-record`;
+   - `acled`: "more than ten times as many" → `acled:ten-times`;
+     "30-day average" → `acled:30-day-average`;
+   - `dbnomics`: `dbnomics:` and the id up to its first `_` (the provider:
+     `dbnomics:meteofrance`, `dbnomics:ECB`);
+   - `yfinance`: "rate of return than" → `yfinance:two-tickers`, else
+     `yfinance:one-ticker`;
+   - `serpapi`: `serpapi:` and the id up to its first `__` (the family);
+   - anything else, or a question no rule matches: its source (`fred`).
+   `scripts/extract_dataset_questions.py` writes the key into every cut it
+   makes from now on, and `--templates` writes the keys of every dataset
+   question of the question sets alone (no resolution file) to
+   `data/forecastbench/m21/templates.json`, with each set's SHA-256.
+2. *Known outcomes.* M15's rule (`m15-registration`, item 2): an outcome
+   dated D is known at freeze instant F only if D + 14 days is on or
+   before F's day. The pin reads outcomes only from the files committed
+   before 2026-11-29: M15's extract (`data/forecastbench/dataset`, fetched
+   2026-11-26) and M18's hold-out (`data/forecastbench/m18/holdout`,
+   fetched 2026-11-27), plus M18's observations ledger for S. A later
+   re-cut is read only for the outcomes being scored, never for a forecast.
+3. *Arm T.* With (yes, n) the template's known outcomes at F: T = (yes + 1)
+   / (n + 2) if n ≥ 20; otherwise M15's arm C (the series' own rate shrunk
+   toward B, `m15-registration`, item 5), which is B when the series has
+   no known outcome. *T0*, reported beside it: T, except 0.5 where the
+   template has no known outcome at F.
+4. *A template with no outcome.* A template with no outcome anywhere in
+   item 2's files (`yfinance:two-tickers` and the three `serpapi`
+   families) is forecast 0.5 by T, T0 and X, and counted. B and C keep
+   M15's definitions everywhere (on those templates B is still the
+   source's rate).
+5. *The composite X.* M18's arm S on Meteo-France temperatures (unchanged,
+   from M18's observations ledger); T where the template has n ≥ 20 at F;
+   0.5 under item 4; B otherwise. B, C, P65 and P66 are M15's and M18's,
+   printed as they registered them.
+6. *The prospective instances*, (set, source, id, resolution date r) from
+   the question sets, each with its freeze instant, template and group:
+   (a) every `wikipedia` instance with r from 2026-11-29 to 2027-01-11 (300;
+   the 50 of the 2026-01-04 set have no earlier set, every arm is 0.5
+   there, and they are counted alone); (b) every `acled:*` and
+   `dbnomics:ECB` instance with r from 2026-11-30 to 2027-01-11, of every
+   set (556); (c) every other dataset instance of the 2026-11-08 and
+   2026-11-22 sets with r in that window (369: `fred`, the two-ticker
+   form, `serpapi`; the 2026-11-08 set's 7-day instances, already
+   published, fall outside it); (d) the rest of P65's 248
+   (`data/forecastbench/m18/gate.json`: the 2026-09-27 set's `fred`,
+   one-ticker and Meteo-France instances, 124). M18's 313 are unchanged.
+7. *The manifest.* `data/forecastbench/m21/manifest.json`: every
+   prospective instance with T, T0, X, B and C, the template, the
+   template's and the series' known-outcome counts and which rule X used.
+   Its SHA-256 is written into `augur/fbtemplate.py` in the commit that
+   adds it; every reading recomputes the file's hash and refuses a
+   mismatch, and recomputes every forecast from item 2's files and refuses
+   any difference.
+8. *Outcomes and the reading.* `make resolve-composite` re-fetches the
+   manifest's question and resolution sets and the processed forecast
+   sets, re-cuts them into `data/forecastbench/m21/later` and
+   `later-forecasts` (every dataset form kept), and re-scores. The reading
+   is once, on 2027-01-11; earlier readings are progress readings with the
+   fraction resolved and M19's caution, and every prediction is "not yet
+   readable" in them; an instance not resolved to 0 or 1 by the reading is
+   counted as unpublished and left out. The reading sets X, T, T0, B and C
+   beside the Naive Forecaster, the Imputed Forecaster and every named
+   entry that published a forecast that is not imputed on the same pinned
+   instances, with the n each covers.
+9. *The statistic.* Brier (p − y)²; differences Brier(first) −
+   Brier(second), paired by instance, 95% bootstrap interval (10,000
+   resamples, seed 20261119) over series (source and id); with fewer than
+   eight series the question-level interval is printed beside it. "Below
+   0" means the upper end is below 0.
+10. *The predictions.*
+    - **P73.** On the instances of (a) where T has n ≥ 20 (250), Brier(T)
+      ≤ 0.10, and T − B ≤ −0.04 with its interval below 0. T − C is the
+      primary difference: its point estimate is at most 0.
+    - **P74 (an expected failure of T).** On the `wikipedia:fide-rank`
+      instances of (a) where T has n ≥ 20 (66), Brier(T) ≥ 0.25. A
+      difference of about 0.06 is the smallest this n detects.
+    - **P75.** On the `acled:*` instances of (b) (506), T − B ≤ −0.02 with
+      its interval below 0; and on the `acled:30-day-average` ones,
+      |Brier(T) − 0.25| ≤ 0.03.
+    - **P76 (the gate, predicted to fail narrowly).** The gate is X −
+      "stat-v1" on every pinned instance on which "stat-v1" published a
+      forecast that is not imputed: at least P65's 248, and instances of
+      the 2026-11-08 and 2026-11-22 sets (or any other manifest set) only
+      if its processed forecasts for them are published by 2027-01-11, a
+      widening fixed here, not chosen after the reading. The gate opens
+      if the upper end of its interval is below +0.01. Predicted: it does
+      not open, with the point estimate from 0 to +0.02.
+11. *What the gate decides.* Only whether a blend of Augur with X (a
+    different candidate from M15's) may be registered next. P65 alone
+    still decides M15's follow-up (Augur with B), as M15 registered it.
+12. *Reported, with no prediction.* (c) and (d) by template; the vaccine,
+    Elo and swimming strata (a reader of the template can call them);
+    T0 beside T; the 50 instances of the 2026-01-04 set; (b)'s ECB
+    instances.
+13. *The corpus.* On M15's seven corpus sets (4,398 instances) and M18's
+    hold-out (393): T against B and C by template, X against "stat-v1",
+    "hybrid ensemble 1", "model-4" and the Naive Forecaster on the same
+    instances, series-clustered, labelled a replication of seen data with
+    no verdict.
+14. *The label.* A backtest row in raw Brier on matched instances, never a
+    Brier Index.
+<!-- augur:end m21-registration -->
+
+### Results
+
+<!-- augur:begin fbcomposite -->
+**Label: a backtest row in raw Brier on matched instances, never a Brier Index (item 14).** No model call, $0. Every difference is first − second (negative: the first is better), with 95% bootstrap intervals over series and the question-level interval beside it.
+
+**The corpus: a replication of seen data: M15's corpus and M18's hold-out had been looked at before the registration (the plan's scratch run put T at 0.0435 against B at 0.158 on the corpus's 882 Wikipedia instances), so no verdict is read on them.** 4398 instances on 1016 series. T's rule on them: B 50, T 4348 (T: the template's own rate; C or B: fewer than 20 known outcomes).
+
+| Group | n | Series | Yes share | A: 50% | B | C | T | T0 | X |
+|---|---|---|---|---|---|---|---|---|---|
+| pooled | 4398 | 1016 | 0.352 | 0.2500 | 0.2200 | 0.2206 | 0.1940 | 0.1925 | 0.1643 |
+| acled | 900 | 335 | 0.120 | 0.2500 | 0.1060 | 0.1019 | 0.0910 | 0.0910 | 0.0910 |
+| dbnomics | 849 | 77 | 0.375 | 0.2500 | 0.3428 | 0.4010 | 0.3428 | 0.3349 | 0.1893 |
+| fred | 873 | 149 | 0.653 | 0.2500 | 0.2426 | 0.2493 | 0.2426 | 0.2426 | 0.2426 |
+| wikipedia | 882 | 199 | 0.194 | 0.2500 | 0.1580 | 0.0733 | 0.0435 | 0.0435 | 0.0435 |
+| yfinance | 894 | 256 | 0.427 | 0.2500 | 0.2573 | 0.2863 | 0.2573 | 0.2573 | 0.2573 |
+| acled:30-day-average | 441 | 166 | 0.245 | 0.2500 | 0.2061 | 0.1990 | 0.1857 | 0.1857 | 0.1857 |
+| acled:ten-times | 459 | 169 | 0.000 | 0.2500 | 0.0098 | 0.0085 | 0.0000 | 0.0000 | 0.0000 |
+| dbnomics:ECB | 50 | 25 | 0.240 | 0.2500 | 0.3839 | 0.3839 | 0.3839 | 0.2500 | 0.3839 |
+| dbnomics:meteofrance | 799 | 52 | 0.383 | 0.2500 | 0.3402 | 0.4021 | 0.3402 | 0.3402 | 0.1771 |
+| wikipedia:fide-elo | 214 | 37 | 0.000 | 0.2500 | 0.0551 | 0.0114 | 0.0002 | 0.0002 | 0.0002 |
+| wikipedia:fide-rank | 194 | 36 | 0.727 | 0.2500 | 0.4410 | 0.2267 | 0.1974 | 0.1974 | 0.1974 |
+| wikipedia:swimming-record | 30 | 4 | 1.000 | 0.2500 | 0.5869 | 0.2749 | 0.0006 | 0.0006 | 0.0006 |
+| wikipedia:vaccine | 444 | 122 | 0.000 | 0.2500 | 0.0550 | 0.0225 | 0.0000 | 0.0000 | 0.0000 |
+
+| Group | Difference | n | Mean | Series interval (series) | Question level |
+|---|---|---|---|---|---|
+| pooled | T: template rate − B: source rate | 4398 | -0.0260 | [-0.0338, -0.0193] (1016) | [-0.0296, -0.0225] |
+| pooled | T: template rate − C: series' rate | 4398 | -0.0267 | [-0.0330, -0.0206] (1016) | [-0.0306, -0.0229] |
+| pooled | T0 − T: template rate | 4398 | -0.0015 | [-0.0024, -0.0007] (1016) | [-0.0022, -0.0009] |
+| pooled | X: composite − B: source rate | 4398 | -0.0557 | [-0.0664, -0.0452] (1016) | [-0.0613, -0.0501] |
+| acled | T: template rate − B: source rate | 900 | -0.0150 | [-0.0215, -0.0089] (335) | [-0.0198, -0.0105] |
+| acled | T: template rate − C: series' rate | 900 | -0.0108 | [-0.0171, -0.0047] (335) | [-0.0155, -0.0064] |
+| acled | X: composite − B: source rate | 900 | -0.0150 | [-0.0215, -0.0089] (335) | [-0.0198, -0.0105] |
+| dbnomics | T: template rate − B: source rate | 849 | +0.0000 | [+0.0000, +0.0000] (77) | [+0.0000, +0.0000] |
+| dbnomics | T: template rate − C: series' rate | 849 | -0.0582 | [-0.0726, -0.0432] (77) | [-0.0674, -0.0489] |
+| dbnomics | X: composite − B: source rate | 849 | -0.1535 | [-0.1803, -0.1255] (77) | [-0.1747, -0.1315] |
+| fred | T: template rate − B: source rate | 873 | +0.0000 | [+0.0000, +0.0000] (149) | [+0.0000, +0.0000] |
+| fred | T: template rate − C: series' rate | 873 | -0.0068 | [-0.0236, +0.0102] (149) | [-0.0184, +0.0045] |
+| fred | X: composite − B: source rate | 873 | +0.0000 | [+0.0000, +0.0000] (149) | [+0.0000, +0.0000] |
+| wikipedia | T: template rate − B: source rate | 882 | -0.1145 | [-0.1454, -0.0851] (199) | [-0.1306, -0.0986] |
+| wikipedia | T: template rate − C: series' rate | 882 | -0.0298 | [-0.0444, -0.0170] (199) | [-0.0372, -0.0225] |
+| wikipedia | X: composite − B: source rate | 882 | -0.1145 | [-0.1454, -0.0851] (199) | [-0.1306, -0.0986] |
+| yfinance | T: template rate − B: source rate | 894 | +0.0000 | [+0.0000, +0.0000] (256) | [+0.0000, +0.0000] |
+| yfinance | T: template rate − C: series' rate | 894 | -0.0290 | [-0.0418, -0.0165] (256) | [-0.0379, -0.0197] |
+| yfinance | X: composite − B: source rate | 894 | +0.0000 | [+0.0000, +0.0000] (256) | [+0.0000, +0.0000] |
+| acled:30-day-average | T: template rate − B: source rate | 441 | -0.0204 | [-0.0339, -0.0075] (166) | [-0.0299, -0.0114] |
+| acled:30-day-average | T: template rate − C: series' rate | 441 | -0.0133 | [-0.0260, -0.0010] (166) | [-0.0228, -0.0042] |
+| acled:ten-times | T: template rate − B: source rate | 459 | -0.0098 | [-0.0099, -0.0098] (169) | [-0.0098, -0.0098] |
+| acled:ten-times | T: template rate − C: series' rate | 459 | -0.0085 | [-0.0089, -0.0081] (169) | [-0.0087, -0.0082] |
+| dbnomics:ECB | T: template rate − B: source rate | 50 | +0.0000 | [+0.0000, +0.0000] (25) | [+0.0000, +0.0000] |
+| dbnomics:ECB | T: template rate − C: series' rate | 50 | +0.0000 | [+0.0000, +0.0000] (25) | [+0.0000, +0.0000] |
+| dbnomics:meteofrance | T: template rate − B: source rate | 799 | +0.0000 | [+0.0000, +0.0000] (52) | [+0.0000, +0.0000] |
+| dbnomics:meteofrance | T: template rate − C: series' rate | 799 | -0.0619 | [-0.0774, -0.0463] (52) | [-0.0718, -0.0522] |
+| wikipedia:fide-elo | T: template rate − B: source rate | 214 | -0.0548 | [-0.0553, -0.0543] (37) | [-0.0552, -0.0545] |
+| wikipedia:fide-elo | T: template rate − C: series' rate | 214 | -0.0111 | [-0.0148, -0.0081] (37) | [-0.0129, -0.0096] |
+| wikipedia:fide-rank | T: template rate − B: source rate | 194 | -0.2436 | [-0.3341, -0.1486] (36) | [-0.3061, -0.1768] |
+| wikipedia:fide-rank | T: template rate − C: series' rate | 194 | -0.0293 | [-0.0753, +0.0143] (36) | [-0.0577, -0.0007] |
+| wikipedia:swimming-record | T: template rate − B: source rate | 30 | -0.5863 | [-0.5932, -0.5830] (4) (few series) | [-0.5893, -0.5834] |
+| wikipedia:swimming-record | T: template rate − C: series' rate | 30 | -0.2743 | [-0.4610, -0.1497] (4) (few series) | [-0.3398, -0.2117] |
+| wikipedia:vaccine | T: template rate − B: source rate | 444 | -0.0550 | [-0.0554, -0.0546] (122) | [-0.0553, -0.0547] |
+| wikipedia:vaccine | T: template rate − C: series' rate | 444 | -0.0225 | [-0.0261, -0.0192] (122) | [-0.0243, -0.0209] |
+| pooled | X: composite − B with S | 4398 | -0.0260 | [-0.0338, -0.0193] (1016) | [-0.0296, -0.0225] |
+
+The same instances beside the entries that forecast them (Brier, entry's own forecasts that are not imputed):
+
+| Entry | Group | n | Entry | X | T | B |
+|---|---|---|---|---|---|---|
+| Naive | pooled | 4398 | 0.2795 | 0.1643 | 0.1940 | 0.2200 |
+| Naive | acled | 900 | 0.1329 | 0.0910 | 0.0910 | 0.1060 |
+| Naive | dbnomics | 849 | 0.2309 | 0.1893 | 0.3428 | 0.3428 |
+| Naive | fred | 873 | 0.2510 | 0.2426 | 0.2426 | 0.2426 |
+| Naive | wikipedia | 882 | 0.5331 | 0.0435 | 0.0435 | 0.1580 |
+| Naive | yfinance | 894 | 0.2507 | 0.2573 | 0.2573 | 0.2573 |
+| "stat-v1" | pooled | 492 | 0.1739 | 0.1830 | 0.2102 | 0.2318 |
+| "stat-v1" | acled | 100 | 0.0735 | 0.0934 | 0.0934 | 0.1061 |
+| "stat-v1" | dbnomics | 98 | 0.1963 | 0.2649 | 0.4013 | 0.4013 |
+| "stat-v1" | fred | 96 | 0.2688 | 0.2355 | 0.2355 | 0.2355 |
+| "stat-v1" | wikipedia | 98 | 0.0766 | 0.0672 | 0.0672 | 0.1627 |
+| "stat-v1" | yfinance | 100 | 0.2567 | 0.2555 | 0.2555 | 0.2555 |
+| "hybrid ensemble 1" | pooled | 492 | 0.1289 | 0.1830 | 0.2102 | 0.2318 |
+| "hybrid ensemble 1" | acled | 100 | 0.0469 | 0.0934 | 0.0934 | 0.1061 |
+| "hybrid ensemble 1" | dbnomics | 98 | 0.1479 | 0.2649 | 0.4013 | 0.4013 |
+| "hybrid ensemble 1" | fred | 96 | 0.2003 | 0.2355 | 0.2355 | 0.2355 |
+| "hybrid ensemble 1" | wikipedia | 98 | 0.0002 | 0.0672 | 0.0672 | 0.1627 |
+| "hybrid ensemble 1" | yfinance | 100 | 0.2500 | 0.2555 | 0.2555 | 0.2555 |
+| "model-4" | pooled | 485 | 0.1547 | 0.1980 | 0.1857 | 0.2015 |
+| "model-4" | acled | 100 | 0.0934 | 0.1160 | 0.1160 | 0.1381 |
+| "model-4" | dbnomics | 91 | 0.1963 | 0.2924 | 0.2268 | 0.2268 |
+| "model-4" | fred | 96 | 0.2119 | 0.2392 | 0.2392 | 0.2392 |
+| "model-4" | wikipedia | 98 | 0.0252 | 0.0859 | 0.0859 | 0.1415 |
+| "model-4" | yfinance | 100 | 0.2500 | 0.2644 | 0.2644 | 0.2644 |
+
+| Group | Difference | n | Mean | Series interval (series) | Question level |
+|---|---|---|---|---|---|
+| pooled | X: composite − Naive | 4398 | -0.1151 | [-0.1337, -0.0975] (1016) | [-0.1244, -0.1056] |
+| acled | X: composite − Naive | 900 | -0.0419 | [-0.0638, -0.0205] (335) | [-0.0590, -0.0252] |
+| dbnomics | X: composite − Naive | 849 | -0.0416 | [-0.0594, -0.0238] (77) | [-0.0582, -0.0257] |
+| fred | X: composite − Naive | 873 | -0.0084 | [-0.0113, -0.0055] (149) | [-0.0105, -0.0063] |
+| wikipedia | X: composite − Naive | 882 | -0.4896 | [-0.5617, -0.4217] (199) | [-0.5195, -0.4602] |
+| yfinance | X: composite − Naive | 894 | +0.0067 | [+0.0033, +0.0100] (256) | [+0.0038, +0.0095] |
+| pooled | X: composite − "stat-v1" | 492 | +0.0091 | [-0.0029, +0.0209] (248) | [-0.0005, +0.0186] |
+| acled | X: composite − "stat-v1" | 100 | +0.0198 | [-0.0027, +0.0447] (50) | [+0.0001, +0.0405] |
+| dbnomics | X: composite − "stat-v1" | 98 | +0.0686 | [+0.0351, +0.1025] (50) | [+0.0401, +0.0966] |
+| fred | X: composite − "stat-v1" | 96 | -0.0334 | [-0.0677, -0.0001] (49) | [-0.0600, -0.0075] |
+| wikipedia | X: composite − "stat-v1" | 98 | -0.0094 | [-0.0218, +0.0012] (49) | [-0.0232, +0.0028] |
+| yfinance | X: composite − "stat-v1" | 100 | -0.0011 | [-0.0020, -0.0002] (50) | [-0.0020, -0.0002] |
+| pooled | X: composite − "hybrid ensemble 1" | 492 | +0.0541 | [+0.0375, +0.0711] (248) | [+0.0405, +0.0673] |
+| acled | X: composite − "hybrid ensemble 1" | 100 | +0.0465 | [+0.0068, +0.0900] (50) | [+0.0148, +0.0799] |
+| dbnomics | X: composite − "hybrid ensemble 1" | 98 | +0.1170 | [+0.0708, +0.1628] (50) | [+0.0772, +0.1541] |
+| fred | X: composite − "hybrid ensemble 1" | 96 | +0.0352 | [+0.0071, +0.0627] (49) | [+0.0110, +0.0586] |
+| wikipedia | X: composite − "hybrid ensemble 1" | 98 | +0.0669 | [+0.0285, +0.1119] (49) | [+0.0392, +0.0989] |
+| yfinance | X: composite − "hybrid ensemble 1" | 100 | +0.0055 | [-0.0035, +0.0146] (50) | [-0.0045, +0.0156] |
+| pooled | X: composite − "model-4" | 485 | +0.0433 | [+0.0252, +0.0624] (246) | [+0.0268, +0.0597] |
+| acled | X: composite − "model-4" | 100 | +0.0226 | [-0.0087, +0.0541] (50) | [-0.0053, +0.0521] |
+| dbnomics | X: composite − "model-4" | 91 | +0.0961 | [+0.0245, +0.1625] (47) | [+0.0262, +0.1600] |
+| fred | X: composite − "model-4" | 96 | +0.0273 | [+0.0033, +0.0522] (50) | [+0.0040, +0.0500] |
+| wikipedia | X: composite − "model-4" | 98 | +0.0608 | [+0.0149, +0.1126] (49) | [+0.0276, +0.0983] |
+| yfinance | X: composite − "model-4" | 100 | +0.0144 | [+0.0055, +0.0224] (50) | [+0.0064, +0.0224] |
+
+**M18's hold-out (the 2026-10-11 and 2026-10-25 sets), seen data, no verdict.** 393 instances on 236 series. T's rule on them: B 50, T 343 (T: the template's own rate; C or B: fewer than 20 known outcomes).
+
+| Group | n | Series | Yes share | A: 50% | B | C | T | T0 | X |
+|---|---|---|---|---|---|---|---|---|---|
+| pooled | 393 | 236 | 0.410 | 0.2500 | 0.2916 | 0.3031 | 0.2722 | 0.2580 | 0.2722 |
+| acled | 150 | 97 | 0.380 | 0.2500 | 0.3146 | 0.2852 | 0.2639 | 0.2639 | 0.2639 |
+| dbnomics | 50 | 50 | 0.260 | 0.2500 | 0.3619 | 0.3619 | 0.3619 | 0.2500 | 0.3619 |
+| fred | 193 | 89 | 0.471 | 0.2500 | 0.2554 | 0.3019 | 0.2554 | 0.2554 | 0.2554 |
+
+| Group | Difference | n | Mean | Series interval (series) | Question level |
+|---|---|---|---|---|---|
+| pooled | T: template rate − B: source rate | 393 | -0.0194 | [-0.0287, -0.0107] (236) | [-0.0266, -0.0123] |
+| pooled | T: template rate − C: series' rate | 393 | -0.0309 | [-0.0523, -0.0101] (236) | [-0.0472, -0.0144] |
+| pooled | T0 − T: template rate | 393 | -0.0142 | [-0.0211, -0.0078] (236) | [-0.0207, -0.0080] |
+| pooled | X: composite − B: source rate | 393 | -0.0194 | [-0.0287, -0.0107] (236) | [-0.0266, -0.0123] |
+| acled | T: template rate − B: source rate | 150 | -0.0507 | [-0.0732, -0.0288] (97) | [-0.0688, -0.0342] |
+| acled | T: template rate − C: series' rate | 150 | -0.0213 | [-0.0477, +0.0061] (97) | [-0.0421, -0.0002] |
+| acled | X: composite − B: source rate | 150 | -0.0507 | [-0.0732, -0.0288] (97) | [-0.0688, -0.0342] |
+| dbnomics | T: template rate − B: source rate | 50 | +0.0000 | [+0.0000, +0.0000] (50) | [+0.0000, +0.0000] |
+| dbnomics | T: template rate − C: series' rate | 50 | +0.0000 | [+0.0000, +0.0000] (50) | [+0.0000, +0.0000] |
+| dbnomics | X: composite − B: source rate | 50 | +0.0000 | [+0.0000, +0.0000] (50) | [+0.0000, +0.0000] |
+| fred | T: template rate − B: source rate | 193 | +0.0000 | [+0.0000, +0.0000] (89) | [+0.0000, +0.0000] |
+| fred | T: template rate − C: series' rate | 193 | -0.0464 | [-0.0854, -0.0078] (89) | [-0.0747, -0.0184] |
+| fred | X: composite − B: source rate | 193 | +0.0000 | [+0.0000, +0.0000] (89) | [+0.0000, +0.0000] |
+
+The same instances beside the entries that forecast them (Brier, entry's own forecasts that are not imputed):
+
+| Entry | Group | n | Entry | X | T | B |
+|---|---|---|---|---|---|---|
+| Naive | pooled | 393 | 0.2709 | 0.2722 | 0.2722 | 0.2916 |
+| Naive | acled | 150 | 0.2997 | 0.2639 | 0.2639 | 0.3146 |
+| Naive | dbnomics | 50 | 0.2663 | 0.3619 | 0.3619 | 0.3619 |
+| Naive | fred | 193 | 0.2496 | 0.2554 | 0.2554 | 0.2554 |
+| Imputed | pooled | 393 | 0.2500 | 0.2722 | 0.2722 | 0.2916 |
+| Imputed | acled | 150 | 0.2500 | 0.2639 | 0.2639 | 0.3146 |
+| Imputed | dbnomics | 50 | 0.2500 | 0.3619 | 0.3619 | 0.3619 |
+| Imputed | fred | 193 | 0.2500 | 0.2554 | 0.2554 | 0.2554 |
+
+| Group | Difference | n | Mean | Series interval (series) | Question level |
+|---|---|---|---|---|---|
+| pooled | X: composite − Naive | 393 | +0.0014 | [-0.0309, +0.0341] (236) | [-0.0258, +0.0284] |
+| acled | X: composite − Naive | 150 | -0.0358 | [-0.1117, +0.0420] (97) | [-0.0995, +0.0274] |
+| dbnomics | X: composite − Naive | 50 | +0.0955 | [-0.0017, +0.1867] (50) | [-0.0017, +0.1867] |
+| fred | X: composite − Naive | 193 | +0.0059 | [-0.0037, +0.0153] (89) | [-0.0017, +0.0134] |
+| pooled | X: composite − Imputed | 393 | +0.0222 | [-0.0001, +0.0456] (236) | [+0.0039, +0.0409] |
+| acled | X: composite − Imputed | 150 | +0.0139 | [-0.0422, +0.0712] (97) | [-0.0284, +0.0600] |
+| dbnomics | X: composite − Imputed | 50 | +0.1119 | [+0.0707, +0.1531] (50) | [+0.0707, +0.1531] |
+| fred | X: composite − Imputed | 193 | +0.0054 | [-0.0037, +0.0144] (89) | [-0.0019, +0.0123] |
+
+**The pin.** `data/forecastbench/m21/manifest.json`, SHA-256 `8e8252fefc70e8462b65cb9d52598c6376a1b5b5c30e52fa8680873d482866bf`, every forecast recomputed from the committed inputs by `augur composite-pin` and by this render's `augur fbcompare`; registration `7a6971c`. 1349 instances, 248 of them P65's. X's rule: 0.5 263, B 175, S 25, T 886; T's rule: 0.5 263, B 175, T 911. The 50 Wikipedia instances of the 2026-01-04 set have no earlier set: every arm is 0.5 there.
+
+| Group | Instances |
+|---|---|
+| (a) Wikipedia, r 2026-11-29 to 2027-01-11 | 300 |
+| (b) ACLED and ECB, r 2026-11-30 to 2027-01-11 | 556 |
+| (c) other dataset instances of the 2026-11-08 and 2026-11-22 sets | 369 |
+| (d) the rest of P65's 248 (2026-09-27 set) | 124 |
+
+| Template | n | By group | T's rule | X's rule | Mean X | Mean B | Median known outcomes |
+|---|---|---|---|---|---|---|---|
+| `acled:30-day-average` | 305 | b 305 | B 24, T 281 | B 24, T 281 | 0.241 | 0.134 | 1292 |
+| `acled:ten-times` | 151 | b 151 | B 26, T 125 | B 26, T 125 | 0.089 | 0.169 | 633 |
+| `dbnomics:ECB` | 100 | b 100 | B 75, T 25 | B 75, T 25 | 0.573 | 0.671 | 0 |
+| `dbnomics:meteofrance` | 25 | d 25 | T 25 | S 25 | 0.136 | 0.689 | 2367 |
+| `fred` | 155 | c 106, d 49 | T 155 | T 155 | 0.562 | 0.562 | 2947 |
+| `serpapi:amazon_minimum_product_price` | 51 | c 51 | 0.5 51 | 0.5 51 | 0.500 | 0.500 | 0 |
+| `serpapi:flight_departure_delay` | 56 | c 56 | 0.5 56 | 0.5 56 | 0.500 | 0.500 | 0 |
+| `serpapi:walmart_food_drink_price` | 51 | c 51 | 0.5 51 | 0.5 51 | 0.500 | 0.500 | 0 |
+| `wikipedia:fide-elo` | 58 | a 58 | B 6, T 52 | B 6, T 52 | 0.065 | 0.267 | 245 |
+| `wikipedia:fide-rank` | 76 | a 76 | B 10, T 66 | B 10, T 66 | 0.711 | 0.273 | 272 |
+| `wikipedia:swimming-record` | 17 | a 17 | B 10, T 7 | B 10, T 7 | 0.695 | 0.391 | 0 |
+| `wikipedia:vaccine` | 149 | a 149 | B 24, T 125 | B 24, T 125 | 0.082 | 0.281 | 618 |
+| `yfinance:one-ticker` | 50 | d 50 | T 50 | T 50 | 0.550 | 0.550 | 2497 |
+| `yfinance:two-tickers` | 105 | c 105 | 0.5 105 | 0.5 105 | 0.500 | 0.523 | 0 |
+
+**The pinned instances: a progress reading.** Read once on 2027-01-11. Outcomes read: none yet (no later re-cut is committed); 0 of 1349 resolved (0.0%). M19's caution: on C4 an early subset's level (yes share, Brier) was far from the full set's while its paired comparisons moved little; a progress reading is not the registered reading and marks nothing held or failed.
+
+| Group | Planned | Resolved | Fraction |
+|---|---|---|---|
+| (a) | 300 | 0 | 0.0% |
+| (b) | 556 | 0 | 0.0% |
+| (c) | 369 | 0 | 0.0% |
+| (d) | 124 | 0 | 0.0% |
+
+The gate (X − "stat-v1", P76) has 0 scored instances so far; its floor is P65's 248. It decides only whether a blend of Augur with X may be registered; P65, printed as M18 registered it, still decides M15's follow-up.
+
+| Prediction | Verdict | Reading |
+|---|---|---|
+| P73 | not yet readable | no instance of (a) with T resolved yet |
+| P74 | not yet readable | no FIDE rank instance resolved yet |
+| P75 | not yet readable | no ACLED instance of (b) resolved yet |
+| P76 | not yet readable | no pinned instance with an outcome and a stat-v1 forecast |
+| gate | not yet readable | decides only whether a blend of Augur with X may be registered (item 11) |
+| P65 (M18, as registered) | not yet readable | 0 of 248 instances scored (no outcome or forecast yet) |
+| P66 (M18, as registered) | failed | B − Naive +0.02073 [-0.01707, +0.06023] on 393 instances, 236 series |
+<!-- augur:end fbcomposite -->
+
+### What it says
+
+- **On seen data, one rate per template closes most of the gap to
+  "stat-v1".** On "stat-v1"'s 492 corpus instances, M18's composite B with
+  S trailed by +0.031. X trails by +0.0091 [−0.0029, +0.0209], an interval
+  that holds 0. Almost all of the move is Wikipedia: T scores 0.0435
+  there against B's 0.158 and the series' own rate's 0.0733, and on
+  "stat-v1"'s 98 Wikipedia instances X is level with it (−0.0094). This
+  is a replication of seen data, as registered. The plan's scratch run
+  had already put T at 0.0435, and anyone who reads the vaccine and Elo
+  templates can call them.
+- **The hold-out shows what T does not fix.** On M18's 2026-10-11 and
+  2026-10-25 sets (seen when P66 was read), T beats B by −0.0194
+  [−0.0287, −0.0107], and on ACLED it moves 0.315 to 0.264. That is
+  still worse than a coin, as the plan expected. X is still level with
+  the Naive Forecaster (+0.0014), so P66's failure is only partly a
+  template mix. On the 50 ECB instances, T falls back to B (no ECB
+  outcome was known at those freezes), and T0's 0.5 beats it by 0.112. A
+  new template inherits a rate learned on other templates, and that is
+  worse than no rate. X keeps the registered fallback to B, so this costs
+  X on (b)'s 75 ECB instances whose template has no known outcome. It is
+  reported here, not changed after the fact.
+- **The pin.** In (a), 250 of the 300 Wikipedia instances get the
+  template's own rate (vaccine about 0.001, Elo 0.015, FIDE rank 0.743,
+  swimming record 0.974). The 50 of the 2026-01-04 set stay at 0.5. The
+  ACLED ten-times template is pinned at 0.004 and the 30-day average at
+  0.219. The `serpapi` families and the two-ticker form are at 0.5 (263
+  instances, counted). P73 to P76 and the gate are not yet readable: no
+  pinned outcome has been fetched.
+- **The gate decides one thing.** If X − "stat-v1" on its pinned instances
+  has an upper end below +0.01 on 2027-01-11, a blend of Augur with X may
+  be registered. Otherwise not. The registered prediction (P76) is that
+  it narrowly stays shut. P65 still decides M15's follow-up, as M18
+  registered it.
 
 ## M20: the 2026-11-30 round, read from outside by one command (2026-11-29, $0)
 
@@ -3856,6 +4265,8 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M21's registered reading (P73 to P76 and the gate on the 1,349 pinned instances) | Registered for 2027-01-11; on 2026-11-30 none of the pinned outcomes had been fetched (the first Wikipedia instances resolve 2026-11-29, the ACLED and ECB ones from 2026-11-30) | On 2027-01-11 (UTC): `make resolve-composite` (it refuses a changed manifest, re-fetches the nine sets' question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m21/later*`, runs `augur fbcompare` and `augur report`); commit the re-cuts and the snapshot. Earlier runs give progress readings |
+| GitHub's push time of M21's registration (`7a6971c`) and pin (`cb2f356`) | No GitHub credentials on the build machine; both reach origin with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m21") \| [.timestamp, .after]'`; the pin counts as prior only if that push precedes the first `make resolve-composite` re-cut holding a pinned outcome |
 | M19's sentences on the 2027-01-11 readings (M14, M16, M18) | Those readings are registered for 2027-01-11; today only M16 has a progress reading | After each reading's own command (`make resolve-reader`, `make resolve-seasonal`, `augur floor --pooled ... --json data/runs/m14-pooled.json`): `augur earlyread && augur report`; the snapshot reads the fraction resolved from each reading's snapshot, so `make eval` fails until it is re-run |
 | M18's registered reading (P62 to P65 on the 313 confirmatory instances and P65's 248) | Registered for 2027-01-11; on 2026-11-27 none of the outcomes existed (the first resolves 2026-11-28) | On 2027-01-11 (UTC): `make resolve-seasonal` (re-fetches the seven question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m18/later*`, runs `augur fbcompare` and `augur report`); the block then says "registered reading" and marks each prediction held or failed on the published instances, with the fraction covered. Before that date the same command gives a progress reading |
 | GitHub's push time of M20's registration (`9bd2831`), against the first tick holding a round question | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m20") \| [.timestamp, .after]'` (the earliest push containing the commit), against the `first aggregate` instant `make shadow-read` prints; later means "not provably prior" |

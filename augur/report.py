@@ -35,6 +35,8 @@ from augur import (
     fbdataset_eval,
     fbseason,
     fbseason_eval,
+    fbtemplate,
+    fbtemplate_eval,
     pooled,
     power,
     q2,
@@ -2772,6 +2774,215 @@ def render_fbseason(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- M21: one rate per question template, pinned --------------------------------------------
+
+M21_REGISTRATION = re.compile(
+    r"<!-- m21-registration:begin -->\n(?P<body>.*?)<!-- m21-registration:end -->", re.S
+)
+M21_NAMES = {
+    "A": "A: 50%",
+    "B": "B: source rate",
+    "C": "C: series' rate",
+    "T": "T: template rate",
+    "T0": "T0",
+    "X": "X: composite",
+    "B+S": "B with S",
+}
+
+
+def render_m21_registration(root: Path) -> str:
+    """M21's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M21_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m21-registration block")
+    return m.group("body")
+
+
+def _m21_name(name: str) -> str:
+    if name in M21_NAMES:
+        return M21_NAMES[name]
+    return f'"{name}"' if name in ("stat-v1", "hybrid ensemble 1", "model-4") else name
+
+
+def _m21_row(c: dict[str, Any]) -> str:
+    what = f"{_m21_name(c['first'])} − {_m21_name(c['second'])}"
+    q = c["question_level"]
+    few = " (few series)" if c["clusters"] < fbtemplate_eval.FEW_SERIES else ""
+    return (
+        f"| {c['group']} | {what} | {c['n']} | {c['mean']:+.4f} | "
+        f"[{c['low']:+.4f}, {c['high']:+.4f}] ({c['clusters']}){few} | "
+        f"[{q['low']:+.4f}, {q['high']:+.4f}] |"
+    )
+
+
+def _m21_cells(b: dict[str, float], keys: Sequence[str]) -> str:
+    return " | ".join(f"{b[k]:.4f}" if k in b else "—" for k in keys)
+
+
+def _m21_rules(d: dict[str, int]) -> str:
+    return ", ".join(f"{k} {v}" for k, v in d.items())
+
+
+_DIFF_HEAD = [
+    "| Group | Difference | n | Mean | Series interval (series) | Question level |",
+    "|---|---|---|---|---|---|",
+]
+
+
+def _m21_seen(seen: dict[str, Any], title: str, entrants: Sequence[str]) -> list[str]:
+    out = [
+        f"**{title}** {seen['instances']} instances on {seen['series']} series. T's rule on "
+        f"them: {_m21_rules(seen['t_rules'])} (T: the template's own rate; C or B: fewer than "
+        f"{fbtemplate.MIN_TEMPLATE} known outcomes).",
+        "",
+        "| Group | n | Series | Yes share | A: 50% | B | C | T | T0 | X |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for g in seen["table"]:
+        out.append(
+            f"| {g['group']} | {g['n']} | {g['series']} | {g['yes_share']:.3f} | "
+            + _m21_cells(g["brier"], fbtemplate_eval.ARMS)
+            + " |"
+        )
+    out += ["", *_DIFF_HEAD]
+    sources = {g["group"] for g in seen["table"] if ":" not in g["group"]}
+    for c in seen["comparisons"]:
+        pair = (c["first"], c["second"])
+        if (
+            pair in (("T", "B"), ("T", "C"))
+            or (pair == ("X", "B") and c["group"] in sources)
+            or (pair in (("T0", "T"), ("X", "B+S")) and c["group"] == "pooled")
+        ):
+            out.append(_m21_row(c))
+    if seen["entrants"]:
+        out += [
+            "",
+            "The same instances beside the entries that forecast them (Brier, entry's own "
+            "forecasts that are not imputed):",
+            "",
+            "| Entry | Group | n | Entry | X | T | B |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for e in seen["entrants"]:
+            b = e["brier"]
+            out.append(
+                f"| {_m21_name(e['entrant'])} | {e['group']} | {e['n']} | "
+                + _m21_cells(b, [e["entrant"], "X", "T", "B"])
+                + " |"
+            )
+        out += ["", *_DIFF_HEAD]
+        out += [_m21_row(c) for c in seen["comparisons"] if c["second"] in entrants]
+    return out
+
+
+def render_fbcomposite(root: Path) -> str:
+    path = root / fbtemplate_eval.SNAPSHOT
+    if not path.exists():
+        return "M21's rows have not been run (`augur fbcompare`).\n"
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    man, rd = snap["manifest"], snap["reading"]
+    out = [
+        f"**Label: {snap['label']}.** No model call, $0. Every difference is first − second "
+        "(negative: the first is better), with 95% bootstrap intervals over series and the "
+        "question-level interval beside it.",
+        "",
+        *_m21_seen(
+            snap["corpus"],
+            f"The corpus: {snap['corpus']['label']}.",
+            fbtemplate_eval.CORPUS_ENTRANTS,
+        ),
+        "",
+        *_m21_seen(
+            snap["holdout"],
+            "M18's hold-out (the 2026-10-11 and 2026-10-25 sets), seen data, no verdict.",
+            ("Naive", "Imputed"),
+        ),
+        "",
+        f"**The pin.** `{fbtemplate.MANIFEST}`, SHA-256 `{man['sha256']}`, every forecast "
+        "recomputed from the committed inputs by `augur composite-pin` and by this render's "
+        f"`augur fbcompare`; registration `{man['registration_commit']}`. {man['instances']} "
+        f"instances, {man['gate']} of them P65's. X's rule: {_m21_rules(man['x_rule'])}; T's "
+        f"rule: {_m21_rules(man['t_rule'])}. The {man['first_set_wikipedia']} Wikipedia "
+        "instances of the 2026-01-04 set have no earlier set: every arm is 0.5 there.",
+        "",
+        "| Group | Instances |",
+        "|---|---|",
+    ]
+    for g, v in man["groups"].items():
+        out.append(f"| ({g}) {v['label']} | {v['n']} |")
+    out += [
+        "",
+        "| Template | n | By group | T's rule | X's rule | Mean X | Mean B | Median known "
+        "outcomes |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in man["by_template"]:
+        out.append(
+            f"| `{r['template']}` | {r['n']} | {_m21_rules(r['groups'])} | "
+            f"{_m21_rules(r['t_rule'])} | {_m21_rules(r['x_rule'])} | {r['mean_x']:.3f} | "
+            f"{r['mean_b']:.3f} | {r['median_template_n']} |"
+        )
+    seen = (
+        f"the later re-cuts fetched {rd['outcomes_as_of']}"
+        if rd["outcomes_as_of"]
+        else "none yet (no later re-cut is committed)"
+    )
+    out += [
+        "",
+        f"**The pinned instances: a {rd['kind']}.** Read once on {rd['reading_day']}. "
+        f"Outcomes read: {seen}; {rd['resolved']} of {rd['planned']} resolved "
+        f"({rd['fraction']:.1%}). {rd['caution']}.",
+        "",
+        "| Group | Planned | Resolved | Fraction |",
+        "|---|---|---|---|",
+    ]
+    for p in rd["progress"]:
+        out.append(f"| ({p['group']}) | {p['planned']} | {p['resolved']} | {p['fraction']:.1%} |")
+    if rd["table"]:
+        out += [
+            "",
+            "| Group | n | Series | Yes share | A: 50% | B | C | T | T0 | X |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        for g in rd["table"]:
+            out.append(
+                f"| {g['group']} | {g['n']} | {g['series']} | {g['yes_share']:.3f} | "
+                + _m21_cells(g["brier"], fbtemplate_eval.ARMS)
+                + " |"
+            )
+        out += ["", *_DIFF_HEAD, *(_m21_row(c) for c in rd["comparisons"])]
+    if rd["entrants"]:
+        out += ["", "| Entry | n | By group | Entry | X | T | B |", "|---|---|---|---|---|---|---|"]
+        for e in rd["entrants"]:
+            out.append(
+                f"| {_m21_name(e['entrant'])} | {e['n']} | {_m21_rules(e['groups'])} | "
+                + _m21_cells(e["brier"], [e["entrant"], "X", "T", "B"])
+                + " |"
+            )
+    m18 = root / fbseason_eval.SNAPSHOT
+    m18_h: list[dict[str, Any]] = []
+    if m18.exists():
+        conf = json.loads(m18.read_text(encoding="utf-8"))
+        m18_h = [h for h in conf["confirmatory"]["hypotheses"] if h["id"] == "P65"]
+        m18_h.append({"id": "P66", **conf["holdout"]["p66"]})
+    out += [
+        "",
+        f'The gate (X − "stat-v1", P76) has {rd["gate"]["n"]} scored instances so far; its '
+        f"floor is P65's {rd['gate']['floor']}. It decides only whether a blend of Augur with "
+        "X may be registered; P65, printed as M18 registered it, still decides M15's "
+        "follow-up.",
+        "",
+        "| Prediction | Verdict | Reading |",
+        "|---|---|---|",
+    ]
+    for h in rd["hypotheses"]:
+        out.append(f"| {h['id']} | {h['verdict']} | {h['reading']} |")
+    for h in m18_h:
+        out.append(f"| {h['id']} (M18, as registered) | {h['verdict']} | {h['reading']} |")
+    return "\n".join(out) + "\n"
+
+
 # -- M19: what reading early costs ------------------------------------------------------
 
 M19_REGISTRATION = re.compile(
@@ -3057,6 +3268,8 @@ BLOCKS: dict[str, Block] = {
         Block("readers", render_readers),
         Block("m18-registration", render_m18_registration),
         Block("fbseason", render_fbseason),
+        Block("m21-registration", render_m21_registration),
+        Block("fbcomposite", render_fbcomposite),
         Block("m19-registration", render_m19_registration),
         Block("earlyread", render_earlyread),
         Block("m20-registration", render_m20_registration),
