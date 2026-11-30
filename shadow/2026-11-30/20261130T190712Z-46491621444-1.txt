@@ -108,3 +108,16 @@ coverage: 10 listed; 3 forecast in time (0 submitted), 1 missed, 6 skipped, 0 fa
   skipped: https://www.metaculus.com/questions/46841/ over the cap of 4 questions per run
   missed: https://www.metaculus.com/questions/46838/ too little time left (2.3 min before its deadline, under the 4 a forecast needs)
 ledger: run.sqlite (run run_948ec417f7e9457ea902)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46835, "question_id": 47093, "question_type": "numeric", "timestamp": "2026-11-30T19:21:50.859659Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46836, "question_id": 47094, "question_type": "binary", "timestamp": "2026-11-30T19:23:43.924210Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46837, "question_id": 47095, "question_type": "numeric", "timestamp": "2026-11-30T19:28:36.750776Z"}
+shadow template on 3 question(s)
+post 46835 (numeric): template CDF of 201 points; p10=716.8, p20=778.6, p40=859.7, p60=910.6, p80=983.9, p90=1083
+post 46836 (binary): template 20.0%
+post 46837 (numeric): template CDF of 201 points; p10=155.9, p20=189, p40=229.8, p60=270.3, p80=316, p90=361.8
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
