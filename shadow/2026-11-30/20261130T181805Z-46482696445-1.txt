@@ -102,3 +102,16 @@ estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $
 {"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_58953d551a2845359736", "skipped": 0, "timestamp": "2026-11-30T18:27:21.191466Z"}
 coverage: 3 listed; 3 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
 ledger: run.sqlite (run run_58953d551a2845359736)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46832, "question_id": 47090, "question_type": "numeric", "timestamp": "2026-11-30T18:31:51.574569Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46833, "question_id": 47091, "question_type": "numeric", "timestamp": "2026-11-30T18:34:25.156149Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46834, "question_id": 47092, "question_type": "discrete", "timestamp": "2026-11-30T18:36:31.328185Z"}
+shadow template on 3 question(s)
+post 46832 (numeric): template CDF of 201 points; p10=5.183, p20=5.258, p40=5.33, p60=5.401, p80=5.505, p90=5.617
+post 46833 (numeric): template CDF of 201 points; p10=2.399e+06, p20=2.648e+06, p40=2.902e+06, p60=3.159e+06, p80=3.62e+06, p90=4.106e+06
+post 46834 (discrete): template CDF of 52 points; p10=7.937, p20=17.62, p40=24.88, p60=30.21, p80=40.22, p90=47.94
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
