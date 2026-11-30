@@ -1,0 +1,110 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T19:07:15.491291Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_948ec417f7e9457ea902", "source": "metaculus:minibench", "timestamp": "2026-11-30T19:07:15.666979Z"}
+shadow tick: 3 question(s) already held in shadow.sqlite
+run run_948ec417f7e9457ea902 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47090, "reason": "already in the shadow ledger", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918218Z"}
+{"event": "question skipped", "level": "info", "question_id": 47091, "reason": "already in the shadow ledger", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918365Z"}
+{"event": "question skipped", "level": "info", "question_id": 47092, "reason": "already in the shadow ledger", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918423Z"}
+{"event": "question skipped", "level": "info", "question_id": 47097, "reason": "over the cap of 4 questions per run", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918520Z"}
+{"event": "question skipped", "level": "info", "question_id": 47098, "reason": "over the cap of 4 questions per run", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918602Z"}
+{"event": "question skipped", "level": "info", "question_id": 47099, "reason": "over the cap of 4 questions per run", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:24.918669Z"}
+{"event": "probe: route answered", "latency_ms": 2333, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:07:27.252116Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2333 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47093, "reason": "empty", "role": "forecaster", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:10:50.124328Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47093, "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:10:50.125338Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47093, "reason": "empty", "role": "forecaster", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:11:34.076328Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47093, "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:11:34.077118Z"}
+
+== How many cumulative suspected meningitis cases in Gaza since 1 October 2026 will OCHA's most recent situation report published before 12 December 2026 report?
+   https://www.metaculus.com/questions/46835/ (numeric)
+   sources: 2 admitted, 0 rejected; members: median 900.0 cases (80% between 750.0 and 1,070) | median 905.0 cases (80% between 770.0 and 1,040) | median 887.5 cases (80% between 770.0 and 1,010)
+   combined: median 897.0 cases (80% between 762.2 and 1,040)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47093, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0080762134, 0.0085400357, 0.0090307472, 0.0095499211, 0.0100992237, 0.01068042, 0.0112953788, 0.0119460798, 0.0126346196, 0.0133632192, 0.0141342306, 0.0149501457, 0.0158136038, 0.0167274009, 0.0176944986, 0.0187180347, 0.0198013331, 0.0209479153, 0.022161512, 0.0234460759, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 897.0 cases (80% between 762.2 and 1,040)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 19:07 UTC):
+   | 
+   | The two provided sources are Wikipedia timelines covering the Gaza healthcare collapse (S1, dated 2026‑11‑23) and the Israeli–Palestinian conflict in 2024 (S2, dated 2026‑09‑13). Neither source contains any information about meningitis case counts in Gaza for October–November 2026, nor do they reference OCHA Humanitarian Situation Reports from that period. The sources therefore say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 900.0 cases (80% between 750.0 and 1,070)) The question resolves to the cumulative suspected meningitis cases since 1 October 2026 in the last OCHA oPt Humanitarian Situation Report published before 12 December 2026. The 26 November report (data to 23 Nov) shows 692 cases. Reports appear roughly weekly; the next likely publishes ~3 December (data to ~30 Nov) and the following ~10 December (data to ~7 Dec). The 10 December report would be the last before the 12 December deadline. At ~13 cases/day, 14 days from 23 Nov to 7 Dec adds ~182 cases → ~874. However, the outbreak could accelerate (overcrowding, collapsing sanitation) or decelerate; reporting lags and exact publication date add uncertainty. Wide intervals reflect these …
+   | 4. (median 905.0 cases (80% between 770.0 and 1,040)) The most recent OCHA report (26 Nov) shows 692 cases through 23 Nov, implying ~13 cases/day. Reports appear weekly with 1–3 day data lags. The next reports are likely ~3 Dec and ~10–11 Dec; the latter would be the last before the 12 Dec deadline, carrying data to ~8–9 Dec (15–16 days after 23 Nov). At 13 cases/day that adds ~195–210 cases, giving ~885–900. Uncertainty comes from report timing, data lag, and whether the daily rate accelerates (recent uptick) or decelerates (control measures, reporting fatigue). Low scenario: rate drops to ~10/day and the 3 Dec report is the last (~780). High scenario: rate rises to ~16/day and the 11 Dec report captures 17 days of growth (~960). Tail risks …
+   | 5. (median 887.5 cases (80% between 770.0 and 1,010)) The most recent OCHA report (26 Nov) gives 692 suspected cases through 23 Nov, implying ~13 new cases/day. Reports appear roughly weekly with a 3-day data lag. The next report will likely publish ~10–11 Dec with data to ~7–8 Dec, making it the last before the 12 Dec deadline. Projecting 14–15 days at 10–16 cases/day (accounting for possible acceleration from collapsing infrastructure or deceleration from reporting gaps) yields a central estimate near 880–900. Wide intervals reflect uncertainty in transmission dynamics, reporting consistency, and exact publication timing.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Timeline of the Gaza Strip healthcare collapse](https://en.wikipedia.org/w/index.php?oldid=1387438680) (wikipedia, revision of 2026-11-23)
+   | - [S2] [Timeline of the Israeli–Palestinian conflict in 2024](https://en.wikipedia.org/w/index.php?oldid=1374687262) (wikipedia, revision of 2026-09-13)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will any of SCB's headline November 2026 CPIF or CPIF-XE figures differ from the 4 December flash estimate?
+   https://www.metaculus.com/questions/46836/ (binary)
+   sources: 0 admitted, 0 rejected; members: 15% | 18% | 15% | 22% | 25%
+   combined: 18%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47094, "source": "api", "probability_yes": 0.18, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 18%**, the median of 5 independent forecasts (15%, 18%, 15%, 22%, 25%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 19:11 UTC):
+   | 
+   | No sources dated before the cutoff were found.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (15%) (a) The question closes in 2 hours, but the decisive data (flash on 4 Dec, regular on 11 Dec) will be published in 4–11 days. (b) Status quo: SCB’s flash estimate has historically reproduced the final headline figures; October 2026 and July 2026 showed perfect matches for all reported annual rates and the CPI monthly change. (c) Base rate: SCB states the flash’s mean absolute error is ~0.01 pp, but “individual months deviate more” and monthly changes are “especially exposed” to microdata revisions. With four figures compared (two annual, two monthly), the chance that at least one rounds differently is non‑trivial. (d) Research: The flash publishes two decimals in the database, revealing …
+   | 2. (18%) The question resolves in ~2 hours, but the actual comparison depends on SCB releases on 4 Dec (flash) and 11 Dec (final). (a) Time left: 2 hours until market close; the data-generating events are 4–11 Dec. (b) Status quo: In the two most recent comparable months (Oct 2026, Jul 2026) all headline annual rates matched the flash exactly; monthly CPI change also matched in July. SCB’s own metric: mean absolute error ≈0.01 pp. (c) Base rate: With four figures tested (CPIF y/y, CPIF m/m, CPIF-XE y/y, CPIF-XE m/m) and typical revision <0.01 pp, the chance any single printed one-decimal figure flips is low—roughly 5–10% per figure if near a rounding boundary, lower otherwise. Historical perfect …
+   | 3. (15%) (a) Time left: The forecast deadline is in 2 hours, but the flash estimate publishes 4 Dec and the final release 11 Dec. We are forecasting before either release. (b) Status quo: SCB’s flash estimate has historically matched the final release on headline figures (Oct 2026: all three annual rates identical; Jul 2026: CPI annual and monthly identical). SCB states the mean absolute error is ~0.01 pp, far below the 0.05 pp needed to flip a one-decimal print unless the flash sits exactly on a rounding boundary. (c) Base rate: With MAE ≈0.01 pp, the chance a given headline figure crosses a 0.1-pp rounding boundary is very low (~2–5% per figure). Monthly changes are “especially exposed” per SCB, …
+   | 4. (22%) (a) Time left: The question closes in 2 hours (2026-11-30 21:23 UTC), but the flash estimate (4 Dec) and regular release (11 Dec) have not yet occurred. (b) Status quo: SCB’s flash estimate has been published since 2024. In the two cited months (Jul and Oct 2026), all comparable headline annual rates matched the flash; monthly changes for CPI also matched in July. (c) Base rate: SCB reports a mean absolute error of ~0.01 pp between flash and final, far below the 0.05 pp rounding threshold for the published one-decimal figures. However, “individual months deviate more” and monthly changes are “especially exposed” due to microdata revision. (d) Research: No pre-cutoff sources alter this. The …
+   | 5. (25%) The flash estimate for November 2026 has not yet been published (scheduled 4 Dec), so this forecast relies entirely on SCB’s historical accuracy and methodological guidance. SCB reports a mean absolute error of ~0.01 percentage points between flash and final headline figures, with monthly changes more exposed to revision due to microdata review. In the two most recent comparable months (Jul and Oct 2026), all published one-decimal headline rates matched the flash exactly. However, with four figures compared (CPIF y/y, CPIF m/m, CPIF-XE y/y, CPIF-XE m/m), the probability that at least one rounds differently is non-trivial, especially for the two monthly changes. Assuming a ~5% chance per …
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47095, "reason": "empty", "role": "forecaster", "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:17:44.875164Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47095, "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:17:44.875847Z"}
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47095, "run_id": "run_948ec417f7e9457ea902", "timestamp": "2026-11-30T19:18:14.159405Z"}
+
+== What will the U.S. federal budget deficit for November 2026 be, as reported in the Monthly Treasury Statement (in billions of dollars)?
+   https://www.metaculus.com/questions/46837/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 255.0 $bn (80% between 140.0 and 400.0) | median 260.0 $bn (80% between 130.0 and 400.0) | median 207.5 $bn (80% between 150.0 and 280.0)
+   combined: median 232.4 $bn (80% between 141.8 and 373.9)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47095, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0307443664, 0.0320277197, 0.0333685667, 0.034769763, 0.0362343242, 0.0377654368, 0.0393664683, 0.0410409794, 0.0427927358, 0.044625722, 0.046544155, 0.0485524997, 0.050655485, 0.0528581212, 0.0551657188, 0.057583908, 0.0601186605, 0.062776312, 0.065563587, 0.0684876247, 0.07155 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 232.4 $bn (80% between 141.8 and 373.9)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 19:15 UTC):
+   | 
+   | The numbered sources provided (S1–S6) contain no information about the November 2026 Monthly Treasury Statement or its deficit figure. S1 and S2 discuss Treasury securities and the federal budget process in general terms; S3–S6 are unrelated (a Russian city, FOMC history, Australian budget, and Citigroup). None of the sources address the scheduled December 10, 2026 MTS release or any data bearing on the November 2026 deficit.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 3. (median 255.0 $bn (80% between 140.0 and 400.0)) The November 2026 deficit will be heavily influenced by the same calendar that produced the unusually low $173.3 bn deficit in November 2025: November 1 falls on a weekend (pushing benefit payments into October) and December 1 is a weekday (keeping December payments in December). However, the structural deterioration seen in October 2026—receipts down 8.8 % YoY and outlays up 12.2 % YoY—likely persists. Using the October 2026 deficit ($404.1 bn) and the November/October ratio from 2025 (0.61) gives a baseline near $246 bn. Adding uncertainty from tax‑payment timing, customs‑duty refunds, and possible shifts in defense or interest spending produces a wide distribution centered around $250 bn.
+   | 4. (median 260.0 $bn (80% between 130.0 and 400.0)) The November 2026 MTS will not be released until December 10, so the forecast must rely on the October 2026 outturn ($404.1bn deficit), the calendar similarity to November 2025 (deficit $173.3bn), and the clear year‑over‑year fiscal deterioration seen in October (receipts –8.8%, outlays +12.2%). Applying October’s percentage deterioration to November 2025 gives ~$246bn; applying the absolute increase gives ~$293bn. Historical November deficits (excluding the calendar‑distorted 2024) show an upward trend: 2021 $193bn, 2022 $248bn, 2023 $317bn. The wide uncertainty reflects unknown November cash flows (tax refunds, customs duties, benefit timing) and the fact that daily Treasury data for …
+   | 5. (median 207.5 $bn (80% between 150.0 and 280.0)) The November 2026 MTS releases December 10, 2026 — ten days after this forecast closes. The calendar mirrors November 2025 (Nov 1 Sunday → benefits paid in October; Dec 1 Tuesday → benefits stay in December), which produced a $173.3 bn deficit. However, October 2026 showed a 42 % year‑over‑year deficit increase ($404.1 bn vs $284.3 bn) driven by receipts falling 8.8 % (non‑withheld taxes and customs duties) and outlays rising 12.2 % (Medicare, defense, interest). Structural deficit projections for FY2027 range $1.9–2.2 tn. November is typically a low‑deficit month; the calendar effect dominates, but the deteriorated fiscal baseline pushes the estimate above the $173 bn November 2025 print. …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [United States Treasury security](https://en.wikipedia.org/w/index.php?oldid=1386591409) (wikipedia, revision of 2026-11-19)
+   | - [S2] [United States federal budget](https://en.wikipedia.org/w/index.php?oldid=1388645414) (wikipedia, revision of 2026-11-29)
+   | - [S3] [Norilsk](https://en.wikipedia.org/w/index.php?oldid=1385066587) (wikipedia, revision of 2026-11-11)
+   | - [S4] [History of Federal Open Market Committee actions](https://en.wikipedia.org/w/index.php?oldid=1383951572) (wikipedia, revision of 2026-11-05)
+   | - [S5] [2026 Australian federal budget](https://en.wikipedia.org/w/index.php?oldid=1387832735) (wikipedia, revision of 2026-11-25)
+   | - [S6] [Citigroup](https://en.wikipedia.org/w/index.php?oldid=1387407146) (wikipedia, revision of 2026-11-23)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 1, "run_id": "run_948ec417f7e9457ea902", "skipped": 6, "timestamp": "2026-11-30T19:18:59.940746Z"}
+coverage: 10 listed; 3 forecast in time (0 submitted), 1 missed, 6 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46832/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46833/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46834/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46839/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46840/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46841/ over the cap of 4 questions per run
+  missed: https://www.metaculus.com/questions/46838/ too little time left (2.3 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_948ec417f7e9457ea902)

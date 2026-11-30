@@ -1,0 +1,124 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 3,
+ "listed": 10,
+ "missed": 1,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 101.0,
+   "post_id": 46832,
+   "question_id": 47090,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 101.5,
+   "post_id": 46833,
+   "question_id": 47091,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 116.0,
+   "post_id": 46834,
+   "question_id": 47092,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 162.7,
+   "post_id": 46839,
+   "question_id": 47097,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 165.2,
+   "post_id": 46840,
+   "question_id": 47098,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 179.2,
+   "post_id": 46841,
+   "question_id": 47099,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 128.1,
+   "post_id": 46835,
+   "question_id": 47093,
+   "reason": "",
+   "seconds": 246.8,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 127.8,
+   "post_id": 46836,
+   "question_id": 47094,
+   "reason": "",
+   "seconds": 216.4,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 130.1,
+   "post_id": 46837,
+   "question_id": 47095,
+   "reason": "",
+   "seconds": 229.5,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 138.8,
+   "post_id": 46838,
+   "question_id": 47096,
+   "reason": "too little time left (2.3 min before its deadline, under the 4 a forecast needs)",
+   "seconds": null,
+   "status": "missed",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {
+   "too little time left": 1
+  },
+  "skipped": {
+   "already in the shadow ledger": 3,
+   "over the cap of N questions per run": 3
+  }
+ },
+ "run_id": "run_948ec417f7e9457ea902",
+ "skipped": 6,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
