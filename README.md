@@ -587,7 +587,10 @@ for choosing the default route (its registered reading is 2027-01-11); M17 (done
 default, with no repository variable to set; M18 (done) a day-of-year arm for temperature series, judged on
 outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 (done) the 2026-11-30 shadow round read from
 outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 (done) one base rate per question
-template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11).
+template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (planned) Fall
+FutureEval in the shadow schedule's reading, per day; M23 (planned) whether a market's price two weeks after the freeze can
+stand in for the outcome when two forecasters are compared; M24 (planned) a no-model numeric anchor from the series a
+question resolves on, as a reference row.
 Details in [PLAN.md](PLAN.md).
 
 ## Development
