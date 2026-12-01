@@ -195,9 +195,11 @@ Predictions registered before any later price was read (PLAN.md, m23-registratio
 - **The agreement test is weak, and the point estimate halves.** The gap's
   interval, −0.034 to +0.010, includes 0, as P80 required, but it is as
   wide as the effect itself: a surrogate that reported half the true
-  difference passes here. A negative gap means that where Augur leaned
-  away from the base rate, the outcome landed further in that direction
-  than the price two weeks later had moved. The price lags.
+  difference passes here. Since s − d = 2(A − B)(y − q), a negative gap
+  means that where Augur leaned away from the base rate, the outcome
+  landed further against that lean than the price two weeks later had
+  moved. The price lags: it sits between the freeze-time view and the
+  outcome, so it shrinks a difference toward 0 whichever way it points.
 - **P83 failed as worded, for a reason worth keeping.** It predicted that
   all three C2 gaps would be wider than ±0.02 at n = 24. The head-count
   gap is not (−0.007 to +0.001). Nine draws and five draws of the same
