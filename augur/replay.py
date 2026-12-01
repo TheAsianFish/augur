@@ -31,6 +31,7 @@ import time
 from collections.abc import Callable, Sequence
 from contextlib import closing
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from augur.agents.researcher import ResearchResult
@@ -57,6 +58,7 @@ LIVE_BLEND = True
 admits it: on C2 the interval of Brier(c) - Brier(b) is [-0.157, -0.069], below 0."""
 PRICED_PLATFORMS = ("manifold", "polymarket")
 PRICES_SUFFIX = ":prices"
+NOT_READABLE = "not a market the bot can read later"
 WITH_PRICES_SUFFIX = ":with-prices"
 
 PRICE_BRIEF = (
@@ -115,20 +117,55 @@ class PriceReport:
         return f"run {self.run_id}: {self.priced} priced; no usable price: {missing}"
 
 
-async def quote_for(searcher: MarketsSearcher, fb: FBQuestion) -> tuple[MarketQuote | None, str]:
-    """The exact as-of price of a ForecastBench market question, or why there is none."""
+def prices_suffix(at_days: int = 0) -> str:
+    """A prices run's tournament suffix: ``:prices`` at the freeze, ``:prices-at-14d`` later."""
+    if at_days < 0:
+        raise ValueError(f"--at-days must be 0 or more, got {at_days}")
+    return PRICES_SUFFIX if at_days == 0 else f"{PRICES_SUFFIX}-at-{at_days}d"
+
+
+def quoted_at(fb: FBQuestion, at_days: int = 0) -> datetime:
+    """The instant a price is read as of: the freeze, or ``at_days`` after it (M23's T14)."""
+    return fb.freeze_datetime + timedelta(days=at_days)
+
+
+async def quote_for(
+    searcher: MarketsSearcher, fb: FBQuestion, as_of: datetime | None = None
+) -> tuple[MarketQuote | None, str]:
+    """The exact price of a ForecastBench market question as of ``as_of`` (default: the freeze)."""
+    when = fb.freeze_datetime if as_of is None else as_of
     if fb.source in PRICED_PLATFORMS:
-        quote = await searcher.exact_quote(
-            fb.source, fb.fb_id, fb.freeze_datetime, title=fb.question, url=fb.url
-        )
+        quote = await searcher.exact_quote(fb.source, fb.fb_id, when, title=fb.question, url=fb.url)
         return (
             quote,
-            "" if quote else "no bet before the freeze, or no history point in the week before it",
+            ""
+            if quote
+            else "no bet before that instant, or no history point in the week before it",
         )
-    if fb.source == "metaculus":
-        quote = await searcher.metaculus_quote(int(fb.fb_id), fb.freeze_datetime)
+    if fb.source == "metaculus" and as_of is None:
+        quote = await searcher.metaculus_quote(int(fb.fb_id), when)
         return quote, "" if quote else "the aggregate history is hidden from the bot's token"
+    if fb.source == "metaculus":
+        return None, NOT_READABLE
     return None, f"{fb.source} has no public price API"
+
+
+def recorded_questions(ledger: Ledger, tournament: str) -> set[int]:
+    """Questions a prices run of ``tournament`` already settled: priced, or with no price.
+
+    A question whose search failed (a network error) is not settled, so a
+    rerun asks again; everything else is kept, which makes the run resumable.
+    """
+    rows = ledger.connection.execute(
+        "SELECT o.question_id, o.status, o.reason FROM question_outcomes o "
+        "JOIN runs r ON r.run_id = o.run_id WHERE r.tournament = ?",
+        (tournament,),
+    ).fetchall()
+    return {
+        int(qid)
+        for qid, status, reason in rows
+        if status == "forecast" or not str(reason).startswith("no usable price: search failed")
+    }
 
 
 async def record_prices(
@@ -138,26 +175,58 @@ async def record_prices(
     searcher: MarketsSearcher,
     ledger: Ledger,
     code_version: str,
+    at_days: int = 0,
     out: Callable[[str], None] = print,
 ) -> PriceReport:
-    """Fetch and record each question's exact price as of its freeze instant."""
+    """Fetch and record each question's exact price as of its freeze instant plus ``at_days``.
+
+    With ``at_days`` 0 this is M5's freeze price. With ``at_days`` > 0 (M23)
+    each price is recorded against a question whose open time and cutoff are
+    freeze + ``at_days``, so the leakage gate and the ledger's triggers refuse
+    any price dated later; only Polymarket and Manifold are read. Questions a
+    run of the same tournament already settled are skipped (resumable).
+    """
+    name = tournament + prices_suffix(at_days)
+    done = recorded_questions(ledger, name)
+    todo = [fb for fb in questions if fb.question_id not in done]
     run_id = ledger.start_run(
         mode=RunMode.BACKTEST,
-        tournament=tournament + PRICES_SUFFIX,
+        tournament=name,
         provider="markets",
         model="none",
-        settings={"questions": len(questions), "history_window_days": 7},
+        settings={
+            "questions": len(todo),
+            "already_recorded": len(questions) - len(todo),
+            "history_window_days": 7,
+            "at_days": at_days,
+        },
         code_version=code_version,
     )
     report = PriceReport(run_id)
-    for i, fb in enumerate(questions, start=1):
+    for i, fb in enumerate(todo, start=1):
         started = time.monotonic()
+        when = quoted_at(fb, at_days)
         q = fb.to_question()
-        ledger.record_question(run_id, q, fb.freeze_datetime, {"fb_id": fb.fb_id})
-        try:
-            quote, why = await quote_for(searcher, fb)
-        except SearchError as exc:
-            quote, why = None, f"search failed: {exc}"[:300]
+        if at_days:
+            q = q.model_copy(
+                update={
+                    "open_time": when,
+                    "scheduled_close_time": max(q.scheduled_close_time, when),
+                }
+            )
+        ledger.record_question(
+            run_id, q, when, {"fb_id": fb.fb_id, "freeze": fb.freeze_datetime.isoformat()}
+        )
+        quote: MarketQuote | None
+        if at_days and when > searcher.now():
+            quote, why = None, f"freeze + {at_days} days is still in the future"
+        elif at_days and fb.source not in PRICED_PLATFORMS:
+            quote, why = None, NOT_READABLE
+        else:
+            try:
+                quote, why = await quote_for(searcher, fb, when if at_days else None)
+            except SearchError as exc:
+                quote, why = None, f"search failed: {exc}"[:300]
         if quote is None:
             report.unpriced[fb.source] = report.unpriced.get(fb.source, 0) + 1
             ledger.record_outcome(
@@ -173,13 +242,11 @@ async def record_prices(
                 cost_usd=0.0,
                 seconds=time.monotonic() - started,
             )
-            out(f"[{i}/{len(questions)}] {fb.source}:{fb.fb_id} no price ({why})")
+            out(f"[{i}/{len(todo)}] {fb.source}:{fb.fb_id} no price ({why})")
             continue
         source = searcher.to_source(quote, fb.question)
         ledger.record_source(source)
-        ledger.record_admission(
-            run_id, q.question_id, admit_source(source, fb.freeze_datetime, RunMode.BACKTEST)
-        )
+        ledger.record_admission(run_id, q.question_id, admit_source(source, when, RunMode.BACKTEST))
         report.priced += 1
         ledger.record_outcome(
             run_id=run_id,
@@ -195,15 +262,12 @@ async def record_prices(
             seconds=time.monotonic() - started,
         )
         freeze = "" if fb.freeze_value is None else f" (freeze value {fb.freeze_value:.4f})"
-        out(f"[{i}/{len(questions)}] {fb.source}:{fb.fb_id} {quote.probability:.4f}{freeze}")
+        out(f"[{i}/{len(todo)}] {fb.source}:{fb.fb_id} {quote.probability:.4f}{freeze}")
     return report
 
 
-# -- reading them back -------------------------------------------------------------
-
-
-def recorded_prices(path: Path, tournament: str) -> dict[int, Source]:
-    """Each question's recorded price source from the ``:prices`` run of ``tournament``."""
+def recorded_prices(path: Path, tournament: str, at_days: int = 0) -> dict[int, Source]:
+    """Each question's recorded price source from the prices run of ``tournament``."""
     out: dict[int, Source] = {}
     with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as conn:
         rows = conn.execute(
@@ -215,7 +279,7 @@ def recorded_prices(path: Path, tournament: str) -> dict[int, Source]:
             "JOIN sources s ON s.source_id = su.source_id "
             "JOIN market_quotes m ON m.source_id = su.source_id "
             "WHERE r.tournament = ? AND su.admitted = 1 ORDER BY su.use_id",
-            (tournament + PRICES_SUFFIX,),
+            (tournament + prices_suffix(at_days),),
         ).fetchall()
     for row in rows:
         as_of = parse_iso(row[10])

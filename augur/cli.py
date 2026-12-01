@@ -386,6 +386,13 @@ def _parser() -> argparse.ArgumentParser:
     bp.add_argument("--questions", type=Path, required=True, help="question set JSON")
     bp.add_argument("--resolutions", type=Path, required=True, help="resolution set JSON")
     bp.add_argument("--ledger", type=Path, required=True, help="the ledger to write")
+    bp.add_argument(
+        "--at-days",
+        type=int,
+        default=0,
+        help="read each price as of the freeze plus this many days (M23: 14), Polymarket and "
+        "Manifold only, against a question whose cutoff is that instant; resumable",
+    )
 
     jd = sub.add_parser(
         "judge",
@@ -883,6 +890,7 @@ async def _backtest_prices(args: argparse.Namespace, settings: Settings) -> int:
                 searcher=searcher,
                 ledger=ledger,
                 code_version=code_version(),
+                at_days=args.at_days,
             )
     print(f"ledger: {args.ledger} {result.line()}")
     return 0
