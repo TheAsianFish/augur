@@ -1,0 +1,57 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T01:37:24.376322Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_2333fde275cf4e7e952e", "source": "metaculus:minibench", "timestamp": "2026-12-01T01:37:24.573834Z"}
+shadow tick: 23 question(s) already held in shadow.sqlite
+run run_2333fde275cf4e7e952e (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47107, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831132Z"}
+{"event": "question skipped", "level": "info", "question_id": 47108, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831273Z"}
+{"event": "question skipped", "level": "info", "question_id": 47109, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831311Z"}
+{"event": "question skipped", "level": "info", "question_id": 47110, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831340Z"}
+{"event": "question skipped", "level": "info", "question_id": 47111, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831368Z"}
+{"event": "question skipped", "level": "info", "question_id": 47112, "reason": "already in the shadow ledger", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:30.831395Z"}
+{"event": "probe: route answered", "latency_ms": 1001, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_2333fde275cf4e7e952e", "timestamp": "2026-12-01T01:37:31.832793Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1001 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will the UKHSA weekly COVID-19 hospital admission rate for England be in the surveillance report published 10 December 2026?
+   https://www.metaculus.com/questions/46855/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 3.6 per 100k (80% between 2 and 6) | median 3.95 per 100k (80% between 2.8 and 6) | median 3.5 per 100k (80% between 2 and 5.5) | median 3.7 per 100k (80% between 2 and 6.5) | median 3.65 per 100k (80% between 2.5 and 5.8)
+   combined: median 3.69 per 100k (80% between 2.22 and 5.95)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47113, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0098834582, 0.0105662105, 0.0112968442, 0.0120787713, 0.0129156507, 0.0138114072, 0.0147702504, 0.0157966959, 0.0168955885, 0.0180721258, 0.019331885, 0.0206808506, 0.0221254454, 0.0236725622, 0.0253295999, 0.0271045004, 0.0290057898, 0.0310426218, 0.0332248251, 0.0355629537, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 3.69 per 100k (80% between 2.22 and 5.95)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 01:37 UTC):
+   | 
+   | The numbered sources provided (S1–S6) are general Wikipedia articles on SARS-CoV-2 variants, the COVID-19 pandemic in England, the origin of SARS-CoV-2, UK pandemic statistics, and the disease itself. They contain no data from UKHSA’s National flu and COVID-19 surveillance reports for the 2026–2027 season, nor do they report the weekly COVID-19 hospital admission rate for England for week 49 (30 November–6 December 2026) or any surrounding weeks. Consequently, the sources say little that is relevant to the specific figure requested.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 3.6 per 100k (80% between 2 and 6)) The current admission rate (week 47) is 2.96 per 100k, up from 2.29 in week 46. The trend has been rising since a dip in weeks 44–46, and variant dynamics (TK.1 growth, PJ.2.1 emergence) plus rising influenza could accelerate transmission. However, reporting completeness issues and the early peak of the autumn wave add uncertainty. Week 48 data (published 3 Dec) will clarify the trajectory, but the question closes before that release. A continuation of the recent ~0.7 per 100k weekly increase would put week 49 near 4.3; a slowdown would leave it near 3.0; a steeper rise could push it above 5.0.
+   | 2. (median 3.95 per 100k (80% between 2.8 and 6)) The report published 10 December 2026 will show the week 49 (30 Nov–6 Dec) COVID‑19 hospital admission rate. The latest data (week 47, 16–22 Nov) is 2.96 per 100k, up from 2.29 in week 46. The series has risen from a low of 1.20 in week 38, peaked at 2.58 in week 43, dipped to ~2.2 in weeks 44‑46, and is now rising again. Variant data show TK.1 growing rapidly and PJ.2.1 expanding globally, suggesting continued transmission advantage. Influenza admissions are surging (8.98 per 100k), which may strain capacity and alter testing. Vaccine uptake in the 75+ group is lower than last year (56.1% vs 61.6%). Historically, COVID‑19 admissions peak late December to early January, but the autumn wave …
+   | 3. (median 3.5 per 100k (80% between 2 and 5.5)) The current admission rate (week 47) is 2.96 per 100k, up from 2.29 in week 46, with the trend rated “increasing.” The week 48 figure will be published on 3 December, giving a clearer signal before the 10 December report. Variant shifts (TK.1 rising, PJ.2.1 emerging) and rising influenza could accelerate transmission or disrupt testing. Historical winter peaks occur late December to early January, but this autumn wave has already exceeded recent seasonal highs. A continued rise to the low‑4s is plausible; a plateau or modest decline is possible if the current bump is transient; a steeper climb could push the rate above 5 if new variants drive faster spread.
+   | 4. (median 3.7 per 100k (80% between 2 and 6.5)) **Step-by-step reasoning** (a) **Time left**: The UKHSA report for week 49 (30 Nov–6 Dec) publishes on 10 Dec 2026. Today is 1 Dec, so the figure will be released in 9 days, but the forecast must be made now (question closes in 3 hours). (b) **Trend continuation**: Week 47 admission rate was 2.96 per 100k, up 0.67 from week 46 (2.29). The autumn wave has already exceeded typical December levels (last year ~1.0). SARS‑CoV‑2 positivity is rising (7.1% in hospitals), and the faster‑growing TK.1 and emerging PJ.2.1 lineages suggest continued transmission advantage. A simple two‑week projection at the recent weekly growth factor (~1.15) gives ~3.9; a slower 1.10 factor gives ~3.6. (c) …
+   | 5. (median 3.65 per 100k (80% between 2.5 and 5.8)) (a) Only 3 hours until the question closes; the target report publishes 10 December, covering week 49 (30 Nov–6 Dec). The preceding report (3 Dec) will show week 48, so we are effectively nowcasting one week ahead from the latest known value (week 47: 2.96). (b) Current trend: week 46 2.29 → week 47 2.96 (+29%). If momentum continues linearly, week 48 ~3.8, week 49 ~4.7; but growth typically decelerates, so a more plausible central path is week 48 ~3.3–3.5, week 49 ~3.5–4.0. (c) No formal market/expert forecast located; UKHSA’s own “increasing/low” assessment and historical December–January peaks suggest further rises, but the early autumn peak and lower 75+ vaccine uptake (56% vs 62% last …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [SARS-CoV-2 Omicron variant](https://en.wikipedia.org/w/index.php?oldid=1387489702) (wikipedia, revision of 2026-11-24)
+   | - [S2] [COVID-19 pandemic in England](https://en.wikipedia.org/w/index.php?oldid=1378688617) (wikipedia, revision of 2026-10-05)
+   | - [S3] [Origin of SARS-CoV-2](https://en.wikipedia.org/w/index.php?oldid=1387424618) (wikipedia, revision of 2026-11-23)
+   | - [S4] [Statistics of the COVID-19 pandemic in the United Kingdom](https://en.wikipedia.org/w/index.php?oldid=1370731625) (wikipedia, revision of 2026-08-22)
+   | - [S5] [COVID-19 pandemic](https://en.wikipedia.org/w/index.php?oldid=1388916554) (wikipedia, revision of 2026-11-30)
+   | - [S6] [COVID-19](https://en.wikipedia.org/w/index.php?oldid=1388015453) (wikipedia, revision of 2026-11-26)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_2333fde275cf4e7e952e", "skipped": 6, "timestamp": "2026-12-01T01:40:22.397007Z"}
+coverage: 7 listed; 1 forecast in time (0 submitted), 0 missed, 6 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46849/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46850/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46851/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46852/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46853/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46854/ already in the shadow ledger
+ledger: run.sqlite (run run_2333fde275cf4e7e952e)
