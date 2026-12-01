@@ -111,3 +111,16 @@ coverage: 8 listed; 3 forecast in time (0 submitted), 0 missed, 5 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/46850/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/46851/ already in the shadow ledger
 ledger: run.sqlite (run run_294e20f6f4be4224b62d)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46852, "question_id": 47110, "question_type": "binary", "timestamp": "2026-12-01T00:33:53.900771Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46853, "question_id": 47111, "question_type": "discrete", "timestamp": "2026-12-01T00:35:04.014112Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46854, "question_id": 47112, "question_type": "binary", "timestamp": "2026-12-01T00:36:22.034497Z"}
+shadow template on 3 question(s)
+post 46852 (binary): template 45.0%
+post 46853 (discrete): template CDF of 152 points; p10=10.07, p20=20.17, p40=40.44, p60=65.79, p80=101.5, p90=135.6
+post 46854 (binary): template 57.0%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
