@@ -1,0 +1,82 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T03:27:38.930394Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_acaee7beae6445bdafdf", "source": "metaculus:minibench", "timestamp": "2026-12-01T03:27:39.143514Z"}
+shadow tick: 27 question(s) already held in shadow.sqlite
+run run_acaee7beae6445bdafdf (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47113, "reason": "already in the shadow ledger", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:27:44.264978Z"}
+{"event": "question skipped", "level": "info", "question_id": 47115, "reason": "already in the shadow ledger", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:27:44.265146Z"}
+{"event": "question skipped", "level": "info", "question_id": 47117, "reason": "already in the shadow ledger", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:27:44.265196Z"}
+{"event": "question skipped", "level": "info", "question_id": 47119, "reason": "already in the shadow ledger", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:27:44.265231Z"}
+{"event": "probe: route answered", "latency_ms": 1712, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:27:45.977561Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1712 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47114, "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:29:41.641695Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47114, "reason": "empty", "role": "forecaster", "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:30:04.853690Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47114, "run_id": "run_acaee7beae6445bdafdf", "timestamp": "2026-12-01T03:30:04.854358Z"}
+
+== How many earthquakes of magnitude 2.0 or greater will the USGS record within 30 km of the 28 November 2026 Manhattan Beach epicenter during 10 December 2026 (UTC)?
+   https://www.metaculus.com/questions/46856/ (discrete)
+   sources: 4 admitted, 0 rejected; members: median 1 quakes (80% between 0 and 3) | median 1 quakes (80% between 0 and 3) | median 2 quakes (80% between 0 and 8)
+   combined: median 1 quakes (80% between 0 and 4)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47114, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.3645002046, 0.6297011173, 0.7737308699, 0.855528024, 0.903677998, 0.9302852144, 0.9454555121, 0.9584621773, 0.9698445351, 0.9784792743, 0.9848467264]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1 quakes (80% between 0 and 4)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 03:27 UTC):
+   | 
+   | The provided sources (S1–S4) contain no information about earthquakes, USGS catalog data, the 28 November 2026 Manhattan Beach earthquake, or seismic activity in the Los Angeles area. They cover unrelated topics: an ocean liner (S1), California agriculture (S2), the 2020s decade (S3), and a filmmaker (S4). Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 1 quakes (80% between 0 and 3)) The mainshock occurred 2026-11-28. The target day 2026-12-10 is day 12 of the sequence. Aftershock rates follow Omori decay (~1/t). By 2026-11-29 the M2.5+ rate had fallen to ~22 in the first ~36 hours; extrapolating with p≈1 gives a day-12 M2.5+ rate of ~0.2–0.3/day. Converting to M2.0+ with b≈0.8–1.0 (factor ~2.5–3.2 per 0.5 magnitude unit) yields an expected count of ~0.5–1.0 events on 10 December. The process is approximately Poisson but with extra variance from decay-exponent uncertainty, b-value uncertainty, and a small chance of a late burst (as occurred 28–29 Nov). The distribution is therefore zero-inflated with a right tail.
+   | 3. (median 1 quakes (80% between 0 and 3)) The target day (2026-12-10) is 12 days after the M5.0 mainshock. The USGS aftershock forecast (29 Nov) implied ~3.5 M3+ events in the first week (days 1–7), decaying roughly as 1/t. Extrapolating to day 12 gives a daily M3+ rate of ~0.13. With a Gutenberg-Richter b-value of 0.6–1.0 (early catalog showed ~2 M2.5+ per M3+), the M2.0+/M3+ ratio is ~4–10, yielding an expected M2.0+ count of 0.5–1.3 for the day. A Poisson(1.3) distribution captures the smooth decay; clustering could produce a fatter tail. Low scenario: rapid decay or stress shadow → 0. High scenario: renewed burst like 28–29 Nov → 4+.
+   | 5. (median 2 quakes (80% between 0 and 8)) The mainshock occurred 12 days before the target date (Dec 10). Early aftershock rates were high (~22 M2.5+ in first 1.3 days), but the sequence is decaying roughly as 1/t. The USGS forecast (Nov 29) implied ~0.5 M3+/day averaged over the following week; scaling to M2.0+ with b≈1 gives ~3–5 M2.0+/day at day 7–9, decaying to ~2/day by day 12. However, aftershock sequences are bursty: the Nov 28–29 burst produced three M4+ in 11 hours, and a similar burst on Dec 10 could yield 5–10+ M2.0+ events. Conversely, decay could accelerate, yielding 0–1 events. The distribution is overdispersed (negative binomial–like) with a fat tail.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [SS United States](https://en.wikipedia.org/w/index.php?oldid=1388943352) (wikipedia, revision of 2026-12-01)
+   | - [S2] [Agriculture in California](https://en.wikipedia.org/w/index.php?oldid=1385500173) (wikipedia, revision of 2026-11-13)
+   | - [S3] [2020s](https://en.wikipedia.org/w/index.php?oldid=1388648033) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Francis Ford Coppola](https://en.wikipedia.org/w/index.php?oldid=1388914232) (wikipedia, revision of 2026-11-30)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== What will be the highest planetary K index (Kp) recorded on 10 December 2026 (UTC)?
+   https://www.metaculus.com/questions/46863/ (multiple_choice)
+   sources: 5 admitted, 0 rejected; members: Kp 2.67 or lower 20%, Kp 3.00, 3.33 or 3.67 35%, Kp 4.00, 4.33 or 4.67 30%, Kp 5.00 or higher 15% | Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 35%, Kp 5.00 or higher 20% | Kp 2.67 or lower 20%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 35%, Kp 5.00 or higher 15% | Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 25%, Kp 4.00, 4.33 or 4.67 40%, Kp 5.00 or higher 20% | Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 40%, Kp 5.00 or higher 15%
+   combined: Kp 2.67 or lower 16%, Kp 3.00, 3.33 or 3.67 32%, Kp 4.00, 4.33 or 4.67 37%, Kp 5.00 or higher 16%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47121, "source": "api", "probability_yes": null, "probability_yes_per_category": {"Kp 2.67 or lower": 0.15789473684210525, "Kp 3.00, 3.33 or 3.67": 0.3157894736842105, "Kp 4.00, 4.33 or 4.67": 0.3684210526315789, "Kp 5.00 or higher": 0.15789473684210525}, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: Kp 2.67 or lower 16%, Kp 3.00, 3.33 or 3.67 32%, Kp 4.00, 4.33 or 4.67 37%, Kp 5.00 or higher 16%**, the per-option median, normalised, of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 03:30 UTC):
+   | 
+   | The provided sources contain only general background information about the National Weather Service, auroras, Solar Cycle 25, the ACE satellite, and the May 2024 solar storms. None of the sources include current space weather forecasts, recent Kp observations, or predictions for 10 December 2026. The sources do not bear on the specific question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (Kp 2.67 or lower 20%, Kp 3.00, 3.33 or 3.67 35%, Kp 4.00, 4.33 or 4.67 30%, Kp 5.00 or higher 15%) The Sun is in the declining phase of Solar Cycle 25 with very low flare probabilities and no Earth-directed CMEs. Geomagnetic activity is driven by recurrent coronal-hole high-speed streams (CH HSS). A stream from mid-November may recur around 10–11 December, raising the chance of active (Kp 4) or minor storm (Kp 5) conditions above base rates. Base rates: ~1–2 storm days (Kp≥5) per month (~5%/day), a few active days (Kp≥4) per month (~10–15%/day). With recurrence, storm probability rises to ~10–15%, active to ~25–35%. Quiet-to-unsettled days (max Kp ≤3.67) still dominate but are less likely than during purely quiet periods. The eight 3-hourly Kp values on 10 December will likely peak in …
+   | 2. (Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 35%, Kp 5.00 or higher 20%) The key uncertainty is whether the recurrent coronal-hole high-speed stream that produced a G1 storm (Kp 5) on 19 November will return around 10–11 December with similar strength. Solar activity is very low (C-class flares only, 5% M-class chance), so no impulsive CME-driven storms are expected. Recent 23–30 November Kp peaked at 4.67 with no storm-level values. Base rates in this cycle phase give ~1–2 Kp≥5 days per month, but the 27-day recurrence elevates the storm probability for this specific day. The UK Met Office and SIDC both flag “active” conditions (Kp 4) as likely. I therefore weight the active range (Kp 4.00–4.67) highest, with a meaningful minority chance of a G1 storm (Kp≥5), …
+   | 3. (Kp 2.67 or lower 20%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 35%, Kp 5.00 or higher 15%) The target day (10 Dec) falls roughly 27 days after a mid‑November coronal‑hole high‑speed stream, making a recurrent stream the primary driver. Current solar activity is very low with no Earth‑directed CMEs, but the 27‑day outlook and SIDC’s “active conditions expected (K=4)” signal an elevated chance of unsettled to active geomagnetic conditions. Base rates in this cycle phase give ~1–2 storm days (Kp≥5) per month and a few active days (Kp≥4) per month; the recurrence boosts the active/storm probability for this specific day above the climatological average. However, the stream could be weaker or miss Earth, so quiet conditions remain plausible. Balancing the recurrent‑stream signal …
+   | 4. (Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 25%, Kp 4.00, 4.33 or 4.67 40%, Kp 5.00 or higher 20%) The key driver for 10 December is the expected recurrence of a mid-November coronal-hole high-speed stream (CH HSS) near the 27-day solar rotation period. Current conditions are very quiet (Kp peaking at 4.67 in late November, no Earth-directed CMEs, low flare probabilities). Base rates in this solar-cycle phase give ~1–2 G1 (Kp≥5) days per month, but the anticipated CH HSS recurrence elevates the chance of active (Kp 4) conditions and makes a storm a credible minority outcome. The eight 3-hour intervals on 10 December will capture the stream’s arrival if it materializes.
+   | 5. (Kp 2.67 or lower 15%, Kp 3.00, 3.33 or 3.67 30%, Kp 4.00, 4.33 or 4.67 40%, Kp 5.00 or higher 15%) (a) The question resolves on 11 Dec 2026 using data for 10 Dec; we are 9 days out. (b) Status quo: recent Kp peaked at 4.67 (23–30 Nov), with quiet-to-unsettled conditions and “very low” solar activity forecast. (c) Base rates: ~1–2 storm days (Kp≥5) and a few active days (Kp≥4) per month; daily max typically 2.67–4.67. (d) Key driver: a recurrent coronal-hole stream from mid-November is expected to return ~10–11 Dec, making this day “genuinely uncertain.” SIDC explicitly forecasts “active conditions (K=4).” (e) Surprises (missed stream, weaker/stronger impact) warrant spreading probability.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [National Weather Service](https://en.wikipedia.org/w/index.php?oldid=1385577239) (wikipedia, revision of 2026-11-14)
+   | - [S2] [Aurora](https://en.wikipedia.org/w/index.php?oldid=1388815327) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Solar cycle 25](https://en.wikipedia.org/w/index.php?oldid=1388377540) (wikipedia, revision of 2026-11-27)
+   | - [S4] [Advanced Composition Explorer](https://en.wikipedia.org/w/index.php?oldid=1371840008) (wikipedia, revision of 2026-08-28)
+   | - [S5] [May 2024 solar storms](https://en.wikipedia.org/w/index.php?oldid=1387514912) (wikipedia, revision of 2026-11-24)
+   stat arm (abstains): the arm does not answer multiple_choice questions; blend: Augur unchanged (the arm does not answer multiple_choice questions)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_acaee7beae6445bdafdf", "skipped": 4, "timestamp": "2026-12-01T03:32:09.900309Z"}
+coverage: 6 listed; 2 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46855/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46857/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46859/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46861/ already in the shadow ledger
+ledger: run.sqlite (run run_acaee7beae6445bdafdf)
