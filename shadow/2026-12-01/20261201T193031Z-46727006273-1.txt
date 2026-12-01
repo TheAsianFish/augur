@@ -44,3 +44,12 @@ estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $
 coverage: 2 listed; 1 forecast in time (0 submitted), 1 missed, 0 skipped, 0 failed; estimated cost $0.0000
   missed: https://www.metaculus.com/questions/46895/ too little time left (0.0 min before its deadline, under the 4 a forecast needs)
 ledger: run.sqlite (run run_f8589aea6d4340598eff)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46896, "question_id": 47154, "question_type": "numeric", "timestamp": "2026-12-01T19:34:52.429088Z"}
+shadow template on 1 question(s)
+post 46896 (numeric): template CDF of 201 points; p10=4.293e+04, p20=4.89e+04, p40=5.5e+04, p60=6.008e+04, p80=6.725e+04, p90=7.43e+04
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
