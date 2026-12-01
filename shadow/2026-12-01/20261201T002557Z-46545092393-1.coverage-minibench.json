@@ -1,0 +1,101 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 3,
+ "listed": 8,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 5.5,
+   "post_id": 46847,
+   "question_id": 47105,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 16.0,
+   "post_id": 46848,
+   "question_id": 47106,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 77.7,
+   "post_id": 46849,
+   "question_id": 47107,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 128.3,
+   "post_id": 46850,
+   "question_id": 47108,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 135.4,
+   "post_id": 46851,
+   "question_id": 47109,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 159.9,
+   "post_id": 46852,
+   "question_id": 47110,
+   "reason": "",
+   "seconds": 94.0,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 166.6,
+   "post_id": 46853,
+   "question_id": 47111,
+   "reason": "",
+   "seconds": 162.9,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 170.8,
+   "post_id": 46854,
+   "question_id": 47112,
+   "reason": "",
+   "seconds": 76.3,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 5
+  }
+ },
+ "run_id": "run_294e20f6f4be4224b62d",
+ "skipped": 5,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
