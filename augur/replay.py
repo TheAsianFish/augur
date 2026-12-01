@@ -59,6 +59,8 @@ admits it: on C2 the interval of Brier(c) - Brier(b) is [-0.157, -0.069], below 
 PRICED_PLATFORMS = ("manifold", "polymarket")
 PRICES_SUFFIX = ":prices"
 NOT_READABLE = "not a market the bot can read later"
+NOT_YET = "is still in the future"
+"""The tail of the reason recorded when freeze + N days had not yet come: not settled."""
 WITH_PRICES_SUFFIX = ":with-prices"
 
 PRICE_BRIEF = (
@@ -153,8 +155,9 @@ async def quote_for(
 def recorded_questions(ledger: Ledger, tournament: str) -> set[int]:
     """Questions a prices run of ``tournament`` already settled: priced, or with no price.
 
-    A question whose search failed (a network error) is not settled, so a
-    rerun asks again; everything else is kept, which makes the run resumable.
+    A question whose search failed (a network error), or whose freeze + N
+    days had not yet come when it was tried, is not settled, so a rerun asks
+    again; everything else is kept, which makes the run resumable.
     """
     rows = ledger.connection.execute(
         "SELECT o.question_id, o.status, o.reason FROM question_outcomes o "
@@ -164,7 +167,11 @@ def recorded_questions(ledger: Ledger, tournament: str) -> set[int]:
     return {
         int(qid)
         for qid, status, reason in rows
-        if status == "forecast" or not str(reason).startswith("no usable price: search failed")
+        if status == "forecast"
+        or not (
+            str(reason).startswith("no usable price: search failed")
+            or str(reason).endswith(NOT_YET)
+        )
     }
 
 
@@ -219,7 +226,7 @@ async def record_prices(
         )
         quote: MarketQuote | None
         if at_days and when > searcher.now():
-            quote, why = None, f"freeze + {at_days} days is still in the future"
+            quote, why = None, f"freeze + {at_days} days {NOT_YET}"
         elif at_days and fb.source not in PRICED_PLATFORMS:
             quote, why = None, NOT_READABLE
         else:

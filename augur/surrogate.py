@@ -450,7 +450,14 @@ def _est(values: Sequence[float], clusters: Sequence[Hashable]) -> dict[str, Any
     e = clustered_bootstrap(
         values, clusters, resamples=DEFAULT_RESAMPLES, seed=DEFAULT_SEED, level=LEVEL
     )
-    return {"mean": _r(e.mean), "low": _r(e.low), "high": _r(e.high), "mde": e.mde, "n": e.n}
+    return {
+        "mean": _r(e.mean),
+        "low": _r(e.low),
+        "high": _r(e.high),
+        "mde": e.mde,
+        "n": e.n,
+        "exact": (e.mean, e.low, e.high),
+    }
 
 
 def sd_ratio(rows: Sequence[Row]) -> tuple[float, float, float]:
@@ -520,6 +527,14 @@ def score(rows: Sequence[Row], left_out: Counter[str], minimum: int) -> dict[str
             },
             "last_t14": max(r.t14 for r in rows).date().isoformat(),
             "last_known": max(r.known_at for r in rows).date().isoformat(),
+            # What the verdicts read: unrounded, so a value at a bound is not decided by display.
+            "exact": {
+                "outcome_mean": d["exact"][0],
+                "surrogate_mean": s["exact"][0],
+                "gap_low": gap["exact"][1],
+                "gap_high": gap["exact"][2],
+                "sd_ratio": ratio,
+            },
         }
     )
     return out
@@ -541,8 +556,11 @@ def hypotheses(primary: dict[str, Any], c2: dict[str, dict[str, Any]]) -> dict[s
             "P83": _p83(c2)
         }
     d, s, gap = primary["outcome"]["mean"], primary["surrogate"]["mean"], primary["gap"]
-    same = (d > 0 and s > 0) or (d < 0 and s < 0)
-    inside = gap["low"] <= 0 <= gap["high"]
+    x = primary["exact"]
+    same = (x["outcome_mean"] > 0 and x["surrogate_mean"] > 0) or (
+        x["outcome_mean"] < 0 and x["surrogate_mean"] < 0
+    )
+    inside = x["gap_low"] <= 0 <= x["gap_high"]
     out["P80"] = {
         "verdict": _verdict(same and inside),
         "why": f"outcome {d:+.4f}, surrogate {s:+.4f} ({'same' if same else 'different'} sign); "
@@ -551,7 +569,7 @@ def hypotheses(primary: dict[str, Any], c2: dict[str, dict[str, Any]]) -> dict[s
     }
     ratio = primary["sd_ratio"]["point"]
     out["P81"] = {
-        "verdict": _verdict(ratio <= RATIO_BOUND),
+        "verdict": _verdict(x["sd_ratio"] <= RATIO_BOUND),
         "why": f"SD(s) / SD(d) = {ratio:.3f} against at most {RATIO_BOUND:.2f}",
     }
     ns, nd = primary["n_needed"]["surrogate"], primary["n_needed"]["outcome"]
@@ -572,8 +590,8 @@ def _p83(c2: dict[str, dict[str, Any]]) -> dict[str, str]:
             readable = False
             parts.append(f"{name} not readable (n = {t['n']})")
             continue
-        g = t["gap"]
-        w = not (g["low"] >= -GAP_BAND and g["high"] <= GAP_BAND)
+        g, x = t["gap"], t["exact"]
+        w = not (x["gap_low"] >= -GAP_BAND and x["gap_high"] <= GAP_BAND)
         wide = wide and w
         parts.append(f"{name} [{g['low']:+.4f}, {g['high']:+.4f}]")
     if not readable:

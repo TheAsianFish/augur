@@ -147,11 +147,25 @@ def test_too_few_instances_are_not_readable() -> None:
     assert {h[p]["verdict"] for p in ("P80", "P81", "P82", "P83")} == {"not readable"}
 
 
+def _gap(low: float, high: float) -> dict[str, Any]:
+    return {
+        "n": 50,
+        "readable": True,
+        "gap": {"mean": 0.0, "low": round(low, 4), "high": round(high, 4)},
+        "exact": {"gap_low": low, "gap_high": high},
+    }
+
+
 def test_p83_fails_when_one_gap_is_inside_the_band() -> None:
-    narrow = {"n": 50, "readable": True, "gap": {"mean": 0.0, "low": -0.01, "high": 0.01}}
-    wide = {"n": 50, "readable": True, "gap": {"mean": 0.0, "low": -0.05, "high": 0.04}}
+    narrow, wide = _gap(-0.01, 0.01), _gap(-0.05, 0.04)
     assert surrogate._p83({"x": wide, "y": wide})["verdict"] == "held"
     assert surrogate._p83({"x": wide, "y": narrow})["verdict"] == "failed"
+
+
+def test_p83_reads_the_unrounded_gap_not_its_display() -> None:
+    # +0.02004 displays as +0.0200, inside the band; the verdict must see it is outside.
+    assert surrogate._p83({"x": _gap(-0.01, 0.02004)})["verdict"] == "held"
+    assert surrogate._p83({"x": _gap(-0.01, 0.01996)})["verdict"] == "failed"
 
 
 def test_n_needed_scales_with_the_detectable_effect() -> None:

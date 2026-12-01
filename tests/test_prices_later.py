@@ -93,3 +93,15 @@ async def test_a_t14_still_in_the_future_is_not_asked(tmp_path: Path) -> None:
     assert server.calls == 0
     reasons = {r for (r,) in _rows(path, "SELECT reason FROM question_outcomes")}
     assert "no usable price: freeze + 14 days is still in the future" in reasons
+
+
+async def test_a_rerun_after_t14_asks_what_was_still_in_the_future(tmp_path: Path) -> None:
+    *_, questions = small_set(tmp_path)
+    path = tmp_path / "later.sqlite"
+    early = await record(path, questions, now=T14 - timedelta(days=1))
+    assert early.calls == 0
+    later = await record(path, questions)
+    assert later.calls > 0
+    prices = recorded_prices(path, TOURNAMENT, at_days=14)
+    by_id = {q.fb_id: q.question_id for q in questions}
+    assert sorted(prices) == sorted([by_id["a"], by_id["b"]])
