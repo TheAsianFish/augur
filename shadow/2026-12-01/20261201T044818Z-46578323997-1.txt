@@ -1,0 +1,90 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T04:48:20.979722Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_2870372e233e4981b40e", "source": "metaculus:minibench", "timestamp": "2026-12-01T04:48:21.303049Z"}
+shadow tick: 31 question(s) already held in shadow.sqlite
+run run_2870372e233e4981b40e (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46869/", "retry_after": 10.0, "run_id": "run_2870372e233e4981b40e", "status_code": 429, "timestamp": "2026-12-01T04:48:28.313051Z"}
+{"event": "question skipped", "level": "info", "question_id": 47114, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596392Z"}
+{"event": "question skipped", "level": "info", "question_id": 47115, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596526Z"}
+{"event": "question skipped", "level": "info", "question_id": 47117, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596577Z"}
+{"event": "question skipped", "level": "info", "question_id": 47119, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596621Z"}
+{"event": "question skipped", "level": "info", "question_id": 47121, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596664Z"}
+{"event": "question skipped", "level": "info", "question_id": 47125, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596704Z"}
+{"event": "question skipped", "level": "info", "question_id": 47127, "reason": "already in the shadow ledger", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:38.596739Z"}
+{"event": "probe: route answered", "latency_ms": 1000, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:48:39.597017Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1000 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47123, "reason": "empty", "role": "forecaster", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:50:35.644036Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47123, "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:50:35.644724Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47123, "reason": "empty", "role": "forecaster", "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:50:51.810111Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47123, "run_id": "run_2870372e233e4981b40e", "timestamp": "2026-12-01T04:50:51.810701Z"}
+
+== How many orbital launch attempts will lift off worldwide between 00:00 UTC on 10 December and 12:00 UTC on 11 December 2026?
+   https://www.metaculus.com/questions/46865/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 2 launches (80% between 0 and 4) | median 1 launches (80% between 0 and 3) | median 1 launches (80% between 0 and 3)
+   combined: median 1 launches (80% between 0 and 3)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47123, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.3, 0.6333333333, 0.8, 0.9095646227, 0.9649069673, 0.9870899947, 0.9952506745]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1 launches (80% between 0 and 3)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 04:48 UTC):
+   | 
+   | Based on the provided sources, the primary resolution source is the Wikipedia article "List of spaceflight launches in October–December 2026" [S1], which contains the orbital launches table that will determine the final count as of 23:59 UTC on 11 December 2026. However, the excerpt of [S1] supplied shows only the article’s table of contents (October, November, December, To be determined Q4, Suborbital flights) and does not list any specific launches for 10–11 December 2026. The other sources provide background on individual launch vehicles but do not contain a launch manifest for the window in question. [S2] describes the Long March 12 vehicle and its history through June 2026, but does not list a confirmed launch on 10 December. [S3] covers Starship flights through November 2026 with no December 2026 entries shown. [S4] discusses Long March 10 development and test flights earlier in 2026, with no December 2026 launch dated. [S5] concerns the Russian Orbital Station program and does not mention any launches in the relevant period. In summary, the supplied sources do not contain a launch schedule for 10–11 December 2026. The resolution will depend on the state of the Wikipedia table in [S1] at the close of 11 December 2026, supplemented if necessary by Jonathan McDowell’s GCAT log.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 3. (median 2 launches (80% between 0 and 4)) (a) The36-hour window (00:00 UTC 10 Dec – 12:00 UTC 11 Dec) is 9–10 days away. The question closes in 2 hours, but the forecast horizon is the launch window itself. (b) Recent pace is ~1.3 launches/day (9 in the last 7 days), implying ~1.95 launches in 1.5 days if sustained. The annual average is lower (~0.85/day). One tentative launch (Long March 12, ~07:00 UTC 10 Dec) is listed but marked “to be confirmed” after a prior slip. (c) No public manifest or market gives a precise expectation for this specific window; forecasters typically treat short windows as highly uncertain. (d) Low scenario: Long March 12 slips again, no Russian military launch materializes, no Starlink batch added, and no …
+   | 4. (median 1 launches (80% between 0 and 3)) The36-hour window (10 Dec 00:00 – 11 Dec 12:00 UTC) is 9 days out. Only one launch is tentatively dated for 10 Dec: a Long March 12 (SatNet LEO Group) from Wenchang, marked “to be confirmed” after slipping from late November. Recent global cadence is ~1.3 launches/day, but launches cluster and many days see zero. Russian military launches often appear unannounced; two Plesetsk missions are listed as Q4 TBD. Starlink and other Chinese missions are frequently added 1–2 weeks out. The single tentative launch could slip out of the window, yielding zero; it could fly alone (1); or it could be joined by a Russian or Starlink launch (2–3). Three or more would require an unusual cluster.
+   | 5. (median 1 launches (80% between 0 and 3)) The forecast window (Dec 10 00:00 – Dec 11 12:00 UTC) is 9–10 days away. Recent global cadence is ~1.3 launches/day (9 in the last 7 days), implying ~1.95 attempts in 36 hours, but daily variance is high: zero-launch days are common, while 3+ launches occasionally occur. The public manifest shows only one launch dated for the window — a Long March 12 from Wenchang (~07:00 UTC Dec 10) marked “to be confirmed” after a slip from late November. SpaceX Starlink missions and Chinese launches are frequently added 1–2 weeks out, and Russian military flights (16 attempts in 2026, 9 from Plesetsk) often appear without notice. Two Russian Q4 missions (Angara A5/Tundra 7L, Rokot-M/Strela-3M) remain …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of spaceflight launches in October–December 2026](https://en.wikipedia.org/w/index.php?oldid=1388901767) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Long March 12](https://en.wikipedia.org/w/index.php?oldid=1387111142) (wikipedia, revision of 2026-11-22)
+   | - [S3] [List of Starship launches](https://en.wikipedia.org/w/index.php?oldid=1387409422) (wikipedia, revision of 2026-11-23)
+   | - [S4] [Long March 10](https://en.wikipedia.org/w/index.php?oldid=1385827238) (wikipedia, revision of 2026-11-15)
+   | - [S5] [Russian Orbital Station](https://en.wikipedia.org/w/index.php?oldid=1387102185) (wikipedia, revision of 2026-11-22)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== What will the IEA's December 2026 Oil Market Report estimate for Russia's November 2026 crude oil production be?
+   https://www.metaculus.com/questions/46871/ (discrete)
+   sources: 4 admitted, 0 rejected; members: median 8.6 mb/d (80% between 8.3 and 8.85) | median 8.62 mb/d (80% between 8.3 and 8.88) | median 8.62 mb/d (80% between 8.25 and 9) | median 8.6 mb/d (80% between 8.25 and 8.85) | median 8.65 mb/d (80% between 8.39 and 8.91)
+   combined: median 8.62 mb/d (80% between 8.3 and 8.9)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47129, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0094499882, 0.0101821599, 0.0109734428, 0.0118288379, 0.0127537901, 0.0137542299, 0.0148366186, 0.0160079982, 0.0172760456, 0.0186491327, 0.0201363923, 0.02174779, 0.023494204, 0.0253875119, 0.0274406866, 0.0296679017, 0.0320846472, 0.0347078572, 0.0375560493, 0.0406494796, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 8.62 mb/d (80% between 8.3 and 8.9)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 04:50 UTC):
+   | 
+   | The provided sources contain no information about the IEA's December 2026 Oil Market Report or its estimate for Russia's November 2026 crude oil production. [S1] and [S2] discuss the 2026 Iran war and its impact on global oil markets; [S3] gives general background on the IEA; [S4] covers the 2025–2026 Russian fuel crisis driven by Ukrainian drone attacks on refineries, citing refinery run rates and export figures but not the IEA's forthcoming production estimate. The December 2026 OMR is scheduled for release on 11 December 2026, ten days after this question closes, and none of the sources report its contents or a credible leak of the November 2026 Russia figure.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 8.6 mb/d (80% between 8.3 and 8.85)) The IEA's December 2026 OMR (releasing 11 Dec) will publish Russia's November crude output. The November picture is mixed: October output rose to 8.73 mb/d (IEA) / 8.67 mb/d (OPEC secondary sources), but Ukrainian drone attacks since late October have cut refinery runs ~45% to 2.6–2.7 mb/d, reducing domestic crude offtake. Countervailing, seaborne crude exports stayed strong at ~3.9 mb/d in late November. Analysts (UBS, Energy Aspects) doubt the October rebound holds. The estimate likely falls between September's 8.52 mb/d and October's 8.73 mb/d, with downside risk from upstream shut-ins and upside from sustained export redirect.
+   | 2. (median 8.62 mb/d (80% between 8.3 and 8.88)) The IEA's December 2026 OMR (released 11 Dec) will provide the first authoritative estimate for November. October IEA data showed a rebound to 8.73 mb/d, but November brings conflicting signals: Ukrainian drone attacks have slashed refinery runs to ~2.6–2.7 mb/d, yet seaborne crude exports surged to ~3.9 mb/d in late November. Analysts are split on whether the October bounce holds or output slides back toward September’s 8.52 mb/d. Given the uncertainty and the ten-day wait until publication, a wide distribution is warranted.
+   | 3. (median 8.62 mb/d (80% between 8.25 and 9)) The IEA's December 2026 OMR (releasing 11 Dec) will provide the first authoritative estimate for November Russian crude output. October came in at 8.73 mb/d, up from 8.52 mb/d in September—the first monthly rise since spring. However, November brought intensified Ukrainian drone attacks on refineries (runs down ~45%, lowest in decades per Rystad), which curtails domestic offtake, while seaborne exports remained robust (~3.9 mb/d in late Nov). Analysts are split: UBS/Energy Aspects warn the rebound may reverse; others argue export redirection can sustain volumes. OPEC's secondary sources had October at 8.67 mb/d, slightly below IEA. With the report still unpublished, uncertainty is high.
+   | 4. (median 8.6 mb/d (80% between 8.25 and 8.85)) The IEA's December 2026 OMR (releasing 11 Dec) will reveal whether Russia's crude output held near October's 8.73 mb/d or slipped back toward September's 8.52 mb/d. November brought intensified Ukrainian drone strikes on refineries (runs down ~45%, 18+ plants hit, Rystad sees 2.6–2.7 mb/d runs) but also record seaborne crude exports (3.92 mb/d four-week average). The net effect hinges on whether export channels (seaborne + pipeline) can absorb ~3 mb/d of displaced refinery intake without upstream shut-ins. Analysts (UBS, Energy Aspects) lean toward a fade of the October rebound, yet Russia has repeatedly maintained crude volumes by pivoting to exports. OPEC secondary sources had October at …
+   | 5. (median 8.65 mb/d (80% between 8.39 and 8.91)) The IEA’s December 2026 OMR (due 11 Dec) will publish the first authoritative estimate of Russia’s November crude output. October IEA data showed 8.73 mb/d, up from 8.52 mb/d in September, but Ukrainian drone attacks on refineries intensified in late October, cutting runs to ~2.6–2.7 mb/d by late November. While seaborne exports remained strong (3.9 mb/d in late November), logistical bottlenecks and reduced domestic offtake create downside risk. Analysts (UBS, Energy Aspects) warn the October rebound may not hold. The OPEC secondary-source figure for October was 8.67 mb/d, suggesting the IEA may be at the high end. A reasonable central expectation is ~8.65 mb/d with considerable uncertainty …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Iran war fuel crisis](https://en.wikipedia.org/w/index.php?oldid=1388480247) (wikipedia, revision of 2026-11-28)
+   | - [S2] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388945933) (wikipedia, revision of 2026-12-01)
+   | - [S3] [International Energy Agency](https://en.wikipedia.org/w/index.php?oldid=1385391502) (wikipedia, revision of 2026-11-13)
+   | - [S4] [2025–2026 Russian fuel crisis](https://en.wikipedia.org/w/index.php?oldid=1387178469) (wikipedia, revision of 2026-11-22)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_2870372e233e4981b40e", "skipped": 7, "timestamp": "2026-12-01T04:52:43.408835Z"}
+coverage: 9 listed; 2 forecast in time (0 submitted), 0 missed, 7 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46856/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46857/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46859/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46861/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46863/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46867/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46869/ already in the shadow ledger
+ledger: run.sqlite (run run_2870372e233e4981b40e)

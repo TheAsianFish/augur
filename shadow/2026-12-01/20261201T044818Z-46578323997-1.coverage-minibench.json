@@ -1,0 +1,111 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 2,
+ "listed": 9,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 25.2,
+   "post_id": 46856,
+   "question_id": 47114,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 35.5,
+   "post_id": 46857,
+   "question_id": 47115,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 42.1,
+   "post_id": 46859,
+   "question_id": 47117,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 46.4,
+   "post_id": 46861,
+   "question_id": 47119,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 69.9,
+   "post_id": 46863,
+   "question_id": 47121,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 117.3,
+   "post_id": 46867,
+   "question_id": 47125,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 125.8,
+   "post_id": 46869,
+   "question_id": 47127,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 102.7,
+   "post_id": 46865,
+   "question_id": 47123,
+   "reason": "",
+   "seconds": 132.2,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 139.4,
+   "post_id": 46871,
+   "question_id": 47129,
+   "reason": "",
+   "seconds": 111.5,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 7
+  }
+ },
+ "run_id": "run_2870372e233e4981b40e",
+ "skipped": 7,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
