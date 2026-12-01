@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T19:30:34.472919Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_f8589aea6d4340598eff", "source": "metaculus:minibench", "timestamp": "2026-12-01T19:30:34.767001Z"}
+shadow tick: 49 question(s) already held in shadow.sqlite
+run run_f8589aea6d4340598eff (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 17280, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_f8589aea6d4340598eff", "timestamp": "2026-12-01T19:30:53.259268Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered      17280 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== What will Bitcoin's USD price be at the close of December 11, 2026 (UTC)?
+   https://www.metaculus.com/questions/46896/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 59,500 $ (80% between 42,000 and 76,000) | median 57,000 $ (80% between 43,000 and 75,000) | median 59,500 $ (80% between 48,000 and 75,000) | median 57,000 $ (80% between 42,000 and 74,000) | median 57,000 $ (80% between 45,000 and 73,000)
+   combined: median 58,017 $ (80% between 43,984 and 74,644)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47154, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0480742868, 0.0499262758, 0.0518516522, 0.0538534155, 0.0559346913, 0.0580987376, 0.0603489502, 0.0626888688, 0.0651221832, 0.06765274, 0.0702845493, 0.0729993209, 0.0757779302, 0.0786233649, 0.0815387542, 0.0845273758, 0.0875764473, 0.0906724696, 0.0938178502, 0.0970151194, 0. …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 58,017 $ (80% between 43,984 and 74,644)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 19:30 UTC):
+   | 
+   | The provided sources [S1]–[S6] are general Wikipedia articles on cryptocurrency, Bitcoin’s history, Tether, Bitcoin economics, Kevin Warsh, and cryptocurrency bubbles, all dated November 2026 or earlier. They contain no current price data, no information on the November 2026 sell-off drivers (Binance hack, ETF outflows, liquidations, sentiment), and no details on the scheduled FOMC meeting (Dec 8–9), November CPI release (Dec 10), or federal funding deadline (Dec 11) mentioned in the background. The sources are limited to historical and conceptual overviews and do not bear on the specific market conditions or events relevant to forecasting Bitcoin’s close on December 11, 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 59,500 $ (80% between 42,000 and 76,000)) (a) Ten days remain until the resolution date (Dec 11 close). (b) If the November downtrend persists (−23% monthly, 8 weekly declines), BTC could grind lower toward the $58k put strike and below, especially with 11.1M BTC underwater. (c) Options market prices heavy downside skew for Dec 4 (puts 2× calls, max OI at $58k), but no direct Dec 11 market exists; macro consensus expects a 25 bp Fed hike Dec 9, with CPI Dec 10 as the swing factor. (d) Low surprise: 50 bp hike + hot CPI + shutdown fears → risk-off cascade to $45k. High surprise: 25 bp hike + soft CPI + extreme-fear short squeeze → relief rally to $70k+. Elevated 3–5% daily vol implies a wide 10-day range.
+   | 2. (median 57,000 $ (80% between 43,000 and 75,000)) The forecast horizon is 10 days (Dec 1 → Dec 11). Bitcoin closed Nov 29 at ~$59,960 after a 23% November drop, with extreme fear sentiment, heavy put skew, and 11.1 M BTC underwater. Key catalysts in the window: FOMC decision (Dec 9, 19:00 UTC) with ~98% chance of a hike (25 vs 50 bps), Nov CPI (Dec 10, 13:30 UTC), and a federal funding deadline ~Dec 11. November volatility averaged 3‑5% daily; over 10 days this implies a ~12‑15% 1‑σ range (~$52k‑$68k), but fat tails and event risk widen the distribution. The options market signals downside bias (large Dec 4 $58k put OI), while a relief rally is possible if the Fed hikes only 25 bps and CPI softens. A shutdown scare or 50 bps hike + hot CPI …
+   | 3. (median 59,500 $ (80% between 48,000 and 75,000)) The question resolves in 10 days (Dec 11 close). Current price ~$59k after a brutal 23% November drop, with extreme fear sentiment, heavy put skew, and 11.1M BTC underwater. Three binary macro events cluster in the window: FOMC (Dec 9, 19:00 UTC, 98% hike odds, 25 vs 50bp debate), Nov CPI (Dec 10, 13:30 UTC), and a federal funding deadline (~Dec 11). Daily vol has been 3–5%; over 10 days that implies a ~15–20% typical range, but tail risk is higher given event density and fragile sentiment. If trends continue (steady selling, no relief), price grinds to the mid-$50s. Experts/markets (implied by put skew and futures) lean bearish but price in a high probability of a 25bp hike; a 50bp …
+   | 4. (median 57,000 $ (80% between 42,000 and 74,000)) The question resolves in 10 days (Dec 11 close). Current spot ~$59k after a brutal November (-23%, 8 weekly declines). Key catalysts: FOMC Dec 9 (98% hike priced, 25 vs 50bp), Nov CPI Dec 10, funding deadline Dec 11. November showed 3-5% daily moves; 10-day realized vol could easily be 25-35%. (a) Time left: 10 calendar days until the Dec 11 UTC close. (b) Trend continuation: Downside momentum, extreme fear, record ETF outflows, heavy put skew suggest further erosion toward low-$50s. (c) Market/implied: Options skew heavily bearish; Dec 4 $58k put largest OI. Futures pricing in rate hike risk. (d) Low scenario: 50bp hike + hot CPI + shutdown + liquidation cascade → $38-45k. High scenario: …
+   | 5. (median 57,000 $ (80% between 45,000 and 73,000)) (a) Time left: 10 days until the Dec 11 UTC close. The question itself closes in ~1 hour, but the target date is 10 days out. (b) Trend continuation: November’s –23% monthly drop and eight straight weekly declines suggest momentum remains bearish; at recent 3–5% daily vol, a further 10–15% slide to the low-$50s is plausible if selling pressure persists. (c) Market/expert implicit view: Options skew heavily bearish (puts 2× calls, largest OI at Dec 4 $58k put), Fear & Greed at 9–19 (“extreme fear”), and 11.1M BTC underwater all signal consensus expects more downside, though oversold bounce risk is acknowledged. (d) Low scenario: FOMC delivers 50bp hike + hawkish dots (Dec 9), Nov CPI runs …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Cryptocurrency](https://en.wikipedia.org/w/index.php?oldid=1388121328) (wikipedia, revision of 2026-11-26)
+   | - [S2] [History of bitcoin](https://en.wikipedia.org/w/index.php?oldid=1388592835) (wikipedia, revision of 2026-11-28)
+   | - [S3] [Tether (cryptocurrency)](https://en.wikipedia.org/w/index.php?oldid=1386485910) (wikipedia, revision of 2026-11-18)
+   | - [S4] [Economics of bitcoin](https://en.wikipedia.org/w/index.php?oldid=1388537205) (wikipedia, revision of 2026-11-28)
+   | - [S5] [Kevin Warsh](https://en.wikipedia.org/w/index.php?oldid=1377139615) (wikipedia, revision of 2026-09-28)
+   | - [S6] [Cryptocurrency bubble](https://en.wikipedia.org/w/index.php?oldid=1387643248) (wikipedia, revision of 2026-11-24)
+   stat arm (series): Bitcoin USD (BTC-USD): last close 59535.7 on 2026-11-30, 11-observation log changes to 2026-12-11 from 719 windows in the last two years (5% -13.6%, 95% +10.7%); blend: one-third Augur, two-thirds series
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 1, "run_id": "run_f8589aea6d4340598eff", "skipped": 0, "timestamp": "2026-12-01T19:33:14.652876Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 1 missed, 0 skipped, 0 failed; estimated cost $0.0000
+  missed: https://www.metaculus.com/questions/46895/ too little time left (0.0 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_f8589aea6d4340598eff)
