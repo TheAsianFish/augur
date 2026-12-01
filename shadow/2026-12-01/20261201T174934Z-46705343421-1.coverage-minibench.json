@@ -1,0 +1,93 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 3,
+ "listed": 7,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 89.2,
+   "post_id": 46894,
+   "question_id": 47152,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 103.4,
+   "post_id": 46895,
+   "question_id": 47153,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 179.6,
+   "post_id": 46896,
+   "question_id": 47154,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 44.9,
+   "post_id": 46890,
+   "question_id": 47148,
+   "reason": "only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Probability: NN%' line in the answer; the draw is dropped",
+   "seconds": 110.4,
+   "status": "failed",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 60.2,
+   "post_id": 46891,
+   "question_id": 47149,
+   "reason": "",
+   "seconds": 75.9,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 59.0,
+   "post_id": 46892,
+   "question_id": 47150,
+   "reason": "",
+   "seconds": 85.2,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 71.0,
+   "post_id": 46893,
+   "question_id": 47151,
+   "reason": "",
+   "seconds": 41.7,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {},
+  "skipped": {
+   "over the cap of N questions per run": 3
+  }
+ },
+ "run_id": "run_22f50d550a9c4ad9a04b",
+ "skipped": 3,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
