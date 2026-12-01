@@ -26,3 +26,10 @@ coverage: 3 listed; 0 forecast in time (0 submitted), 0 missed, 2 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/46888/ already in the shadow ledger
   failed: https://www.metaculus.com/questions/46889/ only 1 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later
 ledger: run.sqlite (run run_11a8e6a0025d4b66b8c6)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+shadow template on 0 question(s)
+ledger: run.sqlite: 0 recorded, 0 skipped, 0 failed
