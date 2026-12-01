@@ -1,0 +1,21 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T15:43:41.067369Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_7e6330c8505c4419b314", "source": "metaculus:minibench", "timestamp": "2026-12-01T15:43:41.384041Z"}
+shadow tick: 46 question(s) already held in shadow.sqlite
+run run_7e6330c8505c4419b314 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47145, "reason": "already in the shadow ledger", "run_id": "run_7e6330c8505c4419b314", "timestamp": "2026-12-01T15:43:44.577800Z"}
+{"event": "question skipped", "level": "info", "question_id": 47146, "reason": "already in the shadow ledger", "run_id": "run_7e6330c8505c4419b314", "timestamp": "2026-12-01T15:43:44.577952Z"}
+{"event": "probe: route did not answer", "level": "warning", "outcome": "unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_7e6330c8505c4419b314", "timestamp": "2026-12-01T15:44:14.608539Z"}
+{"event": "route disabled for this run", "level": "warning", "reason": "probe: unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_7e6330c8505c4419b314", "timestamp": "2026-12-01T15:44:14.610918Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free unavailable   30030 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_7e6330c8505c4419b314", "skipped": 4, "timestamp": "2026-12-01T15:44:14.613629Z"}
+coverage: 4 listed; 0 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46887/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46888/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46889/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/46890/ no forecasting model answered the probe
+ledger: run.sqlite (run run_7e6330c8505c4419b314)
