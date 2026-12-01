@@ -1,0 +1,77 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T09:52:15.992032Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_60156c19b5a14175a133", "source": "metaculus:minibench", "timestamp": "2026-12-01T09:52:16.297470Z"}
+shadow tick: 38 question(s) already held in shadow.sqlite
+run run_60156c19b5a14175a133 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47135, "reason": "already in the shadow ledger", "run_id": "run_60156c19b5a14175a133", "timestamp": "2026-12-01T09:52:20.452543Z"}
+{"event": "question skipped", "level": "info", "question_id": 47137, "reason": "already in the shadow ledger", "run_id": "run_60156c19b5a14175a133", "timestamp": "2026-12-01T09:52:20.452711Z"}
+{"event": "question skipped", "level": "info", "question_id": 47138, "reason": "already in the shadow ledger", "run_id": "run_60156c19b5a14175a133", "timestamp": "2026-12-01T09:52:20.452770Z"}
+{"event": "probe: route answered", "latency_ms": 1351, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_60156c19b5a14175a133", "timestamp": "2026-12-01T09:52:21.804751Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1351 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== By December 11, 2026, will a new four-way (US–Ukraine–Russia–Europe) round of Ukraine peace talks have been publicly given a specific start date on or before December 31, 2026?
+   https://www.metaculus.com/questions/46881/ (binary)
+   sources: 5 admitted, 0 rejected; members: 15% | 20% | 18% | 30% | 45%
+   combined: 20%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47139, "source": "api", "probability_yes": 0.2, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 20%**, the median of 5 independent forecasts (15%, 20%, 18%, 30%, 45%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 09:52 UTC):
+   | 
+   | The provided sources contain no information relevant to the question. [S1] covers a 2026 Iran war, [S2] is a general history of the Russo-Ukrainian war current only to early 2022, [S3] describes the Quad (Australia, India, Japan, US), [S4] discusses a European coalition of the willing only through mid-2025, and [S5] covers 2014 pro-Russian unrest. None mention the November 2026 Abu Dhabi talks, subsequent official statements about a four-way format, or any announcement of a specific start date for a quadrilateral round.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (15%) (a) Time left: The resolution cutoff is 23:59 UTC on 11 December 2026 – ten days from now. The Metaculus question closes in ~3 hours, but the event window remains open. (b) Status quo: As of 30 November, no specific calendar date has been announced. All four parties say a quadrilateral round will happen, but the US has not set a date, Russia insists Europe’s seat must be “legalised” and its representative chosen, and the Kremlin explicitly states “no specific agreements regarding the timing”. (c) Base rate: Previous 2026 rounds (Jan, Feb, Nov) were scheduled only after quiet US diplomacy; the nine-month gap before the November round shows dates are not set until all pre‑conditions are met. …
+   | 2. (20%) (a) Time left: The resolution checks announcements through 23:59 UTC Dec 11, 2026 — 10 days from now. (b) Status quo: As of Nov 30, no specific calendar date has been announced; all sides speak only of “before Christmas,” “early December,” or “by year-end.” (c) Base rate: In 2026, three trilateral rounds occurred (Jan, Feb, Nov) with ~9-month gaps. Dates for prior rounds were typically set 1–2 weeks ahead, but each required explicit Russian buy-in. (d) Research movers: Russia has accepted a European seat only “in principle” and insists Europe “legalise” its representation; Peskov (Nov 30) said “no specific agreements regarding timing.” The US is the expected date-setter but has not acted. …
+   | 3. (18%) (a) Only 10 days remain until the December 11 cutoff. (b) Status quo: as of November 30 no specific date has been set; the U.S. is expected to propose one, but Russia has not agreed on timing and insists Europe first “legalise” its representation. (c) Base rate: 2026 rounds occurred Jan 23–24, Feb 4–5, and Nov 10–11—gaps of 2 weeks, 9 months, and 9 months. A follow-up within weeks of November would be unusually fast. (d) Research: all parties say a quadrilateral round will happen, but Moscow’s public stance (“no specific agreements,” “no understanding of when”) and the unresolved Europe-representation issue are concrete frictions that typically delay date-setting. (e) Yes scenario: …
+   | 4. (30%) (a) Time left: The question resolves on 11 December 2026; today is 1 December, leaving 10 days for a specific start date to be announced. (b) Status quo: As of 30 November no date or venue has been agreed. Kyiv and Washington want a quadrilateral meeting before Christmas; Moscow says it expects a round by year‑end but has not committed to a date and insists Europe’s participation be “legalised”. (c) Base rate: Previous 2026 rounds (Jan, Feb, Nov) were scheduled with only days/weeks of notice, but the nine‑month gap before November shows scheduling can stall. A four‑way format adds the new hurdle of agreeing on Europe’s representative. (d) Research: The background confirms all parties say …
+   | 5. (45%) (a) Time left: 10 days until the December 11 cutoff. (b) Status quo: As of November 30, no specific date or venue has been agreed; all sides say talks will happen but Russia has not committed to a calendar date and Europe’s representation remains unformalized. (c) Base rate: In 2026, three trilateral rounds occurred (January, February, November). The January–February gap was ~2 weeks; the February–November gap was 9 months. A four‑way format is new, and past specific‑date announcements typically came 1–2 weeks before a round. (d) Research: No new information beyond the provided background. (e) Yes scenario: The U.S., keen to show progress before year‑end, announces a mid‑December date …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388999920) (wikipedia, revision of 2026-12-01)
+   | - [S2] [Russo-Ukrainian war](https://en.wikipedia.org/w/index.php?oldid=1388912927) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Quadrilateral Security Dialogue](https://en.wikipedia.org/w/index.php?oldid=1388152578) (wikipedia, revision of 2026-11-26)
+   | - [S4] [Coalition of the willing (Russo-Ukrainian war)](https://en.wikipedia.org/w/index.php?oldid=1387388520) (wikipedia, revision of 2026-11-23)
+   | - [S5] [2014 pro-Russian unrest in Ukraine](https://en.wikipedia.org/w/index.php?oldid=1388373743) (wikipedia, revision of 2026-11-27)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+
+== What will the Coinbase WLFI/USD price be at 12:00 UTC on December 11, 2026?
+   https://www.metaculus.com/questions/46882/ (numeric)
+   sources: 2 admitted, 0 rejected; members: median 0.01 $ (80% between 0.003 and 0.04) | median 0.011 $ (80% between 0.0035 and 0.032) | median 0.011 $ (80% between 0.003 and 0.03) | median 0.0115 $ (80% between 0.003 and 0.035) | median 0.011 $ (80% between 0.003 and 0.032)
+   combined: median 0.0109 $ (80% between 0.0031 and 0.0333)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47140, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0592455716, 0.0664407379, 0.0745171475, 0.0835835167, 0.0937620567, 0.1048141595, 0.1161289107, 0.12764, 0.13916, 0.15068, 0.1622, 0.17372, 0.18524, 0.19716, 0.20948, 0.2221428571, 0.2352857143, 0.2484285714, 0.2615714286, 0.2747142857, 0.2878571429, 0.301, 0.3141428571, 0.3272 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 0.0109 $ (80% between 0.0031 and 0.0333)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 09:55 UTC):
+   | 
+   | The two provided sources are entirely unrelated to the question. [S1] describes World Wrestling Entertainment (WWE), a professional wrestling promotion. [S2] describes Claudia Sheinbaum, the president of Mexico. Neither source contains any information about the WLFI token, Coinbase exchange, cryptocurrency markets, or price data relevant to forecasting the WLFI/USD price on December 11, 2026. The background information supplied in the prompt itself provides the current market context (price ~$0.0124 as of November 30, recent crash details, liquidation levels, and resolution rules), but the numbered sources [S1] and [S2] bear no relevance to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 0.01 $ (80% between 0.003 and 0.04)) (from the model's reasoning trace) We need to forecast the Coinbase WLFI/USD price at 12:00 UTC on December 11, 2026. Today is December 1, 2026, 09:55 UTC. The question closes in 3 hours (12:47 UTC today). But the resolution date is December 11, 2026, which is 10 days from now. So we have 10 days until resolution. We have current price ~$0.0124 (as of Nov 30). The token has crashed from $0.036 on Nov 27 to $0.0124, a 65% drop in a week. There's significant risk of further cascade liquidations below current levels (liquidation threshold around $0.0063, another at $0.0085). There's also potential for a short squeeze given high open interest ($140M vs $400M market cap) and negative funding …
+   | 2. (median 0.011 $ (80% between 0.0035 and 0.032)) (a) 10 days until resolution (Dec 1 → Dec 11). (b) Current trend: violent downtrend (-65% in a week), new ATH low $0.01237, negative funding (-0.35%/8h) showing heavy short positioning, but shorts already profitable. Momentum favors further decline toward the $0.0063 liquidation cluster. (c) No formal expert/market forecast; prediction markets don’t list this pair. Implied volatility from perp funding suggests ~5-10% daily moves. (d) Low scenario: cascade through $0.0063 triggers 4.99B token liquidation, USD1 depegs again, Coinbase delists → price prints $0.002–0.004. High scenario: buyback + short squeeze on $140M open interest (35% of mcap) drives sharp relief rally to $0.025–0.04 before …
+   | 3. (median 0.011 $ (80% between 0.003 and 0.03)) (a) Time left: 10 days until resolution (Dec 11, 2026, 12:00 UTC). The question closes in ~3 hours but that only locks forecasts; the price target is 10 days out. (b) Current trend: WLFI has fallen ~65% in a week to a new ATL of $0.0124. Momentum is heavily bearish with thin liquidity, known liquidation clusters at ~$0.0085 and ~$0.0063, and negative headlines (delisting calls, USD1 depeg, Dolomite pool drain). If this trend continues unchecked, a cascade through the $0.0063 level is plausible. (c) Market/expert signals: Perpetual open interest is $140M vs ~$400M market cap with funding at -0.35% (shorts paying), indicating heavy short positioning but also squeeze potential. The project’s …
+   | 4. (median 0.0115 $ (80% between 0.003 and 0.035)) The question resolves in 10 days (Dec 11), but the market closes in ~3 hours. Current price ~$0.0124, down 65% in a week after a collateral-driven crash. Key liquidation thresholds at ~$0.0063 and ~$0.0085 create cascade risk; $140M perpetual OI vs ~$400M market cap with negative funding (-0.35%) sets up short-squeeze potential. Buyback program and collateral top-ups provide support; delisting pressure and thin liquidity add tail risk. Over 10 days, a further leg down, stabilization, or sharp relief rally are all plausible.
+   | 5. (median 0.011 $ (80% between 0.003 and 0.032)) (a) Ten days until resolution (Dec 1 → Dec 11). The forecasting window closes in ~3 hours, but the target price is observed 10 days later. (b) Current trend: violent downtrend (−65% in a week), new all-time low $0.01237 printed Nov 30, negative funding (−0.35%/8h) showing heavy short positioning, and two disclosed liquidation clusters at ~$0.0085 and ~$0.0063. If momentum persists, a cascade through those levels could push price toward the lower bound. (c) No public expert/market consensus for Dec 11; prediction markets for this specific token/date don’t exist. Implied volatility from perp funding suggests traders expect large moves but are biased short. (d) Low scenario: delisting pressure …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [WWE](https://en.wikipedia.org/w/index.php?oldid=1388425582) (wikipedia, revision of 2026-11-28)
+   | - [S2] [Claudia Sheinbaum](https://en.wikipedia.org/w/index.php?oldid=1387860984) (wikipedia, revision of 2026-11-25)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_60156c19b5a14175a133", "skipped": 3, "timestamp": "2026-12-01T09:56:59.130565Z"}
+coverage: 5 listed; 2 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46877/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46879/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46880/ already in the shadow ledger
+ledger: run.sqlite (run run_60156c19b5a14175a133)
