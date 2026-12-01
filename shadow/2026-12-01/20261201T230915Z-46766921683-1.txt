@@ -43,3 +43,12 @@ estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $
 coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
   skipped: https://www.metaculus.com/questions/46897/ already in the shadow ledger
 ledger: run.sqlite (run run_aefd24ce21cd46a9b0af)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46898, "question_id": 47156, "question_type": "multiple_choice", "timestamp": "2026-12-01T23:13:16.182264Z"}
+shadow template on 1 question(s)
+post 46898 (multiple_choice): template Both chambers have passed FY2027 NDAA compromise text (whether or not signed into law) 24.0%, The House has passed FY2027 NDAA compromise text, but the Senate has not 24.0%, The Senate has passed FY2027 NDAA compromise text, but the House has not 7.0%, Neither chamber has passed FY2027 NDAA compromise text 45.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
