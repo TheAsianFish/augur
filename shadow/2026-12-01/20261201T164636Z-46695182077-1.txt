@@ -25,3 +25,10 @@ coverage: 8 listed; 0 forecast in time (0 submitted), 0 missed, 8 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/46891/ no forecasting model answered the probe
   skipped: https://www.metaculus.com/questions/46892/ no forecasting model answered the probe
 ledger: run.sqlite (run run_e25ed964371e40e1b0a1)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+shadow template on 0 question(s)
+ledger: run.sqlite: 0 recorded, 0 skipped, 0 failed
