@@ -3379,6 +3379,92 @@ disclosed in the registration and committed nowhere.
 of a registered comparison; Metaculus questions (a bot token reads no
 aggregate there); the live rounds, where 2 of 59 questions have a market.
 
+**M23's registration, committed 2026-12-01 before any M23 code, before any
+price at freeze + 14 days is recorded and before any difference under
+either endpoint is computed.** What had been seen when it was written: the
+three keyless quotes of the planning table above (three C4 market ids at
+freeze + 14 days, each returned a dated price; no difference was computed
+from them); M16's snapshot, whose 275 unresolved instances are what the
+proposal pointed at (the repository holds no surrogate number on M16's
+sets, and this build computes none, by item 10); and one count run for
+this block on the committed files, with no price and no score: of W's 671
+instances, 191 are Metaculus or INFER, 36 Polymarket or Manifold instances
+had a public resolution at or before freeze + 14 days, and 314 Polymarket
+and 130 Manifold instances were still unresolved then. The C2 arms'
+ledgers hold admitted sources from `wikipedia` and `wayback` only. The
+build machine has no GitHub credentials, so this commit reaches origin
+with the pull request; its hash precedes the price ledger's first commit
+and the snapshot's. RESULTS.md carries the block between these markers
+byte for byte.
+
+<!-- m23-registration:begin -->
+1. *The later price.* For an instance frozen at instant F, T14 = F + 14
+   days. Its later price q is the market's own price as of T14, read by
+   `MarketsSearcher.exact_quote` (Manifold: the last bet at or before
+   T14; Polymarket: the last price-history point at or before T14 and
+   within the 7 days before it) and recorded by `augur backtest prices
+   --at-days 14` in `data/ledgers/m23-prices-14d.sqlite`, each a dated
+   market source admitted through the leakage gate against a question
+   whose open time and cutoff are T14. The scorer reads q unclipped and
+   never reads a price dated after T14: such a row is left out with that
+   reason, whatever the ledger says.
+2. *Eligible.* An instance is eligible when its source is Polymarket or
+   Manifold, the market's own resolution time (`known_at` in
+   `data/calibration/m8-resolution-times.json`) is after T14, and q
+   exists. The left out are counted by the first reason that applies, in
+   this order: not in the pair's instances; a price the bot cannot read
+   (Metaculus, INFER); no public resolution time; resolved at or before
+   T14; no price at T14; a price dated after T14.
+3. *The endpoints.* For a pair (A, B) of forecasts fixed at F, per
+   instance: the outcome difference d = (A − y)² − (B − y)² and the
+   surrogate difference s = (A − q)² − (B − q)², negative when A is
+   better. d − s = −2(A − B)(y − q), so the two agree in expectation
+   when the later price is calibrated given A and B.
+4. *The pairs.* (a) C4, primary: on M8's walk-forward set W as M12 and
+   M19 build it (`augur.earlyread.items`), A = Augur's raw no-retrieval
+   forecast clipped to [0.01, 0.99], B = the walk-forward base rate of
+   its source. (b) C2: the questions M7's `score_q3` scores (the first 40
+   of M6's sample that every arm forecast), all in the 2026-06-21 set:
+   retrieval D1 − D0, research D2 − D1 and head count 9 − 5 draws
+   (median), as M7 defines them, an arm used on a question only if none
+   of its admitted sources there is a `markets` source (one that is is
+   counted and left out). (c) The control, reported with no prediction:
+   M5's arm (d), Augur shown the freeze price as its only source, minus
+   arm (b), Augur with no retrieval, on the 2026-06-21 set's questions
+   both arms forecast.
+5. *The quantities, per pair on its eligible instances.* The mean of d
+   and of s, each with a 90% percentile interval from 10,000 bootstrap
+   resamples of markets (seed 20261119); the gap s − d per instance with
+   the same interval; the ratio SD(s) / SD(d) of the per-instance sample
+   SDs, with a 90% interval from the same resampling of markets; for each
+   endpoint, the n that would detect 0.01 Brier, n × (MDE / 0.01)²
+   rounded up, MDE as `augur.score` defines it from the clustered
+   bootstrap's standard error; the days saved, per instance the calendar
+   days from T14 to `known_at`, as their median and as the days from the
+   pair's last T14 to its last `known_at` (when a reader could read
+   each endpoint on every instance).
+6. **P80.** On pair (a), the mean of d and the mean of s have the same
+   sign, and the 90% interval of the gap includes 0.
+7. **P81.** On pair (a), SD(s) / SD(d) is at most 0.70.
+8. **P82.** On pair (a), the n that detects 0.01 Brier under s is at most
+   half the n under d.
+9. **P83.** On pair (b), for each of its three comparisons the 90%
+   interval of the gap is wider than ±0.02 (not inside [−0.02, +0.02]):
+   nothing about the research arms can be concluded there. Held if all
+   three are; failed if one is not.
+10. *Not readable, and the refusal.* P80 to P82 are "not readable" with
+    fewer than 100 eligible instances in pair (a), P83 with fewer than 10
+    in a comparison of pair (b). No surrogate reading of a registered
+    comparison: until 2027-01-11 (UTC, by the run's clock) `augur
+    surrogate` refuses, exiting 2 before it reads any forecast, a ledger
+    it is given that is M16's or M18's committed ledger, holds a run on
+    the 2026-11-08 or 2026-11-22 ForecastBench sets (M16, M21) or M18's
+    DBnomics tournament, or holds a MiniBench or FutureEval run (M14),
+    and any path under `data/forecastbench/m18/` or `m21/`. The
+    surrogate decides no rule: every number here is reported, never
+    used to switch a default.
+<!-- m23-registration:end -->
+
 ### M24: a numeric anchor from the series a question resolves on
 
 **Question.** How many of a round's numeric and discrete questions can be
