@@ -46,3 +46,12 @@ coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/46871/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/46873/ already in the shadow ledger
 ledger: run.sqlite (run run_0aa9e16d1fc24512ba41)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46875, "question_id": 47133, "question_type": "binary", "timestamp": "2026-12-01T07:05:09.922554Z"}
+shadow template on 1 question(s)
+post 46875 (binary): template 42.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
