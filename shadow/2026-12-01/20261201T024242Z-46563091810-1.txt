@@ -120,3 +120,16 @@ coverage: 8 listed; 3 forecast in time (0 submitted), 0 missed, 4 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/46855/ already in the shadow ledger
   failed: https://www.metaculus.com/questions/46856/ only 1 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later
 ledger: run.sqlite (run run_2ba57824bc694726a9db)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46857, "question_id": 47115, "question_type": "numeric", "timestamp": "2026-12-01T02:54:03.244116Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46859, "question_id": 47117, "question_type": "numeric", "timestamp": "2026-12-01T02:55:45.937231Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46861, "question_id": 47119, "question_type": "binary", "timestamp": "2026-12-01T02:57:01.016448Z"}
+shadow template on 3 question(s)
+post 46857 (numeric): template CDF of 201 points; p10=679.6, p20=749.3, p40=850.2, p60=951, p80=1082, p90=1180
+post 46859 (numeric): template CDF of 201 points; p10=11.8, p20=80.29, p40=136.3, p60=186, p80=339.6, p90=488.6
+post 46861 (binary): template 28.0%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
