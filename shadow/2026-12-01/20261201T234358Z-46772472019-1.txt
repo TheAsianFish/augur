@@ -1,0 +1,49 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T23:44:01.734073Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_e4c47f5dcb8f4c71a432", "source": "metaculus:minibench", "timestamp": "2026-12-01T23:44:01.830381Z"}
+shadow tick: 52 question(s) already held in shadow.sqlite
+run run_e4c47f5dcb8f4c71a432 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47155, "reason": "already in the shadow ledger", "run_id": "run_e4c47f5dcb8f4c71a432", "timestamp": "2026-12-01T23:44:04.095352Z"}
+{"event": "question skipped", "level": "info", "question_id": 47156, "reason": "already in the shadow ledger", "run_id": "run_e4c47f5dcb8f4c71a432", "timestamp": "2026-12-01T23:44:04.095552Z"}
+{"event": "probe: route answered", "latency_ms": 20840, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_e4c47f5dcb8f4c71a432", "timestamp": "2026-12-01T23:44:24.936444Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered      20840 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will a bill on the oath to the King be introduced in Quebec's National Assembly on or before December 11, 2026?
+   https://www.metaculus.com/questions/46899/ (binary)
+   sources: 6 admitted, 0 rejected; members: 65% | 38% | 35% | 35% | 45%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47157, "source": "api", "probability_yes": 0.38, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 5 independent forecasts (65%, 38%, 35%, 35%, 45%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 23:44 UTC):
+   | 
+   | The provided sources offer only general constitutional background and no information on current legislative plans, court proceedings, or the Assembly’s schedule. [S1] and [S5] describe the oath of allegiance and its basis in section 128 of the Constitution Act, 1867. [S2] outlines the monarchy’s role in Quebec. [S4] confirms the October 5, 2026 election produced a new 127‑member Assembly and a PQ minority government. [S3] and [S6] are not relevant. None of the sources mention the Superior Court ruling suspending Bill 4, the Court of Appeal hearing, the December 1–11 intensive session, or any intention to introduce an oath‑related bill. The sources therefore say little that bears on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (65%) The question resolves in ~3 hours but asks about bill introduction by December 11 (10 sitting days away). The session opened today (Dec 1). The critical unknown is the Court of Appeal ruling due Nov 30 on whether the Superior Court order (suspending Bill 4, requiring royal oath) takes immediate effect. If the order stands, MNAs cannot legally sit → government must legislate urgently (likely this week). If stayed, pressure drops and the PQ minority may delay or avoid legitimizing the oath. Base rate: Governments facing existential threats to legislative validity almost always legislate (≈80%). But PQ’s sovereigntist ideology makes confrontation plausible (≈30% they refuse). The Court of …
+   | 2. (38%) The session opened today (Dec 1) and runs intensively until Dec 11. The critical unknown is the Court of Appeal ruling promised for Nov 30 on whether the Superior Court order suspending Bill 4 takes effect immediately. If the Court of Appeal refuses a stay, the government faces an immediate legal barrier to sitting without the royal oath, making a bill (even a legally dubious notwithstanding‑clause bill) highly likely to be introduced quickly. If the Court grants a stay, the urgency vanishes and the PQ minority can sit while appealing, reducing the chance of a bill in this short window. Courts often grant stays in constitutional cases to preserve the status quo, but the Superior Court’s …
+   | 3. (35%) The question resolves in ~3 hours based on the Assembly’s bill registry as of 2026‑12‑02 02:28 UTC. The 1st Session opened today (Dec 1) and runs to Dec 11, but the registry will only reflect bills actually presented by the close time. The Court of Appeal was expected to rule Monday (Nov 30) on whether the Superior Court’s suspension of Bill 4 takes immediate effect. If the Court refused a stay, the government would face pressure to introduce an oath bill quickly (e.g., a notwithstanding‑clause measure or a validation bill) to avoid having its laws struck down. If the Court granted a stay, the urgency drops and the PQ minority may prefer to fight the appeal without legislating. The Premier …
+   | 4. (35%) The session opened today (Dec 1) and runs through Dec 11 — only 10 sitting days. No bill has been presented in the first hours. The pivot is the Court of Appeal ruling (due Nov 30) on whether the Superior Court order suspending Bill 4 takes effect immediately. If the stay is denied, MNAs cannot legally sit without the royal oath, creating urgent pressure for a government bill (possibly invoking s.33, though s.128 may render that ineffective). If the stay is granted, the government can wait for the Jan 11 full hearing. Premier St-Pierre Plamondon refuses the oath and says he is “considering all options,” but a sovereigntist PQ minority may prefer confrontation over quick legislation. Base …
+   | 5. (45%) (a) Time left: The 1st Session of the 44th Legislature opened today (Dec 1) and runs until Dec 11 – ten sitting days remain. The question closes in 3 hours, but the event window extends to Dec 11. (b) Status quo: No oath‑related bill has been introduced yet. The PQ minority government says it is “considering all legal and political options” but refuses to swear the royal oath. (c) Base rate: In the 2022‑23 session a unanimous Assembly passed Bill 4 (abolishing the royal oath) within weeks. However, that was a majority government; minority governments in constitutional crises act more cautiously. (d) Research update: The pivotal Court of Appeal ruling (Nov 30) on whether the Superior Court’s …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Oath of Allegiance (Canada)](https://en.wikipedia.org/w/index.php?oldid=1389088451) (wikipedia, revision of 2026-12-01)
+   | - [S2] [Monarchy in Quebec](https://en.wikipedia.org/w/index.php?oldid=1387587609) (wikipedia, revision of 2026-11-24)
+   | - [S3] [Ezekiel Hart](https://en.wikipedia.org/w/index.php?oldid=1347293827) (wikipedia, revision of 2026-04-05)
+   | - [S4] [2026 Quebec general election](https://en.wikipedia.org/w/index.php?oldid=1389029133) (wikipedia, revision of 2026-12-01)
+   | - [S5] [Constitution Act, 1867](https://en.wikipedia.org/w/index.php?oldid=1388303780) (wikipedia, revision of 2026-11-27)
+   | - [S6] [Grand jury](https://en.wikipedia.org/w/index.php?oldid=1388898286) (wikipedia, revision of 2026-11-30)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_e4c47f5dcb8f4c71a432", "skipped": 2, "timestamp": "2026-12-01T23:55:43.950293Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46897/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46898/ already in the shadow ledger
+ledger: run.sqlite (run run_e4c47f5dcb8f4c71a432)
