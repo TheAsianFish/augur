@@ -1,0 +1,53 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 0,
+ "listed": 3,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 46.6,
+   "post_id": 46887,
+   "question_id": 47145,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 130.2,
+   "post_id": 46888,
+   "question_id": 47146,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 147.5,
+   "post_id": 46889,
+   "question_id": 47147,
+   "reason": "only 1 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 237.1,
+   "status": "failed",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 2
+  }
+ },
+ "run_id": "run_11a8e6a0025d4b66b8c6",
+ "skipped": 2,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
