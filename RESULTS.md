@@ -4,7 +4,9 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M22 shadows Fall FutureEval
+committed file differs from a fresh render. M23 asks whether a market's
+price two weeks after the freeze can stand in for the outcome when two
+forecasters are compared, on C4's known outcomes. M22 shadows Fall FutureEval
 after MiniBench and reads it per day from the first tick sent there. M21 gives each ForecastBench
 dataset question template its own base rate and pins the forecasts on
 1,349 instances before any of their outcomes exists. M20 reads the 2026-11-30
@@ -47,6 +49,180 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M23: can a market price two weeks on stand in for the outcome? (2026-12-01, $0)
+
+Every comparison in this project waits for outcomes: M16 could say
+nothing at n = 15 while 275 of its instances sat unresolved beside a
+market price. M23 asks whether, for two forecasts fixed at the freeze
+that read no price, scoring against the market's own price 14 days later
+gives the same answer as scoring against the outcome, and how much sooner
+and tighter. ForecastBench already does this on its leaderboard: until a
+market question resolves it is scored by "the squared distance between
+the forecasted value and the platform's crowd forecast"
+(arXiv 2409.19839, read 2026-12-01). M23 tests that practice at one
+horizon, on 442 instances whose outcomes are known.
+
+The identity behind it: for forecasts A and B, outcome y and later price
+q, (A − y)² − (B − y)² minus (A − q)² − (B − q)² is −2(A − B)(y − q). If
+the later price is calibrated given the two forecasts, that term has mean
+0 and the surrogate keeps the comparison, with less noise because q moves
+less than y. The data decide whether the "if" holds.
+
+### How it was run (2026-12-01, $0, no model call)
+
+The registration was committed first (`689d7e2`, PLAN.md,
+`m23-registration`), before the price ledger or any difference existed.
+Then `make backtest-surrogate`: `augur backtest prices --at-days 14` on
+the nine C4 sets read each Polymarket and Manifold price as of freeze +
+14 days through the keyless APIs (about 30 minutes; 663 of 665 priced, two
+Manifold markets had no bet before then), each recorded against a
+question whose open time and cutoff are freeze + 14 days, so the
+ledger's triggers refuse a later price (`augur ledger check`: 0
+violations). `augur surrogate` then scores the pairs offline in 13 s, and
+`make eval` re-checks the snapshot (`data/surrogate/m23-surrogate.json`).
+
+<!-- augur:begin m23-registration -->
+1. *The later price.* For an instance frozen at instant F, T14 = F + 14
+   days. Its later price q is the market's own price as of T14, read by
+   `MarketsSearcher.exact_quote` (Manifold: the last bet at or before
+   T14; Polymarket: the last price-history point at or before T14 and
+   within the 7 days before it) and recorded by `augur backtest prices
+   --at-days 14` in `data/ledgers/m23-prices-14d.sqlite`, each a dated
+   market source admitted through the leakage gate against a question
+   whose open time and cutoff are T14. The scorer reads q unclipped and
+   never reads a price dated after T14: such a row is left out with that
+   reason, whatever the ledger says.
+2. *Eligible.* An instance is eligible when its source is Polymarket or
+   Manifold, the market's own resolution time (`known_at` in
+   `data/calibration/m8-resolution-times.json`) is after T14, and q
+   exists. The left out are counted by the first reason that applies, in
+   this order: not in the pair's instances; a price the bot cannot read
+   (Metaculus, INFER); no public resolution time; resolved at or before
+   T14; no price at T14; a price dated after T14.
+3. *The endpoints.* For a pair (A, B) of forecasts fixed at F, per
+   instance: the outcome difference d = (A − y)² − (B − y)² and the
+   surrogate difference s = (A − q)² − (B − q)², negative when A is
+   better. d − s = −2(A − B)(y − q), so the two agree in expectation
+   when the later price is calibrated given A and B.
+4. *The pairs.* (a) C4, primary: on M8's walk-forward set W as M12 and
+   M19 build it (`augur.earlyread.items`), A = Augur's raw no-retrieval
+   forecast clipped to [0.01, 0.99], B = the walk-forward base rate of
+   its source. (b) C2: the questions M7's `score_q3` scores (the first 40
+   of M6's sample that every arm forecast), all in the 2026-06-21 set:
+   retrieval D1 − D0, research D2 − D1 and head count 9 − 5 draws
+   (median), as M7 defines them, an arm used on a question only if none
+   of its admitted sources there is a `markets` source (one that is is
+   counted and left out). (c) The control, reported with no prediction:
+   M5's arm (d), Augur shown the freeze price as its only source, minus
+   arm (b), Augur with no retrieval, on the 2026-06-21 set's questions
+   both arms forecast.
+5. *The quantities, per pair on its eligible instances.* The mean of d
+   and of s, each with a 90% percentile interval from 10,000 bootstrap
+   resamples of markets (seed 20261119); the gap s − d per instance with
+   the same interval; the ratio SD(s) / SD(d) of the per-instance sample
+   SDs, with a 90% interval from the same resampling of markets; for each
+   endpoint, the n that would detect 0.01 Brier, n × (MDE / 0.01)²
+   rounded up, MDE as `augur.score` defines it from the clustered
+   bootstrap's standard error; the days saved, per instance the calendar
+   days from T14 to `known_at`, as their median and as the days from the
+   pair's last T14 to its last `known_at` (when a reader could read
+   each endpoint on every instance).
+6. **P80.** On pair (a), the mean of d and the mean of s have the same
+   sign, and the 90% interval of the gap includes 0.
+7. **P81.** On pair (a), SD(s) / SD(d) is at most 0.70.
+8. **P82.** On pair (a), the n that detects 0.01 Brier under s is at most
+   half the n under d.
+9. **P83.** On pair (b), for each of its three comparisons the 90%
+   interval of the gap is wider than ±0.02 (not inside [−0.02, +0.02]):
+   nothing about the research arms can be concluded there. Held if all
+   three are; failed if one is not.
+10. *Not readable, and the refusal.* P80 to P82 are "not readable" with
+    fewer than 100 eligible instances in pair (a), P83 with fewer than 10
+    in a comparison of pair (b). No surrogate reading of a registered
+    comparison: until 2027-01-11 (UTC, by the run's clock) `augur
+    surrogate` refuses, exiting 2 before it reads any forecast, a ledger
+    it is given that is M16's or M18's committed ledger, holds a run on
+    the 2026-11-08 or 2026-11-22 ForecastBench sets (M16, M21) or M18's
+    DBnomics tournament, or holds a MiniBench or FutureEval run (M14),
+    and any path under `data/forecastbench/m18/` or `m21/`. The
+    surrogate decides no rule: every number here is reported, never
+    used to switch a default.
+<!-- augur:end m23-registration -->
+
+### Results
+
+<!-- augur:begin surrogate -->
+Each pair's forecasts were fixed at the freeze and read no price (the control's arm (d) read the freeze price). *Outcome* is the mean of d = (A − y)² − (B − y)², *surrogate* the mean of s = (A − q)² − (B − q)² with q the market's own price 14 days after the freeze (663 Polymarket and Manifold prices recorded in `data/ledgers/m23-prices-14d.sqlite` by `augur backtest prices --at-days 14`), *gap* the mean of s − d; negative favours A. Eligible: the market resolved after freeze + 14 days by its own resolution time. Intervals 90%, 10,000 bootstrap resamples of markets, seed 20261119. *n for 0.01* is the n at which each endpoint's detectable effect (5% two-sided, 80% power, from the clustered standard error) is 0.01 Brier. *Days saved*: the median of the days from freeze + 14 to the market's resolution (range), then the days from the pair's last freeze + 14 to its last resolution. No model call; $0.
+
+| Pair | n (markets) | Outcome [90%] | Surrogate [90%] | Gap s − d [90%] | SD(s) / SD(d) [90%] | n for 0.01: outcome / surrogate | Days saved |
+|---|---|---|---|---|---|---|---|
+| (a) C4: Augur raw − walk-forward base rate | 442 (323) | +0.0219 [-0.0072, +0.0519] | +0.0108 [-0.0088, +0.0307] | -0.0111 [-0.0335, +0.0104] | 0.678 [0.632, 0.721] | 11,123 / 5,010 | 30 (0 to 105); 23 |
+| (b) C2 head count: 9 draws − 5 draws | 24 (24) | +0.0038 [-0.0006, +0.0090] | +0.0010 [-0.0008, +0.0030] | -0.0028 [-0.0065, +0.0005] | 0.404 [0.349, 0.470] | 17 / 3 | 28 (1 to 141); 141 |
+| (b) C2 research: D2 − D1 | 24 (24) | -0.0028 [-0.0319, +0.0243] | +0.0019 [-0.0147, +0.0212] | +0.0047 [-0.0075, +0.0218] | 0.635 [0.380, 0.942] | 549 / 224 | 28 (1 to 141); 141 |
+| (b) C2 retrieval: D1 − D0 | 24 (24) | -0.0114 [-0.0595, +0.0344] | -0.0162 [-0.0562, +0.0221] | -0.0048 [-0.0386, +0.0200] | 0.843 [0.703, 0.916] | 1,567 / 1,082 | 28 (1 to 141); 141 |
+| (c) control: price as only source − no retrieval | 94 (94) | -0.1015 [-0.1428, -0.0617] | -0.0866 [-0.1181, -0.0578] | +0.0149 [-0.0081, +0.0383] | 0.737 [0.598, 0.853] | 4,550 / 2,483 | 27 (0 to 141); 141 |
+
+Instances left out, by the first reason that applies (registration item 2):
+
+| Pair | Not in the pair's instances | A price the bot cannot read (Metaculus, INFER) | No public resolution time | Resolved at or before T14 | No price at T14 | A price dated after T14 | An arm read a market source |
+|---|---|---|---|---|---|---|---|
+| (a) C4: Augur raw − walk-forward base rate | 255 | 191 | 0 | 36 | 2 | 0 | 0 |
+| (b) C2 head count: 9 draws − 5 draws | 0 | 11 | 0 | 5 | 0 | 0 | 0 |
+| (b) C2 research: D2 − D1 | 0 | 11 | 0 | 5 | 0 | 0 | 0 |
+| (b) C2 retrieval: D1 − D0 | 0 | 11 | 0 | 5 | 0 | 0 | 0 |
+| (c) control: price as only source − no retrieval | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
+
+Predictions registered before any later price was read (PLAN.md, m23-registration):
+
+| Prediction | Reading | Verdict |
+|---|---|---|
+| P80 | outcome +0.0219, surrogate +0.0108 (same sign); gap -0.0111 [-0.0335, +0.0104] (includes 0) | held |
+| P81 | SD(s) / SD(d) = 0.678 against at most 0.70 | held |
+| P82 | n for 0.01: 5,010 under s against 11,123 under d (bound 5,562) | held |
+| P83 | retrieval [-0.0386, +0.0200]; research [-0.0075, +0.0218]; head count [-0.0065, +0.0005] | failed |
+<!-- augur:end surrogate -->
+
+### What it says
+
+- **On the primary pair the surrogate agrees in sign and needs less than
+  half the questions.** Augur's raw forecast trails the walk-forward base
+  rate under both endpoints (+0.022 against the outcome, +0.011 against
+  the later price), the per-question spread falls to 0.68 of the
+  outcome's (interval 0.63 to 0.72: the point meets P81's 0.70, the whole
+  interval does not), and the n that would detect 0.01 Brier falls from about
+  11,100 to 5,000. P80 to P82 held.
+- **The agreement test is weak, and the point estimate halves.** The gap's
+  interval, −0.034 to +0.010, includes 0, as P80 required, but it is as
+  wide as the effect itself: a surrogate that reported half the true
+  difference passes here. Since s − d = 2(A − B)(y − q), a negative gap
+  means that where Augur leaned away from the base rate, the outcome
+  landed further against that lean than the price two weeks later had
+  moved. The price lags: it sits between the freeze-time view and the
+  outcome, so it shrinks a difference toward 0 whichever way it points.
+- **P83 failed as worded, for a reason worth keeping.** It predicted that
+  all three C2 gaps would be wider than ±0.02 at n = 24. The head-count
+  gap is not (−0.007 to +0.001). Nine draws and five draws of the same
+  briefs barely differ, so both endpoints and their gap are small. A gap's
+  width tracks the size of A − B as well as n, which the prediction left
+  out. On retrieval and research the C2 rows say nothing either way. On
+  research the two endpoints even disagree in sign, both near 0.
+- **The control is not flattered by the price.** One could fear that an
+  arm that read the freeze price would score well against the later price
+  just for sitting near it. M5's arm (d) beats arm (b) by 0.102 on
+  outcomes and by 0.087 on the surrogate (gap +0.015, interval including
+  0), so in this sample it gets slightly less credit, not more.
+- **Days saved: about a month per instance.** The median eligible market
+  resolved 30 days after its freeze + 14 days (C2: 28). C4 holds only
+  instances that had resolved when it was fetched (2026-11-22), so these
+  are the faster-resolving markets, and the saving on an open set is
+  larger than measured here.
+- **What it does not license.** Every number is reported, not used: the
+  surrogate decides no rule (registration item 10). It covers market
+  questions only, and only the two platforms with readable price
+  histories; on live Metaculus rounds 2 of 59 questions have a market
+  (M5). Before 2027-01-11 the command refuses the ledgers of M14, M16, M18
+  and M21's sets, so no registered comparison is read early.
 
 ## M22: Fall FutureEval in the shadow, read per day (2026-11-30, $0)
 
@@ -4068,6 +4244,7 @@ missed, and why).
 | `m18-dbnomics.sqlite` | 1 (backtest 1) | 458 | 0 | 0 | 0 | 0 | 0 |
 | `m2-live-bot-testing-area.sqlite` | 2 (live 2) | 1 | 16 | 2 | 2 | 0 | 0 |
 | `m2-probe.sqlite` | 0 (-) | 0 | 0 | 0 | 0 | 0 | 0 |
+| `m23-prices-14d.sqlite` | 9 (backtest 9) | 541 | 0 | 0 | 0 | 0 | 0 |
 | `m3-dryrun-minibench-2.sqlite` | 1 (dry_run 1) | 1 | 6 | 1 | 0 | 0 | 0 |
 | `m3-dryrun-minibench.sqlite` | 1 (dry_run 1) | 1 | 9 | 0 | 0 | 0 | 0 |
 | `m3-live-bot-testing-area-2.sqlite` | 1 (live 1) | 6 | 53 | 6 | 6 | 0 | 6 |
@@ -4431,6 +4608,8 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M23's surrogate on M16's two sets (the 275 instances its progress reading left out as unresolved), beside M16's registered reading | Refused until 2027-01-11 by M23's registration item 10, so no registered comparison is read early | On or after 2027-01-11 (UTC): `augur backtest prices --at-days 14 --questions data/forecastbench/SET-llm.open.json --resolutions R --ledger data/ledgers/m23-prices-14d-m16.sqlite` for each set once its resolution file exists, then `augur surrogate --ledger data/ledgers/m16-reader-newer.sqlite --ledger data/ledgers/m16-reader-current.sqlite --arm forecastbench:SET-llm.json --arm forecastbench:SET-llm.json --prices data/ledgers/m23-prices-14d-m16.sqlite`; reported beside `augur readers`, never deciding the route |
+| GitHub's push time of M23's registration (`689d7e2`) | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m23") \| [.timestamp, .after]'`; the prices it judges are historical, so the order that matters is the commit graph (`689d7e2` precedes the price ledger's commit), which `git log --oneline -- PLAN.md data/ledgers/m23-prices-14d.sqlite` shows |
 | M22's per-day FutureEval reading: coverage from the switch, the causes, the day's calls by project, P77 to P79 | On 2026-11-30 no export held a FutureEval run: the maintainer had not set `AUGUR_SCHEDULE=all` (or it had not yet taken effect) | Maintainer: set the repository variable `AUGUR_SCHEDULE=all` (never `AUGUR_SUBMIT`). Then after each UTC day: `make shadow-read ROUND=fall-futureeval-2026` (no token; keeps its inputs in `data/shadow/fall-futureeval-2026/`, rewrites the snapshot and RESULTS.md), and commit both. P78 and P79 read after the first complete day with a FutureEval forecast; P77 seven days after the switch. If a MiniBench question's cause reads as the free route's refusal on a FutureEval day, the remedy is a lower `AUGUR_SHADOW_DAILY_CALLS`, not a change to the order. `augur floor --round fall-futureeval-2026 --ledger L --by-day` prints the same count from a rebuilt ledger |
 | GitHub's push time of M22's registration (`e5958f7`), against the first export holding a FutureEval run | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m22") \| [.timestamp, .after]'` (the earliest push containing the commit), against the switch's stamp `make shadow-read ROUND=fall-futureeval-2026` prints; later means "not provably prior" |
 | M21's registered reading (P73 to P76 and the gate on the 1,349 pinned instances) | Registered for 2027-01-11; on 2026-11-30 none of the pinned outcomes had been fetched (the first Wikipedia instances resolve 2026-11-29, the ACLED and ECB ones from 2026-11-30) | On 2027-01-11 (UTC): `make resolve-composite` (it refuses a changed manifest, re-fetches the nine sets' question and resolution sets and the processed forecast sets, re-cuts them into `data/forecastbench/m21/later*`, runs `augur fbcompare` and `augur report`); commit the re-cuts and the snapshot. Earlier runs give progress readings |

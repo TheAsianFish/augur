@@ -1,6 +1,6 @@
 # Augur
 
-**Status: 0.1.0, release candidate; M1 to M22 built.** Fall 2026 was the shakedown season: the bot
+**Status: 0.1.0, release candidate; M1 to M23 built.** Fall 2026 was the shakedown season: the bot
 posted no scored forecast, because the submit floor admits only frontier-tier models and
 no billed model was called (the key's spend was never approved), and the [postmortem](docs/postmortem-fall-2026.md) says
 what the backtests found instead. The 2026-11-30 MiniBench round runs as
@@ -276,6 +276,29 @@ uv run augur backtest dataset-closes    # the stocks' closes as of each freeze i
 uv run augur fbcompare --check          # M10's, M15's, M18's and M21's same-instance rows, as make eval runs them
 ```
 
+### A market price two weeks on as the endpoint (M23)
+
+The problem this project exists for is that outcomes arrive months late.
+For market questions there is an earlier signal: the market's own price
+after the forecast was made. ForecastBench already scores unresolved
+market questions against the crowd's price. M23 tests whether that keeps
+a comparison between two forecasters honest. It reads the price of every
+C4 Polymarket and Manifold instance 14 days after its freeze (663 prices,
+keyless, each held by the leakage gate to that instant) and scores
+registered pairs both ways, on the 442 instances still open at that
+point. Augur against the base rate keeps its sign (+0.0219 on outcomes,
++0.0108 on the later price). The per-question spread falls to 0.678 of
+the outcome's, so the n needed for a 0.01 difference falls by more than
+half, and the reading comes about a month sooner. The catch is that the
+surrogate halved the difference, and an agreement interval as wide as
+the effect cannot rule that out. Three of four registered predictions
+held. Until 2027-01-11 the command refuses the ledgers of the registered
+comparisons, so none is read early.
+
+```sh
+uv run augur surrogate --check   # both endpoints for every pair, as make eval runs it
+```
+
 ### What reading early costs (M19)
 
 A forecast is scored only when its question resolves, so every reading
@@ -487,6 +510,7 @@ Details, commands and raw output are in [RESULTS.md](RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M23, a market's price 14 days after the freeze as the endpoint for a comparison (`make backtest-surrogate`, keyless, no model, $0; P80 to P83 registered first) | On C4's 442 instances still open at freeze + 14 days, Augur − base rate is +0.0219 [-0.0072, +0.0519] on outcomes and +0.0108 [-0.0088, +0.0307] on the later price; gap -0.0111 [-0.0335, +0.0104]; spread ratio 0.678; P80 to P82 held, P83 failed (the head-count gap is narrower than ±0.02) |
 | M22, Fall FutureEval in the shadow, read per day (`make shadow-read ROUND=fall-futureeval-2026`, no token, $0; P77 to P79 registered first) | A fake-server test of four whole ticks with both projects open: every MiniBench question served before any FutureEval one, each question and template once, nothing posted, FutureEval left unpolled when a run would pass `AUGUR_SHADOW_DAILY_CALLS`. Read 2026-11-30: no export holds a FutureEval run yet (`AUGUR_SCHEDULE=all` not in effect), so there is no switch and P77 to P79 are not yet readable; the refreshed snapshot has `opens_at` on all 203 questions, 50 opened in the 15 days from 2026-11-16 |
 | M21, one base rate per question template on ForecastBench's dataset questions, and the composite X, pinned on 1,349 unresolved instances (no model, $0; registered 2026-11-30 before the pin) | Replication on seen data: the template rate scores 0.0435 on the corpus's 882 Wikipedia instances against 0.158 for the source rate; X scores 0.1643 on 4,398 instances against 0.1904 for M18's composite, and trails "stat-v1" by +0.0091 [−0.0029, +0.0209] on its 492 (was +0.031). On M18's hold-out X is still level with the Naive Forecaster (+0.0014), and on its ECB instances 0.5 beats T's fallback to the source rate by 0.112. 0 of the 1,349 pinned instances resolved yet; P73 to P76 read on 2027-01-11 |
 | M20, the 2026-11-30 shadow round read from public data only (`make shadow-read`, no token, $0; P70 to P72 registered first) | Read 2026-11-29, before the round opened: chain since M17's merge 80 runs, median gap 30.3 min, 70 of 79 within 10 min of 30; one `shadow` job ran on GitHub (every step green, 0 questions listed); 0 leakage violations, 0 rows that are not dry runs; P70 to P72 not yet readable |
@@ -608,7 +632,7 @@ default, with no repository variable to set; M18 (done) a day-of-year arm for te
 outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done) what a reading taken from the first questions to resolve costs; M20 (done) the 2026-11-30 shadow round read from
 outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 (done) one base rate per question
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (done) Fall
-FutureEval in the shadow schedule's reading, per day; M23 (planned) whether a market's price two weeks after the freeze can
+FutureEval in the shadow schedule's reading, per day; M23 (done) whether a market's price two weeks after the freeze can
 stand in for the outcome when two forecasters are compared; M24 (planned) a no-model numeric anchor from the series a
 question resolves on, as a reference row.
 Details in [PLAN.md](PLAN.md).

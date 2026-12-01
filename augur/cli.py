@@ -37,6 +37,7 @@ from augur import (
     shadowread,
     standings,
     stateval,
+    surrogate,
 )
 from augur.backtest import (
     PLAN_SUFFIX,
@@ -386,6 +387,13 @@ def _parser() -> argparse.ArgumentParser:
     bp.add_argument("--questions", type=Path, required=True, help="question set JSON")
     bp.add_argument("--resolutions", type=Path, required=True, help="resolution set JSON")
     bp.add_argument("--ledger", type=Path, required=True, help="the ledger to write")
+    bp.add_argument(
+        "--at-days",
+        type=int,
+        default=0,
+        help="read each price as of the freeze plus this many days (M23: 14), Polymarket and "
+        "Manifold only, against a question whose cutoff is that instant; resumable",
+    )
 
     jd = sub.add_parser(
         "judge",
@@ -487,6 +495,43 @@ def _parser() -> argparse.ArgumentParser:
     er.add_argument("--out", type=Path, default=earlyread.SNAPSHOT)
     er.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
+    )
+
+    sg = sub.add_parser(
+        "surrogate",
+        help="M23: each price-blind pair scored against the market's price 14 days after the "
+        "freeze and against the outcome (no model call)",
+        description=(
+            "Score each registered pair (Augur's raw forecast against the walk-forward base rate "
+            "on C4; M7's research and head-count arms on C2; M5's price-as-source arm as a "
+            "control) on the instances still unresolved 14 days after the freeze, under both "
+            "endpoints, and write the snapshot. With --ledger, score two arms of that ledger "
+            "instead (printed, not written); before 2027-01-11 a ledger a registered comparison "
+            "reads (M14, M16, M18, M21) is refused with exit 2 before any forecast is read."
+        ),
+    )
+    sg.add_argument("--out", type=Path, default=surrogate.SNAPSHOT)
+    sg.add_argument(
+        "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
+    )
+    sg.add_argument(
+        "--ledger",
+        type=Path,
+        action="append",
+        default=[],
+        help="score two arms instead: one ledger holding both, or given twice, A's then B's",
+    )
+    sg.add_argument(
+        "--arm",
+        action="append",
+        default=[],
+        help="a tournament of --ledger (twice: A, then B; the difference is A - B)",
+    )
+    sg.add_argument(
+        "--prices",
+        type=Path,
+        default=surrogate.PRICES_LEDGER,
+        help=f"the later prices (default {surrogate.PRICES_LEDGER})",
     )
 
     sr = sub.add_parser(
@@ -883,6 +928,7 @@ async def _backtest_prices(args: argparse.Namespace, settings: Settings) -> int:
                 searcher=searcher,
                 ledger=ledger,
                 code_version=code_version(),
+                at_days=args.at_days,
             )
     print(f"ledger: {args.ledger} {result.line()}")
     return 0
@@ -1305,6 +1351,33 @@ def _shadowread(args: argparse.Namespace) -> int:
     return 0
 
 
+def _surrogate(args: argparse.Namespace) -> int:
+    today = SystemClock().now().date()
+    if args.ledger:
+        if len(args.arm) != 2:
+            raise ConfigError("--ledger needs two --arm tournaments: A, then B")
+        result = surrogate.ledger_pair(
+            Path.cwd(), args.ledger, args.arm[0], args.arm[1], prices_path=args.prices, today=today
+        )
+        print(surrogate.dumps(result), end="")
+        return 0
+    if args.arm:
+        raise ConfigError("--arm needs --ledger")
+    surrogate.guard([args.prices], today)
+    text = surrogate.dumps(surrogate.snapshot(Path.cwd()))
+    out: Path = args.out
+    if args.check:
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            print(f"{out} differs from a fresh run; run augur surrogate")
+            return 1
+        print(f"{out} matches a fresh run")
+        return 0
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(f"wrote {out}")
+    return 0
+
+
 def _earlyread(args: argparse.Namespace) -> int:
     text = earlyread.dumps(earlyread.snapshot(Path.cwd()))
     out: Path = args.out
@@ -1547,6 +1620,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _rereads(args)
         if args.command == "earlyread":
             return _earlyread(args)
+        if args.command == "surrogate":
+            return _surrogate(args)
         if args.command == "shadowread":
             return _shadowread(args)
         if args.command == "calibrate":

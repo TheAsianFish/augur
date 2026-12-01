@@ -49,6 +49,7 @@ from augur import (
     scorecard,
     shadowread,
     standings,
+    surrogate,
 )
 from augur.clock import to_iso
 from augur.config import Settings
@@ -3308,6 +3309,94 @@ def render_m22_registration(root: Path) -> str:
     return m.group("body")
 
 
+# -- M23: a market price two weeks on as the endpoint -------------------------------------
+
+M23_REGISTRATION = re.compile(
+    r"<!-- m23-registration:begin -->\n(?P<body>.*?)<!-- m23-registration:end -->", re.S
+)
+
+
+def render_m23_registration(root: Path) -> str:
+    """M23's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M23_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m23-registration block")
+    return m.group("body")
+
+
+def _sg_iv(e: dict[str, Any]) -> str:
+    return f"{e['mean']:+.4f} [{e['low']:+.4f}, {e['high']:+.4f}]"
+
+
+def _sg_line(label: str, t: dict[str, Any]) -> str:
+    if "gap" not in t:
+        return f"| {label} | {t['n']} | — | — | — | — | — | — |"
+    r, n, days = t["sd_ratio"], t["n_needed"], t["days_saved"]
+    return (
+        f"| {label} | {t['n']} ({t['markets']}) | {_sg_iv(t['outcome'])} "
+        f"| {_sg_iv(t['surrogate'])} | {_sg_iv(t['gap'])} "
+        f"| {r['point']:.3f} [{r['low']:.3f}, {r['high']:.3f}] "
+        f"| {n['outcome']:,} / {n['surrogate']:,} "
+        f"| {days['median']:g} ({days['min']} to {days['max']}); {days['last']} |"
+    )
+
+
+def render_surrogate(root: Path) -> str:
+    path = root / surrogate.SNAPSHOT
+    if not path.exists():
+        return "The surrogate reading has not been run (`augur surrogate`).\n"
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    recorded = sum(snap["prices_recorded"].values())
+    pairs: list[tuple[str, dict[str, Any]]] = [
+        ("(a) C4: Augur raw − walk-forward base rate", snap["primary"])
+    ]
+    for name, t in snap["c2"].items():
+        pairs.append((f"(b) C2 {name}: {t['a']} − {t['b']}", t))
+    pairs.append(("(c) control: price as only source − no retrieval", snap["control"]))
+    out = [
+        f"Each pair's forecasts were fixed at the freeze and read no price (the control's arm "
+        f"(d) read the freeze price). *Outcome* is the mean of d = (A − y)² − (B − y)², "
+        f"*surrogate* the mean of s = (A − q)² − (B − q)² with q the market's own price "
+        f"{snap['at_days']} days after the freeze ({recorded} Polymarket and Manifold prices "
+        f"recorded in `{surrogate.PRICES_LEDGER}` by `augur backtest prices --at-days "
+        f"{snap['at_days']}`), *gap* the mean of s − d; negative favours A. Eligible: the "
+        f"market resolved after freeze + {snap['at_days']} days by its own resolution time. "
+        f"Intervals 90%, {snap['resamples']:,} bootstrap resamples of markets, seed "
+        f"{snap['seed']}. *n for 0.01* is the n at which each endpoint's detectable effect "
+        "(5% two-sided, 80% power, from the clustered standard error) is 0.01 Brier. *Days "
+        "saved*: the median of the days from freeze + 14 to the market's resolution (range), "
+        "then the days from the pair's last freeze + 14 to its last resolution. No model call; "
+        "$0.",
+        "",
+        "| Pair | n (markets) | Outcome [90%] | Surrogate [90%] | Gap s − d [90%] "
+        "| SD(s) / SD(d) [90%] | n for 0.01: outcome / surrogate | Days saved |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    out += [_sg_line(label, t) for label, t in pairs]
+    reasons = [*surrogate.REASONS, surrogate.READ_MARKET]
+    out += [
+        "",
+        "Instances left out, by the first reason that applies (registration item 2):",
+        "",
+        "| Pair | " + " | ".join(r[0].upper() + r[1:] for r in reasons) + " |",
+        "|---|" + "---|" * len(reasons),
+    ]
+    for label, t in pairs:
+        left = t.get("left_out", {})
+        out.append(f"| {label} | " + " | ".join(str(left.get(r, 0)) for r in reasons) + " |")
+    out += [
+        "",
+        "Predictions registered before any later price was read (PLAN.md, m23-registration):",
+        "",
+        "| Prediction | Reading | Verdict |",
+        "|---|---|---|",
+    ]
+    for name, h in snap["hypotheses"].items():
+        out.append(f"| {name} | {h['why']} | {h['verdict']} |")
+    return "\n".join(out) + "\n"
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -3349,6 +3438,8 @@ BLOCKS: dict[str, Block] = {
         Block("shadowread", render_shadowread),
         Block("m22-registration", render_m22_registration),
         Block("shadowread-other", render_shadowread_other),
+        Block("m23-registration", render_m23_registration),
+        Block("surrogate", render_surrogate),
     )
 }
 

@@ -1,4 +1,4 @@
-.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read
+.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read backtest-surrogate
 
 UV ?= uv
 
@@ -53,6 +53,7 @@ eval: ## Offline and free: scan every committed ledger, re-score the backtest, c
 	$(UV) run augur statarm --check
 	$(UV) run augur readers --check
 	$(UV) run augur earlyread --check
+	$(UV) run augur surrogate --check
 	for f in data/shadow/*.json; do [ -e "$$f" ] || continue; \
 		$(UV) run augur shadowread --round "$$(basename "$$f" .json)" --check || exit 1; done
 	$(UV) run augur report --check
@@ -140,6 +141,19 @@ calibration: ## Q4: the calibrators, walk-forward and learning curve (data/calib
 
 q6: ## Q6: disagreement against error, shrink and skip policies, the live half's counts (data/q6/)
 	$(UV) run augur q6
+	$(UV) run augur report
+
+SURROGATE_SETS = 2026-06-21 $(Q4_SETS)
+SURROGATE_LEDGER = data/ledgers/m23-prices-14d.sqlite
+
+backtest-surrogate: ## M23: each C4 Polymarket and Manifold price at freeze + 14 days (no model call; resumable; about 30 min), then the reading
+	for s in $(SURROGATE_SETS); do \
+		$(UV) run augur backtest prices --at-days 14 \
+		--questions data/forecastbench/$$s-llm.subset.json \
+		--resolutions data/forecastbench/$${s}_resolution_set.subset.json \
+		--ledger $(SURROGATE_LEDGER) || exit 1; \
+	done
+	$(UV) run augur surrogate
 	$(UV) run augur report
 
 READER_CURRENT = openrouter:nvidia/nemotron-3-ultra-550b-a55b:free

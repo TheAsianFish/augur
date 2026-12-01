@@ -280,6 +280,10 @@ class MarketsSearcher:
         self._min_overlap = min_overlap
         self._kalshi_events: list[dict[str, Any]] | None = None
 
+    def now(self) -> datetime:
+        """The searcher's clock: a price as of a later instant than this cannot exist yet."""
+        return self._clock.now()
+
     # Exact quotes.
 
     async def exact_quote(
