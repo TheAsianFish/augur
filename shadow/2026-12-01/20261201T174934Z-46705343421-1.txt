@@ -117,3 +117,16 @@ coverage: 7 listed; 3 forecast in time (0 submitted), 0 missed, 3 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/46896/ over the cap of 4 questions per run
   failed: https://www.metaculus.com/questions/46890/ only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Probability: NN%' line in the answer; the draw is dropped
 ledger: run.sqlite (run run_22f50d550a9c4ad9a04b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46891, "question_id": 47149, "question_type": "binary", "timestamp": "2026-12-01T17:55:36.409622Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46892, "question_id": 47150, "question_type": "numeric", "timestamp": "2026-12-01T17:56:20.152363Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46893, "question_id": 47151, "question_type": "binary", "timestamp": "2026-12-01T17:56:58.740719Z"}
+shadow template on 3 question(s)
+post 46891 (binary): template 68.0%
+post 46892 (numeric): template CDF of 201 points; p10=3145, p20=3346, p40=3550, p60=3703, p80=3910, p90=4136
+post 46893 (binary): template 30.0%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
