@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from collections import Counter
 from contextlib import closing
@@ -244,3 +245,16 @@ def test_the_cli_refuses_with_exit_2_before_reading_a_forecast(
     )
     assert code == 2
     assert "refused until 2027-01-11" in capsys.readouterr().err
+
+
+def test_results_carry_the_registration_verbatim() -> None:
+    repo = Path(__file__).resolve().parents[1]
+    plan = (repo / "PLAN.md").read_text(encoding="utf-8")
+    want = plan.split("<!-- m23-registration:begin -->\n", 1)[1].split(
+        "<!-- m23-registration:end -->", 1
+    )[0]
+    assert report.render_m23_registration(repo) == want
+    results = (repo / "RESULTS.md").read_text(encoding="utf-8")
+    start = "<!-- augur:begin m23-registration -->\n"
+    assert results.split(start, 1)[1].split("<!-- augur:end m23-registration -->", 1)[0] == want
+    assert re.findall(r"\*\*(P\d+)\.\*\*", want) == ["P80", "P81", "P82", "P83"]

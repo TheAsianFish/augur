@@ -1,0 +1,267 @@
+{
+ "at_days": 14,
+ "c2": {
+  "head count": {
+   "a": "9 draws",
+   "b": "5 draws",
+   "days_saved": {
+    "last": 141,
+    "max": 141,
+    "median": 28.0,
+    "min": 1
+   },
+   "gap": {
+    "high": 0.0005,
+    "low": -0.0065,
+    "mean": -0.0028
+   },
+   "last_known": "2026-11-13",
+   "last_t14": "2026-06-25",
+   "left_out": {
+    "a price the bot cannot read (Metaculus, INFER)": 11,
+    "resolved at or before T14": 5
+   },
+   "markets": 24,
+   "n": 24,
+   "n_needed": {
+    "outcome": 17,
+    "surrogate": 3
+   },
+   "of": 40,
+   "outcome": {
+    "high": 0.009,
+    "low": -0.0006,
+    "mean": 0.0038
+   },
+   "readable": true,
+   "sd_outcome": 0.0147,
+   "sd_ratio": {
+    "high": 0.47,
+    "low": 0.349,
+    "point": 0.404
+   },
+   "sd_surrogate": 0.0059,
+   "surrogate": {
+    "high": 0.003,
+    "low": -0.0008,
+    "mean": 0.001
+   }
+  },
+  "research": {
+   "a": "D2",
+   "b": "D1",
+   "days_saved": {
+    "last": 141,
+    "max": 141,
+    "median": 28.0,
+    "min": 1
+   },
+   "gap": {
+    "high": 0.0218,
+    "low": -0.0075,
+    "mean": 0.0047
+   },
+   "last_known": "2026-11-13",
+   "last_t14": "2026-06-25",
+   "left_out": {
+    "a price the bot cannot read (Metaculus, INFER)": 11,
+    "resolved at or before T14": 5
+   },
+   "markets": 24,
+   "n": 24,
+   "n_needed": {
+    "outcome": 549,
+    "surrogate": 224
+   },
+   "of": 40,
+   "outcome": {
+    "high": 0.0243,
+    "low": -0.0319,
+    "mean": -0.0028
+   },
+   "readable": true,
+   "sd_outcome": 0.086,
+   "sd_ratio": {
+    "high": 0.942,
+    "low": 0.38,
+    "point": 0.635
+   },
+   "sd_surrogate": 0.0546,
+   "surrogate": {
+    "high": 0.0212,
+    "low": -0.0147,
+    "mean": 0.0019
+   }
+  },
+  "retrieval": {
+   "a": "D1",
+   "b": "D0",
+   "days_saved": {
+    "last": 141,
+    "max": 141,
+    "median": 28.0,
+    "min": 1
+   },
+   "gap": {
+    "high": 0.02,
+    "low": -0.0386,
+    "mean": -0.0048
+   },
+   "last_known": "2026-11-13",
+   "last_t14": "2026-06-25",
+   "left_out": {
+    "a price the bot cannot read (Metaculus, INFER)": 11,
+    "resolved at or before T14": 5
+   },
+   "markets": 24,
+   "n": 24,
+   "n_needed": {
+    "outcome": 1567,
+    "surrogate": 1082
+   },
+   "of": 40,
+   "outcome": {
+    "high": 0.0344,
+    "low": -0.0595,
+    "mean": -0.0114
+   },
+   "readable": true,
+   "sd_outcome": 0.1438,
+   "sd_ratio": {
+    "high": 0.916,
+    "low": 0.703,
+    "point": 0.843
+   },
+   "sd_surrogate": 0.1212,
+   "surrogate": {
+    "high": 0.0221,
+    "low": -0.0562,
+    "mean": -0.0162
+   }
+  }
+ },
+ "control": {
+  "days_saved": {
+   "last": 141,
+   "max": 141,
+   "median": 27.0,
+   "min": 0
+  },
+  "gap": {
+   "high": 0.0383,
+   "low": -0.0081,
+   "mean": 0.0149
+  },
+  "last_known": "2026-11-13",
+  "last_t14": "2026-06-25",
+  "left_out": {
+   "resolved at or before T14": 7
+  },
+  "markets": 94,
+  "n": 94,
+  "n_needed": {
+   "outcome": 4550,
+   "surrogate": 2483
+  },
+  "outcome": {
+   "high": -0.0617,
+   "low": -0.1428,
+   "mean": -0.1015
+  },
+  "readable": true,
+  "sd_outcome": 0.2408,
+  "sd_ratio": {
+   "high": 0.853,
+   "low": 0.598,
+   "point": 0.737
+  },
+  "sd_surrogate": 0.1775,
+  "surrogate": {
+   "high": -0.0578,
+   "low": -0.1181,
+   "mean": -0.0866
+  }
+ },
+ "hypotheses": {
+  "P80": {
+   "verdict": "held",
+   "why": "outcome +0.0219, surrogate +0.0108 (same sign); gap -0.0111 [-0.0335, +0.0104] (includes 0)"
+  },
+  "P81": {
+   "verdict": "held",
+   "why": "SD(s) / SD(d) = 0.678 against at most 0.70"
+  },
+  "P82": {
+   "verdict": "held",
+   "why": "n for 0.01: 5,010 under s against 11,123 under d (bound 5,562)"
+  },
+  "P83": {
+   "verdict": "failed",
+   "why": "retrieval [-0.0386, +0.0200]; research [-0.0075, +0.0218]; head count [-0.0065, +0.0005]"
+  }
+ },
+ "level": 0.9,
+ "prices_recorded": {
+  "2026-06-21": 101,
+  "2026-07-05": 84,
+  "2026-07-19": 81,
+  "2026-08-02": 89,
+  "2026-08-16": 93,
+  "2026-08-30": 58,
+  "2026-09-13": 62,
+  "2026-09-27": 66,
+  "2026-10-11": 29
+ },
+ "primary": {
+  "days_saved": {
+   "last": 23,
+   "max": 105,
+   "median": 30.0,
+   "min": 0
+  },
+  "gap": {
+   "high": 0.0104,
+   "low": -0.0335,
+   "mean": -0.0111
+  },
+  "last_known": "2026-11-15",
+  "last_t14": "2026-10-23",
+  "left_out": {
+   "a price the bot cannot read (Metaculus, INFER)": 191,
+   "no price at T14": 2,
+   "not in the pair's instances": 255,
+   "resolved at or before T14": 36
+  },
+  "markets": 323,
+  "n": 442,
+  "n_needed": {
+   "outcome": 11123,
+   "surrogate": 5010
+  },
+  "outcome": {
+   "high": 0.0519,
+   "low": -0.0072,
+   "mean": 0.0219
+  },
+  "readable": true,
+  "sd_outcome": 0.3034,
+  "sd_ratio": {
+   "high": 0.721,
+   "low": 0.632,
+   "point": 0.678
+  },
+  "sd_surrogate": 0.2056,
+  "sources": {
+   "manifold": 128,
+   "polymarket": 314
+  },
+  "surrogate": {
+   "high": 0.0307,
+   "low": -0.0088,
+   "mean": 0.0108
+  }
+ },
+ "registration": "PLAN.md, m23-registration",
+ "resamples": 10000,
+ "seed": 20261119
+}
