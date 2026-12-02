@@ -1,0 +1,48 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-02T01:44:16.618208Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_85419ac470564138af05", "source": "metaculus:minibench", "timestamp": "2026-12-02T01:44:16.894382Z"}
+shadow tick: 53 question(s) already held in shadow.sqlite
+run run_85419ac470564138af05 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47156, "reason": "already in the shadow ledger", "run_id": "run_85419ac470564138af05", "timestamp": "2026-12-02T01:44:19.086081Z"}
+{"event": "question skipped", "level": "info", "question_id": 47157, "reason": "already in the shadow ledger", "run_id": "run_85419ac470564138af05", "timestamp": "2026-12-02T01:44:19.086267Z"}
+{"event": "probe: route answered", "latency_ms": 694, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_85419ac470564138af05", "timestamp": "2026-12-02T01:44:19.780986Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        694 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"error": "no 'Option: NN%' line for option 'December 11, 2026 \u2014 no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47158, "run_id": "run_85419ac470564138af05", "timestamp": "2026-12-02T01:46:54.541635Z"}
+{"error": "no 'Option: NN%' line for option 'December 11, 2026 \u2014 no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47158, "run_id": "run_85419ac470564138af05", "timestamp": "2026-12-02T01:47:48.507546Z"}
+
+== What will be the next U.S. federal funding deadline set by appropriations legislation enacted by 11:59 p.m. ET on December 11, 2026?
+   https://www.metaculus.com/questions/46900/ (multiple_choice)
+   sources: 5 admitted, 0 rejected; members: December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 30%, December 12–31, 2026 5%, January 2027 15%, February 2027 25%, March 2027 20%, April 1, 2027 or later 5% | December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 44%, December 12–31, 2026 5%, January 2027 10%, February 2027 20%, March 2027 16%, April 1, 2027 or later 5% | December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 44%, December 12–31, 2026 10%, January 2027 18%, February 2027 15%, March 2027 10%, April 1, 2027 or later 3%
+   combined: December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 42%, December 12–31, 2026 5%, January 2027 14%, February 2027 19%, March 2027 15%, April 1, 2027 or later 5%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47158, "source": "api", "probability_yes": null, "probability_yes_per_category": {"December 11, 2026 \u2014 no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026)": 0.41904761904761906, "December 12\u201331, 2026": 0.047619047619047616, "January 2027": 0.14285714285714285, "February 2027": 0.19047619047619047, "March 2027": 0.15238095238095237, "April 1, 2027 or  …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 42%, December 12–31, 2026 5%, January 2027 14%, February 2027 19%, March 2027 15%, April 1, 2027 or later 5%**, the per-option median, normalised, of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-02 01:44 UTC):
+   | 
+   | The provided sources (S1–S5) do not contain information relevant to the next U.S. federal funding deadline for FY2027 or any appropriations legislation enacted by December 11, 2026. - S1 and S5 describe government shutdowns in 2025 and early 2026 (FY2026 funding), including a continuing resolution that funded the government until late January 2026, but they do not address the current FY2027 continuing resolution (P.L. 119‑103) or negotiations for a subsequent stopgap. - S2, S3, and S4 cover the ATF, the 2026 Spanish election, and U.S. military budget proposals, respectively, and are unrelated to the December 11, 2026 funding deadline. Since none of the numbered sources discuss the status of FY2027 appropriations, the enactment of a new continuing resolution, or any legislation that would extend funding beyond December 11, 2026, they provide no basis for determining the next funding deadline.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 30%, December 12–31, 2026 5%, January 2027 15%, February 2027 25%, March 2027 20%, April 1, 2027 or later 5%) The current CR expires December 11, 2026, with only 9 days remaining. Zero FY2027 bills enacted; Senate hasn't marked up any. Key dynamics: Democrats want a short CR (February) to gain leverage in the new Congress; Republicans and White House prefer March. Iran war funding restrictions complicate negotiations. Prediction markets implied ~44% shutdown odds Nov 25. Historical lame-duck precedents (2007, 2011) show extensions to February/March. A very short December extension is unlikely—too little time to renegotiate. Full-year appropriations by Dec 11 is near-impossible. Most probable outcomes are a February or March CR, with meaningful shutdown risk.
+   | 3. (December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 44%, December 12–31, 2026 5%, January 2027 10%, February 2027 20%, March 2027 16%, April 1, 2027 or later 5%) (a) Nine days remain until the December 11 deadline; Congress is in session but no new CR text has been released. (b) Status quo: P.L. 119‑103 expires December 11; without enacted legislation a lapse begins December 12 (option 1). (c) Base rates: Lame‑duck funding disputes frequently yield CRs running into February or March (Feb 15 2007, Mar 4 2011); outright shutdowns are rarer (2018). (d) Research: Prediction markets implied a 44% shutdown probability on November 25. Negotiators point to February (DeLauro, Rounds) or March (White House, Rounds); January is mentioned (Murray); a very short December CR or a full‑year bill are unlikely. (e) Surprises: Senate leadership election (Dec 1) and …
+   | 4. (December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 44%, December 12–31, 2026 10%, January 2027 18%, February 2027 15%, March 2027 10%, April 1, 2027 or later 3%) The current CR expires December 11, and only nine days remain for a new stopgap to be enacted. Prediction markets imply a ~44% chance of a shutdown (no extension), consistent with historical lame‑duck brinkmanship. If a deal is reached, the negotiating positions point to a short‑term extension: House Democrats favor February, Senate Democrats prefer January, while Republicans and the White House have floated February–March. A very brief “bridge” CR (December 12–31) is possible but less likely than a month‑or‑two punt. Full‑year enactment by December 11 is virtually impossible given zero bills enacted. Base rates from prior lame‑duck fights (2007, 2011) show extensions into January–March.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 United States federal government shutdowns](https://en.wikipedia.org/w/index.php?oldid=1381123922) (wikipedia, revision of 2026-10-20)
+   | - [S2] [Bureau of Alcohol, Tobacco, Firearms and Explosives](https://en.wikipedia.org/w/index.php?oldid=1389118756) (wikipedia, revision of 2026-12-01)
+   | - [S3] [2026 Spanish general election](https://en.wikipedia.org/w/index.php?oldid=1389116984) (wikipedia, revision of 2026-12-01)
+   | - [S4] [Military budget of the United States](https://en.wikipedia.org/w/index.php?oldid=1389010187) (wikipedia, revision of 2026-12-01)
+   | - [S5] [2025 United States federal government shutdown](https://en.wikipedia.org/w/index.php?oldid=1387378219) (wikipedia, revision of 2026-11-23)
+   stat arm (abstains): the arm does not answer multiple_choice questions; blend: Augur unchanged (the arm does not answer multiple_choice questions)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_85419ac470564138af05", "skipped": 2, "timestamp": "2026-12-02T01:47:48.515472Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46898/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46899/ already in the shadow ledger
+ledger: run.sqlite (run run_85419ac470564138af05)
