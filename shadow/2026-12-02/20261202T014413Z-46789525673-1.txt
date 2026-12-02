@@ -46,3 +46,12 @@ coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/46898/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/46899/ already in the shadow ledger
 ledger: run.sqlite (run run_85419ac470564138af05)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46900, "question_id": 47158, "question_type": "multiple_choice", "timestamp": "2026-12-02T01:49:49.842915Z"}
+shadow template on 1 question(s)
+post 46900 (multiple_choice): template December 11, 2026 — no extension enacted (a lapse begins at 12:01 a.m. ET on December 12, 2026) 32.6%, December 12–31, 2026 6.4%, January 2027 18.6%, February 2027 23.4%, March 2027 14.4%, April 1, 2027 or later 4.6%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
