@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-02T06:53:25.650879Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_f47cd3a31b6b41eea9e6", "source": "metaculus:minibench", "timestamp": "2026-12-02T06:53:25.879270Z"}
+shadow tick: 54 question(s) already held in shadow.sqlite
+run run_f47cd3a31b6b41eea9e6 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 1438, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_f47cd3a31b6b41eea9e6", "timestamp": "2026-12-02T06:53:27.930229Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1438 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47159, "reason": "empty", "role": "forecaster", "run_id": "run_f47cd3a31b6b41eea9e6", "timestamp": "2026-12-02T06:55:31.758304Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47159, "run_id": "run_f47cd3a31b6b41eea9e6", "timestamp": "2026-12-02T06:55:31.758900Z"}
+
+== Will the Constitutional Court of Korea publicly designate a lead justice (주심 재판관) for the impeachment of Supreme Court Chief Justice Cho Hee-dae by December 12, 2026?
+   https://www.metaculus.com/questions/46901/ (binary)
+   sources: 6 admitted, 0 rejected; members: 12% | 25% | 5% | 25%
+   combined: 18%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47159, "source": "api", "probability_yes": 0.185, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 18%**, the median of 4 independent forecasts (12%, 25%, 5%, 25%) by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-02 06:53 UTC):
+   | 
+   | The provided sources contain no information about Supreme Court Chief Justice Cho Hee-dae or any impeachment motion against him. They cover only three prior Korean impeachments: - **Park Geun-hye (2016)**: Impeached 9 December 2016; lead justice (Kang Il-won) assigned 9–11 December 2016 [S5]. - **Yoon Suk Yeol (2024)**: Impeached 14 December 2024; lead justice (Cheong Hyung-sik) assigned 16 December 2024, the first business day after the vote [S1]. - **Han Duck-soo (2024)**: Impeached 27 December 2024; Constitutional Court overturned the impeachment on 24 March 2025 [S4]. No lead‑justice assignment date is given. Sources [S2], [S3], and [S6] are general or unrelated to Korean impeachment practice. None of the sources address the current status of a Cho Hee-dae impeachment, the National Assembly’s schedule, or any Constitutional Court action in December 2026. Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (12%) The impeachment process requires a chain of low-probability events within 11 days: (1) the motion must be filed (plan was 3 Dec, but budget priority may delay); (2) reported at a plenary (only 9 Dec remains unless an extra session is called 7–8 Dec, which is uncertain); (3) voted 24–72 hours later and passed with 150 votes (public opinion leans against); (4) the Constitutional Court must docket the case and randomly assign a lead justice, then publicly announce it—all before 00:00 KST 13 Dec. Past assignments took 0–2 business days after the Assembly vote (Park: 9–11 Dec 2016; Yoon: 16 Dec 2024 after a 14 Dec vote). A 9 Dec report forces a 10–12 Dec vote; a weekend vote (11–12 Dec) likely …
+   | 3. (25%) The sequence required for a “Yes” resolution is tight and contingent: (1) the motion must be filed (planned 3 Dec), (2) reported at a plenary (either an extra session 7–8 Dec or the 9 Dec regular session), (3) voted 24–72 hours later (likely 9–12 Dec), (4) passed with ≥150 votes, and (5) the Constitutional Court must assign and publicly announce a lead justice by 00:00 KST 13 Dec. As of 2 Dec no motion has been filed; the party is still prioritising the budget and public opinion leans against impeachment. Past practice shows assignment within 0–2 business days after a vote, but a vote on 11–12 Dec would likely push announcement past the deadline. The status quo (no motion, no case) is …
+   | 4. (5%) (a) The resolution deadline is 13 December 2026 00:00 KST (12 December 15:00 UTC), about 10.5 days from now. (b) Status quo: as of 30 November no impeachment motion has been filed, no case exists at the Constitutional Court, and the Democratic Party was still undecided on timing while prioritising the 2027 budget (deadline 2 December). The next plenary is 9 December; if the motion is reported then, the vote must occur 10–12 December. (c) Base rate: in the two recent presidential impeachments the Court assigned a lead justice within 0–2 business days of the Assembly’s vote (Park: 9–11 Dec 2016; Yoon: 16 Dec 2024, the first business day after a Saturday vote). (d) Research adds no new …
+   | 5. (25%) (a) Time left: ~10 days until the resolution deadline (00:00 KST 13 Dec = 15:00 UTC 12 Dec). The question itself closes in 3 hours, but the event window runs until 12 Dec. (b) Status quo: As of 30 Nov (and still on 2 Dec) no impeachment motion has been filed, no case exists at the Constitutional Court, and the Democratic Party is still prioritising the 2027 budget (deadline today). Public opinion leans against impeachment, and the filing date remains officially undecided. (c) Base rate: In the two most recent presidential impeachments (Park 2016, Yoon 2024) the Constitutional Court assigned a lead justice within 0–2 business days after the Assembly vote. However, those were high‑momentum …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Impeachment of Yoon Suk Yeol](https://en.wikipedia.org/w/index.php?oldid=1388900855) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Impeachment](https://en.wikipedia.org/w/index.php?oldid=1388915631) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Stephen Breyer](https://en.wikipedia.org/w/index.php?oldid=1388643196) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Impeachment of Han Duck-soo](https://en.wikipedia.org/w/index.php?oldid=1383781698) (wikipedia, revision of 2026-11-04)
+   | - [S5] [Impeachment of Park Geun-hye](https://en.wikipedia.org/w/index.php?oldid=1388471836) (wikipedia, revision of 2026-11-28)
+   | - [S6] [Ted Cruz](https://en.wikipedia.org/w/index.php?oldid=1389166664) (wikipedia, revision of 2026-12-02)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_f47cd3a31b6b41eea9e6", "skipped": 0, "timestamp": "2026-12-02T06:56:12.835168Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_f47cd3a31b6b41eea9e6)
