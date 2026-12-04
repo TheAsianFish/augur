@@ -280,6 +280,7 @@ def _scan_prices(conn: sqlite3.Connection) -> list[Violation]:
     for sid, evidence in orphans:
         found.append(Violation("late_price", "", 0, f"{evidence} source {sid} has no price row"))
     found.extend(_scan_series(conn))
+    found.extend(_scan_anchor(conn))
     found.extend(_scan_news(conn))
     return found
 
@@ -346,6 +347,53 @@ def _scan_series(conn: sqlite3.Connection) -> list[Violation]:
                     0,
                     f"series source {sid} dated {published}, its last close backs {backed}, "
                     f"asked for as of {as_of}",
+                )
+            )
+    return found
+
+
+_DATED = re.compile(r"\bdated=(\S+)")
+
+
+def _scan_anchor(conn: sqlite3.Connection) -> list[Violation]:
+    """An admitted ``anchor`` source (M24) names the instant it is dated by and its values.
+
+    A source the gate refused was never read, so only admitted ones are held
+    to this. Its evidence must carry ``dated=<instant>`` equal to its ``published_at``,
+    that instant must be at or before the one it was asked for, and no value
+    it lists may be for a day after that instant: a vintage or a capture
+    cannot hold a value of a later day.
+    """
+    found = []
+    for sid, excerpt, detail, published, as_of in conn.execute(
+        "SELECT source_id, excerpt, evidence_detail, published_at, as_of FROM sources "
+        "WHERE searcher = 'anchor' AND source_id IN "
+        "(SELECT source_id FROM source_uses WHERE admitted = 1)"
+    ):
+        match = _DATED.search(str(detail))
+        if match is None or published is None or match.group(1) != str(published):
+            found.append(
+                Violation("undated_source", "", 0, f"anchor source {sid} names no matching date")
+            )
+            continue
+        if str(published) > str(as_of):
+            found.append(
+                Violation(
+                    "late_source", "", 0, f"anchor source {sid} dated {published}, as of {as_of}"
+                )
+            )
+            continue
+        days = _SERIES_LINE.findall(str(excerpt))
+        if not days:
+            found.append(Violation("undated_source", "", 0, f"anchor source {sid} lists no value"))
+        elif max(days) > str(published)[:10]:
+            found.append(
+                Violation(
+                    "late_source",
+                    "",
+                    0,
+                    f"anchor source {sid} lists a value for {max(days)}, "
+                    f"after its date {published}",
                 )
             )
     return found
