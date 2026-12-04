@@ -465,3 +465,14 @@ async def test_a_transient_504_is_tried_again() -> None:
         levels = await f._vintage("UNRATE", OPEN.date())
     assert levels == [(OPEN.date().replace(day=1, month=9), 4.2)]
     assert len(seen) == 2
+
+
+def test_a_body_still_compressed_is_not_readable() -> None:
+    import zlib
+
+    from augur.anchorfetch import readable
+
+    assert readable("date_utc,hormuznow_total\n2026-11-01,5\n")
+    assert readable("У ніч на 21 вересня противник атакував 172 ударними БпЛА")
+    garbled = zlib.compress(b"date_utc,hormuznow_total\n" * 40).decode("latin-1")
+    assert not readable(garbled)

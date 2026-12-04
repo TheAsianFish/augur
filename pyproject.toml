@@ -21,7 +21,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "httpx>=0.28",
+    "httpx[zstd]>=0.28",
     "pydantic>=2.9",
     "structlog>=24.4",
 ]

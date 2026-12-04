@@ -70,6 +70,15 @@ def midnight_after(day: date) -> datetime:
     return datetime.combine(day + timedelta(days=1), time(0, 0), tzinfo=UTC)
 
 
+def readable(text: str) -> bool:
+    """False for a body that is still compressed: replacement or control characters in it."""
+    sample = text[:4000]
+    if not sample:
+        return True
+    bad = sum(1 for ch in sample if ch == "\ufffd" or (ord(ch) < 32 and ch not in "\t\n\r"))
+    return bad / len(sample) < 0.01
+
+
 # -- parsers ---------------------------------------------------------------------------
 
 
@@ -325,7 +334,18 @@ class AnchorFetcher:
         key = (url, stamp)
         if key not in self._pages:
             response = await self._get(f"{self._root}{stamp}id_/{url}")
-            self._pages[key] = response.text if response.status_code == 200 else None
+            text = response.text if response.status_code == 200 else None
+            if text is not None and not readable(text):
+                # A body still encoded (an encoding the client cannot undo) would parse as
+                # "no values" without a word; it is dropped loudly instead.
+                log.warning(
+                    "anchor_capture_undecodable",
+                    url=url,
+                    capture=stamp,
+                    encoding=response.headers.get("content-encoding", ""),
+                )
+                text = None
+            self._pages[key] = text
         return self._pages[key]
 
     async def _counter_values(
