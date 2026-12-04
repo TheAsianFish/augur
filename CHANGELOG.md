@@ -3,7 +3,7 @@
 ## 0.1.0 (unreleased; the date is set when the `v0.1.0` tag is pushed)
 
 The first release on PyPI, as `augur-forecast` (the import and the CLI are
-`augur`). Milestones M1 to M9 of PLAN.md; measured results are in RESULTS.md.
+`augur`). Milestones M1 to M24 of PLAN.md; measured results are in RESULTS.md.
 
 - **Ledger and leakage gate.** An append-only SQLite ledger with numbered
   migrations: every source is written, with the evidence for its date, before
@@ -41,3 +41,22 @@ The first release on PyPI, as `augur-forecast` (the import and the CLI are
 - **Operations.** A scheduled GitHub Actions workflow with a standard-library
   poll and a kill switch; a release workflow with trusted publishing; a
   clean-environment install check; a Docker image.
+- **Shadow mode.** Scheduled ticks forecast live rounds without posting,
+  beside Metaculus's template bot on the same model, and push each run's
+  ledger to the `ledger` branch; on by default, and `--submit` is refused in
+  it. `augur floor` applies the registered rule that decides whether a model
+  may submit; `augur shadowread` reads a round from public data only
+  (ticks, spacing, coverage by day, the cause of each miss).
+- **Forecasts with no model.** A statistical arm (the readable price, else a
+  walk-forward base rate) and one registered blend as reference rows of
+  every shadow tick; a day-of-year arm for temperature series and one base
+  rate per question template on ForecastBench's dataset questions, with
+  forecasts pinned by hash before their outcomes exist (`augur fbcompare`,
+  `augur composite-pin`); a numeric anchor from the series a question
+  resolves on, as of its open (`augur anchor`).
+- **Reading experiments honestly.** Dated news in the backtest (`gdelt`
+  discovery bounded at the cutoff, text from Wayback captures); a newer free
+  model against the current route under a rule written first (`augur
+  readers`); what an early reading costs (`augur earlyread`); a market's
+  price two weeks on as a stand-in for the outcome (`augur surrogate`); the
+  one-round rule's false-admission rate under re-reads (`augur rereads`).
