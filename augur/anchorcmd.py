@@ -37,6 +37,13 @@ def add_parser(sub: Any) -> None:
         action="store_true",
         help="fetch the 97 posts, every reached question's values as of its open and outcomes",
     )
+    mode.add_argument(
+        "--reach",
+        type=Path,
+        metavar="SNAPSHOT",
+        help="P85: how many of a standings snapshot's numeric and discrete titles the frozen "
+        "registry reaches (offline; `augur standings --round R --out F` writes the snapshot)",
+    )
     from augur import anchorlive
 
     anchorlive.add_live_arguments(an)
@@ -100,6 +107,21 @@ async def _record(settings: Settings) -> int:
     return 0
 
 
+def _reach(path: Path) -> int:
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    result = anchoreval.reach(snapshot, load_registry())
+    for row in result["rows"]:
+        print(f"  {row['post_id']} {row['rule']:<9} {row['series']:<22} {row['title']}")
+    rules = ", ".join(f"{k} {v}" for k, v in result["by_rule"].items()) or "none"
+    share = "n/a" if result["share"] is None else f"{result['share']:.0%}"
+    print(
+        f"{result['round']}: the frozen registry reaches {result['reached']} of "
+        f"{result['questions']} numeric and discrete titles ({share}; {rules})"
+    )
+    print(f"P85: {result['P85']} (10% to 25%, and a smaller share than 22 of 97)")
+    return 0
+
+
 async def main(args: argparse.Namespace, settings: Settings) -> int:
     if args.live:
         from augur import anchorlive
@@ -107,6 +129,8 @@ async def main(args: argparse.Namespace, settings: Settings) -> int:
         return await anchorlive.live_main(args, settings)
     if args.record:
         return await _record(settings)
+    if args.reach is not None:
+        return _reach(args.reach)
     status, message = anchoreval.run(check=args.check)
     print(message)
     if status == 0:

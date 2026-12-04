@@ -94,6 +94,44 @@ def in_sample_posts(registry: Registry) -> list[int]:
     return sorted(ids)
 
 
+def _round_name(value: Any) -> str:
+    if isinstance(value, Mapping):
+        return str(value.get("slug") or value.get("name") or "")
+    return str(value or "")
+
+
+def reach(snapshot: Mapping[str, Any], registry: Registry) -> dict[str, Any]:
+    """P85's reading: how many of a round's numeric and discrete titles the frozen registry reaches.
+
+    Reads only the titles of a standings snapshot (``augur standings --round R --out F``);
+    no value is fetched and no outcome read.
+    """
+    titles = [
+        (int(q["post_id"]), str(q.get("title", "")))
+        for q in snapshot["questions"]
+        if q.get("type") in CONTINUOUS_TYPES
+    ]
+    by_rule: dict[str, int] = {}
+    reached: list[dict[str, Any]] = []
+    for pid, title in titles:
+        m = match_title(title, registry)
+        if m is not None:
+            by_rule[m.rule] = by_rule.get(m.rule, 0) + 1
+            reached.append({"post_id": pid, "rule": m.rule, "series": m.key, "title": title})
+    n = len(titles)
+    share = len(reached) / n if n else None
+    held = None if share is None else (0.10 <= share <= 0.25 and share < IN_SAMPLE_REACH / 97)
+    return {
+        "round": _round_name(snapshot.get("round")),
+        "questions": n,
+        "reached": len(reached),
+        "share": None if share is None else round(share, 4),
+        "by_rule": dict(sorted(by_rule.items())),
+        "rows": reached,
+        "P85": _verdict(held),
+    }
+
+
 def load_questions(path: Path = QUESTIONS_PATH) -> list[Question]:
     data = json.loads(path.read_text(encoding="utf-8"))
     return [question_from_post(p) for p in data["posts"]]

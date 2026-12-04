@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from augur.anchor import Fetched, Match, load_registry
-from augur.anchoreval import admitted_values, build, record, slim_post
+from augur.anchoreval import admitted_values, build, reach, record, slim_post
 from augur.anchorfetch import Outcome
 from augur.clock import FixedClock, to_iso
 from augur.leakage import scan_ledger
@@ -139,3 +139,36 @@ async def test_a_resumed_recording_asks_only_what_it_lacks(tmp_path: Path) -> No
             previous=outcomes,
         )
     assert Counting.calls == 1
+
+
+def test_reach_counts_a_rounds_titles_against_the_frozen_registry() -> None:
+    snapshot = {
+        "round": "minibench-2026-12-14",
+        "questions": [
+            {
+                "post_id": 1,
+                "type": "numeric",
+                "title": "What will NVIDIA (NVDA) stock close at on December 18, 2026?",
+            },
+            {"post_id": 2, "type": "numeric", "title": "How many goals will a club score?"},
+            {"post_id": 3, "type": "discrete", "title": "How many seats will a party win?"},
+            {"post_id": 4, "type": "numeric", "title": "What will the population of a town be?"},
+            {"post_id": 6, "type": "numeric", "title": "How many films will a studio release?"},
+            {"post_id": 5, "type": "binary", "title": "Will NVDA close above 200 on 2026-12-18?"},
+        ],
+    }
+    result = reach(snapshot, load_registry())
+    assert result["questions"] == 5
+    assert result["reached"] == 1
+    assert result["by_rule"] == {"quoted": 1}
+    assert result["share"] == 0.2
+    assert result["P85"] == "held"
+    # A quarter is inside 10% to 25% but not a smaller share than 22 of 97.
+    four = {**snapshot, "questions": snapshot["questions"][:4]}
+    assert reach(four, load_registry())["P85"] == "failed"
+
+
+def test_reach_on_no_continuous_title_is_not_readable() -> None:
+    result = reach({"round": "r", "questions": []}, load_registry())
+    assert result["share"] is None
+    assert result["P85"] == "not yet readable"
