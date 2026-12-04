@@ -18,7 +18,7 @@ def test_every_file_forced_into_the_wheel_exists_and_is_in_the_sdist() -> None:
     forced: dict[str, str] = hatch["wheel"]["force-include"]
     sdist = hatch["sdist"]["include"]
     for source, target in forced.items():
-        assert (ROOT / source).is_dir(), source
+        assert (ROOT / source).exists(), source
         assert target.startswith("augur/"), target
         # The wheel is built from the sdist, so the source must travel with it.
         assert any(source.startswith(entry.strip("/")) for entry in sdist), source
