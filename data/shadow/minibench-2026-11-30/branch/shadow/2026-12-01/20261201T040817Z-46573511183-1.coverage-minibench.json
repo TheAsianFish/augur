@@ -1,0 +1,113 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 2,
+ "listed": 9,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 21.1,
+   "post_id": 46855,
+   "question_id": 47113,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 65.2,
+   "post_id": 46856,
+   "question_id": 47114,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 75.5,
+   "post_id": 46857,
+   "question_id": 47115,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 82.1,
+   "post_id": 46859,
+   "question_id": 47117,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 86.4,
+   "post_id": 46861,
+   "question_id": 47119,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 109.9,
+   "post_id": 46863,
+   "question_id": 47121,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 141.8,
+   "post_id": 46865,
+   "question_id": 47123,
+   "reason": "only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped",
+   "seconds": 188.8,
+   "status": "failed",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 152.3,
+   "post_id": 46867,
+   "question_id": 47125,
+   "reason": "",
+   "seconds": 112.4,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 159.7,
+   "post_id": 46869,
+   "question_id": 47127,
+   "reason": "",
+   "seconds": 63.0,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 6
+  }
+ },
+ "run_id": "run_dec9c267240c4be990c4",
+ "skipped": 6,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}

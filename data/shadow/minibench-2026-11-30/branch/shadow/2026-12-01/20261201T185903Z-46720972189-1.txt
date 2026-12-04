@@ -1,0 +1,27 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T18:59:07.167174Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_4be7e87e825a4c6a8b9c", "source": "metaculus:minibench", "timestamp": "2026-12-01T18:59:07.486773Z"}
+shadow tick: 49 question(s) already held in shadow.sqlite
+run run_4be7e87e825a4c6a8b9c (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47151, "reason": "already in the shadow ledger", "run_id": "run_4be7e87e825a4c6a8b9c", "timestamp": "2026-12-01T18:59:10.679180Z"}
+{"event": "probe: route did not answer", "level": "warning", "outcome": "unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_4be7e87e825a4c6a8b9c", "timestamp": "2026-12-01T18:59:40.687859Z"}
+{"event": "route disabled for this run", "level": "warning", "reason": "probe: unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_4be7e87e825a4c6a8b9c", "timestamp": "2026-12-01T18:59:40.691301Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free unavailable   30008 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_4be7e87e825a4c6a8b9c", "skipped": 4, "timestamp": "2026-12-01T18:59:40.694659Z"}
+coverage: 4 listed; 0 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46893/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46894/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/46895/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/46896/ no forecasting model answered the probe
+ledger: run.sqlite (run run_4be7e87e825a4c6a8b9c)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+shadow template on 0 question(s)
+ledger: run.sqlite: 0 recorded, 0 skipped, 0 failed

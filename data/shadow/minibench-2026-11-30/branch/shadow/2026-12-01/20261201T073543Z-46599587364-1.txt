@@ -1,0 +1,54 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T07:35:46.068958Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_1e3fae5c87c4487f8a45", "source": "metaculus:minibench", "timestamp": "2026-12-01T07:35:46.414820Z"}
+shadow tick: 35 question(s) already held in shadow.sqlite
+run run_1e3fae5c87c4487f8a45 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47131, "reason": "already in the shadow ledger", "run_id": "run_1e3fae5c87c4487f8a45", "timestamp": "2026-12-01T07:35:48.660824Z"}
+{"event": "question skipped", "level": "info", "question_id": 47133, "reason": "already in the shadow ledger", "run_id": "run_1e3fae5c87c4487f8a45", "timestamp": "2026-12-01T07:35:48.660960Z"}
+{"event": "probe: route answered", "latency_ms": 1792, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_1e3fae5c87c4487f8a45", "timestamp": "2026-12-01T07:35:50.453727Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1792 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will Argentina's dólar blue sell rate be on December 11, 2026?
+   https://www.metaculus.com/questions/46877/ (numeric)
+   sources: 2 admitted, 0 rejected; members: median 1,685 ARS (80% between 1,660 and 1,720) | median 1,705 ARS (80% between 1,590 and 1,850) | median 1,705 ARS (80% between 1,580 and 1,880) | median 1,718 ARS (80% between 1,655 and 1,800) | median 1,680 ARS (80% between 1,580 and 1,810)
+   combined: median 1,696 ARS (80% between 1,609 and 1,815)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47135, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0282810641, 0.0294558176, 0.0306796836, 0.0319547755, 0.0332833, 0.0346675611, 0.0361099647, 0.0376130231, 0.0391793601, 0.0408117158, 0.0425129524, 0.0442860592, 0.0461341589, 0.0480605137, 0.0500685315, 0.0521617731, 0.0543439588, 0.0566189761, 0.0589675569, 0.0613529177, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1,696 ARS (80% between 1,609 and 1,815)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 07:35 UTC):
+   | 
+   | The two provided sources contain no information about Argentina's dólar blue exchange rate, Rava Bursátil's historical tables, or any parallel-market peso-dollar quotes. [S1] summarizes Javier Milei's presidency and election; [S2] describes historical shortages in Venezuela. Neither addresses the current blue-dollar level, recent trading, or the resolution sources. Consequently, the numbered sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 1,685 ARS (80% between 1,660 and 1,720)) (a) The question resolves on 11 December 2026 (10 calendar days, 8 trading days from today). (b) Current trend: the blue sell rate peaked at 1,740 on 25 November, then slipped to 1,680 by 30 November (−3.4% in five sessions). If the recent drift continues, the rate would edge down to ~1,670 by 11 December. (c) Expert views are split: Ferreres sees gradual further depreciation; Caprarulo warns of a looming regime break. The IMF board decision (expected early December) is the key near-term catalyst—approval could relieve pressure, delay could add 20–40 pesos. December seasonal peso demand (aguinaldo, holidays) typically supports the blue. (d) Low scenario: IMF board approves the review, …
+   | 2. (median 1,705 ARS (80% between 1,590 and 1,850)) (a) Ten calendar days (about seven trading sessions) remain until the 11 December resolution. (b) The blue sell rate closed 30 Nov at ~1,690, up 10.8% YTD; November rose 8.3% but stalled the last week (‑0.6%, ‑0.3%). Seasonal December peso demand (aguinaldo) usually boosts dollar demand. (c) Economists are divided: Ferreres expects gradual further appreciation; Caprarulo sees the FX scheme as unsustainable. The IMF Board may approve the third review in early December, releasing ~US$900 M – approval would compress country risk (now 1,100‑1,140 bp), delay would widen spreads. (d) Low surprise: IMF approval plus central‑bank sales in the parallel market pushes the blue to ~1,580. High …
+   | 3. (median 1,705 ARS (80% between 1,580 and 1,880)) The question resolves in 10 calendar days (11 Dec 2026). The blue sell rate closed at ~1,680 ARS on 30 Nov after a sharp November rally (+8.3%) that stalled in the last week (-0.6%, -0.3%). Key drivers over the next 10 days: IMF Executive Board review (expected early Dec, ~US$900m disbursement), country risk at 15-month highs (~1,100 bp), seasonal peso demand for holidays/aguinaldo, and debate over whether the FX scheme is sustainable. The blue has traded in a 1,390–1,710 range YTD; the CCL reference is ~1,760. A base case sees modest further appreciation to ~1,710–1,720; an IMF disappointment or devaluation scare could push toward 1,800+; a successful review and reserve accumulation could …
+   | 4. (median 1,718 ARS (80% between 1,655 and 1,800)) The question resolves in 10 calendar days (8 trading sessions, with Dec 8 a holiday). The blue sell rate closed November 30 around ARS 1,680 after a sharp November rally (+8.3%) that stalled in the last three sessions. Key drivers over the next two weeks: the IMF board’s expected early-December review (which would release ~US$900m), seasonal peso demand for aguinaldo/holidays (historically blue-supportive), and the elevated country-risk spread (1,100–1,140 bp). Recent daily moves have been 0.3–2.1%; a 2–4% total move over eight sessions is plausible. The 5-peso quote grid and the 1,550–1,900 range suggested by the platform are respected.
+   | 5. (median 1,680 ARS (80% between 1,580 and 1,810)) The question asks for the dólar blue sell rate on 11 December 2026, ten calendar days (about eight trading days) from the latest quote of ~1,680 ARS on 30 November. **Key drivers:** - November saw a sharp 8.3% monthly rise but stalled in the last three sessions (−0.6%, −0.3%, lower again). - December typically brings extra peso demand for holidays and the *aguinaldo* bonus, which tends to lift the blue. - The IMF Executive Board is expected to review Argentina’s EFF in early December; a quick approval could release US$900 m and ease pressure, while a delay would add to the already high country risk (~1,100–1,140 bp). - Economists are split: some see further gradual depreciation; others …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Presidency of Javier Milei](https://en.wikipedia.org/w/index.php?oldid=1387740887) (wikipedia, revision of 2026-11-25)
+   | - [S2] [Shortages in Venezuela](https://en.wikipedia.org/w/index.php?oldid=1388476085) (wikipedia, revision of 2026-11-28)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_1e3fae5c87c4487f8a45", "skipped": 2, "timestamp": "2026-12-01T07:37:55.041833Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46873/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46875/ already in the shadow ledger
+ledger: run.sqlite (run run_1e3fae5c87c4487f8a45)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46877, "question_id": 47135, "question_type": "numeric", "timestamp": "2026-12-01T07:39:38.230361Z"}
+shadow template on 1 question(s)
+post 46877 (numeric): template CDF of 201 points; p10=1598, p20=1629, p40=1670, p60=1711, p80=1768, p90=1835
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

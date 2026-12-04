@@ -1,0 +1,51 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T21:06:22.063261Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_9b8080b7f3604ba8b31c", "source": "metaculus:minibench", "timestamp": "2026-12-01T21:06:22.318656Z"}
+shadow tick: 50 question(s) already held in shadow.sqlite
+run run_9b8080b7f3604ba8b31c (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 646, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_9b8080b7f3604ba8b31c", "timestamp": "2026-12-01T21:06:23.545895Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        646 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the United States have officially invited Ukraine to the Miami G20 Leaders' Summit before December 12, 2026?
+   https://www.metaculus.com/questions/46897/ (binary)
+   sources: 3 admitted, 0 rejected; members: 15% | 12% | 35% | 15% | 20%
+   combined: 15%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47155, "source": "api", "probability_yes": 0.15, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 15%**, the median of 5 independent forecasts (15%, 12%, 35%, 15%, 20%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 21:06 UTC):
+   | 
+   | The three provided sources are general reference articles that do not address the specific question of whether the United States will officially invite Ukraine to the 2026 G20 Leaders' Summit in Miami before December 12, 2026. [S1] describes the G20’s history, membership, and role but contains no information about the 2026 summit’s host, date, or guest‑invitation process. [S2] outlines peace negotiations in the Russo‑Ukrainian war up to late 2025 and does not mention any G20 summit or invitation to Ukraine. [S3] surveys the foreign policy of the second Trump administration through late November 2026 but does not reference the Miami G20 summit, its guest list, or any statement about inviting Ukraine. Because none of the sources discuss the 2026 Miami summit’s invited guest countries, the U.S. host’s published list, or recent public statements by President Trump or President Zelenskyy on this matter, they provide no evidence bearing on the resolution criteria. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (15%) (a) Time left: ~10.5 days until the Dec 12 00:00 UTC resolution deadline. The summit is Dec 14–15. (b) Status quo: No official invitation. Ukraine is absent from the host’s published guest list (last updated ~Nov 19 with Armenia’s addition). Trump’s most recent remark (Nov 29) was “We’ll see what happens.” Zelensky stated Nov 21 that no official invitation had been received despite leaders urging one. (c) Base rate: Hosts typically finalize guest lists 2–4 weeks before a G20 summit. Late additions occur (Armenia ~Nov 19), but the window is narrowing rapidly. (d) Research adjusts downward: Trump’s Oct pledge to invite “without any problem” has not been acted on; his Nov 29 hedging suggests …
+   | 2. (12%) (a) Time left: The forecasting window closes in ~3 hours, but the resolution deadline is 00:00 UTC Dec 12 (11 days). The summit is Dec 14–15. (b) Status quo: Ukraine is absent from the host’s published guest list (13 countries + Armenia added Nov 19). No official invitation has been announced by the White House, State Department, Trump, or Zelenskyy. Trump’s latest remark (Nov 29) was “We’ll see what happens.” (c) Base rate: G20 hosts typically finalize guest lists 4–8 weeks before the summit. Armenia’s addition on Nov 19 (25 days out) was late; we are now 13 days out with the Sherpa meeting (Dec 10–12) imminent. Late additions this close are rare. (d) Research: Provided sources are …
+   | 3. (35%) The question closes in 3 hours, but the resolution deadline is 00:00 UTC December 12—about 10 days away. The status quo: Ukraine is not on the published guest list (13 countries invited as of mid-November, with Armenia added ~Nov 19 showing the process was still open). Trump said in October he’d invite Zelensky “without any problem,” but on Nov 29 said only “We’ll see what happens.” Zelensky confirmed Nov 21 that no official invitation had been received, though allies were lobbying Washington. Base rate: G20 hosts routinely invite 5–15 guests; Ukraine’s war makes it a natural candidate. However, Russia (a G20 member) was invited in September, and Trump’s transactional approach to Ukraine …
+   | 4. (15%) (a) Time left: ~11 days until the Dec 12 00:00 UTC resolution deadline (question closes in 3 hours, but the invitation window stays open until Dec 12). (b) Status quo: As of late November, the U.S. has published a guest list of 13 countries; Ukraine is not on it. The last addition (Armenia) was ~Nov 19. No official invitation to Ukraine has been announced. (c) Base rate: G20 hosts typically finalize guest lists weeks before the summit; late additions are rare but not unprecedented (Armenia added ~3 weeks out). (d) Research moves: Trump said in October he’d invite Zelensky “without any problem,” but on Nov 29 replied “We’ll see what happens.” Zelensky stated Nov 21 that Kyiv still had no …
+   | 5. (20%) (a) Time left: The resolution deadline is 00:00 UTC on 12 December 2026 – 11 days from now. The forecast itself closes in 3 hours, but the event window remains open. (b) Status quo: As of late November, Ukraine is not on the published guest list; President Trump’s latest remark (29 Nov) was “We’ll see what happens,” and President Zelenskyy confirmed (21 Nov) that no official invitation had been received. No White House, State Department, or Ukrainian statement has announced an invitation. (c) Base rate: Past G20 hosts have added guest countries up to weeks before the summit (e.g., Armenia added ~19 Nov). However, invitations for a major non‑member involved in a conflict with a G20 member …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [G20](https://en.wikipedia.org/w/index.php?oldid=1388064718) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Peace negotiations in the Russo-Ukrainian war (2022–present)](https://en.wikipedia.org/w/index.php?oldid=1387809129) (wikipedia, revision of 2026-11-25)
+   | - [S3] [Foreign policy of the second Trump administration](https://en.wikipedia.org/w/index.php?oldid=1388912669) (wikipedia, revision of 2026-11-30)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_9b8080b7f3604ba8b31c", "skipped": 0, "timestamp": "2026-12-01T21:07:06.287280Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_9b8080b7f3604ba8b31c)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46897, "question_id": 47155, "question_type": "binary", "timestamp": "2026-12-01T21:07:35.397718Z"}
+shadow template on 1 question(s)
+post 46897 (binary): template 25.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

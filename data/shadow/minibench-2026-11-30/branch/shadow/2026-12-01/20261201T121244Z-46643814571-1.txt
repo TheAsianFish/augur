@@ -1,0 +1,90 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T12:12:47.448804Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_9db8181c3e7e4f28b134", "source": "metaculus:minibench", "timestamp": "2026-12-01T12:12:47.702256Z"}
+shadow tick: 42 question(s) already held in shadow.sqlite
+run run_9db8181c3e7e4f28b134 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47139, "reason": "already in the shadow ledger", "run_id": "run_9db8181c3e7e4f28b134", "timestamp": "2026-12-01T12:12:52.831172Z"}
+{"event": "question skipped", "level": "info", "question_id": 47140, "reason": "already in the shadow ledger", "run_id": "run_9db8181c3e7e4f28b134", "timestamp": "2026-12-01T12:12:52.831307Z"}
+{"event": "question skipped", "level": "info", "question_id": 47141, "reason": "already in the shadow ledger", "run_id": "run_9db8181c3e7e4f28b134", "timestamp": "2026-12-01T12:12:52.831336Z"}
+{"event": "question skipped", "level": "info", "question_id": 47142, "reason": "already in the shadow ledger", "run_id": "run_9db8181c3e7e4f28b134", "timestamp": "2026-12-01T12:12:52.831361Z"}
+{"event": "probe: route answered", "latency_ms": 960, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_9db8181c3e7e4f28b134", "timestamp": "2026-12-01T12:12:53.791862Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        960 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== Will the SDNY bankruptcy court have entered an order authorizing airBaltic's Tranche 2 or Tranche 3 DIP borrowing by 11:59 p.m. ET on December 11, 2026?
+   https://www.metaculus.com/questions/46885/ (binary)
+   sources: 2 admitted, 0 rejected; members: 75% | 72% | 82% | 82% | 65%
+   combined: 75%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47143, "source": "api", "probability_yes": 0.75, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 75%**, the median of 5 independent forecasts (75%, 72%, 82%, 82%, 65%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 12:12 UTC):
+   | 
+   | The two provided sources — [S1] on the Airbus A220 and [S2] on Scandinavian Airlines — contain no information about the airBaltic Chapter 11 case (No. 26‑12188) in the Southern District of New York, the €350 million DIP facility, the Tranche 2/3 priming motion, the hearing scheduled for 9 December 2026, or any docket entries reflecting an order authorizing those tranches. They discuss aircraft specifications and a different airline’s history and restructuring, but do not bear on the question. Therefore, based solely on the numbered sources, there is no relevant evidence to assess whether a priming order will be entered by 11:59 p.m. ET on 11 December 2026. [S1] [S2]
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (75%) (a) Time left: The resolution deadline is 11:59 p.m. ET on 11 December 2026 – ten days from now. The priming hearing is set for 9 December (with 10 December reserved). (b) Status quo: As of 27 November no priming order has been entered; Tranches 2/3 remain unavailable. The debtors face a cash crunch in early December and liquidation without the funds. (c) Base rate: In Chapter 11 cases where a DIP priming motion is supported by the unsecured creditors’ committee and the going‑concern value far exceeds liquidation recovery (here ~€251 M vs. €28–56 M), courts grant the motion roughly 70–80 % of the time. (d) Case‑specific factors: The Latvian parliament approved a €175 M guarantee for Tranche …
+   | 2. (72%) (a) Time left: 10 days until the 11:59 p.m. ET December 11 deadline. The priming hearing is set for December 9 (with December 10 reserved), leaving only 1–2 business days after the hearing for an order to be entered. (b) Status quo: As of November 27 (docket 319), no priming order has been entered. Tranches 2‑3 remain unavailable. The debtor warns cash runs out in early December; liquidation would follow without the tranches. (c) Base rate: In SDNY Chapter 11 cases, courts almost always grant emergency DIP motions when liquidity is imminent and the creditors’ committee supports the relief. However, contested priming motions with noteholder objections and required revisions to the proposed …
+   | 3. (82%) (a) Time left: ~10.5 days until the 11:59 p.m. ET Dec. 11 deadline. The critical priming hearing is set for Dec. 9 (with Dec. 10 reserved), leaving only 1–2 business days for the court to enter an order after the hearing concludes. (b) Status quo: As of Nov. 27 (docket #319), no priming order has been entered. Tranches 2–3 remain locked. The debtors have warned cash runs out in early December, making the hearing a de facto emergency matter. (c) Base rate: In SDNY Chapter 11 cases, contested DIP priming motions with UCC support and a clear going-concern premium (here ~€251M vs. €28.5–56.1M liquidation) are granted in the vast majority of instances, often from the bench or within days. (d) …
+   | 4. (82%) (a) Time left: The priming hearing is set for 9 Dec (with 10 Dec reserved). The resolution deadline is 11 Dec 23:59 ET, giving roughly two business days after the hearing for an order to be entered. (b) Status quo: As of 27 Nov no priming order has been entered (docket at 319 entries). The motion is fully briefed, the creditors’ committee supports entry subject to agreed‑in‑concept comments, and the Latvian parliament has approved a €175 m guarantee for Tranche 2. (c) Base rate: In Chapter 11 cases, DIP priming motions that enjoy committee support and show a large going‑concern premium over liquidation (here €251 m vs. €28–56 m) are granted in roughly 80–85 % of instances, though …
+   | 5. (65%) (a) Time left: The question closes in 3 hours (15:00 UTC Dec 1), but the relevant deadline is 11:59 p.m. ET Dec 11 — 10 days away. The priming hearing is Dec 9 (with Dec 10 reserved), leaving only 1–2 days after the hearing for docket entry. (b) Status quo: No priming order has been entered as of Nov 27 (docket 319). Tranches 2–3 remain locked. Cash runs out in the first half of December; without the order, the airline faces liquidation (recovery €28.5–56.1M vs. €251M going-concern value). (c) Base rate: In SDNY Chapter 11 cases, critical DIP/priming motions with UCC support and a stark liquidation alternative are typically granted, often from the bench or within days. However, contested …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Airbus A220](https://en.wikipedia.org/w/index.php?oldid=1388536909) (wikipedia, revision of 2026-11-28)
+   | - [S2] [Scandinavian Airlines](https://en.wikipedia.org/w/index.php?oldid=1388082380) (wikipedia, revision of 2026-11-26)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+
+== How many companies will be removed from the Nasdaq-100 Index in the December 2026 annual reconstitution?
+   https://www.metaculus.com/questions/46886/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 6 companies (80% between 3 and 8) | median 6 companies (80% between 3 and 8) | median 6 companies (80% between 3 and 8) | median 6 companies (80% between 3 and 8) | median 6 companies (80% between 3 and 9)
+   combined: median 6 companies (80% between 3 and 8)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47144, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0082084999, 0.022313016, 0.060653066, 0.15, 0.3, 0.5, 0.69, 0.83, 0.9214775472, 0.970018974, 0.9889705969, 0.9959425094, 0.9985073326]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 6 companies (80% between 3 and 8)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 12:15 UTC):
+   | 
+   | The provided sources contain no information about the December 2026 Nasdaq-100 annual reconstitution. [S1] discusses historical Nasdaq-100 components only through October 2026. [S2] covers U.S. political and social events in 2026. [S3], [S4], and [S5] concern the Russell 2000, Interactive Brokers, and Russell 1000 indices respectively. None address the upcoming Nasdaq-100 reconstitution announcement expected December 11, 2026, nor the number of companies to be removed.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 6 companies (80% between 3 and 8)) The Nasdaq-100 December reconstitution announcement is still 10 days away (Dec 11), but the ranking snapshot was fixed at the Nov 30 close. Historical turnover shows 3 removals in Dec 2024 and 6 in Dec 2025, with a long-run average near 6. Current reporting identifies at least three members (Alnylam, CoreWeave, Nebius) likely ranked below 125, triggering automatic deletion, plus four more (Microchip, DexCom, Charter, Old Dominion) that could fall out of the top 100 and lose the retention buffer. Conversely, some at-risk names may have recovered in the final sessions, and the buffer protects recent additions ranked 101–125. The net effect points to a central estimate of 6 removals, with a …
+   | 2. (median 6 companies (80% between 3 and 8)) (a) The Nasdaq-100 reconstitution announcement is expected after the close on 11 Dec 2026, about 10 days from now. The question closes in 3 hours, but the outcome will be determined by that announcement. (b) Current trends: late-November rankings show several members (Alnylam, CoreWeave, Nebius) likely below the top 125 (automatic removal) and a few more at risk if they don’t re-enter the top 100. Historical average is ~6 removals; 2025 had 6, 2024 had 3. The background suggests a plausible range of 4–8. (c) No explicit expert/market consensus is provided, but the methodology and recent data point to a central tendency around 6. (d) Low surprise: at-risk members recover, few fall out of top …
+   | 3. (median 6 companies (80% between 3 and 8)) The announcement is 10 days away (Dec 11), so the outcome is still uncertain. Historical December reconstitutions show 3 removals (2024) and 6 (2025), with a ~6 long-run average. Current reporting identifies three likely automatic removals (outside top 125) and four more at risk (outside top 100 but inside top 125, where retention buffers may save some). The plausible range cited is 4–8, centered near the historical mean.
+   | 4. (median 6 companies (80% between 3 and 8)) The Nasdaq-100 annual reconstitution announcement is expected December 11, 2026, based on November 30 market-cap rankings. Historical December turnover averages ~6 removals (2025: 6, 2024: 3, decade average ~6). Current reporting identifies three likely automatic removals (Alnylam, CoreWeave, Nebius, ranked outside top 125) and four members at risk if they fall outside the top 100 (Microchip, DexCom, Charter, Old Dominion). Strategy (MSTR) appears protected by the 101–125 retention buffer. Additions (Anthropic, GM) don't directly affect removal count. Given tight clustering near cutoffs and methodology buffers, the outcome likely falls in the 4–8 range with a center near the historical norm …
+   | 5. (median 6 companies (80% between 3 and 9)) (from the model's reasoning trace) We are on 2026-12-01, question closes in 3 hours (2026-12-01 15:03 UTC). The reconstitution announcement is expected after close on December 11, 2026. So the outcome is not yet known. We need to forecast the number of companies removed in the December 2026 annual reconstitution. We have background info: typical December turnover about 6 additions/deletions over past decade. Recent: Dec 2025 removed 6, Dec 2024 removed 3. The description says plausible outcome range roughly 4-8 removals. Also mentions several current members appear to rank outside top 125 (automatic removal) and some at risk if not top 100. Additions: Anthropic and GM likely entrants. …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Historical components of the Nasdaq-100](https://en.wikipedia.org/w/index.php?oldid=1379454387) (wikipedia, revision of 2026-10-10)
+   | - [S2] [2026 in the United States](https://en.wikipedia.org/w/index.php?oldid=1388949049) (wikipedia, revision of 2026-12-01)
+   | - [S3] [Russell 2000 Index](https://en.wikipedia.org/w/index.php?oldid=1381122316) (wikipedia, revision of 2026-10-20)
+   | - [S4] [Interactive Brokers](https://en.wikipedia.org/w/index.php?oldid=1389010916) (wikipedia, revision of 2026-12-01)
+   | - [S5] [Russell 1000 Index](https://en.wikipedia.org/w/index.php?oldid=1380756159) (wikipedia, revision of 2026-10-17)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_9db8181c3e7e4f28b134", "skipped": 4, "timestamp": "2026-12-01T12:19:20.478781Z"}
+coverage: 6 listed; 2 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46881/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46882/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46883/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46884/ already in the shadow ledger
+ledger: run.sqlite (run run_9db8181c3e7e4f28b134)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46885, "question_id": 47143, "question_type": "binary", "timestamp": "2026-12-01T12:21:19.488871Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46886, "question_id": 47144, "question_type": "discrete", "timestamp": "2026-12-01T12:23:38.648269Z"}
+shadow template on 2 question(s)
+post 46885 (binary): template 72.0%
+post 46886 (discrete): template CDF of 14 points; p10=2.68, p20=3.818, p40=5.002, p60=6.016, p80=7.345, p90=9.421
+ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed

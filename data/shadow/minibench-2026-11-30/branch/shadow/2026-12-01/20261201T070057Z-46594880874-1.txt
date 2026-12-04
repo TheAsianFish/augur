@@ -1,0 +1,57 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T07:00:59.854183Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_0aa9e16d1fc24512ba41", "source": "metaculus:minibench", "timestamp": "2026-12-01T07:01:00.061873Z"}
+shadow tick: 34 question(s) already held in shadow.sqlite
+run run_0aa9e16d1fc24512ba41 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47129, "reason": "already in the shadow ledger", "run_id": "run_0aa9e16d1fc24512ba41", "timestamp": "2026-12-01T07:01:02.230330Z"}
+{"event": "question skipped", "level": "info", "question_id": 47131, "reason": "already in the shadow ledger", "run_id": "run_0aa9e16d1fc24512ba41", "timestamp": "2026-12-01T07:01:02.230441Z"}
+{"event": "probe: route answered", "latency_ms": 4063, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_0aa9e16d1fc24512ba41", "timestamp": "2026-12-01T07:01:06.294015Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       4063 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Norse Atlantic ASA's (OSE: NORSE) closing share price on 11 December 2026 be at or above NOK 0.020?
+   https://www.metaculus.com/questions/46875/ (binary)
+   sources: 5 admitted, 0 rejected; members: 38% | 42% | 45% | 35% | 40%
+   combined: 40%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47133, "source": "api", "probability_yes": 0.4, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 40%**, the median of 5 independent forecasts (38%, 42%, 45%, 35%, 40%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 07:01 UTC):
+   | 
+   | The sources confirm that Norse Atlantic Airways AS (the Norwegian operating company) suspended flights on 26 November 2026 and filed for bankruptcy on 27 November 2026 [S1]. The listed parent Norse Atlantic ASA and its UK subsidiary Norse Atlantic UK Ltd were not part of the bankruptcy petition; management continued to explore options for the remaining parts of the group [S1]. Norse Atlantic UK Ltd cancelled all flights on 27 November 2026, with discussions over its future described as ongoing [S3]. The sources provide no share price data, no trading history, no market capitalization figures, no information on scheduled corporate events before 11 December 2026, and no detail on the progress or likelihood of any financing or takeover solution for the parent company. They also do not mention any reverse split or delisting proceedings. The Wikipedia entries for Vikings [S2], Norwegian Air Shuttle [S4], and Shetland [S5] are irrelevant to the question. In summary, the sources establish only the late-November operational collapse of the Norwegian AOC holder and the uncertain status of the parent and UK subsidiary, but contain no information bearing on the share price level on 11 December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (38%) a) Time left: 10 calendar days (about 7 trading sessions) until the 11 December close. The forecasting window closes in 3 hours, but the resolution date is fixed. b) Status quo: The Norwegian operating company is in bankruptcy; the listed parent and UK subsidiary have no flights, no fleet (lessors terminated leases), and are searching for a rescue deal that “may not be found.” The share closed at NOK 0.0237 on 30 November but traded 0.0121–0.0271 that day — daily swings of 50–100% are routine. c) Base rate: In comparable airline distress cases where the main AOC holder files bankruptcy and the parent holds only a subsidiary AOC and disputed claims, equity typically trades to near-zero (well …
+   | 2. (42%) (a) Time left: 10 calendar days until the resolution date (11 Dec 2026), though the forecast locks in 3 hours from now. (b) Status quo: The Norwegian AOC holder is in bankruptcy; the listed parent and UK subsidiary remain alive but have no flights, no revenue, and face lessor termination disputes. The share closed at NOK 0.0237 on 30 Nov — only ~18% above the NOK 0.020 threshold — with intraday swings of 50–100% routine. (c) Base rate: In comparable “rescue or liquidation” situations for listed airline parents after an operating subsidiary files for bankruptcy, equity typically trades to near zero unless a value‑preserving deal is announced. Most such episodes end in heavy dilution or …
+   | 3. (45%) (a) Time left: 10 calendar days (~7–8 trading sessions) until 11 Dec 2026. The question closes in 3 hours, but the target price is observed on 11 Dec. (b) Status quo: The Norwegian AOC holder is in bankruptcy; the listed parent and UK subsidiary have no flights, no aircraft, and are hunting a rescue that “may not be found.” The share trades in Euronext’s Recovery Box with 50–100 % daily swings. The 30 Nov close was NOK 0.0237, just 18 % above the NOK 0.020 threshold. (c) Base rate: In comparable airline parent rescues after opco bankruptcy, equity typically trades at deep option value; many such situations end with equity near zero, but a minority see a last-minute deal that lifts the price …
+   | 4. (35%) (a) Time left: 10 calendar days (about 8 trading sessions) until the 11 Dec close. The forecast question itself closes in 3 hours, but the target date is 11 Dec. (b) Status quo: The Norwegian AOC holder is in bankruptcy; the listed parent and UK subsidiary are hunting for a rescue deal with no deadline announced. The last close (30 Nov) was NOK 0.0237, already above the NOK 0.020 threshold, but intraday swings of 50–100% are routine and the stock trades in Euronext’s “Recovery Box.” (c) Base rate: In distressed airline parents where the main operating subsidiary files for bankruptcy, equity typically drifts toward zero unless a concrete financing/takeover announcement arrives. Most such …
+   | 5. (40%) (a) Time left: 10 calendar days (≈7 trading sessions) until 11 Dec 2026. (b) Status quo: Parent ASA and UK sub survive but have no aircraft, no revenue, and no announced rescue. Last close 30 Nov was NOK 0.0237 (above threshold), but intraday range 0.0121–0.0271 shows extreme volatility. (c) Base rate: Post-bankruptcy-of-main-opco equity stubs typically decay to near zero; <20% see a value-preserving rescue within two weeks. (d) Research: No scheduled catalysts 1–11 Dec; lessors have terminated leases (disputed); UK CAA monitoring. Any deal would spike price, but silence favors drift lower. (e) Yes scenario: White-knight financing announced or speculative squeeze lifts close ≥0.020. No …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Norse Atlantic Airways](https://en.wikipedia.org/w/index.php?oldid=1388988456) (wikipedia, revision of 2026-12-01)
+   | - [S2] [Vikings](https://en.wikipedia.org/w/index.php?oldid=1386716928) (wikipedia, revision of 2026-11-20)
+   | - [S3] [Norse Atlantic UK](https://en.wikipedia.org/w/index.php?oldid=1388952793) (wikipedia, revision of 2026-12-01)
+   | - [S4] [Norwegian Air Shuttle](https://en.wikipedia.org/w/index.php?oldid=1388117118) (wikipedia, revision of 2026-11-26)
+   | - [S5] [Shetland](https://en.wikipedia.org/w/index.php?oldid=1388793807) (wikipedia, revision of 2026-11-30)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_0aa9e16d1fc24512ba41", "skipped": 2, "timestamp": "2026-12-01T07:03:17.925145Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46871/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46873/ already in the shadow ledger
+ledger: run.sqlite (run run_0aa9e16d1fc24512ba41)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46875, "question_id": 47133, "question_type": "binary", "timestamp": "2026-12-01T07:05:09.922554Z"}
+shadow template on 1 question(s)
+post 46875 (binary): template 42.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

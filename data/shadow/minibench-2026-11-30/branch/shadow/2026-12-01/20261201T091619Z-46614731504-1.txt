@@ -1,0 +1,60 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T09:16:22.250395Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_0ef7def5587f4c039c2b", "source": "metaculus:minibench", "timestamp": "2026-12-01T09:16:22.518611Z"}
+shadow tick: 37 question(s) already held in shadow.sqlite
+run run_0ef7def5587f4c039c2b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47131, "reason": "already in the shadow ledger", "run_id": "run_0ef7def5587f4c039c2b", "timestamp": "2026-12-01T09:16:26.719755Z"}
+{"event": "question skipped", "level": "info", "question_id": 47133, "reason": "already in the shadow ledger", "run_id": "run_0ef7def5587f4c039c2b", "timestamp": "2026-12-01T09:16:26.719936Z"}
+{"event": "question skipped", "level": "info", "question_id": 47135, "reason": "already in the shadow ledger", "run_id": "run_0ef7def5587f4c039c2b", "timestamp": "2026-12-01T09:16:26.720028Z"}
+{"event": "question skipped", "level": "info", "question_id": 47137, "reason": "already in the shadow ledger", "run_id": "run_0ef7def5587f4c039c2b", "timestamp": "2026-12-01T09:16:26.720105Z"}
+{"event": "probe: route answered", "latency_ms": 745, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_0ef7def5587f4c039c2b", "timestamp": "2026-12-01T09:16:27.466033Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        745 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the bankruptcy court enter an order granting airBaltic's priming motion before December 11, 2026?
+   https://www.metaculus.com/questions/46880/ (binary)
+   sources: 4 admitted, 0 rejected; members: 40% | 65% | 70% | 75% | 45%
+   combined: 65%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47138, "source": "api", "probability_yes": 0.65, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 65%**, the median of 5 independent forecasts (40%, 65%, 70%, 75%, 45%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 09:16 UTC):
+   | 
+   | The provided sources contain no information relevant to airBaltic's Chapter 11 case, its priming motion, the bankruptcy court docket, or the scheduled December 9, 2026 hearing. S1 discusses military drill commands, S2 covers Delta Air Lines' history, S3 describes the Russian language, and S4 addresses Scandinavian Airlines' restructuring. None mention airBaltic, the Southern District of New York bankruptcy proceedings, DIP financing, lien priming, or any related court dates.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (40%) The priming hearing is set for December 9–10, 2026, just 8–9 days from now. Although the court is clearly motivated to act before airBaltic runs out of cash in mid‑December, the resolution criteria require a signed order on the docket by December 10 (ET). In contested priming hearings, judges frequently rule from the bench but then direct counsel to submit a formal order, a process that “can take days.” With bondholder objections pending and a consent solicitation that may or may not produce a stipulated order before the hearing, there is a significant chance the written order will not be entered until December 11 or later. The status quo (no order yet, hearing not held) and the explicit …
+   | 2. (65%) (a) **Time left**: The priming hearing is set for December 9 (with December 10 reserved); the resolution deadline is docket entry by December 10. As of December 1, there are 9 days until the hearing and 10 days until the cutoff. (b) **Status quo**: No priming order has been entered. The docket shows only objections, a creditor‑committee support letter, and a pending consent solicitation (votes due December 3). The debtors’ liquidity runs out in early December, creating urgency. (c) **Base rate**: In contested Chapter 11 priming hearings, courts grant priming in roughly 70‑80 % of cases when DIP financing is essential and no viable alternative exists. When granted from the bench, a signed …
+   | 3. (70%) (a) Time left: The priming hearing is scheduled for December 9–10, 2026 (8–9 days from now). An order must be entered on the docket by December 10 (Eastern Time) to resolve Yes. (b) Status quo: As of November 30, no priming order has been entered; the docket shows only briefing and scheduling entries. The court has not yet ruled. (c) Base rate: In Chapter 11 cases where DIP financing is essential to avoid imminent liquidation, courts frequently grant priming motions, but the entry of a signed order after a contested hearing often takes several days. (d) Research movers: The debtors face a cash crisis in early December; the official unsecured creditors’ committee supports priming; Latvia has …
+   | 4. (75%) (a) Time left: The priming hearing is set for Dec 9–10, 2026; the resolution deadline is entry of a written order by Dec 10 (ET). Today is Dec 1, so the hearing is 8 days away and the order must be docketed within ~9 days. (b) Status quo: The case is on track for the scheduled hearing. The debtors have a proposed order ready; the court has already approved the DIP facility subject to priming. If the judge rules from the bench on Dec 9 or 10, counsel can submit a signed order the same day. (c) Base rate: In contested airline Chapter 11s, priming motions are granted in the vast majority of cases when the alternative is liquidation and no other financing exists. Judges typically act quickly …
+   | 5. (45%) (a) Time left: 9 days until the December 9 hearing, 10 days until the December 10 docket deadline. (b) Status quo: No priming order entered as of November 30; the motion is contested with bondholder objections and a pending consent solicitation. (c) Base rate: In SDNY Chapter 11 cases, contested priming motions typically see orders entered 2–4 weeks post-hearing; same-day entry occurs mainly with consensual stipulations. (d) Research: The consent solicitation (votes due Dec 3, meeting Dec 4) could produce a stipulated order entered well before Dec 10, but debtors call it “incomplete and may fail.” If it fails, the December 9–10 evidentiary hearing (with expert testimony) makes a bench …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Drill commands](https://en.wikipedia.org/w/index.php?oldid=1362386641) (wikipedia, revision of 2026-07-03)
+   | - [S2] [Delta Air Lines](https://en.wikipedia.org/w/index.php?oldid=1387747143) (wikipedia, revision of 2026-11-25)
+   | - [S3] [Russian language](https://en.wikipedia.org/w/index.php?oldid=1388679225) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Scandinavian Airlines](https://en.wikipedia.org/w/index.php?oldid=1388082380) (wikipedia, revision of 2026-11-26)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_0ef7def5587f4c039c2b", "skipped": 4, "timestamp": "2026-12-01T09:18:48.035949Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46873/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46875/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46877/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46879/ already in the shadow ledger
+ledger: run.sqlite (run run_0ef7def5587f4c039c2b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46880, "question_id": 47138, "question_type": "binary", "timestamp": "2026-12-01T09:21:37.928671Z"}
+shadow template on 1 question(s)
+post 46880 (binary): template 38.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

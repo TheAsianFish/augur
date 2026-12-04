@@ -866,19 +866,43 @@ reported as "not provably prior", never as held.
 ### The reading on the day of the merge
 
 <!-- augur:begin shadowread -->
-**minibench-2026-11-30**, read as of 2026-11-29T15:31Z (`augur shadowread --round minibench-2026-11-30`, inputs committed in `data/shadow/minibench-2026-11-30/`). Standings snapshot: none of this round on the branch yet (the round has not opened).
+**minibench-2026-11-30**, read as of 2026-12-04T09:57Z (`augur shadowread --round minibench-2026-11-30`, inputs committed in `data/shadow/minibench-2026-11-30/`). Standings snapshot: `20261203T090329Z-minibench.json`, fetched 2026-12-03T09:03Z, 60 questions, first opened 2026-11-30T17:48:26Z, every question closed.
 
-- Shadow exports on the branch: 1, of which 0 forecast a question.
-- The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast).
-- The chain since M17's merge (2026-11-27T17:46Z): 80 runs, 79 gaps, median 30.3 min, largest 58.9 min, smallest 0.1 min; 70 of 79 within 10 minutes of 30. After a tick that forecast: 0 gaps, median none.
+- Shadow exports on the branch: 43, of which 33 forecast a question.
+- The first two ticks: `20261129T052608Z-46229091614-1` (0 forecast); `20261130T181805Z-46482696445-1` (3 forecast).
+- The first two that forecast: `20261130T181805Z-46482696445-1` (3 forecast); `20261130T190712Z-46491621444-1` (3 forecast).
+- The second tick forecast 0 of the first's questions.
+- The chain since M17's merge (2026-11-27T17:46Z): 296 runs, 295 gaps, median 30.3 min, largest 59.2 min, smallest 0.1 min; 253 of 295 within 10 minutes of 30. After a tick that forecast: 33 gaps, median 36.5 min.
 - Rebuilt shadow ledger: 0 leakage violations; 0 runs and 0 submissions that are not dry runs.
-- Runs since the merge that failed or were cut off after starting: 0.
+- Runs since the merge that failed or were cut off after starting: 8: 46501090464 failure at 2026-11-30T19:58Z (shadow: Fail if a step failed); 46509323794 failure at 2026-11-30T20:44Z (shadow: Fail if a step failed); 46526291647 failure at 2026-11-30T22:21Z (shadow: Fail if a step failed); 46563091810 failure at 2026-12-01T02:42Z (shadow: Fail if a step failed); 46573511183 failure at 2026-12-01T04:07Z (shadow: Fail if a step failed); 46675516780 failure at 2026-12-01T15:08Z (shadow: Fail if a step failed); 46705343421 failure at 2026-12-01T17:37Z (shadow: Fail if a step failed); 46772472019 failure at 2026-12-01T23:43Z (shadow: Fail if a step failed)
+
+| Opened (UTC day) | Questions | Augur | Template | `stat` | `blend` | All four | Ticks |
+|---|---|---|---|---|---|---|---|
+| 2026-11-30 | 20 | 20 | 20 | 6 | 20 | 6 | 8 |
+| 2026-12-01 | 37 | 33 | 33 | 17 | 33 | 17 | 29 |
+| 2026-12-02 | 3 | 3 | 3 | 2 | 3 | 2 | 5 |
+| total | 60 | 56 | 56 | 25 | 56 | 25 | 43 |
+
+Questions without all four rows, by cause:
+
+- missed: too little time left (0.0 min before its deadline, under the 4 a forecast needs): 1
+- no stat row: 3
+- skipped: already in the shadow ledger: 28
+- skipped: no forecasting model answered the probe: 3
+
+The day's calls by project (model calls from the exports, template forecasts counted at 15 calls each, an estimate):
+
+| UTC day | Project | Model calls | Template forecasts | About |
+|---|---|---|---|---|
+| 2026-11-30 | `minibench` | 167 | 20 | 467 |
+| 2026-12-01 | `minibench` | 258 | 32 | 738 |
+| 2026-12-02 | `minibench` | 21 | 4 | 81 |
 
 | Prediction | Rule | Reading | Verdict |
 |---|---|---|---|
-| P70 | first aggregate within 60 min of the first opens_at | the round has not opened | not yet readable |
-| P71 | median gap after a forecasting tick in [30, 50] min | 0 gap(s) after a forecasting tick | not yet readable |
-| P72 | 60% to 90% of the round's questions hold all four, and at least 20 | no question yet | not yet readable |
+| P70 | first aggregate within 60 min of the first opens_at | first aggregate 33.0 min after the first opens_at | held |
+| P71 | median gap after a forecasting tick in [30, 50] min | median 36.5 min over 33 gaps | held |
+| P72 | 60% to 90% of the round's questions hold all four, and at least 20 | 25 of 60 hold all four (41.7%) | failed |
 <!-- augur:end shadowread -->
 
 On the day of the merge, the round has not opened. MiniBench listed no open

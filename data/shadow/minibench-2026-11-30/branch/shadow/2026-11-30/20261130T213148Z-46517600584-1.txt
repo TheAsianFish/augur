@@ -1,0 +1,167 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T21:31:51.225460Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_384408eef3924a38b072", "source": "metaculus:minibench", "timestamp": "2026-11-30T21:31:51.436411Z"}
+shadow tick: 10 question(s) already held in shadow.sqlite
+run run_384408eef3924a38b072 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46838/", "retry_after": 10.0, "run_id": "run_384408eef3924a38b072", "status_code": 429, "timestamp": "2026-11-30T21:31:58.463713Z"}
+{"event": "question skipped", "level": "info", "question_id": 47096, "reason": "already in the shadow ledger", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718536Z"}
+{"event": "question skipped", "level": "info", "question_id": 47098, "reason": "already in the shadow ledger", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718639Z"}
+{"event": "question skipped", "level": "info", "question_id": 47099, "reason": "already in the shadow ledger", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718682Z"}
+{"event": "question skipped", "level": "info", "question_id": 47100, "reason": "already in the shadow ledger", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718714Z"}
+{"event": "question skipped", "level": "info", "question_id": 47104, "reason": "over the cap of 4 questions per run", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718753Z"}
+{"event": "question skipped", "level": "info", "question_id": 47105, "reason": "over the cap of 4 questions per run", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:09.718787Z"}
+{"event": "probe: route answered", "latency_ms": 1475, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:32:11.194125Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1475 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:35:03.486080Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47097, "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:35:03.486545Z"}
+
+== What will be the highest report number in the IACR ePrint 2026 archive published before December 11, 2026?
+   https://www.metaculus.com/questions/46839/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 3,250 (80% between 3,170 and 3,330) | median 3,262 (80% between 3,190 and 3,340) | median 3,258 (80% between 3,170 and 3,330) | median 3,255 (80% between 3,175 and 3,340)
+   combined: median 3,257 (80% between 3,176 and 3,335)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47097, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0454535782, 0.0472236709, 0.0490638755, 0.05097701, 0.052966007, 0.0550339185, 0.0571839208, 0.0594193194, 0.0617435549, 0.0641602077, 0.0666730046, 0.0692858243, 0.0720027037, 0.0748278445, 0.0777656204, 0.0808205831, 0.0839974711, 0.087266875, 0.0905978224, 0.0939929318, 0.09 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 3,257 (80% between 3,176 and 3,335)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 21:32 UTC):
+   | 
+   | The provided sources [S1] through [S6] are Wikipedia articles about Telegram, a Marathi film, proof of work, DP-3T contact tracing, the 2026 Iran war, and SHA-2. None of these sources contain any information about the IACR Cryptology ePrint Archive, its 2026 report numbering, publication pace, or current highest report number. The sources say nothing relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 3,250 (80% between 3,170 and 3,330)) The current highest report is 2026/3090 (approved Nov 29). With 11 days until the Dec 10 approval cutoff, the key driver is the daily approval rate. Late November showed acceleration to ~18/day (Nov 23–28), but with high day-to-day variance (10–33/day). Early December is historically the busiest period before a mid-December slowdown. A sustained 15–16/day yields ~3255–3265; reversion to 12/day gives ~3220; continued acceleration to 20/day gives ~3310. Gaps in numbering are minimal (~0.1%). Uncertainty stems from unknown submission surges (conference deadlines), weekend effects (Dec 5–6), and potential early holiday slowdown.
+   | 2. (median 3,262 (80% between 3,190 and 3,340)) The current highest report is 2026/3090 (approved 2026-11-29). With 11 days until the December 10 cutoff, the key uncertainty is the daily submission rate. The mid-November rate was ~12/day; the last week accelerated to ~18/day, typical for the pre-holiday surge. Weekends remain active. A reversion to 12/day gives ~3220; sustaining 18/day gives ~3290; a moderate 15/day gives ~3255. Gaps in numbering add a small upward bias. Low outcomes could arise from an early slowdown or processing delays; high outcomes from a continued surge or batch approvals.
+   | 3. (median 3,258 (80% between 3,170 and 3,330)) The current highest report is 2026/3090 (approved 2026-11-29). With 11 days until the December 10 cutoff, the key uncertainty is the daily submission rate. The November 23–28 period averaged ~18 reports/day, but the rate dipped to 10 on November 28. The mid-November rate was ~12/day. Early December is historically the busiest period, but a pre-holiday slowdown could begin anytime. Gaps in numbering (currently ~0.13%) add a small upward bias to the highest number relative to the count. Low scenarios (pace drops to ≤10/day): ~110 new reports → highest number ~3200. Central scenarios (pace 13–16/day): ~145–175 new reports → highest number ~3240–3270. High scenarios (pace sustains ~18/day or …
+   | 4. (median 3,255 (80% between 3,175 and 3,340)) The current highest report is 2026/3090 (approved 2026-11-29). With 10 full days plus a partial day until the December 10 approval cutoff, the key driver is the daily submission pace. Mid-November averaged ~12 reports/day; the last week accelerated to ~18/day as conference deadlines approach. Weekends remain active. Gaps in the numbering (currently ~4 missing up to 3090) will slightly reduce the final count relative to the highest assigned number. A sustained 15–17 reports/day implies a final number near 3,240–3,260; reversion to 12/day gives ~3,210; acceleration to 20+ gives ~3,290+. The distribution is right-skewed due to potential deadline rushes.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Telegram (software)](https://en.wikipedia.org/w/index.php?oldid=1388814609) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Gondhal](https://en.wikipedia.org/w/index.php?oldid=1388086569) (wikipedia, revision of 2026-11-26)
+   | - [S3] [Proof of work](https://en.wikipedia.org/w/index.php?oldid=1388546146) (wikipedia, revision of 2026-11-28)
+   | - [S4] [Decentralized Privacy-Preserving Proximity Tracing](https://en.wikipedia.org/w/index.php?oldid=1335201861) (wikipedia, revision of 2026-01-27)
+   | - [S5] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388846662) (wikipedia, revision of 2026-11-30)
+   | - [S6] [SHA-2](https://en.wikipedia.org/w/index.php?oldid=1388443690) (wikipedia, revision of 2026-11-28)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47101, "reason": "empty", "role": "forecaster", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:38:19.733580Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47101, "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:38:19.734042Z"}
+
+== Will Kyrgyzstan's CEC have officially registered at least one presidential candidate before 11 December 2026?
+   https://www.metaculus.com/questions/46843/ (binary)
+   sources: 5 admitted, 0 rejected; members: 10% | 40% | 35% | 60%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47101, "source": "api", "probability_yes": 0.375, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 4 independent forecasts (10%, 40%, 35%, 60%) by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 21:35 UTC):
+   | 
+   | The numbered sources provided are all historical Wikipedia articles about past elections in Russia (2024), Kyrgyzstan (2017, 2005), Kazakhstan (2022), and Kyrgyzstan's 2025 parliamentary election. None contain current information about the 2027 Kyrgyz presidential candidate registration process, the CEC's decisions log, signature verification progress, or the status of the eleven declared candidates as of late November 2026. The sources therefore say little that is relevant to whether the CEC will register a presidential candidate before 11 December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (10%) (a) Time left: 11 days until the 11 December 2026 (Bishkek time) cutoff. (b) Status quo: As of 30 November, zero candidates registered; the CEC’s decisions log shows only procedural rulings. The four candidates who closed signature collection early (Japarov, Masaliev, Sooronkulova, Japykeyev) have had signatures verified (Japykeyev on 27 Nov), but the remaining mandatory documents (biographical questionnaire) are not due until 12–13 December. (c) Base rate: In recent Kyrgyz presidential cycles (2017, 2020), candidate registration typically occurred in the week before the 23 December campaign start, not two weeks prior. (d) Research: The CEC processes files individually and must decide …
+   | 2. (40%) (a) Time left: ~10 days until 11 Dec 2026 (Bishkek time). The question closes in 1 hour, but resolution depends on CEC actions over the next 10 days. (b) Status quo: As of 30 Nov, zero candidates registered. CEC decisions log shows only organizational decisions. Four candidates (Japarov, Masaliev, Sooronkulova, Japykeyev) have closed signature collection with ≥30k signatures; Japykeyev’s 31,140 signatures were fully verified on 27 Nov. Remaining docs (biographical questionnaire) are due 12–13 Dec, but can be submitted earlier. (c) Base rate: In past Kyrgyz presidential elections (2017, 2020), candidate registration typically occurred in the final week before the legal deadline (22–23 Dec), …
+   | 3. (35%) (a) Time left: ~11 days until the 11 December 2026 (Bishkek time) cutoff. The question itself closes in 1 hour, but the resolution window extends 11 days further. (b) Status quo: As of 30 November, zero presidential candidates have been registered. The CEC decisions log shows only organizational decisions (latest No. 98 on 27 Nov). However, signature verification is actively underway—Syimyk Japykeyev’s 31,140 signatures were fully verified on 27 Nov—and four candidates (Japarov, Masaliev, Sooronkulova, Japykeyev) have already closed collection with ≥30,000 signatures each. The incumbent Japarov holds the maximum 60,000. (c) Base rate: In Kyrgyzstan’s 2020 presidential election, the CEC …
+   | 4. (60%) (a) Time left: ~10 days until the 11 December 2026 (Bishkek, UTC+6) cutoff. (b) Status quo: As of 30 Nov, no presidential candidate has been registered. Four contenders (Japarov, Masaliev, Sooronkulova, Japykeyev) have already met the 30 k signature threshold and closed collection; Japykeyev’s signatures were verified on 27 Nov. The CEC processes candidates individually as paperwork arrives. (c) Base rate: In Kyrgyzstan’s last presidential elections (2017, 2021), candidate registration typically occurred in mid‑December, but the legal rule requires a decision within 10 calendar days of a complete submission, allowing earlier registration. (d) Research: The provided historical sources are …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2024 Russian presidential election](https://en.wikipedia.org/w/index.php?oldid=1387377510) (wikipedia, revision of 2026-11-23)
+   | - [S2] [2017 Kyrgyz presidential election](https://en.wikipedia.org/w/index.php?oldid=1379046622) (wikipedia, revision of 2026-10-07)
+   | - [S3] [2025 Kyrgyz parliamentary election](https://en.wikipedia.org/w/index.php?oldid=1378388947) (wikipedia, revision of 2026-10-04)
+   | - [S4] [2005 Kyrgyz presidential election](https://en.wikipedia.org/w/index.php?oldid=1377036449) (wikipedia, revision of 2026-09-27)
+   | - [S5] [2022 Kazakh presidential election](https://en.wikipedia.org/w/index.php?oldid=1376506558) (wikipedia, revision of 2026-09-24)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"error": "no 'Percentile NN: value' line for 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47102, "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:41:12.659079Z"}
+
+== What will Bolivia's official exchange rate (BCB TCO, Bs/USD) be on December 11, 2026?
+   https://www.metaculus.com/questions/46844/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 12.0 Bs/USD (80% between 11.6 and 12.3) | median 11.9 Bs/USD (80% between 11.6 and 12.1) | median 12.0 Bs/USD (80% between 11.7 and 12.2) | median 11.9 Bs/USD (80% between 11.5 and 12.2)
+   combined: median 11.9 Bs/USD (80% between 11.6 and 12.2)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47102, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.040478301, 0.0440952673, 0.0480450803, 0.0523591704, 0.057072001, 0.062221367, 0.0678169447, 0.0737036832, 0.0798730717, 0.0863492773, 0.0931585826, 0.1002935256, 0.1075603733, 0.1149341638, 0.1224261444, 0.1300487453, 0.1382323705, 0.1469922022, 0.1559283529, 0.1650593661, 0.1 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 11.9 Bs/USD (80% between 11.6 and 12.2)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 21:38 UTC):
+   | 
+   | The provided sources (S1–S5) contain no information about Bolivia’s exchange rate, the BCB’s TCO publication, or any relevant Bolivian macroeconomic data. They cover airline codes, GDP rankings, foreign-exchange reserve rankings, and a general article on Brazil. Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 12.0 Bs/USD (80% between 11.6 and 12.3)) (a) Eleven calendar days (nine business days) remain until the December 11, 2026 TCO is set (cut-off December 10). (b) The official rate has drifted up from 11.75 (Nov 10) to 11.90 (Nov 28‑30), about +0.02/day. The parallel market trades at 12.00‑12.06, a ~1% premium. Extrapolating the recent drift puts the rate near 12.05 by December 11. (c) No consensus forecast is available, but Bloomberg reports the boliviano is 2026’s worst performer (‑41%). The IMF program, 14% repo rate, and low reserves suggest managed depreciation; the narrow parallel gap implies limited immediate pressure. (d) Low scenario: political calm, successful fuel‑subsidy reform, and reserve recovery push the rate to …
+   | 3. (median 11.9 Bs/USD (80% between 11.6 and 12.1)) The question resolves in 11 days (December 11, 2026). The current TCO is 11.90 (valid Nov 28–30). Since the June float, the rate has oscillated in a 11.5–12.1 range with daily moves of 0.05–0.15 and frequent reversals. Recent quotes show a slight upward drift (11.75 → 11.90 over three weeks). The parallel market trades at 12.00–12.06, a ~1% premium. Fundamentals are mixed: high inflation (7.1% y/y, 2.1% m/m), very low reserves, political instability, and fuel-subsidy cuts push depreciation; a tight monetary stance (14% repo rate, monetary base below target) and IMF engagement provide some anchor. With 11 days of volatility ahead, the distribution should be centered near the current level …
+   | 4. (median 12.0 Bs/USD (80% between 11.7 and 12.2)) The question resolves in 11 days (Dec 11, 2026). The current TCO is 11.90 (valid Nov 28–30, cut-off Nov 27). Since the June float, the rate has swung between 11.50–12.15 with daily moves of 0.05–0.15 and frequent reversals. The parallel market trades at 12.00–12.06, a ~1% premium. Monthly inflation is 2.07%, reserves are very low, fuel subsidies are being cut, and political instability persists. The monetary base is below target, but the 14% repo rate may not fully offset depreciation pressure. (a) Only 11 days remain; the Dec 11 rate will likely be the quote with Dec 10 cut-off. (b) Extrapolating the recent gentle upward drift (11.75→11.90 over 18 days) suggests ~11.99. (c) No explicit …
+   | 5. (median 11.9 Bs/USD (80% between 11.5 and 12.2)) The question resolves in 11 days (December 11, 2026). The current TCO in force for November 28–30 is 11.90 Bs/USD (cut-off November 27). Since the June float, the rate has oscillated in a 11.5–12.1 range with daily moves of 0.05–0.15 and frequent reversals. The parallel market trades at 12.00–12.06, a ~1% premium. Macro pressures (7% annual inflation, low reserves, fuel-subsidy cuts, political turmoil) favor gradual depreciation, but the BCB’s tight monetary stance (14% repo rate, monetary base below target) and active management could limit the slide. Over 11 days, a move of ±0.25–0.30 is plausible given observed volatility.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of airline codes](https://en.wikipedia.org/w/index.php?oldid=1369423162) (wikipedia, revision of 2026-08-14)
+   | - [S2] [List of countries by GDP (nominal)](https://en.wikipedia.org/w/index.php?oldid=1387935489) (wikipedia, revision of 2026-11-26)
+   | - [S3] [List of countries by foreign exchange reserves](https://en.wikipedia.org/w/index.php?oldid=1388112843) (wikipedia, revision of 2026-11-26)
+   | - [S4] [List of countries by GDP (PPP)](https://en.wikipedia.org/w/index.php?oldid=1387757070) (wikipedia, revision of 2026-11-25)
+   | - [S5] [Brazil](https://en.wikipedia.org/w/index.php?oldid=1388655265) (wikipedia, revision of 2026-11-29)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47103, "reason": "empty", "role": "forecaster", "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:44:12.335222Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47103, "run_id": "run_384408eef3924a38b072", "timestamp": "2026-11-30T21:44:12.335877Z"}
+
+== What percentage of California's area will the U.S. Drought Monitor map released on December 10, 2026 show as abnormally dry or in drought (D0–D4)?
+   https://www.metaculus.com/questions/46845/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 26.5% (80% between 8 and 50.0) | median 18.6% (80% between 3 and 38.0) | median 16.6% (80% between 4 and 34.0) | median 12.6% (80% between 2 and 30.0)
+   combined: median 18.2% (80% between 3.44 and 39.2)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47103, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0521065174, 0.0583709283, 0.0654714915, 0.0735321031, 0.0823328387, 0.0915901232, 0.1012219899, 0.111133385, 0.1212235182, 0.1313765178, 0.1424211994, 0.153537118, 0.164728868, 0.17600134, 0.1873597401, 0.1988096103, 0.2113679548, 0.2239262994, 0.2389587053, 0.2539911112,  …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 18.2% (80% between 3.44 and 39.2)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 21:41 UTC):
+   | 
+   | The 2026–2027 El Niño event, declared on 2 June 2026, is the strongest on record for its time of year and is expected to peak in November or December 2026 before persisting into early 2027 [S1]. NOAA assessed a greater than 83 % chance that it would become the strongest El Niño on record by October–December [S1]. Historically, strong El Niño episodes favor wetter‑than‑average winters across California, especially the southern part of the state [S2]. The primary moisture delivery mechanism is atmospheric rivers—narrow, high‑water‑vapor plumes that can produce extreme rainfall and mountain snowfall [S3]. The 2026 Pacific hurricane season, which officially ended 30 November 2026, was exceptionally active (record accumulated cyclone energy, 25 named storms, three Category 5 hurricanes) [S5]; remnant moisture from such systems occasionally supplements West Coast precipitation. The 2022–2023 California floods illustrated how a series of atmospheric rivers can rapidly reduce drought coverage [S6]. The U.S. Drought Monitor map released 10 December 2026 (data valid 8 December) will capture conditions during a period when El Niño‑enhanced storm activity is climatologically most likely. The provided sources do not include the current USDM percentage or short‑term forecasts for early December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 26.5% (80% between 8 and 50.0)) The question resolves in ~10 days (Dec 10 release, data valid Dec 8). Current D0–D4 is 32.52% (Nov 24 data), down sharply from 47.67% a week earlier. A historic El Niño favors continued wetness; CPC 6–10 day outlook (Nov 29–Dec 3) and seasonal outlook both signal above-normal precipitation. However, week-over-week swings have been 15–25 pp, and D0 often lingers in interior/desert zones even after heavy coastal/Sierra rain. The calendar year remains dry (31st driest Jan–Oct), so deep soil moisture deficits may sustain some D0. Median expectation is further improvement to the low-20s, but with a wide range given storm-track uncertainty.
+   | 2. (median 18.6% (80% between 3 and 38.0)) The USDM map for December 8 (released December 10) will reflect conditions after another week of El Niño‑enhanced storm activity. The November 24 map showed 32.52% in D0–D4, down ~15 points from the prior week. The 6–10 day outlook favors above‑normal precipitation across California, and the seasonal outlook leans strongly wet. However, D0 often persists in interior deserts even after heavy coastal/Sierra rains, providing a floor near 10–15%. Week‑over‑week swings of 15–25 points have been common this autumn, so the December 8 value remains genuinely uncertain.
+   | 3. (median 16.6% (80% between 4 and 34.0)) (a) Time left: The map’s data-valid date is 8 Dec 2026 (Tuesday); today is 30 Nov. The question closes in ~1 hour, but the relevant weather window (≈2–8 Dec) is still 2–8 days ahead. (b) Current trend: D0–D4 fell from 72% (10 Nov) to 32.5% (24 Nov) in two weeks (–15 to –25 pp/week). The 24 Nov map already includes the massive 17–23 Nov storms. (c) Expert/market signals: NOAA’s 6–10 day outlook (29 Nov–3 Dec) and winter outlook (Dec–Feb) both favor above‑normal precipitation across California under a record‑strong El Niño. (d) Low outcome: Continued atmospheric rivers soak even interior deserts → D0–D4 drops to low single digits (≈0–5%). High outcome: Storm track shifts north, desert areas …
+   | 5. (median 12.6% (80% between 2 and 30.0)) (a) The question closes in 1 hour, but the target map (data valid Dec 8) won’t be released until Dec 10. We must forecast 8 days beyond the latest data (Nov 24: 32.52% D0–D4). (b) Trend: weekly drops of ~24.5 pp (Nov 10→17) and ~15.2 pp (Nov 17→24). Extrapolating gives ~17% by Dec 1 and ~2–5% by Dec 8, though D0 often lingers in deserts, slowing the decline. (c) NOAA’s 6–10‑day outlook (Nov 29–Dec 3) favors above‑normal precipitation across California; the winter outlook leans wet under a historically strong El Niño. No explicit USDM forecasts, but climatology supports continued improvement. (d) Low surprise: a parade of atmospheric rivers wets the whole state, pushing D0–D4 near 0%. High …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026–2027 El Niño event](https://en.wikipedia.org/w/index.php?oldid=1388726407) (wikipedia, revision of 2026-11-29)
+   | - [S2] [2023–24 North American winter](https://en.wikipedia.org/w/index.php?oldid=1388776133) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Atmospheric river](https://en.wikipedia.org/w/index.php?oldid=1388679161) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Rain](https://en.wikipedia.org/w/index.php?oldid=1383274305) (wikipedia, revision of 2026-11-01)
+   | - [S5] [2026 Pacific hurricane season](https://en.wikipedia.org/w/index.php?oldid=1388911853) (wikipedia, revision of 2026-11-30)
+   | - [S6] [2022–2023 California floods](https://en.wikipedia.org/w/index.php?oldid=1387442957) (wikipedia, revision of 2026-11-23)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 4, "level": "info", "missed": 0, "run_id": "run_384408eef3924a38b072", "skipped": 6, "timestamp": "2026-11-30T21:44:35.633075Z"}
+coverage: 10 listed; 4 forecast in time (0 submitted), 0 missed, 6 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46838/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46840/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46841/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46842/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46846/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46847/ over the cap of 4 questions per run
+ledger: run.sqlite (run run_384408eef3924a38b072)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46839, "question_id": 47097, "question_type": "numeric", "timestamp": "2026-11-30T21:47:19.192204Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46843, "question_id": 47101, "question_type": "binary", "timestamp": "2026-11-30T21:48:39.247685Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46844, "question_id": 47102, "question_type": "discrete", "timestamp": "2026-11-30T21:49:55.075760Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46845, "question_id": 47103, "question_type": "numeric", "timestamp": "2026-11-30T21:51:27.897111Z"}
+shadow template on 4 question(s)
+post 46839 (numeric): template CDF of 201 points; p10=3179, p20=3209, p40=3240, p60=3280, p80=3317, p90=3362
+post 46843 (binary): template 75.0%
+post 46844 (discrete): template CDF of 82 points; p10=11.64, p20=11.75, p40=11.9, p60=12, p80=12.1, p90=12.22
+post 46845 (numeric): template CDF of 201 points; p10=3.084, p20=9.078, p40=16.15, p60=22.27, p80=29.71, p90=42.21
+ledger: run.sqlite: 4 recorded, 0 skipped, 0 failed
