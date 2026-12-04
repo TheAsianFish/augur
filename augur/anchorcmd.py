@@ -48,11 +48,14 @@ def _write_json(path: Path, data: object) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def _fresh(path: Path) -> None:
-    """The recording replaces the anchor's ledger whole: it is re-fetched, never appended to."""
-    for stale in (path, path.with_name(path.name + "-wal"), path.with_name(path.name + "-shm")):
-        stale.unlink(missing_ok=True)
+def _resume(path: Path) -> tuple[set[int], dict[str, Any]]:
+    """Questions the ledger already holds admitted values for, and the outcomes already read."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    done = set(anchoreval.admitted_values(path)) if path.exists() else set()
+    out = anchoreval.OUTCOMES_PATH
+    previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    kept = {k: v for k, v in previous.items() if int(k) in done and v.get("value") is not None}
+    return done, kept
 
 
 async def _record(settings: Settings) -> int:
@@ -75,7 +78,7 @@ async def _record(settings: Settings) -> int:
         _write_json(anchoreval.QUESTIONS_PATH, {"posts": posts})
         questions = anchoreval.load_questions()
         path: Path = anchoreval.LEDGER_PATH
-        _fresh(path)
+        done, previous = _resume(path)
         ledger = Ledger.open(path, clock)
         try:
             report, outcomes = await anchoreval.record(
@@ -84,6 +87,8 @@ async def _record(settings: Settings) -> int:
                 fetcher=AnchorFetcher(http, clock),
                 ledger=ledger,
                 code_version=code_version(),
+                done=done,
+                previous=previous,
             )
         finally:
             ledger.close()

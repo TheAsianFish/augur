@@ -27,6 +27,7 @@ it, and the counter's target day in the first capture after it.
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import html
 import io
@@ -58,6 +59,7 @@ FETCH_DAYS = 800
 OUTCOME_VINTAGE_DAYS = 75
 """Vintaged outcomes: the days after the open searched for the first vintage."""
 SEARCHER = "anchor"
+_RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
 def dated_line(day: date, value: float) -> str:
@@ -183,7 +185,11 @@ class AnchorFetcher:
         cdx_url: str = CDX_URL,
         wayback_root: str = WAYBACK_ROOT,
         yahoo: SeriesFetcher | None = None,
+        retries: int = 3,
+        backoff_s: float = 5.0,
     ) -> None:
+        self._retries = retries
+        self._backoff_s = backoff_s
         self._http = http
         self._clock = clock
         self._limiter = limiter or RateLimiter(rate_per_second=1.0, burst=2, max_concurrent=1)
@@ -194,13 +200,26 @@ class AnchorFetcher:
         self._pages: dict[tuple[str, str], str | None] = {}
 
     async def _get(self, url: str, params: dict[str, str] | None = None) -> httpx.Response:
-        async with self._limiter.acquire():
-            try:
-                return await self._http.get(
-                    url, params=params, headers={"User-Agent": USER_AGENT}, timeout=30.0
-                )
-            except httpx.HTTPError as exc:
-                raise SearchError(f"GET {url} failed ({type(exc).__name__}); retry later") from exc
+        """GET through the limiter; a 429, a 5xx or a dropped connection is tried again."""
+        problem = "no attempt made"
+        for attempt in range(self._retries + 1):
+            if attempt:
+                await asyncio.sleep(self._backoff_s * 2 ** (attempt - 1))
+            async with self._limiter.acquire():
+                try:
+                    response = await self._http.get(
+                        url, params=params, headers={"User-Agent": USER_AGENT}, timeout=30.0
+                    )
+                except httpx.HTTPError as exc:
+                    problem = type(exc).__name__
+                    continue
+            if response.status_code in _RETRY_STATUSES:
+                problem = f"HTTP {response.status_code}"
+                continue
+            return response
+        raise SearchError(
+            f"GET {url} failed ({problem}) after {self._retries + 1} tries; retry later"
+        )
 
     async def fetch(self, match: Match, as_of: datetime) -> Fetched:
         as_of = ensure_utc(as_of)

@@ -118,8 +118,14 @@ async def record(
     ledger: Ledger,
     code_version: str,
     out: Callable[[str], None] = print,
+    done: set[int] | None = None,
+    previous: Mapping[str, Any] | None = None,
 ) -> tuple[RecordReport, dict[str, Any]]:
-    """Each reached question's values as of its open, then its outcome (no model call)."""
+    """Each reached question's values as of its open, then its outcome (no model call).
+
+    Resumable: a question in ``done`` (it already has admitted values in the
+    ledger) is not asked again, and ``previous`` outcomes are kept.
+    """
     run_id = ledger.start_run(
         mode=RunMode.BACKTEST,
         tournament=TOURNAMENT,
@@ -129,31 +135,35 @@ async def record(
         code_version=code_version,
     )
     report = RecordReport(run_id)
-    outcomes: dict[str, Any] = {}
+    outcomes: dict[str, Any] = dict(previous or {})
     for q in questions:
         m = match_title(q.title, registry)
         if m is None:
             report.unreached += 1
             continue
-        ledger.record_question(run_id, q, q.open_time, {"post_id": q.post_id, "rule": m.rule})
-        try:
-            fetched = await fetcher.fetch(m, q.open_time)
-        except (SearchError, AugurError) as exc:
-            report.failed += 1
-            _skip(ledger, run_id, q, f"the lookup failed: {exc}")
-            out(f"post {q.post_id}: {m.describe()}: lookup failed ({exc})")
-        else:
-            ledger.record_source(fetched.source)
-            admission = admit_source(fetched.source, q.open_time, RunMode.BACKTEST)
-            ledger.record_admission(run_id, q.question_id, admission)
-            if admission.admitted:
-                report.recorded += 1
+        have = q.post_id in (done or set())
+        if not have:
+            ledger.record_question(run_id, q, q.open_time, {"post_id": q.post_id, "rule": m.rule})
+            try:
+                fetched = await fetcher.fetch(m, q.open_time)
+            except (SearchError, AugurError) as exc:
+                report.failed += 1
+                _skip(ledger, run_id, q, f"the lookup failed: {exc}")
+                out(f"post {q.post_id}: {m.describe()}: lookup failed ({exc})")
             else:
-                _skip(ledger, run_id, q, f"refused by the leakage gate: {admission.reason}")
-            out(
-                f"post {q.post_id}: {m.describe()}: {len(fetched.values)} values, "
-                f"{'admitted' if admission.admitted else 'refused'} ({admission.reason})"
-            )
+                ledger.record_source(fetched.source)
+                admission = admit_source(fetched.source, q.open_time, RunMode.BACKTEST)
+                ledger.record_admission(run_id, q.question_id, admission)
+                if admission.admitted:
+                    report.recorded += 1
+                else:
+                    _skip(ledger, run_id, q, f"refused by the leakage gate: {admission.reason}")
+                out(
+                    f"post {q.post_id}: {m.describe()}: {len(fetched.values)} values, "
+                    f"{'admitted' if admission.admitted else 'refused'} ({admission.reason})"
+                )
+        if have and (outcomes.get(str(q.post_id)) or {}).get("value") is not None:
+            continue
         try:
             got = await fetcher.outcome(m, q.open_time)
             outcomes[str(q.post_id)] = {

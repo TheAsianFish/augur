@@ -39,7 +39,7 @@ Handler = Callable[[httpx.Request], httpx.Response]
 def fetcher(handler: Handler) -> tuple[AnchorFetcher, httpx.AsyncClient]:
     http = httpx.AsyncClient(transport=httpx.MockTransport(handler))
     limiter = RateLimiter(rate_per_second=1000, burst=1000, max_concurrent=10)
-    return AnchorFetcher(http, FixedClock(NOW), limiter=limiter), http
+    return AnchorFetcher(http, FixedClock(NOW), limiter=limiter, backoff_s=0.0), http
 
 
 # -- parsers ------------------------------------------------------------------------------
@@ -449,3 +449,19 @@ def test_midnight_after_is_the_next_utc_midnight() -> None:
     assert midnight_after(date(2026, 11, 9)) - timedelta(days=1) == datetime(
         2026, 11, 9, tzinfo=UTC
     )
+
+
+async def test_a_transient_504_is_tried_again() -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        if len(seen) == 1:
+            return httpx.Response(504)
+        return httpx.Response(200, text="observation_date,UNRATE_20261109\n2026-09-01,4.2\n")
+
+    f, http = fetcher(handler)
+    async with http:
+        levels = await f._vintage("UNRATE", OPEN.date())
+    assert levels == [(OPEN.date().replace(day=1, month=9), 4.2)]
+    assert len(seen) == 2
