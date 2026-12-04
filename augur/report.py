@@ -3397,6 +3397,97 @@ def render_surrogate(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- M24: a numeric anchor from the series a question resolves on -----------------------
+
+M24_REGISTRATION = re.compile(
+    r"<!-- m24-registration:begin -->\n(?P<body>.*?)<!-- m24-registration:end -->", re.S
+)
+
+
+def render_m24_registration(root: Path) -> str:
+    """M24's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M24_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m24-registration block")
+    return m.group("body")
+
+
+_AN_CLASS = {
+    "quoted": "Quoted price or index",
+    "us-macro": "US statistical release",
+    "non-us-macro": "Non-US statistical release",
+    "keyless-api": "Other keyless data API",
+    "counter-page": "Count published on a web page",
+    "one-off": "One-off (no series)",
+}
+
+
+def render_anchor(root: Path) -> str:
+    path = root / "data" / "anchor" / "m24-anchor.json"
+    if not path.exists():
+        return "The anchor reading has not been run (`augur anchor`).\n"
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    out = [
+        f"`augur anchor`, {snap['label']}; registry SHA-256 `{snap['registry_sha256'][:12]}`. "
+        f"{snap['questions']} numeric and discrete questions of the 2026-10-19, 11-02 and 11-16 "
+        f"rounds: {snap['reached']} reached, {snap['forecast']} forecast, {snap['scored']} scored.",
+        "",
+        "| Class (labelled from the title) | Questions | Reached | Forecast |",
+        "|---|---|---|---|",
+    ]
+    for c in snap["by_class"]:
+        out.append(
+            f"| {_AN_CLASS.get(c['class'], c['class'])} | {c['questions']} | {c['reached']} "
+            f"| {c['forecast']} |"
+        )
+    out += ["", "| Rule | Reached | Forecast | Scored |", "|---|---|---|---|"]
+    for r in snap["by_rule"]:
+        out.append(f"| {r['rule']} | {r['reached']} | {r['forecast']} | {r['scored']} |")
+    out += [
+        "",
+        "Each reached question (baseline score: Metaculus's, against the uniform CDF; "
+        "band: the anchor's 10% to 90% quantiles):",
+        "",
+        "| Post | Rule | Series | Last value (day) | Band | Outcome | Baseline | In band |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in snap["rows"]:
+        if "rule" not in r:
+            continue
+        if r["outcome"] != "forecast":
+            why = r["outcome"].replace("|", "/")
+            out.append(f"| {r['post_id']} | {r['rule']} | {r['series']} | {why} | | | | |")
+            continue
+        band = f"{r['band'][0]:.4g} to {r['band'][1]:.4g}"
+        last = f"{r['last']:.6g} ({r['last_day']})"
+        if "baseline" in r:
+            out.append(
+                f"| {r['post_id']} | {r['rule']} | {r['series']} | {last} | {band} "
+                f"| {r['resolved']:.6g} | {r['baseline']:+.1f} "
+                f"| {'yes' if r['in_band'] else 'no'} |"
+            )
+        else:
+            out.append(
+                f"| {r['post_id']} | {r['rule']} | {r['series']} | {last} | {band} "
+                "| not published by the source | | |"
+            )
+    mean = snap["mean_baseline"]
+    share = snap["band_share"]
+    out += [
+        "",
+        f"Scored: {snap['scored']}; mean baseline score "
+        f"{'none' if mean is None else f'{mean:+.2f}'}; inside the 10% to 90% band "
+        f"{'none' if share is None else f'{share:.0%}'}.",
+        "",
+        "| Prediction | Rule | Reading | Verdict |",
+        "|---|---|---|---|",
+    ]
+    for p in snap["predictions"]:
+        out.append(f"| {p['id']} | {p['rule']} | {p['reading']} | {p['verdict']} |")
+    return "\n".join(out) + "\n"
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -3440,6 +3531,8 @@ BLOCKS: dict[str, Block] = {
         Block("shadowread-other", render_shadowread_other),
         Block("m23-registration", render_m23_registration),
         Block("surrogate", render_surrogate),
+        Block("m24-registration", render_m24_registration),
+        Block("anchor", render_anchor),
     )
 }
 

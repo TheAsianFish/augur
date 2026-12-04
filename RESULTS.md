@@ -4,7 +4,10 @@ Every number here comes from a command in this repository, with the model,
 date, cost and raw output recorded. Blocks between `augur:begin` and
 `augur:end` comment markers are rendered by `augur report` (`make
 results`) from the committed ledgers and snapshots, and a test fails if the
-committed file differs from a fresh render. M23 asks whether a market's
+committed file differs from a fresh render. M24 anchors numeric questions
+on the series they resolve on with no model (the last value at or before
+the open plus the series' own changes over the horizon), reaching 22 of
+97 in-sample titles, and writes the row beside Augur on every shadow tick. M23 asks whether a market's
 price two weeks after the freeze can stand in for the outcome when two
 forecasters are compared, on C4's known outcomes. M22 shadows Fall FutureEval
 after MiniBench and reads it per day from the first tick sent there. M21 gives each ForecastBench
@@ -49,6 +52,240 @@ backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
 the first live score waits on a scored round (see Q1 and Q5 below).
+
+## M24: a numeric anchor from the series a question resolves on (2026-12-04, $0)
+
+M12's statistical arm reaches only questions with a price. M24 asks how
+many of a round's numeric and discrete questions a series can anchor with
+no model, and whether "the last value at or before the open, plus the
+series' own changes over the same horizon" is a calibrated distribution.
+The rule is nostreambot's no-model band (`docs/numeric_pipeline.md`, MIT,
+credited in NOTICE). Its parameters and a hashed registry of the series it
+may read (Yahoo closes, thirteen US prints read from ALFRED vintages, and
+two counter pages read through Wayback captures) were committed in PLAN.md
+before any value or outcome was fetched (`7a9af1e`, 2026-12-04 10:17Z).
+
+### How it was run (2026-12-04, $0, no model call)
+
+```sh
+augur anchor --record     # the 97 posts (METACULUS_TOKEN), values as of each open, outcomes
+augur ledger check data/ledgers/m24-anchor.sqlite   # 0 violation(s)
+augur anchor              # data/anchor/m24-anchor.json from the committed files only
+augur report
+```
+
+The recording took about 22 minutes and was keyless apart from the
+Metaculus posts. Most of the time went on the Air Force channel's Wayback
+captures (one request a second, only the 730 days before each open). Every
+value went into `data/ledgers/m24-anchor.sqlite` as one dated source and
+through the leakage gate before the arm read it. `tests/test_leakage.py`
+scans that ledger on every build.
+
+### What it shows
+
+The registry reaches 22 of the 97 in-sample titles: 12 quoted, 4 US
+prints and 6 counter questions. That is by construction, since it was
+written while reading them. M12's rule reached 10. Nothing reaches
+non-US statistical releases, other keyless data APIs or one-offs, and only
+6 of the 40 page counts are reached. The arm forecast on 21 of the 22. It
+abstained on Anthropic (ANT) because Yahoo had no chart for it before its
+first trading day (2026-11-18), after the question opened. P84 predicted
+15 to 20 forecasts and **failed** at 21: more of the reached series had
+enough history than expected.
+
+On the 18 forecast questions whose source has published the outcome, the
+mean baseline score is +24.44, so P86 **held**. 16 of the 18 outcomes
+(89%) fall inside the 10% to 90% band, so P87 **held**. Both readings are
+in-sample and descriptive. n is 18, and the closes of one window move
+together, so they rule out a gross miscalibration and nothing finer. The
+two misses are the two the method cannot see:
+
+- **PPI financial services (46378)** fell from 1.34 to 0.35 in a month.
+  That is a larger drop than ten years of monthly changes hold.
+- **MGLU3 (46563)** rose 36% in nine trading days, beyond the 90% quantile
+  of two years of nine-day moves.
+
+The registration forbids tail widening, so these misses stand as recorded.
+
+Three limits show in the table:
+
+- **The drone outcomes are unread.** The channel had few Wayback captures
+  after mid-October. All three drone questions anchor on the 2026-10-14
+  summary (128), and no capture after a target night holds its count. The
+  bands widen with the horizon (16, 30 and 44 days), as the rule says
+  they should.
+- **The hormuz anchors before November are stale.** Their last captured
+  day was 2026-09-30.
+- **One hormuz outcome is not from Wayback.** For 46579 the outcome was
+  read from the live file, with its fetch time, because no capture after
+  the target day held it.
+
+Two fetch faults were found and fixed while recording, both by making a
+silent failure loud. A Wayback capture served zstd-compressed came back as
+raw bytes and parsed to no values; the fetcher now decodes zstd and
+refuses an unreadable body. The counter source's evidence was cut at
+2,000 characters, which dropped its `dated=` field on long capture lists,
+and the scan flagged two sources as undated; the date now comes first.
+The recording was re-run from scratch after each fix.
+
+The live half runs as each shadow tick's last step (`augur anchor --live`,
+after the reader's push, 30 s a question and 150 s in all). It writes an
+`anchor` reference row that Augur, `stat` and `blend` never read. P85
+(reach on the 2026-12-14 round from the frozen registry) and P88 (the
+anchor row against the shadow template there) are under To measure, with
+their commands.
+
+### The registration
+
+Committed in PLAN.md (`m24-registration`) and pinned by its SHA-256 in
+`tests/test_registrations_frozen.py`, after the 2026-11-30 round's last
+question closed (2026-12-02 13:08Z) and before any anchor value or outcome
+was fetched:
+
+<!-- augur:begin m24-registration -->
+1. *The registry.* `data/anchor/registry.json`, SHA-256
+   `4f4f82fdb4b9a2fec8da828e2b78d5ceba4e475d22c3ccfd70e3479cf759062b`,
+   pinned as `REGISTRY_SHA256` in `augur/anchor.py`; the code refuses a
+   registry with another hash. A numeric or discrete title is *reached*
+   by the first rule it matches, in this order: (a) *quoted*: M12's
+   `match_series`, unchanged, then the registry's three futures aliases,
+   each needing the day in the title; the series is the Yahoo chart's
+   daily closes; (b) *vintaged*: one of thirteen US prints, each a FRED
+   series read from ALFRED at a vintage, a transform (`level`, `yoy`,
+   `mom` as percentages, `diff`) and a frequency, matched only when the
+   title names the US, BLS or BEA, and the target period read from the
+   title (a quarter or a month and year); (c) *counter*: two families, the
+   only pages read for at least three of the 97 titles whose page the
+   Wayback Machine has captured: hormuz.now's `api/daily.csv`
+   (`hormuznow_total`, partial days dropped) and the Ukrainian Air
+   Force's channel preview `t.me/s/kpszsu` (the "У ніч на D" posts' count
+   of attack drones, keyed to day D). Florida's dengue reports recur in
+   three titles but their page has no 2026 capture, so they are not
+   registered. Every other title is unreached and counted under its class
+   in the registry (quoted, US macro, non-US macro, other keyless API,
+   counter on a page, one-off), labelled by hand from the title alone.
+2. *Dating.* A value is used only if dated at or before the question's
+   open instant (its `open_time`), and the arm's values are written to a
+   ledger as one dated source each and admitted through the leakage gate
+   before the arm reads them. A close of trading day D is dated 00:00 UTC
+   of D + 1 (M12's rule). An ALFRED vintage is read at the day before the
+   open and dated 00:00 UTC of the day after that vintage. A counter value
+   is dated by the timestamp of the Wayback capture it was read from;
+   captures after the open are never fetched, and a value merged from
+   several captures takes the latest capture's date.
+3. *The CDF.* With the admitted values oldest first, the last value x and
+   its date: the window is the values of the 730 days before x for daily
+   series (quoted and counters) and of the 3,653 days before it for
+   monthly and quarterly ones. The horizon h is M12's `horizon` for a
+   quoted series (observations at the series' own rate), calendar days for
+   a counter (a change counted only between two days both present), and
+   periods for a vintaged series. The changes are every h-step change in
+   the window: log changes for a quoted series, differences otherwise. The
+   arm abstains, with its reason, when the target is not after x, x is
+   outside the question's range, or there are fewer than 20 changes.
+   Otherwise the empirical quantiles of the changes (linear between order
+   statistics) at 1, 2.5, 5, 10, 20, ..., 90, 95, 97.5 and 99% are added
+   to x (multiplied, for log changes) and passed to
+   `cdf_from_percentiles`, with no tail widening; then, at each open bound
+   whose mass is under 2%, the CDF is moved affinely so that bound holds
+   2% (after nostreambot's `docs/numeric_pipeline.md`, MIT).
+4. *The offline reading.* `augur anchor --record` fetches every reached
+   question's values as of its open into `data/ledgers/m24-anchor.sqlite`
+   (a backtest ledger, scanned by `tests/test_leakage.py`) and each
+   outcome the source publishes into `data/anchor/outcomes.json`:
+   the close of the target day (Yahoo, read after it), the target period
+   in the first ALFRED vintage that holds it, the counter's target day in
+   the first capture after it that has it (for hormuz.now, the live file
+   when no capture has it, with its fetch time). `augur anchor [--check]`
+   reads only those two files and writes `data/anchor/m24-anchor.json`:
+   reach by class and by rule, and on each anchored question with an
+   outcome Metaculus's baseline score of the anchor's CDF (against the
+   uniform baseline, `augur.score.baseline_score`) and whether the outcome
+   lies between the CDF's 10% and 90% quantiles. Both are labelled
+   in-sample (the registry was written reading these titles) and
+   descriptive (n is about 20, and the closes of one window move
+   together: only a gross miscalibration is detectable).
+5. *Live.* A shadow tick runs `augur anchor --live` as its last step,
+   after the reader's push, on the numeric and discrete questions of the
+   tick's ledger that hold Augur's aggregate: 30 s per question and 150 s
+   for the step, an `anchor` reference row per question the arm answers,
+   then a push. Augur, `stat` and `blend` never read it; it is never the
+   floor's candidate; a failure or timeout leaves every other row as it
+   was.
+6. **P84.** In-sample, the registry reaches 22 of the 97 titles by
+   construction (12 quoted, 4 vintaged, 6 counter; M12's rule: 10), and
+   the arm forecasts on between 15 and 20 of them.
+7. **P85.** On the 2026-12-14 round's numeric and discrete questions the
+   frozen registry reaches between 10% and 25%, and a smaller share than
+   22 of 97. Not readable before that round's snapshot exists.
+8. **P86.** On the anchored in-sample questions with an outcome, the mean
+   baseline score is above 0 (the uniform CDF's). Not readable below 10.
+9. **P87.** On the same questions, the 10% to 90% band holds between 60%
+   and 95% of the outcomes. Not readable below 10.
+10. **P88.** On the 2026-12-14 round's questions that hold both an
+    `anchor` row and the shadow template's row and have resolved, the
+    anchor's mean head-to-head against the template (as the floor rule
+    scores numeric questions) is above 0. Not readable below 5; reported,
+    never a rule that changes a default.
+<!-- augur:end m24-registration -->
+
+### The reading on the 97 in-sample questions
+
+<!-- augur:begin anchor -->
+`augur anchor`, in-sample (the registry was written by reading these titles); descriptive; registry SHA-256 `4f4f82fdb4b9`. 97 numeric and discrete questions of the 2026-10-19, 11-02 and 11-16 rounds: 22 reached, 21 forecast, 18 scored.
+
+| Class (labelled from the title) | Questions | Reached | Forecast |
+|---|---|---|---|
+| Quoted price or index | 13 | 12 | 11 |
+| US statistical release | 8 | 4 | 4 |
+| Non-US statistical release | 11 | 0 | 0 |
+| Other keyless data API | 9 | 0 | 0 |
+| Count published on a web page | 40 | 6 | 6 |
+| One-off (no series) | 16 | 0 | 0 |
+
+| Rule | Reached | Forecast | Scored |
+|---|---|---|---|
+| quoted | 12 | 11 | 11 |
+| vintaged | 4 | 4 | 4 |
+| counter | 6 | 6 | 3 |
+
+Each reached question (baseline score: Metaculus's, against the uniform CDF; band: the anchor's 10% to 90% quantiles):
+
+| Post | Rule | Series | Last value (day) | Band | Outcome | Baseline | In band |
+|---|---|---|---|---|---|---|---|
+| 46124 | vintaged | A191RL1Q225SBEA | 2.2 (2026-04-01) | 0.45 to 4.53 | 3.4 | -9.7 | yes |
+| 46126 | quoted | ^KS11 | 5668.05 (2026-10-16) | 5289 to 6321 | 5937.66 | +32.6 | yes |
+| 46127 | quoted | CRWV | 61.39 (2026-10-16) | 47.82 to 82.67 | 60.74 | +49.7 | yes |
+| 46132 | vintaged | PCEPILFE | 3.0076 (2026-08-01) | 2.807 to 3.242 | 3.12116 | +52.2 | yes |
+| 46145 | quoted | BZ=F | 109.86 (2026-10-16) | 99.31 to 121.5 | 114.88 | +50.6 | yes |
+| 46148 | counter | russia-attack-drones | 128 (2026-10-14) | 40 to 252.9 | not published by the source | | |
+| 46161 | counter | hormuz-crossings | 10 (2026-09-30) | 0.1718 to 24.5 | 11 | +34.0 | yes |
+| 46176 | quoted | BTC-USD | 81853.5 (2026-10-19) | 7.437e+04 to 9.012e+04 | 77198.2 | +31.4 | yes |
+| 46178 | quoted | BZ=F | 108.79 (2026-10-20) | 99.03 to 119.7 | 117.64 | +15.5 | yes |
+| 46378 | vintaged | PPIFIS | 1.34338 (2026-09-01) | 0.7666 to 1.894 | 0.347529 | -85.9 | no |
+| 46381 | counter | russia-attack-drones | 128 (2026-10-14) | 3.966 to 434 | not published by the source | | |
+| 46386 | counter | hormuz-crossings | 10 (2026-09-30) | 0.1123 to 31.49 | 6 | +67.6 | yes |
+| 46418 | vintaged | PPICOR | 0.583151 (2026-09-01) | -0.03908 to 1.05 | 0.581462 | +33.2 | yes |
+| 46563 | quoted | MGLU3 | 7.81 (2026-11-13) | 6.546 to 9.737 | 10.59 | -62.1 | no |
+| 46564 | quoted | BHIA3 | 0.68 (2026-11-13) | 0.5228 to 0.881 | 0.72 | -12.4 | yes |
+| 46567 | quoted | ^BVSP | 172458 (2026-11-13) | 1.653e+05 to 1.829e+05 | 176800 | +55.5 | yes |
+| 46576 | quoted | ^IXIC | 25136.3 (2026-11-13) | 2.402e+04 to 2.654e+04 | 24129.5 | +25.8 | yes |
+| 46579 | counter | hormuz-crossings | 5 (2026-11-14) | -0.05556 to 13.3 | 2 | +34.2 | yes |
+| 46595 | quoted | SPCX | 139.11 (2026-11-13) | 113.6 to 162.9 | 133.59 | +51.5 | yes |
+| 46602 | quoted | NVDA | 156.14 (2026-11-16) | 142.8 to 171.9 | 150.49 | +76.1 | yes |
+| 46604 | counter | russia-attack-drones | 128 (2026-10-14) | 1.525 to 430.9 | not published by the source | | |
+| 46607 | quoted | ANT | abstains: the lookup failed: Yahoo Finance request failed with HTTP 400; check the base URL or leave the question to the other rules | | | | |
+
+Scored: 18; mean baseline score +24.44; inside the 10% to 90% band 89%.
+
+| Prediction | Rule | Reading | Verdict |
+|---|---|---|---|
+| P84 | reach 22 of 97 by construction; forecasts on 15 to 20 | reached 22, forecast on 21 | failed |
+| P85 | the 2026-12-14 round: 10% to 25% reached, a smaller share than 22 of 97 | the round has no snapshot yet | not yet readable |
+| P86 | mean baseline score above 0 (n at least 10) | +24.44 on 18 | held |
+| P87 | 10% to 90% band holds 60% to 95% of outcomes (n at least 10) | 16 of 18 (89%) | held |
+| P88 | the 2026-12-14 round: anchor beats the shadow template head to head (n 5+) | the round has not opened | not yet readable |
+<!-- augur:end anchor -->
 
 ## M23: can a market price two weeks on stand in for the outcome? (2026-12-01, $0)
 
@@ -4061,7 +4298,7 @@ Finalized: no. Leaderboard entries: 0. Most questions any entry covers: 0. Score
 
 The leaderboard has no entries yet (round starts 2026-11-16T00:00:00Z, closes 2026-12-04T00:00:00Z); there is nothing to compare.
 
-Questions in the round: 60; forecast and submitted by Augur: 0; not forecast: 59 no run saw it; 1 forecast in a dry run, not submitted (from the committed ledgers; `augur standings --from data/standings/minibench.json --ledger ...` lists each one).
+Questions in the round: 60; forecast and submitted by Augur: 0; not forecast: 58 no run saw it; 1 skipped: the lookup failed: Yahoo Finance request failed with HTTP 400; check the base URL or leave the question to the other rules; 1 forecast in a dry run, not submitted (from the committed ledgers; `augur standings --from data/standings/minibench.json --ledger ...` lists each one).
 <!-- augur:end standings -->
 
 ### The agent harness against the template, same model (FutureEval and finalized MiniBench rounds)
@@ -4269,6 +4506,7 @@ missed, and why).
 | `m2-live-bot-testing-area.sqlite` | 2 (live 2) | 1 | 16 | 2 | 2 | 0 | 0 |
 | `m2-probe.sqlite` | 0 (-) | 0 | 0 | 0 | 0 | 0 | 0 |
 | `m23-prices-14d.sqlite` | 9 (backtest 9) | 541 | 0 | 0 | 0 | 0 | 0 |
+| `m24-anchor.sqlite` | 1 (backtest 1) | 22 | 0 | 0 | 0 | 0 | 0 |
 | `m3-dryrun-minibench-2.sqlite` | 1 (dry_run 1) | 1 | 6 | 1 | 0 | 0 | 0 |
 | `m3-dryrun-minibench.sqlite` | 1 (dry_run 1) | 1 | 9 | 0 | 0 | 0 | 0 |
 | `m3-live-bot-testing-area-2.sqlite` | 1 (live 1) | 6 | 53 | 6 | 6 | 0 | 6 |
@@ -4632,6 +4870,9 @@ works against the real API; they say nothing yet about accuracy.
 
 | What | Why not yet | Command |
 |------|-------------|---------|
+| M24's P85: reach on the 2026-12-14 MiniBench round's numeric and discrete questions from the frozen registry | The round had not opened on 2026-12-04, so it has no snapshot | Once the round has opened: `augur standings --round minibench-2026-12-14 --out data/standings/minibench-2026-12-14.json` (or the copy `make shadow-read ROUND=minibench-2026-12-14` keeps), then `augur anchor --reach data/standings/minibench-2026-12-14.json`; titles only, no value fetched. Held if 10% to 25% are reached and fewer than 22 of 97 |
+| M24's P88: the `anchor` reference row against the shadow template's CDF on the 2026-12-14 round | The round's questions have neither opened nor resolved; the rows are written by the shadow ticks' last step as they come | After the round's questions resolve: `scripts/shadow_fetch.sh DIR`, `augur ledger import DIR --out L`, `augur resolve --ledger L`, then `augur anchor --versus-template data/standings/minibench-2026-12-14.json --ledger L` (the mean head-to-head with its 90% interval; P88 readable from n = 5; reported, never a floor verdict) |
+| GitHub's push time of M24's registration (`7a9af1e`) | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m24") \| [.timestamp, .after]'`; the values and outcomes it judges were fetched after it, which `git log --oneline -- PLAN.md data/ledgers/m24-anchor.sqlite` shows |
 | M23's surrogate on M16's two sets (the 275 instances its progress reading left out as unresolved), beside M16's registered reading | Refused until 2027-01-11 by M23's registration item 10, so no registered comparison is read early | On or after 2027-01-11 (UTC): `augur backtest prices --at-days 14 --questions data/forecastbench/SET-llm.open.json --resolutions R --ledger data/ledgers/m23-prices-14d-m16.sqlite` for each set once its resolution file exists, then `augur surrogate --ledger data/ledgers/m16-reader-newer.sqlite --ledger data/ledgers/m16-reader-current.sqlite --arm forecastbench:SET-llm.json --arm forecastbench:SET-llm.json --prices data/ledgers/m23-prices-14d-m16.sqlite`; reported beside `augur readers`, never deciding the route |
 | GitHub's push time of M23's registration (`689d7e2`) | No GitHub credentials on the build machine; the commit is published with the pull request | `gh api repos/TheAsianFish/augur/activity --jq '.[] \| select(.ref == "refs/heads/dev/m23") \| [.timestamp, .after]'`; the prices it judges are historical, so the order that matters is the commit graph (`689d7e2` precedes the price ledger's commit), which `git log --oneline -- PLAN.md data/ledgers/m23-prices-14d.sqlite` shows |
 | M22's per-day FutureEval reading: coverage from the switch, the causes, the day's calls by project, P77 to P79 | On 2026-11-30 no export held a FutureEval run: the maintainer had not set `AUGUR_SCHEDULE=all` (or it had not yet taken effect) | Maintainer: set the repository variable `AUGUR_SCHEDULE=all` (never `AUGUR_SUBMIT`). Then after each UTC day: `make shadow-read ROUND=fall-futureeval-2026` (no token; keeps its inputs in `data/shadow/fall-futureeval-2026/`, rewrites the snapshot and RESULTS.md), and commit both. P78 and P79 read after the first complete day with a FutureEval forecast; P77 seven days after the switch. If a MiniBench question's cause reads as the free route's refusal on a FutureEval day, the remedy is a lower `AUGUR_SHADOW_DAILY_CALLS`, not a change to the order. `augur floor --round fall-futureeval-2026 --ledger L --by-day` prints the same count from a rebuilt ledger |
