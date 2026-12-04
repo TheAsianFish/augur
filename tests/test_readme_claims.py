@@ -55,7 +55,9 @@ def test_the_pattern_finds_measurements_and_skips_names() -> None:
     assert found == {"0.142", "-0.016", "0.017", "47%", "2 of 59"}
 
 
-@pytest.mark.parametrize("document", ["README.md", "docs/postmortem-fall-2026.md"])
+@pytest.mark.parametrize(
+    "document", ["README.md", "docs/postmortem-fall-2026.md", "docs/experiments.md"]
+)
 def test_every_number_in_the_document_is_in_results(document: str) -> None:
     stated = numbers(_prose((ROOT / document).read_text(encoding="utf-8")))
     results = numbers((ROOT / "RESULTS.md").read_text(encoding="utf-8"))
