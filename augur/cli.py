@@ -14,6 +14,7 @@ from pathlib import Path
 import httpx
 
 from augur import (
+    anchorcmd,
     baseline,
     diagram,
     earlyread,
@@ -496,6 +497,8 @@ def _parser() -> argparse.ArgumentParser:
     er.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
     )
+
+    anchorcmd.add_parser(sub)
 
     sg = sub.add_parser(
         "surrogate",
@@ -1622,6 +1625,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _earlyread(args)
         if args.command == "surrogate":
             return _surrogate(args)
+        if args.command == "anchor":
+            return asyncio.run(anchorcmd.main(args, settings))
         if args.command == "shadowread":
             return _shadowread(args)
         if args.command == "calibrate":

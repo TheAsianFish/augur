@@ -1,0 +1,57 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T06:27:07.916802Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_7098cae9462c48ef883b", "source": "metaculus:minibench", "timestamp": "2026-12-01T06:27:07.957950Z"}
+shadow tick: 33 question(s) already held in shadow.sqlite
+run run_7098cae9462c48ef883b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47123, "reason": "already in the shadow ledger", "run_id": "run_7098cae9462c48ef883b", "timestamp": "2026-12-01T06:27:12.116704Z"}
+{"event": "question skipped", "level": "info", "question_id": 47125, "reason": "already in the shadow ledger", "run_id": "run_7098cae9462c48ef883b", "timestamp": "2026-12-01T06:27:12.116874Z"}
+{"event": "question skipped", "level": "info", "question_id": 47127, "reason": "already in the shadow ledger", "run_id": "run_7098cae9462c48ef883b", "timestamp": "2026-12-01T06:27:12.116943Z"}
+{"event": "question skipped", "level": "info", "question_id": 47129, "reason": "already in the shadow ledger", "run_id": "run_7098cae9462c48ef883b", "timestamp": "2026-12-01T06:27:12.116999Z"}
+{"event": "probe: route answered", "latency_ms": 2705, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_7098cae9462c48ef883b", "timestamp": "2026-12-01T06:27:14.822991Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2705 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will USD1's circulating supply be on December 11, 2026?
+   https://www.metaculus.com/questions/46873/ (numeric)
+   sources: 1 admitted, 0 rejected; members: median 2.33 B USD1 (80% between 1.4 and 3.05) | median 2.2 B USD1 (80% between 0.8 and 3.2) | median 2.25 B USD1 (80% between 1.5 and 3.1) | median 1.75 B USD1 (80% between 0.7 and 3) | median 2.25 B USD1 (80% between 1.3 and 3.2)
+   combined: median 2.2 B USD1 (80% between 1.08 and 3.11)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47131, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0288252936, 0.0298545235, 0.0309257643, 0.032040897, 0.0332018918, 0.0344108122, 0.0356698197, 0.0369811785, 0.0383472604, 0.0397705503, 0.0412536517, 0.0427992925, 0.0444103309, 0.0460897621, 0.0478294892, 0.0495950944, 0.0513846115, 0.0531988672, 0.0550387191, 0.0569050571, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 2.2 B USD1 (80% between 1.08 and 3.11)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 06:27 UTC):
+   | 
+   | The only numbered source, [S1], is a Wikipedia article on World Liberty Financial (WLFI) dated November 30, 2026. It provides background on WLFI’s Trump-family ownership, its token sale history, and a 2025 deal in which an Abu Dhabi–linked firm purchased $2 billion of USD1 stablecoins and a 49 % stake in WLFI [S1]. However, the source does not report USD1’s current circulating supply, recent supply trends (e.g., the sharp contraction from ~$5.8 billion in February 2026 to ~$2.5 billion by November 30, 2026), the late‑November depeg and redemption episode, the schedule of upcoming KPMG attestations, or any other data points that would bear on a forecast for the December 11, 2026 DefiLlama circulating‑supply figure. In short, the numbered source says little that is directly relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 2.33 B USD1 (80% between 1.4 and 3.05)) The question resolves in 10 days (Dec 11). USD1 supply collapsed from ~5.8B (Feb peak) to 2.519B (Nov 30 per DefiLlama), a 37% drop in 30 days. The Nov 28 depeg triggered ~$250M single-day redemptions, but the peg recovered to ~$0.998-1.00 by Nov 29-30 as arbitrageurs bought discounted tokens and redeemed at $1 via BitGo. Daily declines decelerated sharply: -$257M (Nov 28-29) → -$73M (Nov 29-30). Only approved BitGo clients can redeem directly, creating a natural brake. Crypto markets remain in extreme fear (F&G 19), total stablecoin supply down 5.5% in 30 days. The next KPMG attestation (covering Nov 30) is due in December and could restore confidence; a large partner mint (like the prior …
+   | 2. (median 2.2 B USD1 (80% between 0.8 and 3.2)) (a) Ten days remain until the December 11 resolution snapshot. (b) The 30-day decline of ~37% has slowed: the last two daily DefiLlama prints show –73M (Nov 29→30) after several –100M to –260M days. If the current ~–70M/day pace persists, supply would reach ~1.8B. (c) No public expert/market forecast exists for this specific date; the DefiLlama series itself is the resolution source. (d) Low scenario: renewed depeg or investigation leaks trigger another –200M/day run, pushing supply toward 0.5B. High scenario: a new institutional mint (like the prior $2B Abu Dhabi deal) or clean November KPMG attestation restores inflows, lifting supply above 3B.
+   | 3. (median 2.25 B USD1 (80% between 1.5 and 3.1)) The question resolves in 10 days (Dec 11, 00:00 UTC). DefiLlama shows USD1 supply at 2.519 B on Nov 30, down from 3.169 B a week earlier and 5.8 B in February. The late-November depeg triggered heavy redemptions (~$250 M/day), but the peg has since recovered to ~$0.998–1.00 and the daily decline slowed to ~$70 M on Nov 29–30. Key drivers for the next 10 days: (1) continued redemption pressure from shaken confidence and political scrutiny (Democratic investigations expected Jan 2027); (2) potential stabilization as weak hands exit and arbitrageurs support the peg; (3) possibility of a large mint from the Abu Dhabi partner (which previously bought $2 B USD1) or other institutions; (4) broader …
+   | 4. (median 1.75 B USD1 (80% between 0.7 and 3)) The question resolves in 10 days (Dec 11). USD1’s DefiLlama supply fell from 3.169 B (Nov 23) to 2.519 B (Nov 30), a ~37% drop in 30 days and ~0.65 B in the last week. Daily redemptions have slowed from ~250 M at the Nov 28 depeg to ~70‑110 M recently. If the current ~80 M/day pace continues, supply would reach ~1.6 B by Dec 11. However, the peg has stabilized, and large partners (e.g., the Abu Dhabi entity that bought $2 B earlier) could mint new tokens, while regulatory investigations (starting Jan 2027) or further loss of confidence could accelerate redemptions. The broader stablecoin market is shrinking (~5.5% in 30 days). Given the high uncertainty, a wide distribution is appropriate.
+   | 5. (median 2.25 B USD1 (80% between 1.3 and 3.2)) The question resolves in 10 days (Dec 11). USD1’s DefiLlama supply fell from ~4.0B (Oct 30) to 2.519B (Nov 30), a 37% drop driven by a Nov 28 depeg and heavy redemptions ($250M+ in one day). The peg has since recovered (~$0.998–1.00), and the acute panic appears over, but confidence remains fragile: the WLFI token is down 94%, crypto is in “extreme fear,” and Democratic investigations loom in Jan 2027. Net redemptions slowed to ~$73M on Nov 29–30 from >$250M on the depeg day. Over the next 10 days, continued but decelerating outflows (~$30–80M/day) are the base case, putting supply near 1.8–2.2B. A renewed scare or investigation leak could accelerate redemptions toward 1.2–1.5B. A large …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [World Liberty Financial](https://en.wikipedia.org/w/index.php?oldid=1388850493) (wikipedia, revision of 2026-11-30)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_7098cae9462c48ef883b", "skipped": 4, "timestamp": "2026-12-01T06:28:40.369779Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46865/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46867/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46869/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46871/ already in the shadow ledger
+ledger: run.sqlite (run run_7098cae9462c48ef883b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46873, "question_id": 47131, "question_type": "numeric", "timestamp": "2026-12-01T06:30:18.639788Z"}
+shadow template on 1 question(s)
+post 46873 (numeric): template CDF of 201 points; p10=0.972, p20=1.481, p40=1.994, p60=2.301, p80=2.71, p90=3.118
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

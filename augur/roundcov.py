@@ -30,6 +30,7 @@ TOTAL = "total"
 ROLES = ("augur", "template", "stat", "blend")
 MINIBENCH = "minibench"
 READER_SUFFIX = "+reader"
+ANCHOR_SUFFIX = "+anchor"
 # Each round that is not MiniBench, by slug: its project id (the poll names it by id).
 PROJECTS = {"fall-futureeval-2026": "33121"}
 # The template's calls are not in the ledger: the poll counts each template forecast
@@ -42,9 +43,10 @@ def is_minibench(slug: str) -> bool:
 
 
 def project(tournament: str) -> str:
-    """The project a run's tournament names: M16's reader suffix dropped, every MiniBench
-    slug as ``minibench``, a registered round's slug as its project id."""
-    name = tournament.removesuffix(READER_SUFFIX)
+    """The project a run's tournament names: M16's reader suffix and M24's anchor suffix
+    dropped, every MiniBench slug as ``minibench``, a registered round's slug as its
+    project id."""
+    name = tournament.removesuffix(READER_SUFFIX).removesuffix(ANCHOR_SUFFIX)
     return MINIBENCH if is_minibench(name) else PROJECTS.get(name, name)
 
 

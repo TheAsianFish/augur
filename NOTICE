@@ -1,0 +1,12 @@
+Augur
+Copyright (c) 2026 the Augur authors. Licensed under the MIT License (LICENSE).
+
+This product includes ideas adapted from the following work:
+
+nostreambot (https://github.com/No-Stream/metaculus-bot), MIT License.
+  The numeric anchor (augur/anchor.py, M24) follows its no-model band in
+  docs/numeric_pipeline.md: the last published value of the series a
+  question resolves on, plus the empirical distribution of that series' own
+  changes over the same horizon, placed on the question's CDF with no tail
+  widening. No code was copied; the rule was re-implemented from the
+  description.

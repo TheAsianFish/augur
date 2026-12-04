@@ -1,0 +1,52 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-02T10:31:43.936355Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_2d5acea77ffd41c99052", "source": "metaculus:minibench", "timestamp": "2026-12-02T10:31:44.151626Z"}
+shadow tick: 55 question(s) already held in shadow.sqlite
+run run_2d5acea77ffd41c99052 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 2107, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_2d5acea77ffd41c99052", "timestamp": "2026-12-02T10:31:46.588233Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2107 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will a federal funding lapse (shutdown) be in effect at 12:00 p.m. EST on December 12, 2026?
+   https://www.metaculus.com/questions/46902/ (binary)
+   sources: 4 admitted, 0 rejected; members: 35% | 60% | 35% | 55% | 35%
+   combined: 35%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47160, "source": "api", "probability_yes": 0.35, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 35%**, the median of 5 independent forecasts (35%, 60%, 35%, 55%, 35%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-02 10:31 UTC):
+   | 
+   | The provided sources offer historical context but do not address the current appropriations status for the December 11, 2026 deadline. [S1] describes two 2026 shutdowns (January 31–February 3 and February 14–April 30) stemming from disputes over immigration enforcement reforms after a CBP killing, and notes a 2025 shutdown that ended in mid-January 2026. [S3] details the 2025 shutdown (October 1–November 12, 2025), the longest full shutdown at 43 days, ended when President Trump signed a revised bill on November 12. [S2] covers the 2026 Iran war, noting the Islamabad Memorandum collapsed in early July and expired August 17, with U.S. strikes on Qeshm Island in early November. [S4] concerns the Iowa Senate election and is not relevant. None of the sources report on the FY2027 Continuing Appropriations and Extensions Act (P.L. 119-103), the status of the 12 regular appropriations bills, Senate Democratic Iran-war amendments, the December 1 Senate leadership election, or legislative scheduling for the week of December 7–11. The sources therefore say little that is relevant to whether a funding lapse will be in effect at 12:00 p.m. EST on December 12, 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (35%) (a) Time left: 9 days until the December 11 funding deadline (lapse begins 12:00 a.m. EST Dec 12); question resolves at 12:00 p.m. EST Dec 12. (b) Status quo: No CR text introduced as of Nov 30; zero of 12 regular bills enacted; Senate Democratic leadership election today (Dec 1) may clarify Dem strategy on Iran-war amendments; both chambers in session Dec 7–11 with NDAA competing for floor time. (c) Base rate: Since 1976, ~30% of funding deadlines have produced a lapse; the last two deadlines (late 2025, early 2026) both yielded shutdowns (43 days and two shorter ones), but most deadlines are extended via last-minute CRs. (d) Research movers: The Iran-war dispute is a novel, high-salience …
+   | 2. (60%) (a) Time left: ~9 days until the Dec 11 funding cliff; both chambers have only 4–5 session days (Dec 7–11) to introduce, pass, and get a CR signed. The question closes in 3 hours, so no new information will arrive before resolution. (b) Status quo: No CR text introduced as of Nov 30; a live Iran-war funding dispute splits the Senate (Dems insist on restrictions, GOP says non-starter); the Dec 1 Dem leadership election has frozen talks. The House has passed only 3 of 12 bills; the Senate zero. (c) Base rate: Since 1976, ~30% of funding deadlines have produced a lapse, but most are resolved with a last-minute CR. The last two deadlines (late 2025, early 2026) both yielded shutdowns (43 days …
+   | 3. (35%) (a) Time left: 9 days until the December 11 funding deadline; both chambers are in session December 7‑11, giving roughly 5 legislative days to act. (b) Status quo: The current CR expires at 11:59 p.m. EST December 11. With no new appropriations enacted, a lapse would begin at 12:00 a.m. EST December 12 and still be in effect at noon that day unless legislation is signed by then. (c) Base rate: Since 2010, roughly 30 % of funding deadlines (including CR expirations) have resulted in a shutdown of any length; the last three deadlines (late 2025, early 2026 twice) all produced shutdowns, suggesting a recent elevated rate near 40 %. (d) Research: The Iran‑war amendment is a new, high‑salience …
+   | 4. (55%) (a) Time left: The question resolves at 12:00 p.m. EST on 12 Dec 2026, ten days from now. Forecasting closes in 3 hours. (b) Status quo: The current CR expires at 11:59 p.m. EST on 11 Dec. If nothing changes, a funding lapse begins at 12:00 a.m. EST on 12 Dec and would still be in effect at noon that day → YES. (c) Base rate: Recent history shows shutdowns occur when policy riders block a CR (2013, 2018‑19, 2025’s 43‑day shutdown). However, most deadlines are ultimately extended with a short‑term CR. (d) Research movers: The Iran war amendments are a new, high‑stakes rider. Senate Democrats can filibuster a clean CR; Republicans say Iran language cannot pass the House. The 1 Dec Democratic …
+   | 5. (35%) (a) Time left: The current CR expires at 11:59 p.m. EST on 11 Dec 2026; the question asks whether a lapse is in effect at 12:00 p.m. EST on 12 Dec—about 10 days from now. (b) Status quo: No FY2027 regular bills are law; the House has passed three, the Senate zero. No CR text has been introduced. Both chambers are in session 7–11 Dec, but the Iran‑war funding dispute (Senate Dems demanding a combat‑operations ban, GOP calling it a non‑starter) has frozen negotiations pending the 1 Dec Senate Democratic leadership election. (c) Base rate: Since 1976, ~30 % of funding deadlines have produced a lapse; in the last decade, last‑minute CRs have averted most, but the 2025 shutdown (43 days) shows …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 United States federal government shutdowns](https://en.wikipedia.org/w/index.php?oldid=1381123922) (wikipedia, revision of 2026-10-20)
+   | - [S2] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388999920) (wikipedia, revision of 2026-12-01)
+   | - [S3] [2025 United States federal government shutdown](https://en.wikipedia.org/w/index.php?oldid=1387378219) (wikipedia, revision of 2026-11-23)
+   | - [S4] [2026 United States Senate election in Iowa](https://en.wikipedia.org/w/index.php?oldid=1389106354) (wikipedia, revision of 2026-12-01)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_2d5acea77ffd41c99052", "skipped": 0, "timestamp": "2026-12-02T10:34:55.723479Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_2d5acea77ffd41c99052)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46902, "question_id": 47160, "question_type": "binary", "timestamp": "2026-12-02T10:37:33.907641Z"}
+shadow template on 1 question(s)
+post 46902 (binary): template 70.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

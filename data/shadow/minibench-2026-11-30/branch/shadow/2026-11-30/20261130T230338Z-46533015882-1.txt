@@ -1,0 +1,124 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T23:03:40.352024Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_edd50a5dd0c44ff0b752", "source": "metaculus:minibench", "timestamp": "2026-11-30T23:03:40.565940Z"}
+shadow tick: 15 question(s) already held in shadow.sqlite
+run run_edd50a5dd0c44ff0b752 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47106, "reason": "already in the shadow ledger", "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:03:43.758405Z"}
+{"event": "probe: route answered", "latency_ms": 1730, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:03:45.489252Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1730 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47104, "reason": "empty", "role": "forecaster", "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:06:02.839742Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47104, "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:06:02.840361Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47104, "reason": "empty", "role": "forecaster", "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:06:32.405349Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47104, "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:06:32.405827Z"}
+
+== How many of the seven Centre Party MPs who voted against Ulf Kristersson on 30 November 2026 will no longer be listed as Centre Party members in the Riksdag on 11 December 2026?
+   https://www.metaculus.com/questions/46846/ (discrete)
+   sources: 6 admitted, 0 rejected; members: median 0 MPs (80% between 0 and 1) | median 1 MPs (80% between 0 and 3) | median 1 MPs (80% between 0 and 3)
+   combined: median 1 MPs (80% between 0 and 3)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47104, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.4979900187, 0.7852442339, 0.8961730725, 0.95759457, 0.9837837213, 0.9936496913, 0.9975493378, 1.0]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1 MPs (80% between 0 and 3)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 23:03 UTC):
+   | 
+   | The seven Centre Party MPs who voted against Ulf Kristersson on 30 November 2026 — Birgitta Ohlsson, Anna Lasses, Birte Sandberg, Caroline Schmidt, Emmy Ahlstedt, Muharrem Demirok and Martin Ådahl — remain listed as Centre Party members in the Riksdag as of the latest available records. The Centre Party holds 25 seats in the current Riksdag [S2]. Birgitta Ohlsson, previously a Liberal minister, joined the Centre Party for the 2026 election [S3]. The 2026 election produced a narrow opposition majority, but a centre-right government backed by the Sweden Democrats is forming [S5, S6]. The numbered sources do not report any defections from the Centre Party parliamentary group, nor do they provide base rates for MP departures after leadership votes. The Riksdag’s official member list (riksdagen.se) is the resolution source; media reports of intended departures do not count until formally registered. The new government is expected to take office around 4 December 2026, before the 11 December resolution date. No scheduled parliamentary events between 30 November and 11 December are noted in the sources that would trigger formal party-status changes.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 0 MPs (80% between 0 and 1)) The question resolves in 11 days (11 Dec 2026). As of now (30 Nov 23:03), all seven dissenting MPs remain listed as Centre Party members. Formal party exits require written notification to the Riksdag; media reports of intended departures do not count. The new government takes office ~4 Dec, but 11 days is a very short window for formal procedures—Swedish MPs rarely leave a party this quickly after a leadership vote. No scheduled parliamentary events would force immediate status changes. Base rate: near-zero immediate defections. Most likely outcome: 0. Small chance 1–2 act fast; >2 is very unlikely.
+   | 3. (median 1 MPs (80% between 0 and 3)) The question resolves in 11 days (11 December 2026). As of today (30 November), all seven MPs remain listed as Centre Party members on the Riksdag website. Media reports suggest further departures are expected, but formal registration with the Riksdag is required and no defections have been recorded yet. The new government takes office around 4 December, which could prompt some MPs to leave, but 11 days is a short window for formal notifications. Historical precedent shows MPs rarely leave their party immediately after leadership votes, though the scale of local resignations adds uncertainty. The most likely outcome is 0–1 defections, with a small chance of 2–3 if a coordinated exit occurs.
+   | 4. (median 1 MPs (80% between 0 and 3)) The question resolves in 11 days (11 Dec 2026). As of 30 Nov, all seven dissenting Centre MPs remain listed as party members on the Riksdag website. Media reports suggest further departures are expected, but formal notification to the Riksdag – which is the only trigger for a change in the official record – typically takes days to weeks. The new government takes office around 4 Dec, but no parliamentary events are scheduled that would force immediate party-status changes. Given the short window, the most likely outcome is that few or none formalize their exit by the deadline, though a rapid protest move by 1–2 MPs is plausible. Wide intervals reflect uncertainty about individual timing.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Independent politician](https://en.wikipedia.org/w/index.php?oldid=1385307111) (wikipedia, revision of 2026-11-12)
+   | - [S2] [Centre Party (Sweden)](https://en.wikipedia.org/w/index.php?oldid=1388902135) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Birgitta Ohlsson](https://en.wikipedia.org/w/index.php?oldid=1378286306) (wikipedia, revision of 2026-10-03)
+   | - [S4] [2018 Swedish general election](https://en.wikipedia.org/w/index.php?oldid=1387284732) (wikipedia, revision of 2026-11-23)
+   | - [S5] [Alliance (Sweden)](https://en.wikipedia.org/w/index.php?oldid=1388922012) (wikipedia, revision of 2026-11-30)
+   | - [S6] [2026 Swedish general election](https://en.wikipedia.org/w/index.php?oldid=1388918047) (wikipedia, revision of 2026-11-30)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47105, "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:08:29.761406Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47105, "reason": "empty", "role": "forecaster", "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:09:54.719372Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47105, "run_id": "run_edd50a5dd0c44ff0b752", "timestamp": "2026-11-30T23:09:54.719859Z"}
+
+== What will Brazil's IPCA month-on-month inflation be for November 2026?
+   https://www.metaculus.com/questions/46847/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 0.2% (80% between -0.05 and 0.45) | median 0.14% (80% between -0.05 and 0.4) | median 0.23% (80% between -0.02 and 0.42)
+   combined: median 0.19% (80% between -0.04 and 0.42)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47105, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0486719587, 0.054526091, 0.0611088176, 0.0685141043, 0.0768484625, 0.0862326765, 0.0966743118, 0.1074997897, 0.1186124094, 0.13, 0.1414285714, 0.1528571429, 0.1642857143, 0.1775, 0.1925, 0.2075, 0.2241666667, 0.2425, 0.2608333333, 0.2808333333, 0.3025, 0.3241666667, 0.345833333 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 0.19% (80% between -0.04 and 0.42)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 23:06 UTC):
+   | 
+   | The provided sources contain no information relevant to Brazil's IPCA month-on-month inflation for November 2026. S1 discusses Brazil's general economy, S2 covers global cost-of-living crises, S3 is about a football club, S4 covers a 2016–2019 presidency, and S5 addresses the 2026 Iran war's economic impact. None mention the IPCA index, IBGE releases, or November 2026 inflation data.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 0.2% (80% between -0.05 and 0.45)) (a) The November 2026 IPCA will be released by IBGE on 11 December 2026, about 11 days from now. (b) The IPCA-15 preview came in at +0.22%, below market expectations (median ~0.36%). In October, the full IPCA (+0.14%) undershot the IPCA-15 (+0.32%) by 0.18 pp due to late-month electricity and promotional effects. A similar gap would put November IPCA near +0.04%. (c) Post-preview, XP forecasts 0.31%; pre-preview Fecomércio-RS had 0.38%. The Focus survey implies a 2026 year-end IPCA near 5.2%, requiring roughly 0.3–0.4% for November. (d) Low scenario: aggressive Black Friday/Christmas discounts and sustained green tariff flag push monthly inflation to 0.0% or slightly negative. High …
+   | 3. (median 0.14% (80% between -0.05 and 0.4)) The IPCA-15 preview came in at +0.22%, below all market forecasts (median ~0.36%). In October, the full IPCA undershot the IPCA-15 by 0.18 pp (+0.14% vs +0.32%). November’s collection period includes Black Friday/Christmas promotions, which could widen the gap, but food pressures (tomatoes +39% in IPCA-15, beef, El Niño) and expiring fuel-tax relief provide upside. XP now sees 0.31%; Fecomércio-RS had 0.38% pre-preview. The 12-month rate remains above the 4.5% ceiling at 4.64%. Given the October precedent and promotional drag, the base case is modestly below the IPCA-15, but food/tariff risks keep the right tail fat.
+   | 5. (median 0.23% (80% between -0.02 and 0.42)) The IPCA for November 2026 will be published by IBGE on 11 December. The best real-time guide is the IPCA-15 preview (+0.22% m/m, released 26 Nov), which came in below all market forecasts (median ~0.36–0.37%). In October, the IPCA-15 (+0.32%) overshot the final IPCA (+0.14%) by 18 bps; a similar gap would put November IPCA near +0.04%. However, XP revised its forecast to +0.31% post-preview, citing persistent food pressure (tomatoes +39%, beef seasonality) and expiring fuel-tax relief as upside risks, while Black Friday promotions and the second green electricity flag are downside forces. The 12-month rate remains above the 4.5% ceiling (4.64%), keeping policy tight. Given the single-month …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Economy of Brazil](https://en.wikipedia.org/w/index.php?oldid=1388373255) (wikipedia, revision of 2026-11-27)
+   | - [S2] [Cost-of-living crisis](https://en.wikipedia.org/w/index.php?oldid=1388916830) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Cruzeiro EC](https://en.wikipedia.org/w/index.php?oldid=1388509374) (wikipedia, revision of 2026-11-28)
+   | - [S4] [Presidency of Michel Temer](https://en.wikipedia.org/w/index.php?oldid=1379996207) (wikipedia, revision of 2026-10-13)
+   | - [S5] [Economic impact of the 2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388491507) (wikipedia, revision of 2026-11-28)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== What will SpaceX's (SPCX) closing price be on December 11, 2026?
+   https://www.metaculus.com/questions/46849/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 133.0 $ (80% between 110.0 and 165.0) | median 137.0 $ (80% between 105.0 and 172.0) | median 135.0 $ (80% between 100.0 and 172.0) | median 135.0 $ (80% between 110.0 and 170.0) | median 135.0 $ (80% between 105.0 and 175.0)
+   combined: median 135.0 $ (80% between 106.1 and 171.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47107, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0238113985, 0.0249020317, 0.0260437734, 0.02723908, 0.0284905293, 0.0298008267, 0.0311728113, 0.0326094633, 0.0341139109, 0.0356894378, 0.0373394913, 0.0390676907, 0.040877836, 0.0427739172, 0.0447601242, 0.0468408573, 0.0490207376, 0.0513046186, 0.0536975984, 0.0562050322, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 135.0 $ (80% between 106.1 and 171.0)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 23:09 UTC):
+   | 
+   | Based on the provided sources, the following facts bear on SpaceX's (SPCX) December 11, 2026 closing price: **IPO and early trading:** SpaceX went public on June 12, 2026 at a $1.77 trillion valuation, raising $86 billion. On its first day it reached a $2.1 trillion market cap, making it the sixth‑largest U.S. listed firm [S2]. By late July 2026 shares had fallen roughly 50 % from their post‑IPO peak [S2]. **Capital structure and control:** The company has a dual‑class structure; Elon Musk owns about 48 % of Class A shares and controls roughly 82 % of voting power via Class B super‑voting stock [S4]. Only about 5 % of shares were initially floated, giving SpaceX a 1 % weight in the Nasdaq‑100 at inclusion [S2]. **Recent market context:** As of October 1, 2026, SpaceX remained among the trillion‑dollar market‑cap companies [S3]. A prediction market on November 26 gave an 11.4 % probability that Anthropic (ANT) would close above SPCX before year‑end, implying SPCX is still expected to trade at a substantial premium to that peer [S1]. **Scheduled events before December 11:** The sources provided do not mention the 180‑day lock‑up expiration (December 8), earnings dates, or other specific catalysts in the nine‑trading‑day window. They also contain no current price, volatility, or recent trading data for SPCX. **Bottom line:** The sources confirm SpaceX’s mega‑cap status, high insider control, and significant post‑IPO drawdown, but they lack the near‑term price level, lock‑up schedule, implied volatility, or corporate catalysts needed to form a quantitative forecast for December 11.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 133.0 $ (80% between 110.0 and 165.0)) The question resolves in 9 trading days (Dec 11, 2026). The key catalyst is the 180-day lock-up expiration on Dec 8 (after close), releasing ~798M shares (5.9% of float) for trading starting Dec 9. The prior large unlock (Oct 22, 1.3B shares) coincided with a ~9% single-day drop. Current price ($135.77) sits at the $135 IPO price, down 40% from the $225.64 high. Implied volatility (high-50s annualized) implies a ~±11% (1σ) move over 9 days ($121–$151), but the known lock-up event adds fat-tailed downside skew. Tax-loss selling and insider liquidation could pressure shares, while merger rumors (SpaceX-Tesla) and Starlink/Starship progress provide upside optionality. The distribution is …
+   | 2. (median 137.0 $ (80% between 105.0 and 172.0)) The question resolves in 11 calendar days (9 trading sessions). The stock closed November 30 at $135.77, essentially at its $135 IPO price after a 40% drop from its $225.64 high. Near-term implied volatility (high-50s% annualized) implies a one-standard-deviation move of roughly ±11% ($121–$151) over the nine-day horizon. The dominant scheduled catalyst is the December 8 (post-close) 180-day lock-up release of ~798 M shares (5.9% of float); the October unlock of 1.3 B shares triggered a ~9% single-day decline. However, the stock has already retraced to IPO levels, potentially discounting much lock-up supply. Upside catalysts include persistent SpaceX–Tesla merger speculation and the FCC’s …
+   | 3. (median 135.0 $ (80% between 100.0 and 172.0)) (a) Nine trading days remain until the December 11 close; the question itself closes in ~3 hours. (b) The stock has rebounded from $112.93 to its $135 IPO price in five sessions, showing strong short‑term momentum but with daily moves of 5‑8%. (c) Options price a ~11% one‑standard‑deviation move over the period. Prior lock‑up expiries (August, October) produced 9‑15% declines; the December 8 release of ~798M shares (5.9% of float) is the dominant known catalyst. Merger rumors (SpaceX‑Tesla) and FCC approval for Starmind satellites add upside optionality. (d) Low scenario: aggressive lock‑up selling + risk‑off tape drives shares to $100‑110. High scenario: merger announcement or positive …
+   | 4. (median 135.0 $ (80% between 110.0 and 170.0)) (a) The question resolves on December 11, 2026 (9 trading days from the November 30 close of $135.77). The forecast horizon spans the first full week after the final 180-day lock-up release (798 M shares tradeable from December 9). (b) Current trend: SPCX has rebounded ~20% from a November 25 low of $112.93 to its $135 IPO price on a broad tech bounce. Momentum is positive but daily swings of 5‑8% persist. (c) Market expectations: 30‑day implied volatility in the high‑50s% annualized implies a ~11% one‑sigma range over nine sessions (~$121–$151). Prior lock‑ups (August, October) triggered 9‑15% selloffs; the December tranche is smaller but completes the 180‑day unlock, lifting free float to …
+   | 5. (median 135.0 $ (80% between 105.0 and 175.0)) The key catalyst is the 180‑day lock‑up release of ~798 M shares (5.9 % of float) after the close on Dec 8, first tradable Dec 9. Prior unlocks triggered sharp sells (Oct 22: −9 % on 1.3 B shares). Current price $135.77 equals the IPO price, up from a $113 low. Implied vol ~55 % annualized → ~11 % 1‑sd move over 9 trading days. Merger speculation (SpaceX‑Tesla) and Musk’s 82 % voting control limit downside but add event risk. Base case: lock‑up selling partly absorbed, price near $140. Bear: unlock overwhelms bids, retest $110‑$115. Bull: merger chatter + momentum lifts toward $175 lock‑up test level. Wide intervals reflect high vol and binary event risk.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Will Anthropic (ANT) close above SpaceX (SPCX) in share price before end of 2026?](https://manifold.markets/Simon74fe/will-anthropic-ant-close-above-spac) (markets, price set by a trade on 2026-11-26)
+   | - [S2] [Initial public offering of SpaceX](https://en.wikipedia.org/w/index.php?oldid=1386695678) (wikipedia, revision of 2026-11-20)
+   | - [S3] [List of public corporations by market capitalization](https://en.wikipedia.org/w/index.php?oldid=1387497765) (wikipedia, revision of 2026-11-24)
+   | - [S4] [SpaceX](https://en.wikipedia.org/w/index.php?oldid=1388160214) (wikipedia, revision of 2026-11-26)
+   | - [S5] [Nayib Bukele](https://en.wikipedia.org/w/index.php?oldid=1388007787) (wikipedia, revision of 2026-11-26)
+   | - [S6] [Tesla, Inc.](https://en.wikipedia.org/w/index.php?oldid=1388915040) (wikipedia, revision of 2026-11-30)
+   stat arm (series): Space Exploration Technologies Corp. (SPCX): last close 133.59 on 2026-11-27, 10-observation log changes to 2026-12-11 from 107 windows in the last two years (5% -20.8%, 95% +20.5%); blend: one-third Augur, two-thirds series
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_edd50a5dd0c44ff0b752", "skipped": 1, "timestamp": "2026-11-30T23:12:39.280492Z"}
+coverage: 4 listed; 3 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46848/ already in the shadow ledger
+ledger: run.sqlite (run run_edd50a5dd0c44ff0b752)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46846, "question_id": 47104, "question_type": "discrete", "timestamp": "2026-11-30T23:14:52.146736Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46847, "question_id": 47105, "question_type": "discrete", "timestamp": "2026-11-30T23:16:30.039413Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46849, "question_id": 47107, "question_type": "numeric", "timestamp": "2026-11-30T23:17:48.064511Z"}
+shadow template on 3 question(s)
+post 46846 (discrete): template CDF of 9 points; p10=-0.1628, p20=0.1745, p40=1.021, p60=2.029, p80=3.212, p90=4.37
+post 46847 (discrete): template CDF of 62 points; p10=-0.05124, p20=0.07541, p40=0.1593, p60=0.2602, p80=0.3531, p90=0.4432
+post 46849 (numeric): template CDF of 201 points; p10=97.81, p20=111.8, p40=127, p60=138.2, p80=155.7, p90=173.1
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed

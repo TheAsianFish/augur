@@ -1,0 +1,118 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-11-30T20:44:50.528900Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_1ba333d8a49a48de9fc0", "source": "metaculus:minibench", "timestamp": "2026-11-30T20:44:50.748966Z"}
+shadow tick: 8 question(s) already held in shadow.sqlite
+run run_1ba333d8a49a48de9fc0 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46834/", "retry_after": 10.0, "run_id": "run_1ba333d8a49a48de9fc0", "status_code": 429, "timestamp": "2026-11-30T20:44:57.776833Z"}
+{"event": "question skipped", "level": "info", "question_id": 47090, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.985953Z"}
+{"event": "question skipped", "level": "info", "question_id": 47091, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986042Z"}
+{"event": "question skipped", "level": "info", "question_id": 47092, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986080Z"}
+{"event": "question skipped", "level": "info", "question_id": 47093, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986109Z"}
+{"event": "question skipped", "level": "info", "question_id": 47094, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986140Z"}
+{"event": "question skipped", "level": "info", "question_id": 47095, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986160Z"}
+{"event": "question skipped", "level": "info", "question_id": 47096, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986177Z"}
+{"event": "question skipped", "level": "info", "question_id": 47098, "reason": "already in the shadow ledger", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986195Z"}
+{"event": "question skipped", "level": "info", "question_id": 47102, "reason": "over the cap of 4 questions per run", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986218Z"}
+{"event": "question skipped", "level": "info", "question_id": 47103, "reason": "over the cap of 4 questions per run", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986236Z"}
+{"event": "question skipped", "level": "info", "question_id": 47104, "reason": "over the cap of 4 questions per run", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:13.986252Z"}
+{"event": "probe: route answered", "latency_ms": 1345, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:45:15.332021Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1345 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:41.122129Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47097, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:41.122742Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47097, "reason": "empty", "role": "forecaster", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:42.553285Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47097, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:42.553845Z"}
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47097, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:55.113201Z"}
+{"error": "only 2 of 5 forecasters answered (need 3): member 4: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "question failed", "level": "error", "question_id": 47097, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:47:55.113340Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47099, "reason": "empty", "role": "forecaster", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:50:17.976031Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47099, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:50:17.976441Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47099, "reason": "empty", "role": "forecaster", "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:52:53.065147Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47099, "run_id": "run_1ba333d8a49a48de9fc0", "timestamp": "2026-11-30T20:52:53.065600Z"}
+
+== How many cumulative confirmed Ebola cases will DR Congo's INSP report for 9 December 2026?
+   https://www.metaculus.com/questions/46841/ (numeric)
+   sources: 5 admitted, 0 rejected; members: median 13,075 cases (80% between 12,650 and 13,450) | median 13,075 cases (80% between 12,700 and 13,450) | median 13,125 cases (80% between 12,700 and 13,550)
+   combined: median 13,092 cases (80% between 12,684 and 13,486)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47099, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0142512758, 0.0148730536, 0.0155231771, 0.0162030086, 0.0169139804, 0.0176575976, 0.0184354428, 0.0192491799, 0.0201005589, 0.02099142, 0.0219236993, 0.0228994336, 0.0239207662, 0.0249899526, 0.0261093667, 0.027281508, 0.0285090076, 0.0297946365, 0.0311413129, 0.0325521107, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 13,092 cases (80% between 12,684 and 13,486)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 20:47 UTC):
+   | 
+   | The five provided sources are Wikipedia articles that do not contain the daily INSP situation‑report data needed to project the 9 December 2026 cumulative confirmed case count. [S1] notes only that 6,025 confirmed deaths had occurred in DRC “as of the final week of November” and describes the outbreak’s general context. [S2], [S3], [S4] and [S5] cover the 2013–2016 West African epidemic, Bundibugyo virus taxonomy, the mpox epidemic, and a historical list of Ebola outbreaks, respectively — none of which report the recent INSP daily totals (e.g., 12,254 on 27 November) or the reporting schedule. Consequently, the numbered sources say little that is relevant to estimating the figure INSP will publish for 9 December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 13,075 cases (80% between 12,650 and 13,450)) The INSP's 27 November bulletin (N°197) reported 12,254 cumulative confirmed cases. Daily increments have averaged 67–72 cases over the prior two weeks, with transmission flat to slightly rising and Nord‑Kivu’s share growing. From 27 November to 9 December is 12 days. At 70 cases/day the total reaches ~13,090; a slowdown to 45/day gives ~12,790; acceleration to 95/day gives ~13,390. Small retrospective revisions in INSP data add modest uncertainty. The outbreak remains far from the 42‑day zero‑case threshold, so reporting will continue uninterrupted.
+   | 2. (median 13,075 cases (80% between 12,700 and 13,450)) (a) Time left: The INSP SitRep for 9 December 2026 (expected N°209) will be published 10–12 December, so the outcome is not yet known. (b) Current trend: 27 Nov cumulative = 12,254; 21–27 Nov average ≈72 new confirmed cases/day. Projecting 12 days gives ≈12,254 + 12×72 = 13,118. (c) Expert/market expectations: No explicit forecasts, but the arithmetic in the question notes 13,050–13,150 for steady pace, 12,750 for a slowdown to 40/day, and >13,400 for acceleration to 100/day. (d) Low scenario: Improved control, reporting delays, or downward revisions → ~40/day → ~12,750. High scenario: Surge in Nord‑Kivu, reduced contact tracing, or upward revisions → ~100/day → ~13,450. Unknown unknowns …
+   | 3. (median 13,125 cases (80% between 12,700 and 13,550)) (a) The question closes in ~1 hour, but resolution depends on the INSP SitRep for 9 Dec 2026 (expected ~10–12 Dec), so we are forecasting 12 days ahead from the last data point (27 Nov: 12,254 confirmed cases). (b) Recent daily increments: 65–87 new cases, averaging ~72/day (21–27 Nov). Twelve days at that pace adds ~864 cases → ~13,118 cumulative. (c) No explicit expert/market forecast is provided; the background arithmetic gives a central range of 13,050–13,150 for ~70/day, 12,750 for a slowdown to ~40/day, and >13,400 for acceleration to ~100/day. (d) Low scenario: improved security/contact tracing, vaccination impact, or reporting lags cut incidence to ~30/day → ~12,600. High scenario: …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Ebola epidemic](https://en.wikipedia.org/w/index.php?oldid=1388899571) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Western African Ebola epidemic](https://en.wikipedia.org/w/index.php?oldid=1388771915) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Bundibugyo ebolavirus](https://en.wikipedia.org/w/index.php?oldid=1388695913) (wikipedia, revision of 2026-11-29)
+   | - [S4] [2023–2026 mpox epidemic](https://en.wikipedia.org/w/index.php?oldid=1387213251) (wikipedia, revision of 2026-11-23)
+   | - [S5] [List of Ebola outbreaks](https://en.wikipedia.org/w/index.php?oldid=1388712775) (wikipedia, revision of 2026-11-29)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will the Houthis claim or be reported to have attacked a Saudi Red Sea port between 10 and 11 December 2026?
+   https://www.metaculus.com/questions/46842/ (binary)
+   sources: 5 admitted, 0 rejected; members: 40% | 68% | 60% | 55% | 48%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47100, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (40%, 68%, 60%, 55%, 48%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-11-30 20:52 UTC):
+   | 
+   | The provided sources offer only historical background on the Houthi–Saudi conflict and Houthi attack patterns, with no information about scheduled events or specific plans for 10–11 December 2026. **Current state of affairs (per sources):** - The Houthis (Ansar Allah) are an Iran-backed Zaydi Shia paramilitary group controlling much of western Yemen, including the Red Sea coast [S5]. - Since 2015 they have fought a Saudi-led coalition, conducting cross-border missile, drone, and ground attacks into Saudi regions such as Jazan, Asir, and Najran [S3]. - In October 2026 the Houthis carried out a deadly series of ballistic missile and drone strikes on three Saudi airports (King Khalid, Abha, and Jizan), killing 23 and injuring over 380 — the deadliest such attacks since 2015 [S4]. - Houthi military spokesman Brig. Gen. Yahya Saree issues claims via his Telegram channel, Al-Masirah TV, and Twitter; his statements are typically reported by wire services within hours [S2]. - The Red Sea crisis has seen Houthi attacks on commercial shipping in the Bab el-Mandeb since 2023, with a pause after an October 2025 Gaza ceasefire and a subsequent partial resumption [S1]. **Relevant base rates:** - Houthi attacks on Saudi infrastructure (airports, border posts, shipping) have occurred repeatedly since 2015 [S3, S4]. - Saree has claimed responsibility for strikes on Saudi airports and Red Sea shipping [S2, S4]. - No source mentions attacks on the specific Saudi Red Sea ports defined in the resolution criteria (Jeddah Islamic Port, Yanbu Commercial Port, King Abdullah Port/Rabigh, Jazan Port and adjoining industrial complexes). **Scheduled events before resolution:** None of the sources reference any planned operations, diplomatic meetings, or other events between 30 November and 11 …
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (40%) (a) The resolution window is 10–11 December 2026, 10–11 days from now. The question closes in 2 hours, but the forecast period is still over a week away. (b) Status quo: Intense escalation since 25 November. Houthis have explicitly threatened all Saudi Red Sea ports and Saree has claimed strikes on Jizan port (25 Nov) and Jeddah port (29 Nov) in the past week. Saudi air defenses report intercepting missiles/drones over Jeddah. A Houthi ceasefire proposal via Oman (29–30 Nov) offers to halt port/airport/oil strikes in exchange for reopening Sanaa airport and Houthi-held ports; no Saudi response yet. (c) Base rate: In the last 5 days, Saree issued 3 claim statements, 2 naming Red Sea ports …
+   | 2. (68%) (a) Time left: The resolution window runs 10 Dec 00:00 UTC to 11 Dec 23:59 UTC – about 11 days from now. (b) Status quo: Since 25 Nov the Houthis have explicitly threatened all Saudi Red Sea ports and claimed strikes on Jazan (25 Nov), Jeddah (29 Nov) and associated industrial sites. Saudi air defences are intercepting, but Houthi statements appear almost daily. A Houthi ceasefire offer was delivered 29‑30 Nov; Riyadh has not replied, so the current tempo of claims/attacks continues. (c) Base rate: In the last week the Houthis have issued public claims on Saudi port‑related targets on three separate days (≈0.4 claims/day). Over the prior month, Houthi cross‑border strikes on Saudi …
+   | 3. (60%) (a) Time left: ~10 days until the 10–11 Dec window opens; the window itself is 48 hours. (b) Status quo: Active conflict with explicit Houthi threats against all Saudi Red Sea ports; Saree claimed attacks on Jizan port (25 Nov) and Jeddah port (29 Nov) in the last week. A Houthi ceasefire proposal is with Saudi Arabia via Oman, unanswered as of 30 Nov. (c) Base rate: In the recent 5‑day escalation, Houthi port claims occurred on 2 of 5 days (40% daily). Historically, Houthi cross‑border strikes on Saudi infrastructure are frequent but cluster during escalations. (d) Research: The ceasefire offer could pause attacks if Riyadh engages, but Oman mediation typically takes weeks; no positive …
+   | 4. (55%) (a) Time left: The resolution window is 10–11 December 2026, 10–11 days from now. The forecast question closes in 2 hours, but the event window is still over a week away. (b) Status quo: Active conflict. Houthis have explicitly declared all Saudi Red Sea ports as targets (25 Nov) and already claimed strikes on Jazan port (25 Nov) and Jeddah port (29 Nov). A Houthi ceasefire proposal was sent via Oman 29–30 Nov; no Saudi acceptance yet. Coalition strikes on Yemen continue. Maritime traffic remains depressed but open. (c) Base rate: Since 2015, Houthi cross-border attacks on Saudi infrastructure are frequent. In the last 5 days alone, Saree claimed attacks on two of the four qualifying ports …
+   | 5. (48%) (a) Time left: The resolution window (10–11 Dec 2026) is 10–11 days away; the question closes in 2 hours. (b) Status quo: Active conflict with near-daily Houthi claims (Jazan port 25 Nov, Jeddah port 29 Nov, multiple sites 28 Nov), Saudi intercepts, coalition strikes on Yemen, and a Houthi ceasefire proposal via Oman (29–30 Nov) awaiting Saudi response. (c) Base rate: Since 2015 Houthis have struck Saudi border regions and infrastructure repeatedly; Saree claims attacks every few days. In the last week, two explicit port claims (Jazan, Jeddah) occurred. (d) Research movers: Ceasefire offer introduces de-escalation chance; Saudi air defenses have intercepted over Jeddah; no corroborated …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Red Sea crisis](https://en.wikipedia.org/w/index.php?oldid=1388057714) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Yahya Saree](https://en.wikipedia.org/w/index.php?oldid=1380333945) (wikipedia, revision of 2026-10-15)
+   | - [S3] [Houthi–Saudi conflict](https://en.wikipedia.org/w/index.php?oldid=1388046833) (wikipedia, revision of 2026-11-26)
+   | - [S4] [2026 Houthi attacks on Saudi airports](https://en.wikipedia.org/w/index.php?oldid=1387897792) (wikipedia, revision of 2026-11-25)
+   | - [S5] [Houthis](https://en.wikipedia.org/w/index.php?oldid=1387403669) (wikipedia, revision of 2026-11-23)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 2, "level": "info", "missed": 1, "run_id": "run_1ba333d8a49a48de9fc0", "skipped": 11, "timestamp": "2026-11-30T20:55:30.911595Z"}
+coverage: 15 listed; 2 forecast in time (0 submitted), 1 missed, 11 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46832/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46833/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46834/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46835/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46836/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46837/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46838/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46840/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46844/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46845/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46846/ over the cap of 4 questions per run
+  failed: https://www.metaculus.com/questions/46839/ only 2 of 5 forecasters answered (need 3): member 4: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped
+  missed: https://www.metaculus.com/questions/46843/ too little time left (3.3 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_1ba333d8a49a48de9fc0)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46841, "question_id": 47099, "question_type": "numeric", "timestamp": "2026-11-30T20:58:54.578598Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46842, "question_id": 47100, "question_type": "binary", "timestamp": "2026-11-30T21:01:05.999785Z"}
+shadow template on 2 question(s)
+post 46841 (numeric): template CDF of 201 points; p10=1.25e+04, p20=1.274e+04, p40=1.3e+04, p60=1.318e+04, p80=1.34e+04, p90=1.36e+04
+post 46842 (binary): template 55.0%
+ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed

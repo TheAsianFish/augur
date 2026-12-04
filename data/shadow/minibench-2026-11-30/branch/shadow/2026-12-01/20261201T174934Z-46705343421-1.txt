@@ -1,0 +1,132 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T17:49:37.428513Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_22f50d550a9c4ad9a04b", "source": "metaculus:minibench", "timestamp": "2026-12-01T17:49:37.615439Z"}
+shadow tick: 46 question(s) already held in shadow.sqlite
+run run_22f50d550a9c4ad9a04b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47152, "reason": "over the cap of 4 questions per run", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:49:44.062416Z"}
+{"event": "question skipped", "level": "info", "question_id": 47153, "reason": "over the cap of 4 questions per run", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:49:44.062558Z"}
+{"event": "question skipped", "level": "info", "question_id": 47154, "reason": "over the cap of 4 questions per run", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:49:44.062598Z"}
+{"event": "probe: route answered", "latency_ms": 699, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:49:44.761943Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        699 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47148, "reason": "empty", "role": "forecaster", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:09.874513Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47148, "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:09.875093Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47148, "reason": "empty", "role": "forecaster", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:10.079698Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47148, "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:10.080189Z"}
+{"error": "no 'Probability: NN%' line in the answer; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47148, "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:35.199802Z"}
+{"error": "only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Probability: NN%' line in the answer; the draw is dropped", "event": "question failed", "level": "error", "question_id": 47148, "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:51:35.199968Z"}
+
+== Will Prime Minister Tarique Rahman hold a formal dialogue meeting with Bangladesh Jamaat-e-Islami or the 11-party alliance it leads before 12 December 2026?
+   https://www.metaculus.com/questions/46891/ (binary)
+   sources: 6 admitted, 0 rejected; members: 70% | 65% | 75% | 70% | 75%
+   combined: 70%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47149, "source": "api", "probability_yes": 0.7, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 70%**, the median of 5 independent forecasts (70%, 65%, 75%, 70%, 75%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 17:51 UTC):
+   | 
+   | The provided sources (S1–S6) contain only general political background and no reporting on the current dialogue initiative between Prime Minister Tarique Rahman and the Jamaat-e-Islami‑led 11‑party alliance. They confirm that the BNP has governed since the February 2026 election (S5) and that Jamaat‑e‑Islami is the main opposition party (S1), but they do not mention the November 2026 consultation round, the status of a meeting with the 11‑party alliance, or any scheduled dates before 12 December 2026. Consequently, the sources say little that is relevant to the specific question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (70%) (a) Time left: 11 calendar days until the 12 Dec deadline, but only 8 business days (Sun–Thu) because 11 Dec (Fri) and 12 Dec (Sat) are weekends in Bangladesh. (b) Status quo: No meeting yet; both sides say it is “when, not whether,” but tentative dates (27–29 Nov) have already slipped and venue remains undecided. (c) Base rate: New governments in Bangladesh typically hold opposition dialogues within 2–4 weeks of taking office; the first consultation (with NCP) occurred 5 days after the PM’s 18 Nov speech. (d) Research: Sources confirm the government’s positive stance and the alliance’s demand for a non-PMO venue, but also note a crowded December calendar (BNP Victory Month, Jamaat’s 40‑day …
+   | 2. (65%) (a) Time left: ~11 days until the 12 December 2026 BST deadline; only ~8 working days (Sun–Thu) remain given the Fri/Sat weekend. (b) Status quo: First consultation (with NCP) held 23 Nov; no second meeting yet. Both government and the 11‑party alliance say a meeting is “when, not whether,” but tentative 27–29 Nov dates slipped and venue (PMO vs. FSA vs. Jatiya Sangsad) remains unresolved as of 30 Nov. (c) Base rate: In Bangladeshi inter‑party dialogues, once both sides publicly commit to “when not whether,” meetings usually occur within 2–3 weeks; however, crowded December calendars (BNP Victory Month, Jamaat 40‑day programme, NCP 39‑day programme, Hasina’s threatened 16 Dec return) and …
+   | 3. (75%) (a) Time left: ~11 days until the 12 December deadline (8 working days, Sun–Thu). (b) Status quo: As of 30 Nov no second dialogue meeting has occurred; the first was with NCP on 23 Nov. Both sides say a meeting with the Jamaat‑led 11‑party alliance is “when, not whether,” but tentative late‑November dates slipped and venue remains unresolved. (c) Base rate: In Bangladesh’s recent political dialogues, announced high‑level meetings between the PM and the main opposition alliance usually materialise within 2‑3 weeks, though venue disputes often cause short delays. (d) Research update: Sources confirm strong mutual intent; the alliance insists on meeting as a bloc and prefers a neutral venue …
+   | 4. (70%) (a) Time left: The forecasting question closes in 1 hour, but the event deadline is 12 Dec 2026 BST (11 days away). Bangladesh’s working week is Sun–Thu; 11 Dec is Friday, so the last possible working day is Thu 11 Dec—effectively 9–10 working days remain. (b) Status quo: As of 30 Nov, no meeting has occurred since the 23 Nov NCP kickoff. Both government and the 11-party alliance say the meeting is “when, not whether,” but tentative 27–29 Nov dates slipped and venue remains unfixed (Jamuna, Foreign Service Academy, or Jatiya Sangsad under discussion). The alliance insists on meeting as a bloc. (c) Base rate: In Bangladeshi politics, high-profile dialogue rounds between ruling and opposition …
+   | 5. (75%) (a) Time left: ~10 calendar days (1–11 Dec), but only ~7 working days (Sun–Thu) before the 12 Dec deadline. (b) Status quo: PM Tarique Rahman opened consultations 23 Nov with NCP; further meetings “in phases” were promised. As of 30 Nov no meeting with the Jamaat‑led 11‑party alliance has occurred, but both government and alliance sources state the meeting is “a matter of when, not whether.” Tentative late‑Nov dates slipped; venue still under discussion. (c) Base rate: In Bangladesh, government–opposition dialogues often materialize after public commitments, but scheduling disputes and crowded political calendars frequently cause delays of weeks. (d) Research: No current reporting on the …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Politics of Bangladesh](https://en.wikipedia.org/w/index.php?oldid=1388830039) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Bangladesh Nationalist Party](https://en.wikipedia.org/w/index.php?oldid=1388967305) (wikipedia, revision of 2026-12-01)
+   | - [S3] [2026 Bangladesh garment workers protests](https://en.wikipedia.org/w/index.php?oldid=1388708170) (wikipedia, revision of 2026-11-29)
+   | - [S4] [Bangladesh post-resignation violence (2024–2026)](https://en.wikipedia.org/w/index.php?oldid=1389045959) (wikipedia, revision of 2026-12-01)
+   | - [S5] [2026 Bangladeshi general election](https://en.wikipedia.org/w/index.php?oldid=1387654097) (wikipedia, revision of 2026-11-25)
+   | - [S6] [Mecca Defence Alliance](https://en.wikipedia.org/w/index.php?oldid=1388723762) (wikipedia, revision of 2026-11-29)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47150, "reason": "empty", "role": "forecaster", "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:54:16.249032Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47150, "run_id": "run_22f50d550a9c4ad9a04b", "timestamp": "2026-12-01T17:54:16.249483Z"}
+
+== What will the LBMA Gold Price PM be on Friday, December 11, 2026?
+   https://www.metaculus.com/questions/46892/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 3,625 $/oz (80% between 3,250 and 4,050) | median 3,625 $/oz (80% between 3,300 and 4,000) | median 3,625 $/oz (80% between 3,050 and 4,200) | median 3,560 $/oz (80% between 3,150 and 3,980)
+   combined: median 3,608 $/oz (80% between 3,193 and 4,056)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47150, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0335655962, 0.0350950669, 0.036697581, 0.0383768176, 0.0401366524, 0.0419811685, 0.0439146682, 0.045939724, 0.0480352213, 0.0501970898, 0.0524292286, 0.0547357727, 0.0571211074, 0.0595898842, 0.0621470369, 0.0647977999, 0.0675477271, 0.0704027114, 0.0733690067, 0.0764532505, 0. …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 3,608 $/oz (80% between 3,193 and 4,056)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 17:52 UTC):
+   | 
+   | The six provided sources are general Wikipedia articles covering the history of gold [S1], the Federal Open Market Committee [S2], the PCE price index [S3], the 2000s commodities boom [S4], the federal funds rate [S5], and gold as an investment [S6]. None of these sources contain current market data, forward-looking projections, or specific information about the LBMA Gold Price PM auction scheduled for 11 December 2026. They do not reference the LBMA’s publication schedule, the ICE Benchmark Administration auction process, or any economic catalysts (such as the 8–9 December FOMC meeting or the 10 December CPI release) that fall before the resolution date. Consequently, the sources offer no relevant base rates, current state of affairs, or scheduled events bearing on the question. They are limited to historical and structural background. [S1] [S2] [S3] [S4] [S5] [S6]
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 3,625 $/oz (80% between 3,250 and 4,050)) The question resolves in 10 days (11 Dec 2026). Current LBMA PM reference is $3,672.10 (27 Nov AM). November saw extreme volatility: a ~9% weekly drop to near $3,500 followed by a ~3% rebound. Daily swings of 1–3% are routine. Two major catalysts precede the 11 Dec PM auction: the FOMC decision (9 Dec, 96% priced for a 25 bp hike) and November CPI (10 Dec). If both align with expectations, gold may consolidate near $3,650–3,700. A hawkish surprise (larger hike, hot CPI) could push the dollar and real yields higher, driving gold toward the low $3,300s. A dovish surprise (pause, soft CPI) could trigger a short-covering rally toward $3,900–4,000. Fat tails are warranted given the …
+   | 2. (median 3,625 $/oz (80% between 3,300 and 4,000)) The LBMA Gold Price PM on 11 December 2026 will be determined after the 8–9 December FOMC meeting (96% priced for a 25 bp hike) and the 10 December CPI release. Spot gold is ~$3,640/oz (30 Nov) with recent daily swings of 1–3%. The 9% weekly drop to a 15-month low below $3,500 (25 Nov) and 3% rebound show high sensitivity to dollar/yield moves. With the hike largely discounted, the reaction hinges on forward guidance and CPI. A hawkish surprise + hot CPI could push gold below $3,400; a dovish pivot + soft CPI could rally it toward $3,900+. Given event risk and realised volatility, a wide distribution is warranted.
+   | 3. (median 3,625 $/oz (80% between 3,050 and 4,200)) (a) Time left: 10 calendar days until the 11 December LBMA PM auction; the question closes in ~1 hour but resolves on the auction result. (b) Current trend: spot ~$3,640–3,670, coming off a 9% weekly plunge and a 3% rebound; realised daily volatility 1–3%. If this volatility persists, a 10-day move of ±6–10% (1σ) is normal, implying a rough range of $3,300–3,950. (c) Market pricing: 96% odds of a 25 bp FOMC hike on 8–9 Dec; November CPI on 10 Dec. Both are binary catalysts that could push the dollar/yields sharply either way, widening the distribution beyond recent volatility. (d) Low surprise: hawkish FOMC + hot CPI → dollar surge, real yields spike → gold tests $3,000–3,100. High …
+   | 5. (median 3,560 $/oz (80% between 3,150 and 3,980)) The LBMA Gold Price PM on 11 December 2026 will be set 10 days from now, after the 8–9 December FOMC meeting (25 bp hike priced at ~96 %) and the 10 December CPI release. Spot gold is ~$3,640/oz, down from a January 2026 peak of $5,608. November saw a 9% weekly plunge below $3,500 followed by a 3% rebound, indicating high volatility (daily moves 1–3%). If current trends persist, elevated real yields and a strong dollar (DXY ~104) keep downward pressure, targeting the mid‑$3,500s. A hawkish CPI surprise could push gold toward $3,200–$3,300. Conversely, a soft CPI or geopolitical shock could trigger a short‑cover rally to $3,800–$4,000. The distribution is skewed slightly lower but with fat …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [History of gold](https://en.wikipedia.org/w/index.php?oldid=1380684352) (wikipedia, revision of 2026-10-17)
+   | - [S2] [Federal Open Market Committee](https://en.wikipedia.org/w/index.php?oldid=1387900132) (wikipedia, revision of 2026-11-25)
+   | - [S3] [Personal consumption expenditures price index](https://en.wikipedia.org/w/index.php?oldid=1388365255) (wikipedia, revision of 2026-11-27)
+   | - [S4] [2000s commodities boom](https://en.wikipedia.org/w/index.php?oldid=1388624837) (wikipedia, revision of 2026-11-29)
+   | - [S5] [Federal funds rate](https://en.wikipedia.org/w/index.php?oldid=1386479534) (wikipedia, revision of 2026-11-18)
+   | - [S6] [Gold as an investment](https://en.wikipedia.org/w/index.php?oldid=1386934578) (wikipedia, revision of 2026-11-21)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will Alberto Núñez Feijóo and Santiago Abascal meet in person before 12 December 2026?
+   https://www.metaculus.com/questions/46893/ (binary)
+   sources: 4 admitted, 0 rejected; members: 25% | 15% | 45% | 25% | 30%
+   combined: 25%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47151, "source": "api", "probability_yes": 0.25, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 25%**, the median of 5 independent forecasts (25%, 15%, 45%, 25%, 30%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 17:54 UTC):
+   | 
+   | The provided sources contain no information about whether Alberto Núñez Feijóo and Santiago Abascal have met or plan to meet before 12 December 2026. [S1] describes the 2023 government formation, not the 2026 election aftermath. [S2] covers Pedro Sánchez’s career and resignation after the 2026 election but does not mention any Feijóo–Abascal meeting. [S3] notes the 2026 election results and the new Senate’s composition, and records post-election statements by Feijóo and Abascal, but does not report a bilateral meeting. [S4] concerns the 2026 Iran war and is irrelevant. Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (25%) (a) Time left: ~11 days until the 12 Dec 2026 23:59 CET resolution deadline; the forecasting window closes in ~1 hour. (b) Status quo: As of 30 Nov, no bilateral in-person meeting reported. Abascal confirmed a phone call with Feijóo and said talks would proceed, but Vox sources describe negotiations as slow (“poco a poco”, “va para largo”). The investiture calendar points to King’s consultations and debate in late December/January 2027. (c) Base rate: In recent Spanish investitures (2016, 2019, 2023), leaders’ face-to-face meetings typically occur in the decisive final phase, often weeks after the election, not in the first fortnight. (d) Research: Sources confirm no meeting as of 30 Nov; …
+   | 2. (15%) (a) Time left: 11 days until the 12 December 2026 deadline (question closes in ~1 hour, but the meeting window runs to 11 Dec). (b) Status quo: As of 30 November, no bilateral in‑person meeting has been reported; both sides describe talks as slow (“poco a poco”, “va para largo”) and no date for a leaders’ meeting has been announced. (c) Base rate: In recent Spanish investiture processes (2015, 2016, 2019, 2023), leaders of potential coalition partners typically meet 2‑4 weeks after the election, not within the first 12 days. (d) Research: The provided sources confirm the election results and that negotiations have started, but they contain no indication that a Feijóo–Abascal meeting is …
+   | 3. (45%) (a) Time left: ~11 days until the 12 December 2026 deadline (23:59 CET). (b) Status quo: As of 30 November no bilateral in‑person meeting had been reported or scheduled; talks are described as “slow” (“poco a poco”). (c) Base rate: In recent Spanish investiture processes (2019, 2023) leaders of potential coalition partners typically meet within 2–3 weeks of the election, but the window here is only 11 days post‑election. (d) Research: The sources confirm the election results and that Abascal and Feijóo have spoken by phone, but give no indication a face‑to‑face meeting is imminent. Vox’s demand for multiple ministries and PP’s reluctance to concede key portfolios suggest negotiations may …
+   | 4. (25%) (a) Time left: ~11 days until the 12 December 23:59 CET resolution deadline. (b) Status quo: As of 30 November no bilateral in‑person meeting had been reported; Abascal said talks would proceed “poco a poco” and “va para largo”. (c) Base rate: In recent Spanish investiture rounds (2016, 2019, 2023) leader‑level meetings usually occur, but often weeks after the election, not within the first fortnight. (d) Research: The provided sources confirm the election result and that contacts have begun, but give no indication a leaders’ meeting is imminent; Vox sources explicitly describe the pace as slow. (e) Yes scenario: Negotiations accelerate this week, both sides leak a meeting for 5‑10 December …
+   | 5. (30%) (a) Time left: The question window runs until 11 Dec 2026 (resolution checked 12 Dec). Today is 1 Dec, so 10 full days remain for a meeting to occur and be reported. (b) Status quo: As of 30 Nov, Abascal confirmed a phone call with Feijóo but no in‑person meeting; Vox sources describe talks as slow (“poco a poco”, “va para largo”) and no leadership‑level meeting has been scheduled. (c) Base rate: In recent Spanish investiture negotiations (2016, 2019, 2023), the two main right‑wing leaders typically met in person within 2‑3 weeks of the election, but often not in the first week. (d) Research: The provided sources add no new evidence of a planned meeting; they only confirm the post‑election …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2023 Spanish government formation](https://en.wikipedia.org/w/index.php?oldid=1381335619) (wikipedia, revision of 2026-10-21)
+   | - [S2] [Pedro Sánchez](https://en.wikipedia.org/w/index.php?oldid=1388997934) (wikipedia, revision of 2026-12-01)
+   | - [S3] [16th Senate of Spain](https://en.wikipedia.org/w/index.php?oldid=1389055395) (wikipedia, revision of 2026-12-01)
+   | - [S4] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1388999920) (wikipedia, revision of 2026-12-01)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_22f50d550a9c4ad9a04b", "skipped": 3, "timestamp": "2026-12-01T17:54:58.017096Z"}
+coverage: 7 listed; 3 forecast in time (0 submitted), 0 missed, 3 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46894/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46895/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/46896/ over the cap of 4 questions per run
+  failed: https://www.metaculus.com/questions/46890/ only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Probability: NN%' line in the answer; the draw is dropped
+ledger: run.sqlite (run run_22f50d550a9c4ad9a04b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46891, "question_id": 47149, "question_type": "binary", "timestamp": "2026-12-01T17:55:36.409622Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46892, "question_id": 47150, "question_type": "numeric", "timestamp": "2026-12-01T17:56:20.152363Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46893, "question_id": 47151, "question_type": "binary", "timestamp": "2026-12-01T17:56:58.740719Z"}
+shadow template on 3 question(s)
+post 46891 (binary): template 68.0%
+post 46892 (numeric): template CDF of 201 points; p10=3145, p20=3346, p40=3550, p60=3703, p80=3910, p90=4136
+post 46893 (binary): template 30.0%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed

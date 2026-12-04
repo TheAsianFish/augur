@@ -1,0 +1,60 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T11:38:00.626220Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_9a0b9253c3c14fa498c5", "source": "metaculus:minibench", "timestamp": "2026-12-01T11:38:01.287347Z"}
+shadow tick: 41 question(s) already held in shadow.sqlite
+run run_9a0b9253c3c14fa498c5 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47138, "reason": "already in the shadow ledger", "run_id": "run_9a0b9253c3c14fa498c5", "timestamp": "2026-12-01T11:38:05.567937Z"}
+{"event": "question skipped", "level": "info", "question_id": 47139, "reason": "already in the shadow ledger", "run_id": "run_9a0b9253c3c14fa498c5", "timestamp": "2026-12-01T11:38:05.568098Z"}
+{"event": "question skipped", "level": "info", "question_id": 47140, "reason": "already in the shadow ledger", "run_id": "run_9a0b9253c3c14fa498c5", "timestamp": "2026-12-01T11:38:05.568150Z"}
+{"event": "question skipped", "level": "info", "question_id": 47141, "reason": "already in the shadow ledger", "run_id": "run_9a0b9253c3c14fa498c5", "timestamp": "2026-12-01T11:38:05.568194Z"}
+{"event": "probe: route answered", "latency_ms": 1030, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_9a0b9253c3c14fa498c5", "timestamp": "2026-12-01T11:38:06.598546Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1030 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the Assemblée nationale adopt the anti-foreign-interference bill at first reading by the end of its sitting of 11 December 2026?
+   https://www.metaculus.com/questions/46884/ (binary)
+   sources: 4 admitted, 0 rejected; members: 45% | 72% | 80% | 75% | 68%
+   combined: 72%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47142, "source": "api", "probability_yes": 0.72, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 72%**, the median of 5 independent forecasts (45%, 72%, 80%, 75%, 68%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 11:38 UTC):
+   | 
+   | The provided sources contain no information relevant to the anti-foreign-interference bill (projet de loi relatif à la lutte contre les ingérences étrangères dans la vie démocratique) or its progress in the Assemblée nationale. S1 concerns a Canadian politician, S2 is a general description of the French National Assembly, S3 covers the European Parliament, and S4 addresses LGBTQ rights in Canada. None mention the bill, its Senate adoption, committee schedule, amendment deadlines, or the Assembly's December agenda. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (45%) The bill enjoys rare consensus (340–0 in the Senate) and is on an accelerated track, but the Assembly’s December agenda is exceptionally crowded: the PLFSS returns, the finance bill vote looms, and backup sitting days (15–16 Dec) are already published, signalling leadership expects possible spillover. The committee meets 2 Dec, amendments close 4 Dec, leaving only four floor days (8–11 Dec) for a text with 58+ amendments. The Senate needed about four sitting days for its first reading; the Assembly has roughly the same, but with a heavier competing workload and a hung parliament where floor time is contested. The vote on the whole has not yet been calendared and could be deferred by a …
+   | 2. (72%) (a) Time left: The question closes in 3 hours, but the legislative event (vote by 11 Dec) is 10 days out. Resolution will be known after 11 December. (b) Status quo: Bill passed Senate unanimously (340-0-3) on 20 Oct. Now in Assembly first reading. Committee examination tomorrow (2 Dec); floor debate scheduled 8–11 Dec, with all of Friday 11 Dec reserved for “suite de la discussion.” Vote on the whole not yet calendared but typically held at the end of the allotted days. 58 amendments tabled; amendment deadline 4 Dec. (c) Base rate: Under accelerated procedure, consensus bills with cross-party Senate support usually clear Assembly first reading within the scheduled week. Senate needed ~4 …
+   | 3. (80%) The bill enjoys rare cross-party consensus (340-0 in the Senate) and is a government priority under accelerated procedure. The Assembly has blocked out four full sitting days (8–11 Dec) for floor debate, with the whole of 11 Dec reserved for “suite de la discussion.” The Senate needed about four days for its first reading; the Assembly has a comparable window. The main risk is procedural delay from the 58+ amendments tabled, but the accelerated procedure lets the government curtail debate, and the hung parliament has not fractured on this text. A sitting convened on 11 Dec counts even if the vote occurs after midnight. The status quo (scheduled agenda, broad support) points to adoption …
+   | 4. (75%) (a) Time left: 10 calendar days until the 11 December sitting; the Assembly’s committee meets 2 Dec, amendments close 4 Dec, floor debate slated 8–11 Dec. (b) Status quo: The bill cleared the Senate unanimously (340‑0‑3) and is a government priority under accelerated procedure. The Assembly has allocated four sitting days (8–11 Dec), with the whole of 11 Dec reserved for “suite de la discussion”. (c) Base rate: In the 17th legislature, most government bills with broad consensus and accelerated procedure are adopted in the scheduled week, but a hung parliament and heavy competing business (PLFSS, finance bill) raise slippage risk. (d) Research: No new public sources alter the picture; the …
+   | 5. (68%) The bill enjoys rare cross‑party consensus (Senate 340‑0) and the government has placed it on the accelerated track. The Assembly has blocked out four sitting days (8‑11 Dec) with Friday 11 Dec entirely reserved for “suite de la discussion”, and a sitting convened for 11 Dec counts even if it runs past midnight. However, the 17th legislature is hung, the 2027 social‑security financing bill (PLFSS) is returning after a failed joint committee, and the Assembly’s rules allow the final vote to be deferred formally. The Senate needed about four sitting days for its first reading; the Assembly has a similar allotment but faces heavier competing business. Base rate for consensus bills under …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Pierre Poilievre](https://en.wikipedia.org/w/index.php?oldid=1387236112) (wikipedia, revision of 2026-11-23)
+   | - [S2] [National Assembly (France)](https://en.wikipedia.org/w/index.php?oldid=1388742054) (wikipedia, revision of 2026-11-29)
+   | - [S3] [European Parliament](https://en.wikipedia.org/w/index.php?oldid=1388741514) (wikipedia, revision of 2026-11-29)
+   | - [S4] [LGBTQ rights in Canada](https://en.wikipedia.org/w/index.php?oldid=1388375150) (wikipedia, revision of 2026-11-27)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_9a0b9253c3c14fa498c5", "skipped": 4, "timestamp": "2026-12-01T11:39:55.243408Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46880/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46881/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46882/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46883/ already in the shadow ledger
+ledger: run.sqlite (run run_9a0b9253c3c14fa498c5)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46884, "question_id": 47142, "question_type": "binary", "timestamp": "2026-12-01T11:42:07.195581Z"}
+shadow template on 1 question(s)
+post 46884 (binary): template 62.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

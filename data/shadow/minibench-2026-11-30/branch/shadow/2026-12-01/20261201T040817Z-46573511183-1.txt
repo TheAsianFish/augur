@@ -1,0 +1,97 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T04:08:20.742001Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_dec9c267240c4be990c4", "source": "metaculus:minibench", "timestamp": "2026-12-01T04:08:20.938024Z"}
+shadow tick: 29 question(s) already held in shadow.sqlite
+run run_dec9c267240c4be990c4 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46867/", "retry_after": 10.0, "run_id": "run_dec9c267240c4be990c4", "status_code": 429, "timestamp": "2026-12-01T04:08:27.968171Z"}
+{"event": "question skipped", "level": "info", "question_id": 47113, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689269Z"}
+{"event": "question skipped", "level": "info", "question_id": 47114, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689387Z"}
+{"event": "question skipped", "level": "info", "question_id": 47115, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689438Z"}
+{"event": "question skipped", "level": "info", "question_id": 47117, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689490Z"}
+{"event": "question skipped", "level": "info", "question_id": 47119, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689531Z"}
+{"event": "question skipped", "level": "info", "question_id": 47121, "reason": "already in the shadow ledger", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:38.689571Z"}
+{"event": "probe: route answered", "latency_ms": 675, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:08:39.364976Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        675 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47123, "reason": "empty", "role": "forecaster", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:10:47.125769Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47123, "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:10:47.127040Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47123, "reason": "empty", "role": "forecaster", "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:10:55.332180Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47123, "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:10:55.332684Z"}
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47123, "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:11:48.284241Z"}
+{"error": "only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "question failed", "level": "error", "question_id": 47123, "run_id": "run_dec9c267240c4be990c4", "timestamp": "2026-12-01T04:11:48.284386Z"}
+
+== What will the ONS's first estimate of month-on-month UK GDP growth be for October 2026?
+   https://www.metaculus.com/questions/46867/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 0.1% (80% between -0.1 and 0.4) | median 0.1% (80% between -0.1 and 0.4) | median 0.1% (80% between -0.2 and 0.4) | median 0.1% (80% between -0.3 and 0.5) | median 0.1% (80% between -0.2 and 0.4)
+   combined: median 0.1% (80% between -0.2 and 0.4)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47125, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0205546281, 0.0367293412, 0.0667268339, 0.1187972799, 0.195, 0.35, 0.54, 0.7066666667, 0.84, 0.9248108805, 0.967818961, 0.9860756113]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 0.1% (80% between -0.2 and 0.4)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 04:11 UTC):
+   | 
+   | The five sources provided are general Wikipedia articles on the UK economy, national debt, the System of National Accounts, city GDP rankings, and European wage comparisons. None contain the ONS monthly GDP release schedule, recent monthly GDP prints, PMI indicators, Bank of England policy actions, or any forecast for October 2026 month-on-month GDP growth. Consequently, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 0.1% (80% between -0.1 and 0.4)) The ONS releases the October 2026 monthly GDP estimate on 11 December 2026, ten days from now. Recent monthly prints (July +0.4%, August 0.0%, September +0.2%) show volatility around a 0.2% average. The October flash PMI of 52.9 signals expansion consistent with ~0.6% quarterly growth in Q4, implying ~0.2% monthly on average. However, the energy shock and November’s 25bp rate hike to 4.00% create downside risk. First estimates are noisy and often revised. Base case: continuation of recent trend around +0.1% to +0.2%. Downside: energy drag pushes output flat or slightly negative. Upside: services resilience yields another +0.3% to +0.4% print.
+   | 2. (median 0.1% (80% between -0.1 and 0.4)) (a) The ONS releases the first estimate for October 2026 on 11 December 2026, ten days from now. The question closes in three hours, but resolution awaits that publication. (b) Recent monthly growth has been volatile: +0.4% (Jul), 0.0% (Aug), +0.2% (Sep). The Q3 quarterly rate of 0.7% implies an average monthly pace near 0.2%. The November flash PMI (52.3) signals continued expansion consistent with roughly 0.2% monthly growth in Q4. (c) The HM Treasury survey forecasts 2026 annual GDP growth at 1.5% (range 1.0–1.7%), but no specific monthly consensus exists. Markets price in a modest positive print. (d) Low scenario: the Middle East energy shock intensifies and the Bank Rate hike to 4.00% …
+   | 3. (median 0.1% (80% between -0.2 and 0.4)) The ONS releases October 2026 monthly GDP on 11 December 2026, ten days from now. Recent monthly prints (Jul +0.4%, Aug 0.0%, Sep +0.2%) and the November flash PMI (52.3, down from 52.9 in October) point to modest expansion consistent with ~0.6% quarterly growth in Q4, implying an average monthly pace near +0.2%. However, monthly GDP is noisy; the energy shock and November’s 25 bp rate hike add downside risk, while services resilience could surprise upside. A symmetric-ish distribution around +0.1% with fat tails captures the genuine uncertainty.
+   | 4. (median 0.1% (80% between -0.3 and 0.5)) The ONS releases the October 2026 monthly GDP estimate on 11 December 2026, ten days from now. Recent monthly prints (July +0.4%, August 0.0%, September +0.2%) show volatility around a modest expansion trend. The October flash PMI (52.9) signals continued growth consistent with ~0.6% quarterly GDP in Q4, implying ~0.2% monthly on average. However, the prolonged energy shock and the Bank of England’s November rate hike to 4.00% are headwinds. First estimates are noisy and often revised. A central scenario sees October growth near 0.1–0.2%; a downside scenario (energy intensification, consumer pullback) could push it negative; an upside scenario (services resilience, construction rebound) …
+   | 5. (median 0.1% (80% between -0.2 and 0.4)) The ONS releases the October 2026 monthly GDP estimate on 11 December 2026, ten days from now. Recent monthly prints have ranged from 0.0% to 0.4% (July +0.4%, August 0.0%, September +0.2%), averaging ~0.2%. The November flash PMI (52.3) signals continued expansion consistent with ~0.6% quarterly growth in Q4, implying roughly +0.2% per month if steady. However, monthly GDP is noisy, the energy shock persists, and the BoE just hiked rates to 4.00%. Downside risks include a sharper consumer pullback or construction weakness; upside risks include resilient services momentum. The first estimate is often revised. Centering near +0.1–0.2% with wide tails.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Economy of the United Kingdom](https://en.wikipedia.org/w/index.php?oldid=1387566635) (wikipedia, revision of 2026-11-24)
+   | - [S2] [United Kingdom national debt](https://en.wikipedia.org/w/index.php?oldid=1362448891) (wikipedia, revision of 2026-07-04)
+   | - [S3] [System of National Accounts](https://en.wikipedia.org/w/index.php?oldid=1376716785) (wikipedia, revision of 2026-09-25)
+   | - [S4] [List of cities by GDP](https://en.wikipedia.org/w/index.php?oldid=1388694012) (wikipedia, revision of 2026-11-29)
+   | - [S5] [List of European countries by average wage](https://en.wikipedia.org/w/index.php?oldid=1386419767) (wikipedia, revision of 2026-11-18)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will Swara Baby Products close above ₹111 per share on the NSE on December 11, 2026?
+   https://www.metaculus.com/questions/46869/ (binary)
+   sources: 0 admitted, 0 rejected; members: 38% | 40% | 42% | 45% | 42%
+   combined: 42%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47127, "source": "api", "probability_yes": 0.42, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 42%**, the median of 5 independent forecasts (38%, 40%, 42%, 45%, 42%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 04:13 UTC):
+   | 
+   | No sources dated before the cutoff were found.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (38%) (a) Time left: The forecast targets the close on 11 Dec 2026 (10 calendar days away); the question itself locks in 3 hours. (b) Status quo: Grey-market premium has collapsed to ₹1–2 (+1–1.4% over ₹111), signalling a near-flat listing. The 2026 mainboard IPO pattern shows a median listing-day gain of +8.99% that decays to a median −1.94% at last observation, with 51% of issues below issue price. (c) Base rate: ~49% of 2026 mainboard IPOs close above issue price at later observations; day-2 specifically is likely similar or slightly worse due to anchor/flipping pressure. (d) Research movers: Anchor book (announced today), final subscription (2–4 Dec), and GMP trend during bidding will shift …
+   | 2. (40%) The question resolves in 10 days (Dec 11), but the forecast window closes in 3 hours. The IPO lists Dec 9; Dec 11 is the second trading session. **Status quo**: Grey-market premium has collapsed from ~₹7 to ₹1–2 (+1–1.4%), signaling a nearly flat listing around ₹112–113. The upper band ₹111 is the fixed threshold. **Base rate**: 2026 mainboard IPOs averaged +14.5% on listing day, but aftermarket retention is poor — one large study shows ~51% of 2026 IPOs eventually trade below issue price, with the median return falling from +8.99% at listing to −1.94%. However, “eventually” is not day 2; early sessions often still show a premium. **Research movers**: Anchor book (announced today), final …
+   | 3. (42%) (a) Time left: The event (Dec 11 close) is 10 days away; the forecast is made Dec 1 with the IPO still unpriced and subscription not yet open. (b) Status quo: The issue is priced at the ₹111 upper band; grey‑market premium has faded to ₹1–2, implying a nearly flat listing around ₹112–113. Without new catalysts, the stock will likely trade in a tight range around the issue price. (c) Base rate: 2026 mainboard IPOs averaged +14.5% on listing day, but aftermarket studies show median gains eroding to −1.94% and ~51% of issues trading below issue price at later observations. For the second post‑listing session, a reasonable base rate for closing above issue price is roughly 45‑48%. (d) Research …
+   | 4. (45%) (a) Time left: The forecast locks in 3 hours from now (2026‑12‑01 06:54 UTC), but the target event – the NSE close on 11 December 2026 – is 10 calendar days away. The IPO subscription period (2‑4 Dec), anchor book (announced 1 Dec), and grey‑market trend through bidding will all arrive before listing on 9 Dec. (b) Status quo: As of 30 Nov the grey‑market premium (GMP) is only ₹1‑2 (~1‑1.4 % over the ₹111 upper band), down from ₹7 a few days earlier, signalling a nearly flat debut. The issue has not yet opened for subscription. (c) Base rate: 2026 mainboard IPOs averaged +14.5 % listing‑day gains, but aftermarket studies show ~51 % of issues trade below issue price at last observation, with …
+   | 5. (42%) (a) Time left: The forecast targets 11 Dec 2026 (10 days away); the prediction market closes in 3 hours. (b) Status quo: IPO subscription runs 2–4 Dec; anchor book announced today. Grey‑market premium has faded to ₹1–2 over the ₹111 upper band, signalling a near‑flat listing. (c) Base rate: 2026 mainboard IPOs averaged +14.5% on listing day, but aftermarket studies show ~51% trade below issue price at last observation, with median gain falling from +8.99% at listing to –1.94%. For the second trading session, the historical probability of closing above the issue price is roughly 40–45%. (d) Research movers: The sharp GMP decline (from ₹7 to ₹1–2) suggests weakening demand. FirstCry backing …
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_dec9c267240c4be990c4", "skipped": 6, "timestamp": "2026-12-01T04:14:43.770031Z"}
+coverage: 9 listed; 2 forecast in time (0 submitted), 0 missed, 6 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46855/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46856/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46857/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46859/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46861/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46863/ already in the shadow ledger
+  failed: https://www.metaculus.com/questions/46865/ only 2 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped
+ledger: run.sqlite (run run_dec9c267240c4be990c4)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46867, "question_id": 47125, "question_type": "discrete", "timestamp": "2026-12-01T04:16:23.234462Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46869, "question_id": 47127, "question_type": "binary", "timestamp": "2026-12-01T04:17:43.099164Z"}
+shadow template on 2 question(s)
+post 46867 (discrete): template CDF of 12 points; p10=-0.315, p20=-0.121, p40=0.08193, p60=0.2102, p80=0.3539, p90=0.5206
+post 46869 (binary): template 38.0%
+ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed

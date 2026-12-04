@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "registered": "2026-12-04",
+ "in_sample_rounds": [
+  "minibench-2026-10-19",
+  "minibench-2026-11-02",
+  "minibench-2026-11-16"
+ ],
+ "in_sample_snapshots": [
+  "data/standings/minibench-2026-10-19.json",
+  "data/standings/minibench-2026-11-02.json",
+  "data/standings/minibench.json"
+ ],
+ "quoted": {
+  "rule": "M12's match_series first (augur/research/series.py, unchanged); then these aliases, each needing the day in the title",
+  "aliases": [
+   {
+    "name": "Brent crude front-month futures",
+    "symbol": "BZ=F",
+    "requires": [
+     "(?i)\\bBrent\\b",
+     "(?i)\\b(futures|settlement|front[- ]month)\\b"
+    ]
+   },
+   {
+    "name": "WTI crude front-month futures",
+    "symbol": "CL=F",
+    "requires": [
+     "(?i)\\b(WTI|West Texas Intermediate)\\b",
+     "(?i)\\b(futures|settlement|front[- ]month|close)\\b"
+    ]
+   },
+   {
+    "name": "Gold front-month futures",
+    "symbol": "GC=F",
+    "requires": [
+     "(?i)\\bgold\\b",
+     "(?i)\\b(futures|settlement)\\b"
+    ]
+   }
+  ]
+ },
+ "alfred": [
+  {
+   "name": "US real GDP growth, advance estimate (annualized)",
+   "series": "A191RL1Q225SBEA",
+   "transform": "level",
+   "frequency": "quarterly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\breal GDP\\b|\\bGDP growth\\b"
+   ],
+   "rejects": [
+    "(?i)quarter[- ]on[- ]quarter"
+   ]
+  },
+  {
+   "name": "US core PCE price index, year over year",
+   "series": "PCEPILFE",
+   "transform": "yoy",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bcore PCE\\b",
+    "(?i)year[- ]over[- ]year|year[- ]on[- ]year|\\by/y\\b|\\bannual (rate|inflation)\\b"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US core PCE price index, month over month",
+   "series": "PCEPILFE",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bcore PCE\\b",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US PCE price index, year over year",
+   "series": "PCEPI",
+   "transform": "yoy",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "\\bPCE\\b",
+    "(?i)year[- ]over[- ]year|year[- ]on[- ]year|\\by/y\\b|\\bannual (rate|inflation)\\b"
+   ],
+   "rejects": [
+    "(?i)\\bcore\\b"
+   ]
+  },
+  {
+   "name": "US PCE price index, month over month",
+   "series": "PCEPI",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "\\bPCE\\b",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": [
+    "(?i)\\bcore\\b"
+   ]
+  },
+  {
+   "name": "US core CPI, year over year (not seasonally adjusted)",
+   "series": "CPILFENS",
+   "transform": "yoy",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bcore (CPI|consumer price)",
+    "(?i)year[- ]over[- ]year|year[- ]on[- ]year|\\by/y\\b|\\bannual (rate|inflation)\\b"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US core CPI, month over month",
+   "series": "CPILFESL",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bcore (CPI|consumer price)",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US CPI, year over year (not seasonally adjusted)",
+   "series": "CPIAUCNS",
+   "transform": "yoy",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bCPI\\b|consumer price index",
+    "(?i)year[- ]over[- ]year|year[- ]on[- ]year|\\by/y\\b|\\bannual (rate|inflation)\\b"
+   ],
+   "rejects": [
+    "(?i)\\bcore\\b"
+   ]
+  },
+  {
+   "name": "US CPI, month over month",
+   "series": "CPIAUCSL",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bCPI\\b|consumer price index",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": [
+    "(?i)\\bcore\\b"
+   ]
+  },
+  {
+   "name": "US PPI for final demand, month over month",
+   "series": "PPIFIS",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bPPI\\b|producer price",
+    "(?i)final demand",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": [
+    "(?i)\\b(excluding|less|ex)\\b"
+   ]
+  },
+  {
+   "name": "US PPI final demand less foods, energy and trade services, month over month",
+   "series": "PPICOR",
+   "transform": "mom",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bPPI\\b|producer price",
+    "(?i)(excluding|less) food,? energy,? and trade",
+    "(?i)month[- ]over[- ]month|month[- ]on[- ]month|\\bm/m\\b|monthly (change|percent)"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US unemployment rate",
+   "series": "UNRATE",
+   "transform": "level",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bunemployment rate\\b"
+   ],
+   "rejects": []
+  },
+  {
+   "name": "US nonfarm payrolls, monthly change (thousands)",
+   "series": "PAYEMS",
+   "transform": "diff",
+   "frequency": "monthly",
+   "requires": [
+    "\\b(US|U\\.S\\.|United States|BLS|BEA)\\b",
+    "(?i)\\bnon-?farm payrolls?\\b"
+   ],
+   "rejects": []
+  }
+ ],
+ "counters": [
+  {
+   "family": "hormuz-crossings",
+   "name": "hormuz.now daily AIS-visible crossings (hormuznow_total)",
+   "url": "https://hormuz.now/api/daily.csv",
+   "parser": "hormuz-daily-csv",
+   "requires": [
+    "(?i)\\bHormuz\\b",
+    "(?i)\\b(crossings?|transits?)\\b"
+   ],
+   "titles_in_sample": [
+    46161,
+    46386,
+    46579
+   ]
+  },
+  {
+   "family": "russia-attack-drones",
+   "name": "Ukraine Air Force nightly count of Russian attack drones (t.me/s/kpszsu)",
+   "url": "https://t.me/s/kpszsu",
+   "parser": "kpszsu-nights",
+   "requires": [
+    "(?i)\\bdrones?\\b",
+    "(?i)\\bRussia",
+    "(?i)\\bUkraine\\b",
+    "(?i)\\blaunch"
+   ],
+   "titles_in_sample": [
+    46148,
+    46381,
+    46604
+   ]
+  }
+ ],
+ "families_considered": {
+  "rule": "a counter family is a page read for at least three of the 97 titles",
+  "hormuz-crossings": {
+   "titles": [
+    46161,
+    46386,
+    46579
+   ],
+   "registered": true
+  },
+  "russia-attack-drones": {
+   "titles": [
+    46148,
+    46381,
+    46604
+   ],
+   "registered": true
+  },
+  "florida-fdoh-dengue": {
+   "titles": [
+    46129,
+    46133,
+    46140
+   ],
+   "registered": false,
+   "why": "the Wayback CDX holds no capture of floridahealth.gov's mosquito-borne surveillance page in 2026 (read 2026-12-04)"
+  },
+  "other": "no other page recurs in three titles: measles counts are four pages (Bangladesh DGHS 2, CDC 2, Mexico 1, Wisconsin 1), InfoGripe 2, NEA 2, NZ Electoral Commission 2, Japan MHLW 3 across two reports"
+ },
+ "classes": {
+  "labels": {
+   "quoted": "a quoted market price or index",
+   "us-macro": "a US government statistical release",
+   "non-us-macro": "a non-US statistical release",
+   "keyless-api": "another keyless data API or portal",
+   "counter-page": "a count published on a web page",
+   "one-off": "no series (an earnings figure, a vote, a match, a one-time event)"
+  },
+  "in_sample": {
+   "46124": "us-macro",
+   "46126": "quoted",
+   "46127": "quoted",
+   "46129": "counter-page",
+   "46132": "us-macro",
+   "46133": "counter-page",
+   "46134": "counter-page",
+   "46136": "counter-page",
+   "46138": "one-off",
+   "46139": "keyless-api",
+   "46140": "counter-page",
+   "46141": "us-macro",
+   "46142": "counter-page",
+   "46144": "one-off",
+   "46145": "quoted",
+   "46146": "one-off",
+   "46148": "counter-page",
+   "46151": "counter-page",
+   "46152": "counter-page",
+   "46153": "counter-page",
+   "46154": "keyless-api",
+   "46158": "counter-page",
+   "46161": "counter-page",
+   "46164": "counter-page",
+   "46166": "counter-page",
+   "46174": "counter-page",
+   "46176": "quoted",
+   "46177": "counter-page",
+   "46178": "quoted",
+   "46181": "one-off",
+   "46182": "counter-page",
+   "46368": "one-off",
+   "46369": "one-off",
+   "46371": "keyless-api",
+   "46372": "one-off",
+   "46374": "non-us-macro",
+   "46378": "us-macro",
+   "46379": "non-us-macro",
+   "46380": "non-us-macro",
+   "46381": "counter-page",
+   "46382": "one-off",
+   "46384": "one-off",
+   "46385": "non-us-macro",
+   "46386": "counter-page",
+   "46387": "non-us-macro",
+   "46390": "counter-page",
+   "46394": "counter-page",
+   "46396": "us-macro",
+   "46397": "one-off",
+   "46398": "counter-page",
+   "46400": "keyless-api",
+   "46401": "counter-page",
+   "46405": "non-us-macro",
+   "46406": "us-macro",
+   "46408": "non-us-macro",
+   "46409": "keyless-api",
+   "46410": "counter-page",
+   "46411": "counter-page",
+   "46413": "counter-page",
+   "46416": "non-us-macro",
+   "46417": "one-off",
+   "46418": "us-macro",
+   "46419": "counter-page",
+   "46421": "one-off",
+   "46422": "quoted",
+   "46424": "us-macro",
+   "46562": "counter-page",
+   "46563": "quoted",
+   "46564": "quoted",
+   "46567": "quoted",
+   "46572": "non-us-macro",
+   "46576": "quoted",
+   "46577": "counter-page",
+   "46579": "counter-page",
+   "46580": "non-us-macro",
+   "46582": "counter-page",
+   "46583": "one-off",
+   "46588": "one-off",
+   "46590": "counter-page",
+   "46591": "counter-page",
+   "46593": "one-off",
+   "46594": "keyless-api",
+   "46595": "quoted",
+   "46597": "keyless-api",
+   "46598": "non-us-macro",
+   "46600": "counter-page",
+   "46602": "quoted",
+   "46604": "counter-page",
+   "46605": "counter-page",
+   "46606": "keyless-api",
+   "46607": "quoted",
+   "46609": "counter-page",
+   "46615": "one-off",
+   "46616": "counter-page",
+   "46617": "counter-page",
+   "46618": "counter-page",
+   "46619": "keyless-api"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-02T00:40:45.873493Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_d2d842f7125441f098d3", "source": "metaculus:minibench", "timestamp": "2026-12-02T00:40:46.028173Z"}
+shadow tick: 53 question(s) already held in shadow.sqlite
+run run_d2d842f7125441f098d3 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47156, "reason": "already in the shadow ledger", "run_id": "run_d2d842f7125441f098d3", "timestamp": "2026-12-02T00:40:47.337982Z"}
+{"event": "question skipped", "level": "info", "question_id": 47157, "reason": "already in the shadow ledger", "run_id": "run_d2d842f7125441f098d3", "timestamp": "2026-12-02T00:40:47.338127Z"}
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_d2d842f7125441f098d3", "skipped": 2, "timestamp": "2026-12-02T00:40:47.339471Z"}
+coverage: 2 listed; 0 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46898/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46899/ already in the shadow ledger
+ledger: run.sqlite (run run_d2d842f7125441f098d3)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46899, "question_id": 47157, "question_type": "binary", "timestamp": "2026-12-02T00:42:41.118672Z"}
+shadow template on 1 question(s)
+post 46899 (binary): template 35.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

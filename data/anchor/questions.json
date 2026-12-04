@@ -1,0 +1,2526 @@
+{
+ "posts": [
+  {
+   "id": 46124,
+   "question": {
+    "id": 46353,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T00:21:42Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 46,
+     "nominal_max": 5,
+     "nominal_min": 0.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 5.05,
+     "range_min": 0.45,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T03:21:42Z",
+    "scheduled_resolve_time": "2026-10-29T13:00:00Z",
+    "status": "resolved",
+    "title": "What annualized real GDP growth will the BEA report in its advance estimate for Q3 2026, released October 29, 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What annualized real GDP growth will the BEA report in its advance estimate for Q3 2026, released October 29, 2026?"
+  },
+  {
+   "id": 46126,
+   "question": {
+    "id": 46355,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T00:46:02Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 7200,
+     "nominal_min": 4500,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 7200,
+     "range_min": 4500,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T03:46:02Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will be the closing level of South Korea's KOSPI index on October 29, 2026?",
+    "type": "numeric",
+    "unit": ""
+   },
+   "title": "What will be the closing level of South Korea's KOSPI index on October 29, 2026?"
+  },
+  {
+   "id": 46127,
+   "question": {
+    "id": 46356,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T01:52:09Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 105,
+     "nominal_min": 35,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 105,
+     "range_min": 35,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T04:52:09Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will CoreWeave (CRWV) stock close at on October 29, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will CoreWeave (CRWV) stock close at on October 29, 2026?"
+  },
+  {
+   "id": 46129,
+   "question": {
+    "id": 46358,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T03:02:53Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 7,
+     "nominal_max": 14,
+     "nominal_min": 8,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 14.5,
+     "range_min": 7.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T06:02:53Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many Florida counties will be listed as reporting locally acquired dengue in 2026 in the FDOH Arbovirus Surveillance Report published on or around October 29, 2026?",
+    "type": "discrete",
+    "unit": "counties"
+   },
+   "title": "How many Florida counties will be listed as reporting locally acquired dengue in 2026 in the FDOH Arbovirus Surveillance Report published on or around October 29, 2026?"
+  },
+  {
+   "id": 46132,
+   "question": {
+    "id": 46361,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T06:37:15Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 13,
+     "nominal_max": 3.8,
+     "nominal_min": 2.6000000000000005,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 3.8499999999999996,
+     "range_min": 2.5500000000000003,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T09:37:15Z",
+    "scheduled_resolve_time": "2026-10-29T13:00:00Z",
+    "status": "resolved",
+    "title": "What will the US core PCE year-over-year inflation rate for September 2026 be, released October 29, 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will the US core PCE year-over-year inflation rate for September 2026 be, released October 29, 2026?"
+  },
+  {
+   "id": 46133,
+   "question": {
+    "id": 46362,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T06:48:41Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 600,
+     "nominal_min": 380,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 600,
+     "range_min": 380,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T09:48:41Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What cumulative total of locally acquired dengue cases in Florida in 2026 will the FDOH Week 42 Arbovirus Surveillance Report show?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "What cumulative total of locally acquired dengue cases in Florida in 2026 will the FDOH Week 42 Arbovirus Surveillance Report show?"
+  },
+  {
+   "id": 46134,
+   "question": {
+    "id": 46363,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T06:51:22Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 101,
+     "nominal_max": 130,
+     "nominal_min": 30,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 130.5,
+     "range_min": 29.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T09:51:22Z",
+    "scheduled_resolve_time": "2026-10-29T15:59:00Z",
+    "status": "resolved",
+    "title": "How many dengue cases will Singapore's NEA report for the epidemiological week ending Saturday 24 October 2026?",
+    "type": "discrete",
+    "unit": "cases"
+   },
+   "title": "How many dengue cases will Singapore's NEA report for the epidemiological week ending Saturday 24 October 2026?"
+  },
+  {
+   "id": 46136,
+   "question": {
+    "id": 46365,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T11:15:33Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 9,
+     "nominal_max": 8,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 8.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T14:15:33Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many 'red alert' dengue clusters (10+ cases) will Singapore's NEA list as active on 29 October 2026?",
+    "type": "discrete",
+    "unit": "clusters"
+   },
+   "title": "How many 'red alert' dengue clusters (10+ cases) will Singapore's NEA list as active on 29 October 2026?"
+  },
+  {
+   "id": 46138,
+   "question": {
+    "id": 46367,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T11:44:12Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 55,
+     "nominal_min": 25,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 55,
+     "range_min": 25,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T14:44:12Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What year-over-year revenue growth rate will Amazon report for its AWS segment in Q3 2026?",
+    "type": "numeric",
+    "unit": "%"
+   },
+   "title": "What year-over-year revenue growth rate will Amazon report for its AWS segment in Q3 2026?"
+  },
+  {
+   "id": 46139,
+   "question": {
+    "id": 46368,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T11:46:16Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 850,
+     "nominal_min": 450,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 850,
+     "range_min": 450,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T14:46:16Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will Argentina's country risk (riesgo país, JP Morgan EMBI+) be at the close on October 29, 2026?",
+    "type": "numeric",
+    "unit": "bp"
+   },
+   "title": "What will Argentina's country risk (riesgo país, JP Morgan EMBI+) be at the close on October 29, 2026?"
+  },
+  {
+   "id": 46140,
+   "question": {
+    "id": 46369,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T12:10:44Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 121,
+     "nominal_max": 120,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 120.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T15:10:44Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many new locally acquired dengue cases will the Week 42 FDOH arbovirus report (October 18–24, 2026) show for Florida?",
+    "type": "discrete",
+    "unit": "cases"
+   },
+   "title": "How many new locally acquired dengue cases will the Week 42 FDOH arbovirus report (October 18–24, 2026) show for Florida?"
+  },
+  {
+   "id": 46141,
+   "question": {
+    "id": 46370,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T12:19:47Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 900000,
+     "nominal_min": 0,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 900000,
+     "range_min": 0,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T15:19:47Z",
+    "scheduled_resolve_time": "2026-10-29T18:00:00Z",
+    "status": "resolved",
+    "title": "What will U.S. wheat net export sales be in the USDA Weekly Export Sales report released October 29, 2026?",
+    "type": "numeric",
+    "unit": "MT"
+   },
+   "title": "What will U.S. wheat net export sales be in the USDA Weekly Export Sales report released October 29, 2026?"
+  },
+  {
+   "id": 46142,
+   "question": {
+    "id": 46371,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T12:33:05Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 260000,
+     "nominal_min": 40000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 260000,
+     "range_min": 40000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T15:33:05Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many advance votes will the NZ Electoral Commission report for Thursday 29 October 2026 (daily count, day 4 of advance voting)?",
+    "type": "numeric",
+    "unit": "votes"
+   },
+   "title": "How many advance votes will the NZ Electoral Commission report for Thursday 29 October 2026 (daily count, day 4 of advance voting)?"
+  },
+  {
+   "id": 46144,
+   "question": {
+    "id": 46373,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T13:32:53Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 212,
+     "nominal_min": 194,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 212,
+     "range_min": 194,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T16:32:53Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will Amazon report as its Q3 2026 net sales?",
+    "type": "numeric",
+    "unit": "billion $"
+   },
+   "title": "What will Amazon report as its Q3 2026 net sales?"
+  },
+  {
+   "id": 46145,
+   "question": {
+    "id": 46374,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T14:29:32Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 130,
+     "nominal_min": 80,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 130,
+     "range_min": 80,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T17:29:32Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will the Brent crude oil front-month futures settlement price be on October 29, 2026?",
+    "type": "numeric",
+    "unit": "$/bbl"
+   },
+   "title": "What will the Brent crude oil front-month futures settlement price be on October 29, 2026?"
+  },
+  {
+   "id": 46146,
+   "question": {
+    "id": 46375,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T15:27:13Z",
+    "open_upper_bound": false,
+    "scaling": {
+     "inbound_outcome_count": 19,
+     "nominal_max": 18,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": false,
+     "range_max": 18.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T18:27:13Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many of the 18 crew still missing from the HS Dignity and Wine Trader Black Sea attacks will have their bodies recovered by October 29, 2026?",
+    "type": "discrete",
+    "unit": "crew"
+   },
+   "title": "How many of the 18 crew still missing from the HS Dignity and Wine Trader Black Sea attacks will have their bodies recovered by October 29, 2026?"
+  },
+  {
+   "id": 46148,
+   "question": {
+    "id": 46377,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T16:28:02Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 700,
+     "nominal_min": 40,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 700,
+     "range_min": 40,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T19:28:02Z",
+    "scheduled_resolve_time": "2026-10-30T12:00:00Z",
+    "status": "resolved",
+    "title": "How many attack drones will Russia launch at Ukraine on the night of October 29–30, 2026?",
+    "type": "numeric",
+    "unit": "drones"
+   },
+   "title": "How many attack drones will Russia launch at Ukraine on the night of October 29–30, 2026?"
+  },
+  {
+   "id": 46151,
+   "question": {
+    "id": 46380,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T18:04:08Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 5,
+     "nominal_max": 26,
+     "nominal_min": 22,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 26.5,
+     "range_min": 21.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T21:04:08Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many named storms will the 2026 Pacific hurricane season have recorded as of October 29, 2026?",
+    "type": "discrete",
+    "unit": "named storms"
+   },
+   "title": "How many named storms will the 2026 Pacific hurricane season have recorded as of October 29, 2026?"
+  },
+  {
+   "id": 46152,
+   "question": {
+    "id": 46381,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T18:32:34Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 12000,
+     "nominal_min": 1700,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 12000,
+     "range_min": 1700,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T21:32:34Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many Japanese educational facilities will the MHLW report as fully or partially closed due to influenza-like illness this season, cumulative through the week ending October 25, 2026?",
+    "type": "numeric",
+    "unit": "facilities"
+   },
+   "title": "How many Japanese educational facilities will the MHLW report as fully or partially closed due to influenza-like illness this season, cumulative through the week ending October 25, 2026?"
+  },
+  {
+   "id": 46153,
+   "question": {
+    "id": 46382,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T18:37:08Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 41,
+     "nominal_max": 40,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 40.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T21:37:08Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "How many of Japan's 47 prefectures will be at the influenza warning level (≥30 cases per sentinel institution) in the MHLW weekly report for the week ending October 25, 2026?",
+    "type": "discrete",
+    "unit": "prefectures"
+   },
+   "title": "How many of Japan's 47 prefectures will be at the influenza warning level (≥30 cases per sentinel institution) in the MHLW weekly report for the week ending October 25, 2026?"
+  },
+  {
+   "id": 46154,
+   "question": {
+    "id": 46383,
+    "open_lower_bound": true,
+    "open_time": "2026-10-19T19:32:21Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 1750,
+     "nominal_min": 1400,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1750,
+     "range_min": 1400,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-19T22:32:21Z",
+    "scheduled_resolve_time": "2026-10-30T00:00:00Z",
+    "status": "resolved",
+    "title": "What will the official BCRA wholesale USD/ARS reference exchange rate (dólar mayorista, Comunicación A 3500) be on October 29, 2026?",
+    "type": "numeric",
+    "unit": "ARS/USD"
+   },
+   "title": "What will the official BCRA wholesale USD/ARS reference exchange rate (dólar mayorista, Comunicación A 3500) be on October 29, 2026?"
+  },
+  {
+   "id": 46158,
+   "question": {
+    "id": 46387,
+    "open_lower_bound": false,
+    "open_time": "2026-10-19T22:50:55Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 6,
+     "nominal_max": 24,
+     "nominal_min": 19,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 24.5,
+     "range_min": 18.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-20T01:50:55Z",
+    "scheduled_resolve_time": "2026-10-31T00:00:00Z",
+    "status": "resolved",
+    "title": "How many countries will ECDC's West Nile virus weekly report published around 30 October 2026 list as affected during the 2026 season?",
+    "type": "discrete",
+    "unit": "countries"
+   },
+   "title": "How many countries will ECDC's West Nile virus weekly report published around 30 October 2026 list as affected during the 2026 season?"
+  },
+  {
+   "id": 46161,
+   "question": {
+    "id": 46390,
+    "open_lower_bound": false,
+    "open_time": "2026-10-20T02:07:37Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 25,
+     "nominal_max": 24,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 24.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-20T05:07:37Z",
+    "scheduled_resolve_time": "2026-10-30T12:00:00Z",
+    "status": "resolved",
+    "title": "How many AIS-visible commercial ships will the hormuz.now tracker count crossing the Strait of Hormuz on October 29, 2026?",
+    "type": "discrete",
+    "unit": "ships"
+   },
+   "title": "How many AIS-visible commercial ships will the hormuz.now tracker count crossing the Strait of Hormuz on October 29, 2026?"
+  },
+  {
+   "id": 46164,
+   "question": {
+    "id": 46393,
+    "open_lower_bound": true,
+    "open_time": "2026-10-20T04:32:21Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 500000,
+     "nominal_min": 150000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 500000,
+     "range_min": 150000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-20T07:32:21Z",
+    "scheduled_resolve_time": "2026-10-30T22:00:00Z",
+    "status": "resolved",
+    "title": "How many advance votes will have been cast in New Zealand's 2026 general election through 29 October 2026 (the fourth day of advance voting)?",
+    "type": "numeric",
+    "unit": "votes"
+   },
+   "title": "How many advance votes will have been cast in New Zealand's 2026 general election through 29 October 2026 (the fourth day of advance voting)?"
+  },
+  {
+   "id": 46166,
+   "question": {
+    "id": 46395,
+    "open_lower_bound": true,
+    "open_time": "2026-10-20T06:07:50Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 2000000,
+     "nominal_min": 7085,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 2000000,
+     "range_min": 7085,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-20T09:07:50Z",
+    "scheduled_resolve_time": "2026-10-31T00:00:00Z",
+    "status": "resolved",
+    "title": "What will be the Cali Fund's total deposits received, in US dollars, as shown on the UNDP MPTF portal on October 31, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will be the Cali Fund's total deposits received, in US dollars, as shown on the UNDP MPTF portal on October 31, 2026?"
+  },
+  {
+   "id": 46174,
+   "question": {
+    "id": 46403,
+    "open_lower_bound": true,
+    "open_time": "2026-10-20T17:21:32Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 35,
+     "nominal_min": 8,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 35,
+     "range_min": 8,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-20T20:21:32Z",
+    "scheduled_resolve_time": "2026-10-31T00:00:00Z",
+    "status": "resolved",
+    "title": "What will Japan's national average of influenza cases per sentinel medical institution be for the week ending October 25, 2026?",
+    "type": "numeric",
+    "unit": "cases/sentinel"
+   },
+   "title": "What will Japan's national average of influenza cases per sentinel medical institution be for the week ending October 25, 2026?"
+  },
+  {
+   "id": 46176,
+   "question": {
+    "id": 46405,
+    "open_lower_bound": true,
+    "open_time": "2026-10-20T21:13:05Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 105000,
+     "nominal_min": 62000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 105000,
+     "range_min": 62000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-21T00:13:05Z",
+    "scheduled_resolve_time": "2026-10-31T00:00:00Z",
+    "status": "resolved",
+    "title": "What will be the closing price of Bitcoin (BTC) on October 30, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will be the closing price of Bitcoin (BTC) on October 30, 2026?"
+  },
+  {
+   "id": 46177,
+   "question": {
+    "id": 46406,
+    "open_lower_bound": true,
+    "open_time": "2026-10-20T23:10:54Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 2800,
+     "nominal_min": 1200,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 2800,
+     "range_min": 1200,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-21T02:10:54Z",
+    "scheduled_resolve_time": "2026-11-01T00:00:00Z",
+    "status": "resolved",
+    "title": "How many active New World screwworm cases will Mexico's Senasica dashboard report in late October 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many active New World screwworm cases will Mexico's Senasica dashboard report in late October 2026?"
+  },
+  {
+   "id": 46178,
+   "question": {
+    "id": 46407,
+    "open_lower_bound": true,
+    "open_time": "2026-10-21T01:12:58Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 135,
+     "nominal_min": 80,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 135,
+     "range_min": 80,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-21T04:12:58Z",
+    "scheduled_resolve_time": "2026-10-31T12:00:00Z",
+    "status": "resolved",
+    "title": "What will the front-month Brent crude oil futures settlement price be on October 30, 2026?",
+    "type": "numeric",
+    "unit": "$/bbl"
+   },
+   "title": "What will the front-month Brent crude oil futures settlement price be on October 30, 2026?"
+  },
+  {
+   "id": 46181,
+   "question": {
+    "id": 46410,
+    "open_lower_bound": true,
+    "open_time": "2026-10-24T14:20:14Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 26,
+     "nominal_max": 155,
+     "nominal_min": 130,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 155.5,
+     "range_min": 129.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-24T17:20:14Z",
+    "scheduled_resolve_time": "2026-11-04T00:00:00Z",
+    "status": "resolved",
+    "title": "How many UN member states will vote in favour of the annual TPNW resolution at the First Committee's 2026 action phase?",
+    "type": "discrete",
+    "unit": "states"
+   },
+   "title": "How many UN member states will vote in favour of the annual TPNW resolution at the First Committee's 2026 action phase?"
+  },
+  {
+   "id": 46182,
+   "question": {
+    "id": 46411,
+    "open_lower_bound": false,
+    "open_time": "2026-10-26T05:01:38Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 11500,
+     "nominal_min": 9277,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 11500,
+     "range_min": 9277,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-10-26T08:01:38Z",
+    "scheduled_resolve_time": "2026-11-07T00:00:00Z",
+    "status": "resolved",
+    "title": "How many cumulative confirmed Ebola cases will the DRC's 2026 outbreak have reported as of October 31, 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many cumulative confirmed Ebola cases will the DRC's 2026 outbreak have reported as of October 31, 2026?"
+  },
+  {
+   "id": 46368,
+   "question": {
+    "id": 46601,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T00:45:11Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 1150,
+     "nominal_min": 700,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1150,
+     "range_min": 700,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T03:45:11Z",
+    "scheduled_resolve_time": "2026-11-12T18:00:00Z",
+    "status": "resolved",
+    "title": "What total revenue will Nebius Group report for Q3 2026?",
+    "type": "numeric",
+    "unit": "million $"
+   },
+   "title": "What total revenue will Nebius Group report for Q3 2026?"
+  },
+  {
+   "id": 46369,
+   "question": {
+    "id": 46602,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T01:09:06Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 81,
+     "nominal_max": 80,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 80.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T04:09:06Z",
+    "scheduled_resolve_time": "2026-11-13T18:00:00Z",
+    "status": "resolved",
+    "title": "How many people will have applied to Kyrgyzstan's CEC to run in the January 2027 presidential election by the close of nominations (13 November 2026)?",
+    "type": "discrete",
+    "unit": "applicants"
+   },
+   "title": "How many people will have applied to Kyrgyzstan's CEC to run in the January 2027 presidential election by the close of nominations (13 November 2026)?"
+  },
+  {
+   "id": 46371,
+   "question": {
+    "id": 46604,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T01:57:40Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 77,
+     "nominal_min": 68,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 77,
+     "range_min": 68,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T04:57:40Z",
+    "scheduled_resolve_time": "2026-11-13T20:00:00Z",
+    "status": "resolved",
+    "title": "What will the EU aggregate gas storage filling level be for gas day 12 November 2026?",
+    "type": "numeric",
+    "unit": "%"
+   },
+   "title": "What will the EU aggregate gas storage filling level be for gas day 12 November 2026?"
+  },
+  {
+   "id": 46372,
+   "question": {
+    "id": 46605,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T02:12:04Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 95,
+     "nominal_min": 60,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 95,
+     "range_min": 60,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T05:12:04Z",
+    "scheduled_resolve_time": "2026-11-12T12:00:00Z",
+    "status": "resolved",
+    "title": "What will Hon Hai (Foxconn) report as net profit attributable to owners of the parent for Q3 2026 (in NT$ billions)?",
+    "type": "numeric",
+    "unit": "NT$B"
+   },
+   "title": "What will Hon Hai (Foxconn) report as net profit attributable to owners of the parent for Q3 2026 (in NT$ billions)?"
+  },
+  {
+   "id": 46374,
+   "question": {
+    "id": 46607,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T02:41:20Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 13,
+     "nominal_max": 1.2000000000000002,
+     "nominal_min": 0,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1.25,
+     "range_min": -0.05,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T05:41:20Z",
+    "scheduled_resolve_time": "2026-11-12T07:00:00Z",
+    "status": "resolved",
+    "title": "What will the ONS's first estimate of UK GDP growth be for Q3 2026 (quarter-on-quarter)?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will the ONS's first estimate of UK GDP growth be for Q3 2026 (quarter-on-quarter)?"
+  },
+  {
+   "id": 46378,
+   "question": {
+    "id": 46611,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T04:25:01Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 36,
+     "nominal_max": 2.4999999999999996,
+     "nominal_min": -1,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 2.55,
+     "range_min": -1.05,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T07:25:01Z",
+    "scheduled_resolve_time": "2026-11-13T13:30:00Z",
+    "status": "resolved",
+    "title": "What will the October 2026 US PPI for final demand (seasonally adjusted, month-over-month) be as first published by BLS?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will the October 2026 US PPI for final demand (seasonally adjusted, month-over-month) be as first published by BLS?"
+  },
+  {
+   "id": 46379,
+   "question": {
+    "id": 46612,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T04:52:04Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 21,
+     "nominal_max": 5.2,
+     "nominal_min": 3.2,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 5.25,
+     "range_min": 3.1500000000000004,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T07:52:04Z",
+    "scheduled_resolve_time": "2026-11-12T12:00:00Z",
+    "status": "resolved",
+    "title": "What will Serbia's year-on-year consumer price inflation be in October 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Serbia's year-on-year consumer price inflation be in October 2026?"
+  },
+  {
+   "id": 46380,
+   "question": {
+    "id": 46613,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T05:00:55Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 41,
+     "nominal_max": 2.4999999999999996,
+     "nominal_min": -1.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 2.55,
+     "range_min": -1.55,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T08:00:55Z",
+    "scheduled_resolve_time": "2026-11-13T18:00:00Z",
+    "status": "resolved",
+    "title": "What will Rosstat's preliminary estimate of Russia's Q3 2026 GDP growth (year-on-year) be?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Rosstat's preliminary estimate of Russia's Q3 2026 GDP growth (year-on-year) be?"
+  },
+  {
+   "id": 46381,
+   "question": {
+    "id": 46614,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T05:21:55Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 1000,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 1000,
+     "range_min": 0,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T08:21:55Z",
+    "scheduled_resolve_time": "2026-11-13T17:00:00Z",
+    "status": "resolved",
+    "title": "How many drones will Ukraine's Air Force report Russia launched at Ukraine on the night of 12–13 November 2026?",
+    "type": "numeric",
+    "unit": "drones"
+   },
+   "title": "How many drones will Ukraine's Air Force report Russia launched at Ukraine on the night of 12–13 November 2026?"
+  },
+  {
+   "id": 46382,
+   "question": {
+    "id": 46615,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T05:46:21Z",
+    "open_upper_bound": false,
+    "scaling": {
+     "inbound_outcome_count": 31,
+     "nominal_max": 30,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": false,
+     "range_max": 30.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T08:46:21Z",
+    "scheduled_resolve_time": "2026-11-13T12:00:00Z",
+    "status": "resolved",
+    "title": "How many first-place votes will the winner of the 2026 National League MVP Award receive?",
+    "type": "discrete",
+    "unit": "first-place votes"
+   },
+   "title": "How many first-place votes will the winner of the 2026 National League MVP Award receive?"
+  },
+  {
+   "id": 46384,
+   "question": {
+    "id": 46617,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T06:18:41Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 9,
+     "nominal_max": 8,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 8.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T09:18:41Z",
+    "scheduled_resolve_time": "2026-11-13T16:00:00Z",
+    "status": "resolved",
+    "title": "How many total goals will be scored in the Singapore vs Paraguay match on 13 November 2026?",
+    "type": "discrete",
+    "unit": "goals"
+   },
+   "title": "How many total goals will be scored in the Singapore vs Paraguay match on 13 November 2026?"
+  },
+  {
+   "id": 46385,
+   "question": {
+    "id": 46618,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T06:37:51Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 8,
+     "nominal_min": 4,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 8,
+     "range_min": 4,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T09:37:51Z",
+    "scheduled_resolve_time": "2026-11-12T12:00:00Z",
+    "status": "resolved",
+    "title": "What will India's All-India CPI inflation rate (year-on-year) for October 2026 be?",
+    "type": "numeric",
+    "unit": "%"
+   },
+   "title": "What will India's All-India CPI inflation rate (year-on-year) for October 2026 be?"
+  },
+  {
+   "id": 46386,
+   "question": {
+    "id": 46619,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T06:51:57Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 151,
+     "nominal_max": 150,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 150.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T09:51:57Z",
+    "scheduled_resolve_time": "2026-11-13T18:00:00Z",
+    "status": "resolved",
+    "title": "How many commercial ship crossings of the Strait of Hormuz will be recorded on 12 November 2026?",
+    "type": "discrete",
+    "unit": "crossings"
+   },
+   "title": "How many commercial ship crossings of the Strait of Hormuz will be recorded on 12 November 2026?"
+  },
+  {
+   "id": 46387,
+   "question": {
+    "id": 46620,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T06:53:30Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 41,
+     "nominal_max": 8.5,
+     "nominal_min": 4.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 8.55,
+     "range_min": 4.45,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T09:53:30Z",
+    "scheduled_resolve_time": "2026-11-12T12:00:00Z",
+    "status": "resolved",
+    "title": "What will Japan's October 2026 domestic corporate goods price index (CGPI) year-on-year change be?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Japan's October 2026 domestic corporate goods price index (CGPI) year-on-year change be?"
+  },
+  {
+   "id": 46390,
+   "question": {
+    "id": 46623,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T08:07:01Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 201,
+     "nominal_max": 1420,
+     "nominal_min": 1220,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1420.5,
+     "range_min": 1219.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T11:07:01Z",
+    "scheduled_resolve_time": "2026-11-12T12:00:00Z",
+    "status": "resolved",
+    "title": "What cumulative measles death toll (confirmed + suspected) will Bangladesh's DGHS report for 12 November 2026?",
+    "type": "discrete",
+    "unit": "deaths"
+   },
+   "title": "What cumulative measles death toll (confirmed + suspected) will Bangladesh's DGHS report for 12 November 2026?"
+  },
+  {
+   "id": 46394,
+   "question": {
+    "id": 46627,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T09:33:54Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 21,
+     "nominal_max": 20,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 20.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T12:33:54Z",
+    "scheduled_resolve_time": "2026-11-14T00:00:00Z",
+    "status": "resolved",
+    "title": "How many patients will Mendoza's Ministry of Health have confirmed as infected with *Serratia marcescens* in the Hospital Privado outbreak as of November 13, 2026?",
+    "type": "discrete",
+    "unit": "patients"
+   },
+   "title": "How many patients will Mendoza's Ministry of Health have confirmed as infected with *Serratia marcescens* in the Hospital Privado outbreak as of November 13, 2026?"
+  },
+  {
+   "id": 46396,
+   "question": {
+    "id": 46629,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T10:13:36Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 25000,
+     "nominal_min": 17000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 25000,
+     "range_min": 17000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T13:13:36Z",
+    "scheduled_resolve_time": "2026-11-13T20:30:00Z",
+    "status": "resolved",
+    "title": "How many turkey poults will USDA NASS report as net placed in the United States during October 2026?",
+    "type": "numeric",
+    "unit": "thousand poults"
+   },
+   "title": "How many turkey poults will USDA NASS report as net placed in the United States during October 2026?"
+  },
+  {
+   "id": 46397,
+   "question": {
+    "id": 46630,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T12:21:04Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 11500,
+     "nominal_min": 9000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 11500,
+     "range_min": 9000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T15:21:04Z",
+    "scheduled_resolve_time": "2026-11-13T00:00:00Z",
+    "status": "resolved",
+    "title": "What total revenue will Applied Materials report for Q4 FY2026 (quarter ended October 2026)?",
+    "type": "numeric",
+    "unit": "million $"
+   },
+   "title": "What total revenue will Applied Materials report for Q4 FY2026 (quarter ended October 2026)?"
+  },
+  {
+   "id": 46398,
+   "question": {
+    "id": 46631,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T12:31:12Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 151,
+     "nominal_max": 20,
+     "nominal_min": 5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 20.05,
+     "range_min": 4.95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T15:31:12Z",
+    "scheduled_resolve_time": "2026-11-13T18:00:00Z",
+    "status": "resolved",
+    "title": "What percentage of respiratory specimens tested for influenza in U.S. clinical laboratories will be positive in CDC's FluView report for Week 44 (week ending November 7, 2026)?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What percentage of respiratory specimens tested for influenza in U.S. clinical laboratories will be positive in CDC's FluView report for Week 44 (week ending November 7, 2026)?"
+  },
+  {
+   "id": 46400,
+   "question": {
+    "id": 46633,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T13:55:28Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 4.6,
+     "nominal_min": 4.2,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 4.6,
+     "range_min": 4.2,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T16:55:28Z",
+    "scheduled_resolve_time": "2026-11-13T12:00:00Z",
+    "status": "resolved",
+    "title": "What will the National Bank of Poland's EUR/PLN reference rate be on 13 November 2026?",
+    "type": "numeric",
+    "unit": "PLN"
+   },
+   "title": "What will the National Bank of Poland's EUR/PLN reference rate be on 13 November 2026?"
+  },
+  {
+   "id": 46401,
+   "question": {
+    "id": 46634,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T13:58:57Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 66,
+     "nominal_max": 95,
+     "nominal_min": 30,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 95.5,
+     "range_min": 29.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T16:58:57Z",
+    "scheduled_resolve_time": "2026-11-13T23:59:00Z",
+    "status": "resolved",
+    "title": "How many Washington dairy herds will WSDA have confirmed H5N1-positive as of November 12, 2026?",
+    "type": "discrete",
+    "unit": "herds"
+   },
+   "title": "How many Washington dairy herds will WSDA have confirmed H5N1-positive as of November 12, 2026?"
+  },
+  {
+   "id": 46405,
+   "question": {
+    "id": 46638,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T15:45:08Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 51,
+     "nominal_max": 2.4999999999999996,
+     "nominal_min": -2.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 2.55,
+     "range_min": -2.55,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T18:45:08Z",
+    "scheduled_resolve_time": "2026-11-12T22:00:00Z",
+    "status": "resolved",
+    "title": "What will be the seasonally adjusted month-on-month percentage change in New Zealand's total electronic card transaction values for October 2026 (Stats NZ, released 12 November 2026)?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will be the seasonally adjusted month-on-month percentage change in New Zealand's total electronic card transaction values for October 2026 (Stats NZ, released 12 November 2026)?"
+  },
+  {
+   "id": 46406,
+   "question": {
+    "id": 46639,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T16:03:30Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 15000,
+     "nominal_min": -15000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 15000,
+     "range_min": -15000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T19:03:30Z",
+    "scheduled_resolve_time": "2026-11-12T17:00:00Z",
+    "status": "resolved",
+    "title": "What will the EIA report as the week-over-week change in U.S. commercial crude oil inventories (excluding SPR) for the week ending 6 November 2026?",
+    "type": "numeric",
+    "unit": "thousand bbl"
+   },
+   "title": "What will the EIA report as the week-over-week change in U.S. commercial crude oil inventories (excluding SPR) for the week ending 6 November 2026?"
+  },
+  {
+   "id": 46408,
+   "question": {
+    "id": 46641,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T16:23:47Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 21,
+     "nominal_max": 2.9999999999999996,
+     "nominal_min": 0.9999999999999999,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 3.05,
+     "range_min": 0.95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T19:23:47Z",
+    "scheduled_resolve_time": "2026-11-12T21:00:00Z",
+    "status": "resolved",
+    "title": "What will Argentina's month-on-month inflation (INDEC national CPI) be for October 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Argentina's month-on-month inflation (INDEC national CPI) be for October 2026?"
+  },
+  {
+   "id": 46409,
+   "question": {
+    "id": 46642,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T18:09:47Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 95,
+     "nominal_min": 30,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 95,
+     "range_min": 30,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T21:09:47Z",
+    "scheduled_resolve_time": "2026-11-13T16:00:00Z",
+    "status": "resolved",
+    "title": "What will Samolet's BO-P16 bond close at on 13 November 2026, as a percentage of par?",
+    "type": "numeric",
+    "unit": "%"
+   },
+   "title": "What will Samolet's BO-P16 bond close at on 13 November 2026, as a percentage of par?"
+  },
+  {
+   "id": 46410,
+   "question": {
+    "id": 46643,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T18:25:09Z",
+    "open_upper_bound": false,
+    "scaling": {
+     "inbound_outcome_count": 28,
+     "nominal_max": 27,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": false,
+     "range_max": 27.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T21:25:09Z",
+    "scheduled_resolve_time": "2026-11-12T21:00:00Z",
+    "status": "resolved",
+    "title": "How many federal units will Fiocruz's InfoGripe SE 44 bulletin (released 12 November 2026) flag with SRAG incidence at alert level or above and a rising long-term trend?",
+    "type": "discrete",
+    "unit": "UFs"
+   },
+   "title": "How many federal units will Fiocruz's InfoGripe SE 44 bulletin (released 12 November 2026) flag with SRAG incidence at alert level or above and a rising long-term trend?"
+  },
+  {
+   "id": 46411,
+   "question": {
+    "id": 46644,
+    "open_lower_bound": true,
+    "open_time": "2026-11-02T19:05:06Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 1800,
+     "nominal_min": 700,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1800,
+     "range_min": 700,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-02T22:05:06Z",
+    "scheduled_resolve_time": "2026-11-13T14:00:00Z",
+    "status": "resolved",
+    "title": "How many new suspected measles cases will Bangladesh's DGHS report for the 24 hours to 8:00 am on 13 November 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many new suspected measles cases will Bangladesh's DGHS report for the 24 hours to 8:00 am on 13 November 2026?"
+  },
+  {
+   "id": 46413,
+   "question": {
+    "id": 46646,
+    "open_lower_bound": false,
+    "open_time": "2026-11-02T23:47:30Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 11,
+     "nominal_max": 10,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 10.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T02:47:30Z",
+    "scheduled_resolve_time": "2026-11-13T00:00:00Z",
+    "status": "resolved",
+    "title": "How many of Brazil's 27 state capitals will the InfoGripe bulletin of 12 November 2026 list at alert, risk or high-risk level with a rising long-term SRAG trend?",
+    "type": "discrete",
+    "unit": "capitals"
+   },
+   "title": "How many of Brazil's 27 state capitals will the InfoGripe bulletin of 12 November 2026 list at alert, risk or high-risk level with a rising long-term SRAG trend?"
+  },
+  {
+   "id": 46416,
+   "question": {
+    "id": 46649,
+    "open_lower_bound": true,
+    "open_time": "2026-11-03T03:23:37Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 25,
+     "nominal_max": 4.8,
+     "nominal_min": 2.4000000000000004,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 4.85,
+     "range_min": 2.35,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T06:23:37Z",
+    "scheduled_resolve_time": "2026-11-13T10:00:00Z",
+    "status": "resolved",
+    "title": "What will Statistics Poland's flash estimate of Poland's Q3 2026 GDP growth be?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Statistics Poland's flash estimate of Poland's Q3 2026 GDP growth be?"
+  },
+  {
+   "id": 46417,
+   "question": {
+    "id": 46650,
+    "open_lower_bound": true,
+    "open_time": "2026-11-03T04:14:22Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": -1,
+     "nominal_min": -4,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": -1,
+     "range_min": -4,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T07:14:22Z",
+    "scheduled_resolve_time": "2026-11-13T12:00:00Z",
+    "status": "resolved",
+    "title": "What will the IEA's November 2026 Oil Market Report say about the change in world oil demand in 2026 (y/y, mb/d)?",
+    "type": "numeric",
+    "unit": "mb/d"
+   },
+   "title": "What will the IEA's November 2026 Oil Market Report say about the change in world oil demand in 2026 (y/y, mb/d)?"
+  },
+  {
+   "id": 46418,
+   "question": {
+    "id": 46651,
+    "open_lower_bound": true,
+    "open_time": "2026-11-03T04:20:26Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 14,
+     "nominal_max": 0.9999999999999998,
+     "nominal_min": -0.3,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1.05,
+     "range_min": -0.35,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T07:20:26Z",
+    "scheduled_resolve_time": "2026-11-13T13:30:00Z",
+    "status": "resolved",
+    "title": "What will the month-over-month change in US producer prices excluding food, energy, and trade services be for October 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will the month-over-month change in US producer prices excluding food, energy, and trade services be for October 2026?"
+  },
+  {
+   "id": 46419,
+   "question": {
+    "id": 46652,
+    "open_lower_bound": false,
+    "open_time": "2026-11-03T06:49:05Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 6,
+     "nominal_max": 5,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 5.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T09:49:05Z",
+    "scheduled_resolve_time": "2026-11-13T23:00:00Z",
+    "status": "resolved",
+    "title": "How many Fifth Circuit news announcements concerning the Judge Ada Brown misconduct proceeding will be dated November 1–12, 2026?",
+    "type": "discrete",
+    "unit": "announcements"
+   },
+   "title": "How many Fifth Circuit news announcements concerning the Judge Ada Brown misconduct proceeding will be dated November 1–12, 2026?"
+  },
+  {
+   "id": 46421,
+   "question": {
+    "id": 46654,
+    "open_lower_bound": true,
+    "open_time": "2026-11-03T10:14:55Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 21,
+     "nominal_max": 1.2999999999999998,
+     "nominal_min": 1.1,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1.305,
+     "range_min": 1.0950000000000002,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T13:14:55Z",
+    "scheduled_resolve_time": "2026-11-13T12:00:00Z",
+    "status": "resolved",
+    "title": "What will the IEA's November 2026 Oil Market Report give as Venezuela's crude oil supply for October 2026 (million barrels per day)?",
+    "type": "discrete",
+    "unit": "mb/d"
+   },
+   "title": "What will the IEA's November 2026 Oil Market Report give as Venezuela's crude oil supply for October 2026 (million barrels per day)?"
+  },
+  {
+   "id": 46422,
+   "question": {
+    "id": 46655,
+    "open_lower_bound": true,
+    "open_time": "2026-11-03T12:45:55Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 25,
+     "nominal_min": -25,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 25,
+     "range_min": -25,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T15:45:55Z",
+    "scheduled_resolve_time": "2026-11-13T22:00:00Z",
+    "status": "resolved",
+    "title": "By how many percentage points will Okta (OKTA) outperform or underperform the software ETF IGV between the October 30 and November 13, 2026 market closes?",
+    "type": "numeric",
+    "unit": "pp"
+   },
+   "title": "By how many percentage points will Okta (OKTA) outperform or underperform the software ETF IGV between the October 30 and November 13, 2026 market closes?"
+  },
+  {
+   "id": 46424,
+   "question": {
+    "id": 46657,
+    "open_lower_bound": false,
+    "open_time": "2026-11-03T13:44:10Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 151,
+     "nominal_max": 150,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 150.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-03T16:44:10Z",
+    "scheduled_resolve_time": "2026-11-13T22:00:00Z",
+    "status": "resolved",
+    "title": "What national wholesale price for graded, loose, white Large shell eggs will the USDA AMS Egg Markets Overview dated November 13, 2026 report? (cents per dozen)",
+    "type": "discrete",
+    "unit": "¢/dozen"
+   },
+   "title": "What national wholesale price for graded, loose, white Large shell eggs will the USDA AMS Egg Markets Overview dated November 13, 2026 report? (cents per dozen)"
+  },
+  {
+   "id": 46562,
+   "question": {
+    "id": 46822,
+    "open_lower_bound": false,
+    "open_time": "2026-11-16T01:01:10Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 151,
+     "nominal_max": 150,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 150.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T04:01:10Z",
+    "scheduled_resolve_time": "2026-11-27T15:00:00Z",
+    "status": "resolved",
+    "title": "How many posts will Donald Trump publish on Truth Social on November 26, 2026 (ET)?",
+    "type": "discrete",
+    "unit": "posts"
+   },
+   "title": "How many posts will Donald Trump publish on Truth Social on November 26, 2026 (ET)?"
+  },
+  {
+   "id": 46563,
+   "question": {
+    "id": 46823,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T01:02:45Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 13,
+     "nominal_min": 4,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 13,
+     "range_min": 4,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T04:02:45Z",
+    "scheduled_resolve_time": "2026-11-27T21:30:00Z",
+    "status": "resolved",
+    "title": "What will Magazine Luiza (MGLU3) close at on Friday, November 27, 2026?",
+    "type": "numeric",
+    "unit": "R$"
+   },
+   "title": "What will Magazine Luiza (MGLU3) close at on Friday, November 27, 2026?"
+  },
+  {
+   "id": 46564,
+   "question": {
+    "id": 46824,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T01:16:26Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 81,
+     "nominal_max": 1.1999999999999997,
+     "nominal_min": 0.4,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1.2049999999999998,
+     "range_min": 0.395,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T04:16:26Z",
+    "scheduled_resolve_time": "2026-11-27T23:00:00Z",
+    "status": "resolved",
+    "title": "What will be Grupo Casas Bahia's (BHIA3) closing share price on 27 November 2026?",
+    "type": "discrete",
+    "unit": "R$"
+   },
+   "title": "What will be Grupo Casas Bahia's (BHIA3) closing share price on 27 November 2026?"
+  },
+  {
+   "id": 46567,
+   "question": {
+    "id": 46827,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T02:29:17Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 195000,
+     "nominal_min": 150000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 195000,
+     "range_min": 150000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T05:29:17Z",
+    "scheduled_resolve_time": "2026-11-26T23:00:00Z",
+    "status": "resolved",
+    "title": "What will the Ibovespa close at on 26 November 2026?",
+    "type": "numeric",
+    "unit": ""
+   },
+   "title": "What will the Ibovespa close at on 26 November 2026?"
+  },
+  {
+   "id": 46572,
+   "question": {
+    "id": 46832,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T05:14:20Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 15,
+     "nominal_max": 3.2,
+     "nominal_min": 1.8,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 3.25,
+     "range_min": 1.75,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T08:14:20Z",
+    "scheduled_resolve_time": "2026-11-26T23:30:00Z",
+    "status": "resolved",
+    "title": "What will the Tokyo (Ku-area) core CPI year-on-year inflation rate be for November 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will the Tokyo (Ku-area) core CPI year-on-year inflation rate be for November 2026?"
+  },
+  {
+   "id": 46576,
+   "question": {
+    "id": 46836,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T07:02:53Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 29000,
+     "nominal_min": 21000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 29000,
+     "range_min": 21000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T10:02:53Z",
+    "scheduled_resolve_time": "2026-11-27T20:00:00Z",
+    "status": "resolved",
+    "title": "What will the Nasdaq Composite (^IXIC) close at on Friday, November 27, 2026?",
+    "type": "numeric",
+    "unit": ""
+   },
+   "title": "What will the Nasdaq Composite (^IXIC) close at on Friday, November 27, 2026?"
+  },
+  {
+   "id": 46577,
+   "question": {
+    "id": 46837,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T07:22:17Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 21350,
+     "nominal_min": 20550,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 21350,
+     "range_min": 20550,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T10:22:17Z",
+    "scheduled_resolve_time": "2026-11-27T18:00:00Z",
+    "status": "resolved",
+    "title": "How many cumulative confirmed measles cases will Mexico's daily measles bulletin report on November 26, 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many cumulative confirmed measles cases will Mexico's daily measles bulletin report on November 26, 2026?"
+  },
+  {
+   "id": 46579,
+   "question": {
+    "id": 46839,
+    "open_lower_bound": false,
+    "open_time": "2026-11-16T08:29:24Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 31,
+     "nominal_max": 30,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 30.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T11:29:24Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "How many AIS-visible commercial ship crossings of the Strait of Hormuz will hormuz.now record for 26 November 2026?",
+    "type": "discrete",
+    "unit": "crossings"
+   },
+   "title": "How many AIS-visible commercial ship crossings of the Strait of Hormuz will hormuz.now record for 26 November 2026?"
+  },
+  {
+   "id": 46580,
+   "question": {
+    "id": 46840,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T08:48:36Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 141,
+     "nominal_max": 0.9000000000000001,
+     "nominal_min": -0.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 0.905,
+     "range_min": -0.505,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T11:48:36Z",
+    "scheduled_resolve_time": "2026-11-26T12:00:00Z",
+    "status": "resolved",
+    "title": "What will Brazil's IPCA-15 monthly inflation rate be for November 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will Brazil's IPCA-15 monthly inflation rate be for November 2026?"
+  },
+  {
+   "id": 46582,
+   "question": {
+    "id": 46842,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T09:38:14Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 9,
+     "nominal_max": 12,
+     "nominal_min": 4,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 12.5,
+     "range_min": 3.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T12:38:14Z",
+    "scheduled_resolve_time": "2026-11-27T00:00:00Z",
+    "status": "resolved",
+    "title": "How many total 2026 measles-associated deaths will CDC's measles data page report as of November 26, 2026?",
+    "type": "discrete",
+    "unit": "deaths"
+   },
+   "title": "How many total 2026 measles-associated deaths will CDC's measles data page report as of November 26, 2026?"
+  },
+  {
+   "id": 46583,
+   "question": {
+    "id": 46843,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T10:30:23Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 10,
+     "nominal_min": 2,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 10,
+     "range_min": 2,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T13:30:23Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "How many viewers (millions, combined average across channels) will Spain's 26 November 2026 televised leaders' debate draw?",
+    "type": "numeric",
+    "unit": "million viewers"
+   },
+   "title": "How many viewers (millions, combined average across channels) will Spain's 26 November 2026 televised leaders' debate draw?"
+  },
+  {
+   "id": 46588,
+   "question": {
+    "id": 46848,
+    "open_lower_bound": false,
+    "open_time": "2026-11-16T13:45:28Z",
+    "open_upper_bound": false,
+    "scaling": {
+     "inbound_outcome_count": 3,
+     "nominal_max": 2,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": false,
+     "range_max": 2.5,
+     "range_min": -0.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T16:45:28Z",
+    "scheduled_resolve_time": "2026-11-27T00:00:00Z",
+    "status": "resolved",
+    "title": "By 27 November 2026, how many of the two Bundibugyo-specific vaccine candidates (ChAdOx1 BDBV, mRNA-1469) will have been publicly reported as administered to Tumaini trial participants?",
+    "type": "discrete",
+    "unit": "candidates"
+   },
+   "title": "By 27 November 2026, how many of the two Bundibugyo-specific vaccine candidates (ChAdOx1 BDBV, mRNA-1469) will have been publicly reported as administered to Tumaini trial participants?"
+  },
+  {
+   "id": 46590,
+   "question": {
+    "id": 46850,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T15:32:20Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 15,
+     "nominal_max": 46,
+     "nominal_min": 32,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 46.5,
+     "range_min": 31.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T18:32:20Z",
+    "scheduled_resolve_time": "2026-11-27T01:00:00Z",
+    "status": "resolved",
+    "title": "What will President Lee Jae-myung's job approval rating be in Gallup Korea's weekly poll released on November 27, 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will President Lee Jae-myung's job approval rating be in Gallup Korea's weekly poll released on November 27, 2026?"
+  },
+  {
+   "id": 46591,
+   "question": {
+    "id": 46851,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T15:35:00Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 3000000,
+     "nominal_min": 500000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 3000000,
+     "range_min": 500000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T18:35:00Z",
+    "scheduled_resolve_time": "2026-11-27T00:00:00Z",
+    "status": "resolved",
+    "title": "How many postal ballots will Correos report as admitted for Spain's 29 November 2026 general election in the most recent figure it publishes on or before 26 November 2026?",
+    "type": "numeric",
+    "unit": "ballots"
+   },
+   "title": "How many postal ballots will Correos report as admitted for Spain's 29 November 2026 general election in the most recent figure it publishes on or before 26 November 2026?"
+  },
+  {
+   "id": 46593,
+   "question": {
+    "id": 46853,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T15:50:08Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 71,
+     "nominal_max": 16,
+     "nominal_min": 9,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 16.05,
+     "range_min": 8.95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T18:50:08Z",
+    "scheduled_resolve_time": "2026-11-28T12:00:00Z",
+    "status": "resolved",
+    "title": "What rating will MasterChef Celebrity (Telefe) record for its Thursday, November 26, 2026 broadcast?",
+    "type": "discrete",
+    "unit": "rating pts"
+   },
+   "title": "What rating will MasterChef Celebrity (Telefe) record for its Thursday, November 26, 2026 broadcast?"
+  },
+  {
+   "id": 46594,
+   "question": {
+    "id": 46854,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T16:38:29Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 16,
+     "nominal_min": 1,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 16,
+     "range_min": 1,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T19:38:29Z",
+    "scheduled_resolve_time": "2026-11-27T23:00:00Z",
+    "status": "resolved",
+    "title": "What will the Northern Sierra 8-Station Precipitation Index be for November 26, 2026 (water-year-to-date, inches)?",
+    "type": "numeric",
+    "unit": "in"
+   },
+   "title": "What will the Northern Sierra 8-Station Precipitation Index be for November 26, 2026 (water-year-to-date, inches)?"
+  },
+  {
+   "id": 46595,
+   "question": {
+    "id": 46855,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T17:42:04Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 190,
+     "nominal_min": 95,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 190,
+     "range_min": 95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T20:42:04Z",
+    "scheduled_resolve_time": "2026-11-27T21:00:00Z",
+    "status": "resolved",
+    "title": "What will SpaceX's (SPCX) closing share price be on Friday, November 27, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will SpaceX's (SPCX) closing share price be on Friday, November 27, 2026?"
+  },
+  {
+   "id": 46597,
+   "question": {
+    "id": 46857,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T18:42:35Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 61,
+     "nominal_max": 7,
+     "nominal_min": 1,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 7.05,
+     "range_min": 0.95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T21:42:35Z",
+    "scheduled_resolve_time": "2026-11-27T18:00:00Z",
+    "status": "resolved",
+    "title": "What will be the highest significant wave height at NDBC buoy 46026 (18 NM west of San Francisco) on November 26, 2026 (UTC)?",
+    "type": "discrete",
+    "unit": "m"
+   },
+   "title": "What will be the highest significant wave height at NDBC buoy 46026 (18 NM west of San Francisco) on November 26, 2026 (UTC)?"
+  },
+  {
+   "id": 46598,
+   "question": {
+    "id": 46858,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T20:07:30Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 16,
+     "nominal_max": 4.5,
+     "nominal_min": 3,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 4.55,
+     "range_min": 2.95,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-16T23:07:30Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "What will France's provisional year-on-year CPI inflation be for November 2026?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "What will France's provisional year-on-year CPI inflation be for November 2026?"
+  },
+  {
+   "id": 46600,
+   "question": {
+    "id": 46860,
+    "open_lower_bound": true,
+    "open_time": "2026-11-16T21:47:03Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 13,
+     "nominal_max": 6670000,
+     "nominal_min": 6550000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 6675000,
+     "range_min": 6545000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T00:47:03Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "How many subscribers will Russell Brand's YouTube channel show on 27 November 2026?",
+    "type": "discrete",
+    "unit": "subscribers"
+   },
+   "title": "How many subscribers will Russell Brand's YouTube channel show on 27 November 2026?"
+  },
+  {
+   "id": 46602,
+   "question": {
+    "id": 46862,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T00:45:59Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 260,
+     "nominal_min": 100,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 260,
+     "range_min": 100,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T03:45:59Z",
+    "scheduled_resolve_time": "2026-11-27T18:00:00Z",
+    "status": "resolved",
+    "title": "What will Nvidia's (NVDA) closing share price be on Friday, November 27, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will Nvidia's (NVDA) closing share price be on Friday, November 27, 2026?"
+  },
+  {
+   "id": 46604,
+   "question": {
+    "id": 46864,
+    "open_lower_bound": false,
+    "open_time": "2026-11-17T01:43:34Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 600,
+     "nominal_min": 0,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 600,
+     "range_min": 0,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T04:43:34Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "How many drones will Russia launch at Ukraine overnight on 26–27 November 2026?",
+    "type": "numeric",
+    "unit": "drones"
+   },
+   "title": "How many drones will Russia launch at Ukraine overnight on 26–27 November 2026?"
+  },
+  {
+   "id": 46605,
+   "question": {
+    "id": 46865,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T02:42:01Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 10000,
+     "nominal_min": 5500,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 10000,
+     "range_min": 5500,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T05:42:01Z",
+    "scheduled_resolve_time": "2026-11-27T14:59:00Z",
+    "status": "resolved",
+    "title": "What will Dabom's November 27, 2026 consumer price for a 30-egg pack of special-grade (특란) eggs in South Korea be?",
+    "type": "numeric",
+    "unit": "₩"
+   },
+   "title": "What will Dabom's November 27, 2026 consumer price for a 30-egg pack of special-grade (특란) eggs in South Korea be?"
+  },
+  {
+   "id": 46606,
+   "question": {
+    "id": 46866,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T05:12:21Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 78,
+     "nominal_max": 80,
+     "nominal_min": 3,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 80.5,
+     "range_min": 2.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T08:12:21Z",
+    "scheduled_resolve_time": "2026-11-27T12:00:00Z",
+    "status": "resolved",
+    "title": "What value will the Crypto Fear & Greed Index record for November 27, 2026?",
+    "type": "discrete",
+    "unit": ""
+   },
+   "title": "What value will the Crypto Fear & Greed Index record for November 27, 2026?"
+  },
+  {
+   "id": 46607,
+   "question": {
+    "id": 46867,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T06:45:16Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 170,
+     "nominal_min": 40,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 170,
+     "range_min": 40,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T09:45:16Z",
+    "scheduled_resolve_time": "2026-11-27T18:00:00Z",
+    "status": "resolved",
+    "title": "What will Anthropic (ANT) close at on Friday, November 27, 2026?",
+    "type": "numeric",
+    "unit": "$"
+   },
+   "title": "What will Anthropic (ANT) close at on Friday, November 27, 2026?"
+  },
+  {
+   "id": 46609,
+   "question": {
+    "id": 46869,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T07:43:45Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 6800,
+     "nominal_min": 5300,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 6800,
+     "range_min": 5300,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T10:43:45Z",
+    "scheduled_resolve_time": "2026-11-27T18:00:00Z",
+    "status": "resolved",
+    "title": "How many confirmed U.S. measles cases for 2026 will CDC report in its November 27, 2026 update?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many confirmed U.S. measles cases for 2026 will CDC report in its November 27, 2026 update?"
+  },
+  {
+   "id": 46615,
+   "question": {
+    "id": 46875,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T17:07:38Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 11,
+     "nominal_max": 90,
+     "nominal_min": 40,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 92.5,
+     "range_min": 37.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T20:07:38Z",
+    "scheduled_resolve_time": "2026-11-27T23:00:00Z",
+    "status": "resolved",
+    "title": "On Black Friday (November 27, 2026), what will be the deepest percentage-off discount advertised on the childrensplace.com homepage?",
+    "type": "discrete",
+    "unit": "%"
+   },
+   "title": "On Black Friday (November 27, 2026), what will be the deepest percentage-off discount advertised on the childrensplace.com homepage?"
+  },
+  {
+   "id": 46616,
+   "question": {
+    "id": 46876,
+    "open_lower_bound": true,
+    "open_time": "2026-11-17T18:32:14Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 1500,
+     "nominal_min": 500,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 1500,
+     "range_min": 500,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-17T21:32:14Z",
+    "scheduled_resolve_time": "2026-11-27T23:59:00Z",
+    "status": "resolved",
+    "title": "How many confirmed measles cases will Wisconsin DHS report for 2026 as of November 27, 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "How many confirmed measles cases will Wisconsin DHS report for 2026 as of November 27, 2026?"
+  },
+  {
+   "id": 46617,
+   "question": {
+    "id": 46877,
+    "open_lower_bound": true,
+    "open_time": "2026-11-18T01:25:35Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 111000,
+     "nominal_min": 97000,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 111000,
+     "range_min": 97000,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-18T04:25:35Z",
+    "scheduled_resolve_time": "2026-11-28T05:00:00Z",
+    "status": "resolved",
+    "title": "What 2026 cumulative dengue case count will Colombia's INS report in the latest weekly epidemiological bulletin published on or before 27 November 2026?",
+    "type": "numeric",
+    "unit": "cases"
+   },
+   "title": "What 2026 cumulative dengue case count will Colombia's INS report in the latest weekly epidemiological bulletin published on or before 27 November 2026?"
+  },
+  {
+   "id": 46618,
+   "question": {
+    "id": 46878,
+    "open_lower_bound": false,
+    "open_time": "2026-11-18T11:19:14Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 5,
+     "nominal_max": 6,
+     "nominal_min": 2,
+     "open_lower_bound": false,
+     "open_upper_bound": true,
+     "range_max": 6.5,
+     "range_min": 1.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-18T14:19:14Z",
+    "scheduled_resolve_time": "2026-11-28T23:59:00Z",
+    "status": "resolved",
+    "title": "How many storms will the UK–Ireland–Netherlands storm-naming group have named by the end of 28 November 2026?",
+    "type": "discrete",
+    "unit": "storms"
+   },
+   "title": "How many storms will the UK–Ireland–Netherlands storm-naming group have named by the end of 28 November 2026?"
+  },
+  {
+   "id": 46619,
+   "question": {
+    "id": 46879,
+    "open_lower_bound": true,
+    "open_time": "2026-11-18T12:34:49Z",
+    "open_upper_bound": true,
+    "scaling": {
+     "inbound_outcome_count": 200,
+     "nominal_max": 8.8,
+     "nominal_min": 6.5,
+     "open_lower_bound": true,
+     "open_upper_bound": true,
+     "range_max": 8.8,
+     "range_min": 6.5,
+     "zero_point": null
+    },
+    "scheduled_close_time": "2026-11-18T15:34:49Z",
+    "scheduled_resolve_time": "2026-11-28T18:00:00Z",
+    "status": "resolved",
+    "title": "What will be the highest observed water level (ft above MLLW) at NOAA's La Jolla, CA tide gauge (station 9410230) on November 26-27, 2026?",
+    "type": "numeric",
+    "unit": "ft"
+   },
+   "title": "What will be the highest observed water level (ft above MLLW) at NOAA's La Jolla, CA tide gauge (station 9410230) on November 26-27, 2026?"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T11:02:25.417942Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_29095ce634eb4b91a353", "source": "metaculus:minibench", "timestamp": "2026-12-01T11:02:25.532235Z"}
+shadow tick: 40 question(s) already held in shadow.sqlite
+run run_29095ce634eb4b91a353 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47138, "reason": "already in the shadow ledger", "run_id": "run_29095ce634eb4b91a353", "timestamp": "2026-12-01T11:02:28.746947Z"}
+{"event": "question skipped", "level": "info", "question_id": 47139, "reason": "already in the shadow ledger", "run_id": "run_29095ce634eb4b91a353", "timestamp": "2026-12-01T11:02:28.747111Z"}
+{"event": "question skipped", "level": "info", "question_id": 47140, "reason": "already in the shadow ledger", "run_id": "run_29095ce634eb4b91a353", "timestamp": "2026-12-01T11:02:28.747198Z"}
+{"event": "probe: route answered", "latency_ms": 976, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_29095ce634eb4b91a353", "timestamp": "2026-12-01T11:02:29.724164Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        976 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Putin say at his December 10, 2026 year-end press conference that he will personally attend the G20 summit in Miami?
+   https://www.metaculus.com/questions/46883/ (binary)
+   sources: 4 admitted, 0 rejected; members: 15% | 15% | 15% | 15% | 18%
+   combined: 15%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47141, "source": "api", "probability_yes": 0.15, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 15%**, the median of 5 independent forecasts (15%, 15%, 15%, 15%, 18%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 11:02 UTC):
+   | 
+   | The four provided sources do not contain information relevant to whether Putin will announce attendance at the 2026 G20 Miami summit during his December 10 press conference. [S1] describes the G20’s general history and composition but does not mention the 2026 summit, Miami, or Putin. [S2] covers the 2026 APEC summit in Shenzhen and a China–Russia–U.S. meeting there, but does not discuss the G20 or Putin’s year‑end press conference. [S3] lists 2026 UK domestic events and is unrelated. [S4] details the 2022 Bali G20 summit and past debates over Putin’s participation, but does not address the 2026 summit or the upcoming press conference. No source provides the current state of affairs, base rates, or scheduled events bearing on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (15%) (a) Time left: ~9 days until the Dec 10 press conference; the question closes in 3 hours but resolution depends on the broadcast. (b) Status quo: Kremlin repeatedly says no decision made (Peskov Nov 18, 24, 28‑29); Putin last attended a G20 in person in 2019; Lavrov or deputies have led the last four summits. (c) Base rate: 0/5 personal G20 attendances since 2019 (2020‑2024). First G20 on US soil with a Trump invitation is unprecedented, but the structural pattern strongly favors non‑attendance. (d) Research movers: Putin’s Nov 19 “I will think about it… travel not always comfortable” and Peskov’s “no decision” suggest genuine indecision, not a prepared “yes.” US bipartisan opposition (13 …
+   | 2. (15%) (a) Time left: The press conference is December 10 (9 days away); the question resolves based on Putin’s remarks during that ~4.5-hour live broadcast. (b) Status quo: As of November 30, the Kremlin insists no decision has been made (Peskov, Nov 18, 24, 28–29). Putin himself said on November 19 he would “think about it” and noted foreign travel is “not always comfortable.” The default path is continued ambiguity or a Lavrov-led delegation. (c) Base rate: Putin has skipped every G20 since Osaka 2019 (2022–2025: Lavrov or Oreshkin led). His last U.S. visit was 2015. Leaders rarely commit to high-risk foreign trips in a live, unscripted forum unless the decision is locked in. (d) Research …
+   | 3. (15%) (a) Time left: The press conference is 9 days away (Dec 10), but the forecast closes in 3 hours. The event itself hasn't happened yet. (b) Status quo: As of Nov 30, the Kremlin repeatedly states no decision has been made (Peskov Nov 18, 24, 28–29). Putin’s own last public words (Nov 19 APEC): “I will think about it and see.” Delegation head/composition still undetermined. (c) Base rate: Putin has skipped the last four G20s in person (2022 Bali, 2023 New Delhi, 2024 Rio, 2025 Johannesburg), sending Lavrov or a deputy each time. His last G20 attendance was Osaka 2019; last U.S. visit was UNGA 2015. That’s a 0/4 recent attendance rate. (d) Research movers: The Trump factor is novel—personal …
+   | 4. (15%) (a) Time left: The press conference is 9 days away (Dec 10); the forecasting window closes in 3 hours. (b) Status quo: As of Nov 30 the Kremlin repeatedly states no decision has been made; Putin’s last public comment (Nov 19) was non‑committal (“I will think about it”). He has not attended a G20 in person since 2019; the last four summits were led by Lavrov or Oreshkin. (c) Base rate: 0/4 recent G20s attended personally → ~0% base rate, though the Trump invitation and US venue are novel. (d) Research: The Dec 10 “Results of the Year” show is a traditional venue for major announcements, but Putin has conditioned any travel on domestic circumstances and “comfort.” US law (Isolate Russian …
+   | 5. (18%) (a) Time left: The press conference is 9 days away (Dec 10), but the forecast locks in 3 hours from now (Dec 1, 13:46 UTC). (b) Status quo: Kremlin repeatedly says “no decision yet” (Peskov Nov 18, 24, 28–29). Putin himself said Nov 19 he’ll “think about it,” citing domestic conditions and travel discomfort. Trump says “we’ll see.” (c) Base rate: Putin has skipped every G20 since Osaka 2019 (7 straight); Lavrov/Oreshkin led delegations. Last US visit: UNGA 2015. ICC warrant adds symbolic friction (though US not party). (d) Research movers: Trump’s personal re-invitation at APEC is a positive signal, but Putin’s reply was tepid. Bipartisan Congressional opposition (13 senators, 17 House …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [G20](https://en.wikipedia.org/w/index.php?oldid=1388064718) (wikipedia, revision of 2026-11-26)
+   | - [S2] [APEC China 2026](https://en.wikipedia.org/w/index.php?oldid=1388873494) (wikipedia, revision of 2026-11-30)
+   | - [S3] [2026 in the United Kingdom](https://en.wikipedia.org/w/index.php?oldid=1388918662) (wikipedia, revision of 2026-11-30)
+   | - [S4] [2022 G20 Bali summit](https://en.wikipedia.org/w/index.php?oldid=1381066497) (wikipedia, revision of 2026-10-19)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_29095ce634eb4b91a353", "skipped": 3, "timestamp": "2026-12-01T11:05:23.875687Z"}
+coverage: 4 listed; 1 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46880/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46881/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46882/ already in the shadow ledger
+ledger: run.sqlite (run run_29095ce634eb4b91a353)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46883, "question_id": 47141, "question_type": "binary", "timestamp": "2026-12-01T11:07:13.710728Z"}
+shadow template on 1 question(s)
+post 46883 (binary): template 15.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

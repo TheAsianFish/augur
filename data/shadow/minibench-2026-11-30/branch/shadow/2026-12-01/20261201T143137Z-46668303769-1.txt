@@ -1,0 +1,59 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T14:31:40.420684Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_f779de792871434299c1", "source": "metaculus:minibench", "timestamp": "2026-12-01T14:31:40.648237Z"}
+shadow tick: 45 question(s) already held in shadow.sqlite
+run run_f779de792871434299c1 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47142, "reason": "already in the shadow ledger", "run_id": "run_f779de792871434299c1", "timestamp": "2026-12-01T14:31:44.970653Z"}
+{"event": "question skipped", "level": "info", "question_id": 47143, "reason": "already in the shadow ledger", "run_id": "run_f779de792871434299c1", "timestamp": "2026-12-01T14:31:44.970798Z"}
+{"event": "question skipped", "level": "info", "question_id": 47144, "reason": "already in the shadow ledger", "run_id": "run_f779de792871434299c1", "timestamp": "2026-12-01T14:31:44.970839Z"}
+{"event": "question skipped", "level": "info", "question_id": 47145, "reason": "already in the shadow ledger", "run_id": "run_f779de792871434299c1", "timestamp": "2026-12-01T14:31:44.970877Z"}
+{"event": "probe: route answered", "latency_ms": 999, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_f779de792871434299c1", "timestamp": "2026-12-01T14:31:45.970587Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        999 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will US spot bitcoin ETFs record more than $400 million in net outflows on 10 December 2026?
+   https://www.metaculus.com/questions/46888/ (binary)
+   sources: 3 admitted, 0 rejected; members: 65% | 55% | 62% | 58% | 55%
+   combined: 58%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47146, "source": "api", "probability_yes": 0.58, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 58%**, the median of 5 independent forecasts (65%, 55%, 62%, 58%, 55%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 14:31 UTC):
+   | 
+   | The three provided sources contain no information about US spot bitcoin ETF flows, bitcoin prices, or the specific data sources (Farside, SoSoValue) referenced in the question. [S1] discusses the 2020 stock market crash and COVID-19 pandemic. [S2] covers the economic policy of the second Trump administration, including tariffs and fiscal measures. [S3] is a general overview of exchange-traded funds, including structure, regulation, and global assets under management, but does not mention bitcoin ETFs or flow data. None of the sources address the current state of US spot bitcoin ETF flows, recent outflow trends, the November 2026 bear market context, or the macroeconomic calendar for 9–10 December 2026 (FOMC meeting, CPI release). They also do not provide any base rates for daily outflow magnitudes or the resolution methodology described in the question. Because the numbered sources are silent on all factors bearing on the question, no factual brief grounded in them can be constructed.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (65%) The question resolves in 9 days (Dec 10 session), but the forecast closes in 3 hours. Recent data shows extreme outflow momentum: November averaged -$304M/day, with 6 of the last 8 sessions exceeding -$400M (peak -$669M). The largest outflow in 3 months was -$810M. Bitcoin is in a deep bear market (-53% from ATH, -23% in 30 days), and YTD 2026 flows are negative (-$5.3B). Dec 10 is macro-heavy: FOMC decision Dec 9 2pm ET, then CPI release Dec 10 8:30am ET (same session). This creates high volatility potential. In a bear market, negative macro surprises typically accelerate outflows; positive surprises could stem them but rarely reverse trend quickly. Base rate from recent streak: 75% of …
+   | 2. (55%) The question resolves in 3 hours but asks about a trading session 9 days out (10 Dec 2026). Recent data show November 2026 was the worst month on record with −$5.78B net outflows (19 sessions, daily average −$304M). In the final eight November sessions, four exceeded −$400M (−$582M, −$669M, −$570M, −$453M). The largest single-day outflow in three months was −$810M. Bitcoin remains in a deep bear market (−53% from ATH, −23% in 30 days). The 10 Dec session coincides with the November CPI release (8:30 am ET) and follows the FOMC decision (9 Dec 2:00 pm ET), a macro-heavy backdrop that typically amplifies flow volatility. However, daily flows are noisy: even in November only ~50% of outflow …
+   | 3. (62%) The question resolves in 9 days (Dec 10 session), but the forecast locks in 3 hours. Recent data shows extreme outflow momentum: November averaged −$304M/day with 5 of the last 8 sessions exceeding −$400M (peak −$669M). Bitcoin is in a deep bear market (−53% from ATH, −23% in 30 days). The Dec 10 session coincides with the November CPI release (8:30 ET), a known catalyst for large ETF flow days. Base rate from the current regime: ~60% of recent heavy-outflow days breach −$400M. However, nine days allows sentiment shifts; a positive CPI surprise or short-covering rally could stem selling. Status quo weight favors continuation, but crypto regimes change fast.
+   | 4. (58%) (a) Time left: The forecast target is 10 December 2026 (9 days away); the question closes in 3 hours. (b) Status quo: Eight consecutive outflow sessions (17–27 Nov), daily average −$304M, five of the last eight days exceeded −$400M. Bitcoin is in a confirmed bear market (−53% from ATH, −23% in 30 days). (c) Base rate: In the most recent comparable regime (Nov 2026), P(outflow > $400M) ≈ 5/8 = 62.5%. The largest recent outflow was −$809.7M (30 Oct). (d) Research adjustment: The 10 Dec session coincides with November CPI (8:30 am ET) and the immediate aftermath of the 9 Dec FOMC decision/SEP. In bear markets, negative macro surprises typically amplify outflows; positive surprises can trigger …
+   | 5. (55%) (a) Time left: The forecast target is 9 days away (Dec 10 session); the market closes in 3 hours, locking in this prediction. (b) Status quo: Eight straight outflow sessions (Nov 17–27), average −$304M/day, five of the last eight days exceeding −$400M. BTC down 23% in 30 days, 53% from ATH; tax-loss season beginning. (c) Base rate: In the current bear regime, ~55–60% of outflow days have surpassed −$400M (4 of last 8 sessions; Oct 30 hit −$810M). (d) Research adjustment: Dec 10 brings November CPI at 8:30 am ET—same session—after FOMC/SEP on Dec 9. A hot CPI would reinforce outflows; a soft print could trigger a sharp relief bounce. Event risk is symmetric but trend momentum favors …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2020 stock market crash](https://en.wikipedia.org/w/index.php?oldid=1387980133) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Economic policy of the second Trump administration](https://en.wikipedia.org/w/index.php?oldid=1387218827) (wikipedia, revision of 2026-11-23)
+   | - [S3] [Exchange-traded fund](https://en.wikipedia.org/w/index.php?oldid=1389027497) (wikipedia, revision of 2026-12-01)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_f779de792871434299c1", "skipped": 4, "timestamp": "2026-12-01T14:35:01.609949Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46884/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46885/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46886/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46887/ already in the shadow ledger
+ledger: run.sqlite (run run_f779de792871434299c1)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46888, "question_id": 47146, "question_type": "binary", "timestamp": "2026-12-01T14:38:09.266759Z"}
+shadow template on 1 question(s)
+post 46888 (binary): template 58.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed

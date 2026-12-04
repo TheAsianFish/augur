@@ -1,0 +1,126 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-01T00:25:59.660887Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_294e20f6f4be4224b62d", "source": "metaculus:minibench", "timestamp": "2026-12-01T00:25:59.973666Z"}
+shadow tick: 20 question(s) already held in shadow.sqlite
+run run_294e20f6f4be4224b62d (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/46854/", "retry_after": 10.0, "run_id": "run_294e20f6f4be4224b62d", "status_code": 429, "timestamp": "2026-12-01T00:26:06.997623Z"}
+{"event": "question skipped", "level": "info", "question_id": 47105, "reason": "already in the shadow ledger", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.254248Z"}
+{"event": "question skipped", "level": "info", "question_id": 47106, "reason": "already in the shadow ledger", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.254352Z"}
+{"event": "question skipped", "level": "info", "question_id": 47107, "reason": "already in the shadow ledger", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.254438Z"}
+{"event": "question skipped", "level": "info", "question_id": 47108, "reason": "already in the shadow ledger", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.254547Z"}
+{"event": "question skipped", "level": "info", "question_id": 47109, "reason": "already in the shadow ledger", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.254634Z"}
+{"event": "probe: route answered", "latency_ms": 655, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:26:17.910274Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        655 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+
+== Will Integris Medtech's shares close above ₹540 on their NSE listing day (11 December 2026)?
+   https://www.metaculus.com/questions/46852/ (binary)
+   sources: 4 admitted, 0 rejected; members: 48% | 45% | 48% | 48% | 45%
+   combined: 48%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47110, "source": "api", "probability_yes": 0.48, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 48%**, the median of 5 independent forecasts (48%, 45%, 48%, 48%, 45%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 00:26 UTC):
+   | 
+   | The four provided sources contain no information about Integris Medtech, its IPO, listing schedule, price band, grey‑market premiums, or Indian market conditions. [S1] is a list of unicorn startups; [S2] covers Twitter/X Corp.; [S3] describes the Indian economy in general terms; [S4] lists telecommunications companies. None mention Integris Medtech, the ₹450–473 price band, the 11 December 2026 listing date, or any comparable IPO base rates. Consequently, no relevant current state of affairs, base rates, or scheduled events bearing on the question can be extracted from these sources.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (48%) (a) Time left: 10 days until listing (11 Dec); question closes in 3 hours but the event is still future-dated. (b) Status quo: Grey-market premium (GMP) on 30 Nov ranged ₹51–90 over the ₹473 upper band (+11% to +19%), implying a listing price of ₹524–563. The ₹540 threshold sits near the middle of that range. However, GMP is thin, unregulated, and trackers disagreed (some showed ₹0). (c) Base rate: Indian mainboard IPOs in 2023–24 showed a median listing-day gain of ~15–20% over the upper band, but closing prices often retreat 5–10% from the open as anchor/early investors book profits. Medical-device IPOs are rare; the closest listed peers (Poly Medicure, Translumina) trade at 30–40× …
+   | 2. (45%) (a) Time left: Listing is 10 days away (11 Dec 2026); the forecast locks in 3 hours but resolution depends on listing-day close. (b) Status quo: Grey-market premium (GMP) on 30 Nov ranged ₹51–90 over the ₹473 upper band, implying a listing price of ₹524–563. ₹540 sits near the middle of that range, but GMP is thin, volatile, and often overstates listing-day closes. (c) Base rate: Indian mainboard IPOs (2021–2025) listed above issue price ~75% of the time, but only ~40% closed >14% above the upper band on day one. Large issues (>₹1,000 cr) and weeks with competing mainboard IPOs (here Encube Ethicals, ₹2,831 cr) reduce listing-day pops by 5–10 pp. (d) Research movers: Positives – market …
+   | 3. (48%) (a) The question closes in 3 hours, but the actual listing day is 11 December 2026 (10 days away). Resolution depends on the NSE closing price that day. (b) Status quo: IPO price band ₹450–473; ₹540 is 14.2% above the upper band. Grey-market premiums (GMP) on 30 Nov ranged ₹51–90 (implied listing ₹524–563), with ₹540 sitting near the midpoint. Trackers disagree sharply, some still showing ₹0. (c) Base rate: Indian mainboard IPOs frequently deviate from GMP on listing day; roughly half close above the GMP midpoint. Medical-device IPOs have mixed records. A concurrent large issue (Encube Ethicals, ₹2,831 cr) competes for capital. (d) Fundamentals are strong (25% stent share, revenue …
+   | 4. (48%) The IPO is 10 days away (listing 11 Dec). The upper price band is ₹473; ₹540 is a 14.2% premium. Grey‑market premiums on 30 Nov ranged ₹51–90 (≈₹524–563 implied listing), but trackers disagreed and some showed ₹0, signalling very low liquidity and high noise. Market sentiment is supportive (Nifty +2.1% that day), yet a much larger competing IPO (Encube Ethicals, ₹2,831 cr) runs 3–7 Dec, which could drain subscription appetite. Fundamentals are solid: ~25% share of India’s drug‑eluting stent market, revenue nearly doubled FY23–FY26 (₹1,348 cr → ₹2,657 cr), PAT ₹292 cr. However, listing‑day closes for Indian mainboard IPOs frequently deviate from GMP in both directions; historically only …
+   | 5. (45%) The question closes in 3 hours, but the actual listing is 10 days away (11 Dec 2026). The IPO hasn’t opened yet (subscription 4–8 Dec), so the only forward indicators are noisy grey‑market premiums (GMP ₹51–90, i.e. +11 % to +19 % over the ₹473 upper band) and a supportive Nifty. The ₹540 threshold is 14.2 % above the issue price, sitting near the middle of the GMP‑implied range (₹524–563). Base rate: Indian mainboard IPOs frequently deviate from GMP on listing day; roughly 55‑60 % list at a premium, but closing >14 % above issue occurs in only ~40‑45 % of cases. The competing Encube Ethicals IPO (₹2,831 cr) may divert subscription demand. Research: Provided sources contain no relevant data …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of unicorn startup companies](https://en.wikipedia.org/w/index.php?oldid=1388760867) (wikipedia, revision of 2026-11-29)
+   | - [S2] [Twitter, Inc.](https://en.wikipedia.org/w/index.php?oldid=1387969619) (wikipedia, revision of 2026-11-26)
+   | - [S3] [Economy of India](https://en.wikipedia.org/w/index.php?oldid=1388374396) (wikipedia, revision of 2026-11-27)
+   | - [S4] [List of telecommunications companies](https://en.wikipedia.org/w/index.php?oldid=1381532679) (wikipedia, revision of 2026-10-23)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"error": "no 'Percentile NN: value' line for 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47111, "run_id": "run_294e20f6f4be4224b62d", "timestamp": "2026-12-01T00:30:34.780291Z"}
+
+== What will the daily international sunspot number be for 10 December 2026?
+   https://www.metaculus.com/questions/46853/ (discrete)
+   sources: 4 admitted, 0 rejected; members: median 48.0 (80% between 15.0 and 95.0) | median 58.0 (80% between 10.0 and 150.0) | median 45.0 (80% between 12.0 and 105.0) | median 50.0 (80% between 10.0 and 120.0)
+   combined: median 49.0 (80% between 12.0 and 116.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47111, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0367191883, 0.0401001653, 0.0438035758, 0.0478610455, 0.0523073683, 0.0571808293, 0.06252356, 0.0683819303, 0.0748069815, 0.081854903, 0.0895417365, 0.0976479379, 0.1061366862, 0.1148510327, 0.1237807356, 0.1329166667, 0.1420833333, 0.15125, 0.1604166667, 0.1695833333, 0.1 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 49.0 (80% between 12.0 and 116.0)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 00:27 UTC):
+   | 
+   | The sources provide only general background on solar cycles and sunspots, not current observational data or forecasts for December 2026. Solar Cycle 25 began in December 2019 and peaked in October 2024 with a smoothed sunspot number of 161, stronger than most predictions [S4]. The cycle is expected to continue until about 2030 [S4]. Solar cycles average ~11 years from minimum to minimum [S1]. The daily international sunspot number (Wolf number) is defined as R = 10·g + s, where g is sunspot groups and s is individual spots [S1]. Sunspot numbers vary with the ~11-year cycle [S3]. The 10.7 cm solar flux (measured in sfu) is a related activity index [S2]. No source provides: recent daily sunspot values (late November 2026), current active regions, solar rotation timing for early December, or scheduled SIDC bulletin issuance. The Wikipedia articles are dated September–November 2026 but contain no real-time data. Therefore, the sources say little relevant to forecasting the 10 December 2026 daily value.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 48.0 (80% between 15.0 and 95.0)) (a) The question resolves in 10 days (10 Dec 2026), based on the SIDC bulletin issued 11 Dec. (b) Current trend: late-November EISN values 26–55, declining phase, low 10.7 cm flux (~102–108 sfu), simple active regions. If the quiet trend persists, a value in the 30s–40s is likely. (c) No formal daily forecast exists; the STCE/SWPC outlook expects continued decline. (d) Low scenario: current active regions decay, no new emergence → single digits. High scenario: a large farside region (from mid-Nov active longitudes) rotates onto the east limb and develops → 100+.
+   | 2. (median 58.0 (80% between 10.0 and 150.0)) (a) The target date is 10 December 2026, nine days from now; the resolving SIDC bulletin will be issued on 11 December. This forecast must be submitted within the next three hours. (b) Recent daily EISN values (26–55) and a 10.7 cm flux near 102–108 sfu indicate low activity. Solar Cycle 25 is in its declining phase after peaking in October 2024. If the current quiet trend continues, the 10 December value would likely fall in the 30–60 range. (c) No explicit expert forecast is provided. However, the ~27‑day solar rotation brings the active longitudes that produced 90–110 daily values in mid‑November back to the east limb in early December, suggesting a possible recurrence-driven uptick. …
+   | 3. (median 45.0 (80% between 12.0 and 105.0)) The question resolves in 10 days (10 Dec 2026) based on the SIDC bulletin issued 11 Dec. As of 30 Nov, daily EISN values have been 26–55 over the last five days, with a declining-cycle trend and low current activity (simple beta regions, sub-C-class X-rays). However, solar rotation (~27 days) will bring the active longitudes that produced 90–110 values in mid-November back to the east limb around 10 Dec, while current disk regions rotate off. The 10.7 cm flux is forecast to edge up slightly (102→108 sfu over 3 days). Day-to-day variability of a factor of 2+ is routine, so the distribution must stay wide despite the recent low values.
+   | 4. (median 50.0 (80% between 10.0 and 120.0)) (a) The question closes in 3 hours, but the target day (10 Dec 2026) is 9 days ahead; the resolving bulletin will be issued on 11 Dec. (b) Solar Cycle 25 is in its declining phase (peak Oct 2024). Recent EISN values: 26, 30, 49, 55, 54 (26–30 Nov), with a November monthly mean ~75. The 10.7 cm flux is ~102–108 sfu. Solar rotation will bring mid‑November active longitudes back to the east limb around 10 Dec, but current regions are simple and decaying. Day‑to‑day variability is large (factor 2+ swings routine). (c) No explicit expert/market forecast is available; climatology for this phase suggests a broad, right‑skewed distribution centred roughly 50–70. (d) Low scenario: returning regions …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Solar cycle](https://en.wikipedia.org/w/index.php?oldid=1384200607) (wikipedia, revision of 2026-11-07)
+   | - [S2] [Solar flux unit](https://en.wikipedia.org/w/index.php?oldid=1373141777) (wikipedia, revision of 2026-09-04)
+   | - [S3] [Sunspot](https://en.wikipedia.org/w/index.php?oldid=1387090516) (wikipedia, revision of 2026-11-22)
+   | - [S4] [Solar cycle 25](https://en.wikipedia.org/w/index.php?oldid=1388377540) (wikipedia, revision of 2026-11-27)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will the New England Patriots beat the Minnesota Vikings in their Week 14 game on December 10, 2026?
+   https://www.metaculus.com/questions/46854/ (binary)
+   sources: 5 admitted, 0 rejected; members: 58% | 62% | 58% | 58% | 58%
+   combined: 58%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47112, "source": "api", "probability_yes": 0.58, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 58%**, the median of 5 independent forecasts (58%, 62%, 58%, 58%, 58%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-01 00:30 UTC):
+   | 
+   | The provided sources contain little information directly relevant to the Patriots–Vikings Week 14 matchup on December 10, 2026. [S1] describes the 2026 NFL season broadly, noting league‑year dates, salary‑cap changes, and notable free‑agent quarterback moves (Kirk Cousins to Las Vegas, Kyler Murray to Minnesota), but does not detail the Week 14 schedule or team form. [S2] is a biography of UFC fighter Jon Jones and is entirely unrelated. [S3] profiles Patriots quarterback Tommy DeVito’s college and early NFL career, confirming he joined New England in 2025, but offers no 2026 performance data or game‑specific context. [S4] covers the 2026 Chicago Bears season and includes a Week 2 loss to Minnesota, but does not address the Patriots or the December 10 game. [S5] outlines the Patriots’ 2026 season through Week 1 (a loss at Seattle) and notes roster trades, but the game‑summary section stops at Week 1; the Week 14 contest against the Vikings is not described. No source provides current records, injury updates, betting lines, or statistical comparisons for the December 10 game. Therefore, the available sources do not bear on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (58%) (a) The game is 9 days away (Dec 10), but the forecast locks in 3 hours. (b) Status quo: Patriots 6‑5, Vikings 8‑3; New England is a 4.5–5.5‑point home favorite on a short week (Sunday→Thursday). Tommy DeVito made one strong start (35‑10 win at LAC); Kirk Cousins leads a Vikings offense that ranks 26th/29th but a defense that leads in sacks. (c) Base rate: NFL home favorites of 4.5–5.5 pts win ~65‑67%; however, Thursday‑night home teams on short rest win only ~56% historically. (d) Research moves me down from the raw betting line: DeVito’s sample is tiny, the Vikings’ elite pass rush could disrupt a makeshift Patriots line, and Minnesota’s 8‑3 record despite poor offense suggests clutch …
+   | 2. (62%) The game is 9 days away (Dec 10), but the market closes in 3 hours. Current status: Patriots 6-5 at home vs Vikings 8-3 on Thursday night (short rest after Sunday game). Betting markets make NE 4.5–5.5-point home favorites (~65% implied), while at least one power-rating model sees a pick’em. Base rate: Since 2010, home favorites of 4.5–5.5 pts on Thursday night win ~60% (short-rest home teams underperform slightly vs. full-rest). Adjustments: • Patriots offense (14th scoring) with Tommy DeVito looked sharp in first start (35-10 win at LAC), but sample is tiny. • Vikings defense is elite (1st in sacks, ~17 ppg allowed); offense is anemic (26th scoring, 29th yards) with Kirk Cousins. • …
+   | 3. (58%) (a) The forecast closes in 3 hours; the game itself is 9 days away (Thu Dec 10). (b) Status quo: betting markets make New England a 4.5–5.5-point home favorite (~65% implied), but power ratings call the teams even. (c) Base rate: since 2012, home teams on Thursday night coming off a Sunday game are 22–31–1 (41.5%). Long-rest road teams (Vikings had 11 days) cover ~57% in that spot. (d) Research moves me from the raw market line: DeVito’s one start was encouraging but tiny sample; Vikings defense is elite (41 sacks, 17 ppg allowed) while their offense is bottom-tier; Patriots offense is league-average. The massive rest disparity (4 vs 11 days) is underweighted by the market. Daniel Jones …
+   | 4. (58%) (a) Time left: Game is December 10 (9 days away); question closes in 3 hours. (b) Status quo: Patriots are 4.5–5.5-point home favorites (~65% implied), but one power model calls it a pick’em. (c) Base rate: Since 2010, home favorites of 4.5–5.5 pts win ~67%; Thursday-night home favorites win ~56%; teams starting a backup QB at home as favorites win ~45%. (d) Research moves me down: DeVito’s one start came vs. a weak Chargers defense; Vikings’ pass rush (41 sacks) is elite and will test a makeshift line on a short week. Minnesota’s offense is anemic (26th scoring), but New England’s defense is only 17th. The market/model gap signals high uncertainty. (e) Yes scenario: DeVito protects the …
+   | 5. (58%) (a) The game is 9 days away (Dec 10); the market closes in 3 hours. (b) Status quo: Patriots are 4.5–5.5-point home favorites (~65% implied), coming off a 35-10 win with Tommy DeVito at QB; Vikings are 8-3 with an elite defense (41 sacks, ~17 ppg allowed) but a bottom-5 offense. (c) Base rate: Since 2010, Thursday-night home favorites of 4–6 points win ~60% outright; short-rest home teams overall are ~52% ATS. (d) Research moves me down: DeVito’s one-game sample is thin; Vikings’ defense is historically good (sack rate 11%); Cousins has had 3+ weeks with the offense; Patriots’ defense is merely average. Power ratings calling the teams even carry weight. (e) Yes scenario: DeVito protects the …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 NFL season](https://en.wikipedia.org/w/index.php?oldid=1388923540) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Jon Jones](https://en.wikipedia.org/w/index.php?oldid=1388825482) (wikipedia, revision of 2026-11-30)
+   | - [S3] [Tommy DeVito (American football)](https://en.wikipedia.org/w/index.php?oldid=1388810944) (wikipedia, revision of 2026-11-30)
+   | - [S4] [2026 Chicago Bears season](https://en.wikipedia.org/w/index.php?oldid=1388928826) (wikipedia, revision of 2026-11-30)
+   | - [S5] [2026 New England Patriots season](https://en.wikipedia.org/w/index.php?oldid=1388766055) (wikipedia, revision of 2026-11-30)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_294e20f6f4be4224b62d", "skipped": 5, "timestamp": "2026-12-01T00:31:51.125433Z"}
+coverage: 8 listed; 3 forecast in time (0 submitted), 0 missed, 5 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/46847/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46848/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46849/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46850/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/46851/ already in the shadow ledger
+ledger: run.sqlite (run run_294e20f6f4be4224b62d)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 46852, "question_id": 47110, "question_type": "binary", "timestamp": "2026-12-01T00:33:53.900771Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46853, "question_id": 47111, "question_type": "discrete", "timestamp": "2026-12-01T00:35:04.014112Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 46854, "question_id": 47112, "question_type": "binary", "timestamp": "2026-12-01T00:36:22.034497Z"}
+shadow template on 3 question(s)
+post 46852 (binary): template 45.0%
+post 46853 (discrete): template CDF of 152 points; p10=10.07, p20=20.17, p40=40.44, p60=65.79, p80=101.5, p90=135.6
+post 46854 (binary): template 57.0%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed

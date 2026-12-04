@@ -79,14 +79,15 @@ def test_the_shadow_job_pushes_after_each_contestant_whatever_happened() -> None
     forecast = next(i for i, n in enumerate(names) if n.startswith("name: Forecast"))
     template = next(i for i, n in enumerate(names) if n.startswith("name: Template"))
     reader = next(i for i, n in enumerate(names) if n.startswith("name: Newer free reader"))
+    anchor = next(i for i, n in enumerate(names) if n.startswith("name: Numeric anchor"))
     pushes = [i for i, s in enumerate(steps) if "push_shadow.sh" in s]
-    assert len(pushes) == 3
-    assert forecast < pushes[0] < template < pushes[1] < reader < pushes[2]
-    for i in (*pushes, template, reader):
+    assert len(pushes) == 4
+    assert forecast < pushes[0] < template < pushes[1] < reader < pushes[2] < anchor < pushes[3]
+    for i in (*pushes, template, reader, anchor):
         assert "if: always()" in steps[i]
     # One name per tick, so each push replaces the one before instead of adding a file.
     assert all('"$SHADOW_NAME"' in steps[i] for i in pushes)
-    for i in (forecast, template, reader):
+    for i in (forecast, template, reader, anchor):
         minutes = re.search(r"timeout-minutes: (\d+)", steps[i])
         assert minutes is not None
     total = sum(int(m) for m in re.findall(r"^        timeout-minutes: (\d+)", shadow, re.M))
@@ -109,8 +110,39 @@ def test_the_reader_runs_last_only_behind_its_variable_and_never_posts() -> None
     assert "--max-minutes 8" in step
     assert "--submit" not in step
     assert "METACULUS_TOKEN" not in step, "the reader reads the ledger, not Metaculus"
-    last_push = [s for s in steps if "push_shadow.sh" in s][-1]
-    assert "vars.AUGUR_SHADOW_READER == 'true'" in last_push
+    reader_push = [s for s in steps if "push_shadow.sh" in s][-2]
+    assert "vars.AUGUR_SHADOW_READER == 'true'" in reader_push
+
+
+def test_the_anchor_runs_after_every_other_push_without_secrets_and_never_fails_the_job() -> None:
+    """M24: the anchor's step follows every other row's push, so it can delay or remove
+    none of them; it cannot fail the job, reads no secret and never posts."""
+    shadow = _jobs()["shadow"]
+    steps = re.split(r"^      - ", shadow, flags=re.M)
+    names = [s.split("\n", 1)[0] for s in steps]
+    anchor = [i for i, s in enumerate(steps) if "augur anchor" in s]
+    assert len(anchor) == 1
+    i = anchor[0]
+    step = steps[i]
+    assert names[i] == "name: Numeric anchor (reported row, M24)"
+    assert "id: anchor" in step
+    assert "if: always()" in step
+    assert "continue-on-error: true" in step
+    assert "timeout-minutes: 4" in step
+    assert "--live --ledger run.sqlite --shadow-ledger shadow.sqlite" in step
+    assert "--max-seconds 150" in step
+    assert "--submit" not in step
+    assert "secrets." not in step, "the anchor reads no secret"
+    assert "env:" not in step, "the anchor is given no environment of its own"
+    pushes = [j for j, s in enumerate(steps) if "push_shadow.sh" in s]
+    assert all(j < i for j in pushes[:-1]), "every other row is pushed before the anchor runs"
+    assert pushes[-1] == i + 1, "the anchor's own push follows it"
+    others = [j for j, s in enumerate(steps) if "augur " in s and "augur anchor" not in s]
+    assert all(j < i for j in others), "nothing runs after the anchor but its push and reports"
+    fail = next(s for s in steps if s.startswith("name: Fail if a step failed"))
+    assert "anchor" not in fail
+    summary = next(s for s in steps if s.startswith("name: Summary"))
+    assert "anchor ${{ steps.anchor.outcome }}" in summary
 
 
 def test_the_shadow_job_installs_the_template_and_uses_the_free_route() -> None:

@@ -1,0 +1,112 @@
+{
+ "46124": {
+  "evidence": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=A191RL1Q225SBEA&vintage_date=2026-10-29 (first vintage holding it)",
+  "read_at": "2026-12-04T11:59:59.306981Z",
+  "value": 3.4
+ },
+ "46126": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=1792627200&period2=1796472010&interval=1d close of 2026-10-29",
+  "read_at": "2026-12-04T12:00:10.593209Z",
+  "value": 5937.66015625
+ },
+ "46127": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/CRWV?period1=1792627200&period2=1796472013&interval=1d close of 2026-10-29",
+  "read_at": "2026-12-04T12:00:13.525689Z",
+  "value": 60.7400016784668
+ },
+ "46132": {
+  "evidence": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&vintage_date=2026-10-29 (first vintage holding it)",
+  "read_at": "2026-12-04T12:00:15.754034Z",
+  "value": 3.1211596029620203
+ },
+ "46145": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?period1=1792627200&period2=1796472025&interval=1d close of 2026-10-29",
+  "read_at": "2026-12-04T12:00:25.898888Z",
+  "value": 114.87999725341797
+ },
+ "46148": {
+  "evidence": "https://t.me/s/kpszsu: no capture after 2026-10-30 holds it",
+  "read_at": "2026-12-04T12:18:33.881374Z",
+  "value": null
+ },
+ "46161": {
+  "evidence": "https://web.archive.org/web/20261115055815/https://hormuz.now/api/daily.csv",
+  "read_at": "2026-12-04T12:18:45.385949Z",
+  "value": 11.0
+ },
+ "46176": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1792713600&period2=1796473130&interval=1d close of 2026-10-30",
+  "read_at": "2026-12-04T12:18:50.694090Z",
+  "value": 77198.2109375
+ },
+ "46178": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?period1=1792713600&period2=1796473132&interval=1d close of 2026-10-30",
+  "read_at": "2026-12-04T12:18:52.608167Z",
+  "value": 117.63999938964844
+ },
+ "46378": {
+  "evidence": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PPIFIS&vintage_date=2026-11-13 (first vintage holding it)",
+  "read_at": "2026-12-04T12:18:53.953643Z",
+  "value": 0.3475287885334133
+ },
+ "46381": {
+  "evidence": "https://t.me/s/kpszsu: no capture after 2026-11-13 holds it",
+  "read_at": "2026-12-04T12:19:06.978085Z",
+  "value": null
+ },
+ "46386": {
+  "evidence": "https://web.archive.org/web/20261115055815/https://hormuz.now/api/daily.csv",
+  "read_at": "2026-12-04T12:19:08.820339Z",
+  "value": 6.0
+ },
+ "46418": {
+  "evidence": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PPICOR&vintage_date=2026-11-13 (first vintage holding it)",
+  "read_at": "2026-12-04T12:19:10.915461Z",
+  "value": 0.5814624389368417
+ },
+ "46563": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/MGLU3.SA?period1=1795132800&period2=1796473162&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:22.911616Z",
+  "value": 10.59000015258789
+ },
+ "46564": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/BHIA3.SA?period1=1795132800&period2=1796473166&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:26.892301Z",
+  "value": 0.7200000286102295
+ },
+ "46567": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?period1=1795046400&period2=1796473169&interval=1d close of 2026-11-26",
+  "read_at": "2026-12-04T12:19:29.886293Z",
+  "value": 176800.0
+ },
+ "46576": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1795132800&period2=1796473171&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:31.904136Z",
+  "value": 24129.5
+ },
+ "46579": {
+  "evidence": "https://hormuz.now/api/daily.csv (live, fetched 2026-12-04T12:19:33.439072Z)",
+  "read_at": "2026-12-04T12:19:33.439072Z",
+  "value": 2.0
+ },
+ "46595": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/SPCX?period1=1795132800&period2=1796473175&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:35.614600Z",
+  "value": 133.58999633789062
+ },
+ "46602": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1795132800&period2=1796473179&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:39.655763Z",
+  "value": 150.49000549316406
+ },
+ "46604": {
+  "evidence": "https://t.me/s/kpszsu: no capture after 2026-11-27 holds it",
+  "read_at": "2026-12-04T12:19:42.349225Z",
+  "value": null
+ },
+ "46607": {
+  "evidence": "https://query1.finance.yahoo.com/v8/finance/chart/ANT?period1=1795132800&period2=1796473186&interval=1d close of 2026-11-27",
+  "read_at": "2026-12-04T12:19:46.047891Z",
+  "value": 91.87999725341797
+ }
+}
