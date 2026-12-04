@@ -28,7 +28,7 @@ goes live.
 | | |
 |---|---|
 | Season | Fall 2026 is the shakedown. No scored forecast yet, on purpose: the bot posts only once a model clears the submit floor |
-| Running now | The 2026-11-30 MiniBench round in shadow mode, unattended, every ~30 minutes ([ledger branch](https://github.com/TheAsianFish/augur/tree/ledger)) |
+| Running now | Shadow ticks every ~30 minutes, unattended ([ledger branch](https://github.com/TheAsianFish/augur/tree/ledger)); the 2026-11-30 round closed with Augur and the template on 56 of its 60 questions, nothing posted |
 | Next decision | A rule registered before the round decides whether the free model may submit from 2026-12-14 |
 | Target | Spring 2027 |
 
@@ -353,8 +353,8 @@ outcomes that do not exist yet (its registered reading is 2027-01-11); M19 (done
 outside by one command (ticks, spacing, coverage by day, the cause of each miss); M21 (done) one base rate per question
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (done) Fall
 FutureEval in the shadow schedule's reading, per day; M23 (done) whether a market's price two weeks after the freeze can
-stand in for the outcome when two forecasters are compared; M24 (planned) a no-model numeric anchor from the series a
-question resolves on, as a reference row.
+stand in for the outcome when two forecasters are compared; M24 (done) a no-model numeric anchor from the series a
+question resolves on, as a reference row in every shadow tick.
 Details in [PLAN.md](PLAN.md).
 
 ## Development
@@ -363,4 +363,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-MIT
+MIT. The numeric anchor (M24) follows the no-model band described in
+nostreambot's `docs/numeric_pipeline.md`
+([No-Stream/metaculus-bot](https://github.com/No-Stream/metaculus-bot), MIT),
+re-implemented from the description; see [NOTICE](NOTICE).

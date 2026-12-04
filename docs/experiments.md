@@ -171,6 +171,35 @@ uv run augur backtest dataset-closes    # the stocks' closes as of each freeze i
 uv run augur fbcompare --check          # M10's, M15's, M18's and M21's same-instance rows, as make eval runs them
 ```
 
+## A numeric anchor from the series a question resolves on (M24)
+
+Many numeric questions resolve on a series that already exists, like a
+closing price, a US statistical print, or a count a web page publishes
+every day. M24 forecasts them with no model: the last value dated at or
+before the question opened, plus the series' own changes over the same
+horizon, as a 201-point CDF with at least 2% beyond each open bound and no
+tail widening. The rule follows nostreambot's no-model band. A hashed
+registry, committed with the parameters before any value was fetched,
+names what may be read: Yahoo closes, thirteen US prints from ALFRED's
+vintages (what FRED showed on a past day, before revisions), and two
+counter pages through Wayback captures dated at or before the open.
+
+On the 97 numeric and discrete questions of three past MiniBench rounds,
+the registry reaches 22 (M12's rule reached 10) and the arm forecasts 21.
+On the 18 with a published outcome, the mean baseline score is +24.44, and
+16 of 18 outcomes fall inside the 10% to 90% band. Those numbers are
+in-sample and descriptive, nothing more. Most of the round is out of
+reach: non-US prints, other data APIs, one-offs, and all but six of the
+forty page counts.
+The arm now writes an `anchor` reference row as every shadow tick's last
+step, never read by Augur. The 2026-12-14 round, which the frozen registry
+has never seen, gives the out-of-sample reach (P85) and the comparison
+with the shadow template (P88).
+
+```sh
+uv run augur anchor --check   # the in-sample reading from the committed ledger, as make eval runs it
+```
+
 ## A market price two weeks on as the endpoint (M23)
 
 The problem this project exists for is that outcomes arrive months late.
@@ -251,6 +280,7 @@ Details, commands and raw output are in [RESULTS.md](../RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M24, a no-model numeric anchor from the series a question resolves on (`augur anchor`, keyless apart from the posts, no model, $0; P84 to P88 registered first) | In-sample on 97 titles of three rounds: 22 reached (12 quoted, 4 US prints, 6 counters), 21 forecast (P84, 15 to 20, failed); on 18 with an outcome, mean baseline score +24.44 (P86 held) and 16 of 18 inside the 10% to 90% band (P87 held); 0 leakage violations. P85 and P88 read on the 2026-12-14 round |
 | M23, a market's price 14 days after the freeze as the endpoint for a comparison (`make backtest-surrogate`, keyless, no model, $0; P80 to P83 registered first) | On C4's 442 instances still open at freeze + 14 days, Augur − base rate is +0.0219 [-0.0072, +0.0519] on outcomes and +0.0108 [-0.0088, +0.0307] on the later price; gap -0.0111 [-0.0335, +0.0104]; spread ratio 0.678; P80 to P82 held, P83 failed (the head-count gap is narrower than ±0.02) |
 | M22, Fall FutureEval in the shadow, read per day (`make shadow-read ROUND=fall-futureeval-2026`, no token, $0; P77 to P79 registered first) | A fake-server test of four whole ticks with both projects open: every MiniBench question served before any FutureEval one, each question and template once, nothing posted, FutureEval left unpolled when a run would pass `AUGUR_SHADOW_DAILY_CALLS`. Read 2026-11-30: no export holds a FutureEval run yet (`AUGUR_SCHEDULE=all` not in effect), so there is no switch and P77 to P79 are not yet readable; the refreshed snapshot has `opens_at` on all 203 questions, 50 opened in the 15 days from 2026-11-16 |
 | M21, one base rate per question template on ForecastBench's dataset questions, and the composite X, pinned on 1,349 unresolved instances (no model, $0; registered 2026-11-30 before the pin) | Replication on seen data: the template rate scores 0.0435 on the corpus's 882 Wikipedia instances against 0.158 for the source rate; X scores 0.1643 on 4,398 instances against 0.1904 for M18's composite, and trails "stat-v1" by +0.0091 [−0.0029, +0.0209] on its 492 (was +0.031). On M18's hold-out X is still level with the Naive Forecaster (+0.0014), and on its ECB instances 0.5 beats T's fallback to the source rate by 0.112. 0 of the 1,349 pinned instances resolved yet; P73 to P76 read on 2027-01-11 |
