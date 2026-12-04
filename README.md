@@ -290,9 +290,10 @@ and every number's command and raw output in [RESULTS.md](RESULTS.md).
 - Groq, Gemini and GitHub Models are configured but not exercised (no keys).
   AskNews is wired but unverified without keys.
 - Date questions are listed and skipped (MiniBench had none in 16 rounds).
-- The scheduled workflow has run under `act` and against the live listing,
-  not yet on GitHub: the repository is private and the ledger-branch push is
-  proven only against a local bare remote.
+- The scheduled workflow runs on GitHub in shadow mode only (it posts
+  nothing). The submitting path has run by hand against the practice area
+  and under `act`, never from a scheduled run; the anchor step (M24) has
+  not yet run on GitHub.
 - A bot token sees no resolution on scored tournaments, so live questions
   are resolved by hand (`augur resolve --manual ... --evidence URL`) until
   Metaculus shows them; scoring itself is checked against Metaculus's code.
@@ -328,8 +329,7 @@ and every number's command and raw output in [RESULTS.md](RESULTS.md).
 
 Spring 2027: the maintainer approves a floor route (the proposed rule and
 the cost of a round on each admitted model are in RESULTS.md), sets
-`AUGUR_FUTUREEVAL` to the Spring project and makes the repository public so
-the dispatch chain runs; the shadow template runs beside every round, and
+`AUGUR_FUTUREEVAL` to the Spring project; the shadow template runs beside every round, and
 Q1, Q5 and Q6's live half are read from the ledger branch as rounds resolve.
 The first experiment on a frontier model is the agentic research loop,
 the largest outside effect Augur has not shown on its own questions.
