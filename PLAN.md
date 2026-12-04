@@ -3549,6 +3549,97 @@ change Augur's aggregate, `stat` or `blend`.
 registered form; the model reading the anchor as a source (it would
 change the aggregate before 2026-12-14); counter pages beyond the registered families.
 
+**The registration (committed 2026-12-04, after the 2026-11-30 round's
+last question closed and before any anchor forecast or outcome was
+computed; nothing of the 2026-12-14 round exists yet).**
+
+<!-- m24-registration:begin -->
+1. *The registry.* `data/anchor/registry.json`, SHA-256
+   `4f4f82fdb4b9a2fec8da828e2b78d5ceba4e475d22c3ccfd70e3479cf759062b`,
+   pinned as `REGISTRY_SHA256` in `augur/anchor.py`; the code refuses a
+   registry with another hash. A numeric or discrete title is *reached*
+   by the first rule it matches, in this order: (a) *quoted*: M12's
+   `match_series`, unchanged, then the registry's three futures aliases,
+   each needing the day in the title; the series is the Yahoo chart's
+   daily closes; (b) *vintaged*: one of thirteen US prints, each a FRED
+   series read from ALFRED at a vintage, a transform (`level`, `yoy`,
+   `mom` as percentages, `diff`) and a frequency, matched only when the
+   title names the US, BLS or BEA, and the target period read from the
+   title (a quarter or a month and year); (c) *counter*: two families, the
+   only pages read for at least three of the 97 titles whose page the
+   Wayback Machine has captured: hormuz.now's `api/daily.csv`
+   (`hormuznow_total`, partial days dropped) and the Ukrainian Air
+   Force's channel preview `t.me/s/kpszsu` (the "У ніч на D" posts' count
+   of attack drones, keyed to day D). Florida's dengue reports recur in
+   three titles but their page has no 2026 capture, so they are not
+   registered. Every other title is unreached and counted under its class
+   in the registry (quoted, US macro, non-US macro, other keyless API,
+   counter on a page, one-off), labelled by hand from the title alone.
+2. *Dating.* A value is used only if dated at or before the question's
+   open instant (its `open_time`), and the arm's values are written to a
+   ledger as one dated source each and admitted through the leakage gate
+   before the arm reads them. A close of trading day D is dated 00:00 UTC
+   of D + 1 (M12's rule). An ALFRED vintage is read at the day before the
+   open and dated 00:00 UTC of the day after that vintage. A counter value
+   is dated by the timestamp of the Wayback capture it was read from;
+   captures after the open are never fetched, and a value merged from
+   several captures takes the latest capture's date.
+3. *The CDF.* With the admitted values oldest first, the last value x and
+   its date: the window is the values of the 730 days before x for daily
+   series (quoted and counters) and of the 3,653 days before it for
+   monthly and quarterly ones. The horizon h is M12's `horizon` for a
+   quoted series (observations at the series' own rate), calendar days for
+   a counter (a change counted only between two days both present), and
+   periods for a vintaged series. The changes are every h-step change in
+   the window: log changes for a quoted series, differences otherwise. The
+   arm abstains, with its reason, when the target is not after x, x is
+   outside the question's range, or there are fewer than 20 changes.
+   Otherwise the empirical quantiles of the changes (linear between order
+   statistics) at 1, 2.5, 5, 10, 20, ..., 90, 95, 97.5 and 99% are added
+   to x (multiplied, for log changes) and passed to
+   `cdf_from_percentiles`, with no tail widening; then, at each open bound
+   whose mass is under 2%, the CDF is moved affinely so that bound holds
+   2% (after nostreambot's `docs/numeric_pipeline.md`, MIT).
+4. *The offline reading.* `augur anchor --record` fetches every reached
+   question's values as of its open into `data/ledgers/m24-anchor.sqlite`
+   (a backtest ledger, scanned by `tests/test_leakage.py`) and each
+   outcome the source publishes into `data/anchor/outcomes.json`:
+   the close of the target day (Yahoo, read after it), the target period
+   in the first ALFRED vintage that holds it, the counter's target day in
+   the first capture after it that has it (for hormuz.now, the live file
+   when no capture has it, with its fetch time). `augur anchor [--check]`
+   reads only those two files and writes `data/anchor/m24-anchor.json`:
+   reach by class and by rule, and on each anchored question with an
+   outcome Metaculus's baseline score of the anchor's CDF (against the
+   uniform baseline, `augur.score.baseline_score`) and whether the outcome
+   lies between the CDF's 10% and 90% quantiles. Both are labelled
+   in-sample (the registry was written reading these titles) and
+   descriptive (n is about 20, and the closes of one window move
+   together: only a gross miscalibration is detectable).
+5. *Live.* A shadow tick runs `augur anchor --live` as its last step,
+   after the reader's push, on the numeric and discrete questions of the
+   tick's ledger that hold Augur's aggregate: 30 s per question and 150 s
+   for the step, an `anchor` reference row per question the arm answers,
+   then a push. Augur, `stat` and `blend` never read it; it is never the
+   floor's candidate; a failure or timeout leaves every other row as it
+   was.
+6. **P84.** In-sample, the registry reaches 22 of the 97 titles by
+   construction (12 quoted, 4 vintaged, 6 counter; M12's rule: 10), and
+   the arm forecasts on between 15 and 20 of them.
+7. **P85.** On the 2026-12-14 round's numeric and discrete questions the
+   frozen registry reaches between 10% and 25%, and a smaller share than
+   22 of 97. Not readable before that round's snapshot exists.
+8. **P86.** On the anchored in-sample questions with an outcome, the mean
+   baseline score is above 0 (the uniform CDF's). Not readable below 10.
+9. **P87.** On the same questions, the 10% to 90% band holds between 60%
+   and 95% of the outcomes. Not readable below 10.
+10. **P88.** On the 2026-12-14 round's questions that hold both an
+    `anchor` row and the shadow template's row and have resolved, the
+    anchor's mean head-to-head against the template (as the floor rule
+    scores numeric questions) is above 0. Not readable below 5; reported,
+    never a rule that changes a default.
+<!-- m24-registration:end -->
+
 ### Considered and not planned
 
 - *The recorded draws as a test of "one shared briefing causes the worst
