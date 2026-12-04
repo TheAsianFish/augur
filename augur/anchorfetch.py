@@ -39,7 +39,7 @@ from typing import Any
 
 import httpx
 
-from augur.anchor import Fetched, Match, transform_series
+from augur.anchor import DAILY_WINDOW_DAYS, Fetched, Match, transform_series
 from augur.clock import Clock, ensure_utc, to_iso
 from augur.errors import SearchError
 from augur.log import get_logger
@@ -345,7 +345,10 @@ class AnchorFetcher:
         return merged, used
 
     async def _counter(self, match: Match, as_of: datetime) -> Fetched:
-        captures = await self.captures(match.url, start=None, end=as_of)
+        # Only captures that can hold a value inside the CDF's window are read; an older
+        # capture holds only values older than the window (and the channel has thousands).
+        start = as_of - timedelta(days=DAILY_WINDOW_DAYS)
+        captures = await self.captures(match.url, start=start, end=as_of)
         merged, used = await self._counter_values(match, captures)
         if not merged:
             raise SearchError(
