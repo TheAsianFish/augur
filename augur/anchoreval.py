@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from augur.anchor import (
+    ANCHOR,
     CLASSES,
     REPO,
     AnchorAbstain,
@@ -129,6 +130,47 @@ def reach(snapshot: Mapping[str, Any], registry: Registry) -> dict[str, Any]:
         "by_rule": dict(sorted(by_rule.items())),
         "rows": reached,
         "P85": _verdict(held),
+    }
+
+
+P88_MIN_N = 5
+
+
+def versus_template(posts: set[int], ledgers: Sequence[Path]) -> dict[str, Any]:
+    """P88's reading: the anchor row against the shadow template's, as the floor rule scores.
+
+    On each resolved numeric or discrete question of ``posts`` whose pooled ledgers hold
+    both an ``anchor`` and a ``template`` reference row: Metaculus's head-to-head of the
+    anchor's CDF against the template's, the mean and its 90% bootstrap interval (the
+    floor rule's resamples and seed). Reported, never a rule that changes a default.
+    """
+    from augur import floor, scorecard
+    from augur.score import clustered_bootstrap, head_to_head
+
+    rows: list[dict[str, Any]] = []
+    for s in scorecard.load(ledgers).scored:
+        if s.post_id not in posts or s.question_type not in CONTINUOUS_TYPES:
+            continue
+        mine, theirs = s.references.get(ANCHOR), s.references.get(floor.TEMPLATE)
+        if mine is None or theirs is None:
+            continue
+        h = head_to_head(s.question_type, s.p(mine), s.p(theirs))
+        rows.append({"post_id": s.post_id, "question_id": s.question_id, "h": round(h, 4)})
+    rows.sort(key=lambda r: r["post_id"])
+    hs = [r["h"] for r in rows]
+    est = (
+        clustered_bootstrap(hs, level=floor.LEVEL, resamples=floor.RESAMPLES, seed=floor.SEED)
+        if hs
+        else None
+    )
+    held = None if est is None or len(hs) < P88_MIN_N else est.mean > 0
+    return {
+        "n": len(hs),
+        "mean": None if est is None else round(est.mean, 4),
+        "low": None if est is None else round(est.low, 4),
+        "high": None if est is None else round(est.high, 4),
+        "rows": rows,
+        "P88": _verdict(held),
     }
 
 

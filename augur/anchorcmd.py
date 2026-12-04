@@ -44,6 +44,13 @@ def add_parser(sub: Any) -> None:
         help="P85: how many of a standings snapshot's numeric and discrete titles the frozen "
         "registry reaches (offline; `augur standings --round R --out F` writes the snapshot)",
     )
+    mode.add_argument(
+        "--versus-template",
+        type=Path,
+        metavar="SNAPSHOT",
+        help="P88: on the snapshot's resolved numeric and discrete posts, the anchor row's mean "
+        "head-to-head against the shadow template's, from the ledgers given with --ledger",
+    )
     from augur import anchorlive
 
     anchorlive.add_live_arguments(an)
@@ -122,6 +129,30 @@ def _reach(path: Path) -> int:
     return 0
 
 
+def _versus_template(path: Path, ledger: Path | None) -> int:
+    from augur.errors import AugurError
+
+    if ledger is None or not ledger.exists():
+        raise AugurError(
+            "give the shadow ledger with --ledger (augur ledger import DIR --out L after "
+            "scripts/shadow_fetch.sh DIR, then augur resolve --ledger L)"
+        )
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    posts = {int(q["post_id"]) for q in snapshot["questions"]}
+    result = anchoreval.versus_template(posts, [ledger])
+    for row in result["rows"]:
+        print(f"  {row['post_id']} head-to-head {row['h']:+.2f}")
+    if result["mean"] is None:
+        print("no resolved question holds both an anchor row and the template's")
+    else:
+        print(
+            f"anchor against the shadow template: mean head-to-head {result['mean']:+.2f} "
+            f"[{result['low']:+.2f}, {result['high']:+.2f}] (90%) on n = {result['n']}"
+        )
+    print(f"P88: {result['P88']} (mean above 0, n at least {anchoreval.P88_MIN_N})")
+    return 0
+
+
 async def main(args: argparse.Namespace, settings: Settings) -> int:
     if args.live:
         from augur import anchorlive
@@ -131,6 +162,8 @@ async def main(args: argparse.Namespace, settings: Settings) -> int:
         return await _record(settings)
     if args.reach is not None:
         return _reach(args.reach)
+    if args.versus_template is not None:
+        return _versus_template(args.versus_template, args.ledger)
     status, message = anchoreval.run(check=args.check)
     print(message)
     if status == 0:

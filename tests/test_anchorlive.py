@@ -518,3 +518,29 @@ async def test_live_main_is_a_no_op_without_a_run_ledger(
     assert await live_main(args, settings) == 0
     assert "nothing for the anchor" in capsys.readouterr().out
     assert not (tmp_path / "absent.sqlite").exists()
+
+
+async def test_versus_template_scores_the_anchor_row_against_the_templates(
+    tick: tuple[Path, StepClock],
+) -> None:
+    from augur.anchoreval import versus_template
+
+    path, clock = tick
+    await run(path, FakeSource(), clock)
+    assert versus_template({NVDA}, [path])["n"] == 0  # no resolution yet
+    with Ledger.open(path, clock) as led:
+        led.record_resolution(
+            question_id=NVDA + 1,
+            post_id=NVDA,
+            question_type="numeric",
+            status="resolved",
+            value="155.0",
+            resolved_at=None,
+            source="manual",
+            evidence="test",
+        )
+    result = versus_template({NVDA}, [path])
+    assert result["n"] == 1
+    assert [r["post_id"] for r in result["rows"]] == [NVDA]
+    assert result["P88"] == "not yet readable"  # below five
+    assert versus_template({UNRATE}, [path])["n"] == 0  # another round's posts

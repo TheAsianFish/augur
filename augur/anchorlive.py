@@ -287,7 +287,10 @@ def add_live_arguments(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument(
-        "--ledger", type=Path, help="with --live: the tick's run ledger (default AUGUR_LEDGER)"
+        "--ledger",
+        type=Path,
+        help="with --live: the tick's run ledger (default AUGUR_LEDGER); with "
+        "--versus-template: the shadow ledger rebuilt and resolved",
     )
     parser.add_argument(
         "--shadow-ledger",
