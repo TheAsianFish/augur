@@ -100,8 +100,9 @@ in-sample and descriptive. n is 18, and the closes of one window move
 together, so they rule out a gross miscalibration and nothing finer. The
 two misses are the two the method cannot see:
 
-- **PPI financial services (46378)** fell from 1.34 to 0.35 in a month.
-  That is a larger drop than ten years of monthly changes hold.
+- **US PPI for final demand, month over month (46378)** fell from 1.34 to
+  0.35 in a month. Only 2 of the 120 one-month changes in its ten-year
+  window fell further, so the outcome sat in the far lower tail.
 - **MGLU3 (46563)** rose 36% in nine trading days, beyond the 90% quantile
   of two years of nine-day moves.
 

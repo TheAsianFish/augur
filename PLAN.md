@@ -3647,9 +3647,9 @@ first close (2026-11-18) came after its open. P84 failed at 21 against
 15 to 20. On the 18 forecast questions with a published outcome, the mean
 baseline score is +24.44 (P86 held), and 16 of 18 outcomes lie inside the
 10% to 90% band (P87 held). Both readings are in-sample and descriptive.
-The two misses are a monthly PPI component that fell from 1.34 to 0.35
-(46378) and MGLU3 rising 36% in nine trading days (46563). The three drone
-outcomes are unread, because no Wayback capture of the channel after a
+The two misses are US PPI for final demand (month over month), which fell
+from 1.34 to 0.35 (46378), and MGLU3 rising 36% in nine trading days
+(46563). The three drone outcomes are unread, because no Wayback capture of the channel after a
 target night holds its count. `data/ledgers/m24-anchor.sqlite` has 0
 leakage violations. Choices made while building, none moving a
 registered number:
