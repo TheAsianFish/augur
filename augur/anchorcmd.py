@@ -1,0 +1,111 @@
+"""``augur anchor``: M24's offline reading, its recording, and the shadow tick's row."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from augur import anchoreval
+from augur.anchor import load_registry
+from augur.clock import SystemClock
+from augur.errors import MissingCredentialsError
+
+if TYPE_CHECKING:
+    from augur.config import Settings
+
+
+def add_parser(sub: Any) -> None:
+    an = sub.add_parser(
+        "anchor",
+        help="M24: the numeric anchor (last value plus the series' own same-horizon changes): "
+        "reach and scores on the 97 in-sample titles, or a shadow tick's reference row",
+        description=(
+            "With no option, rebuild data/anchor/m24-anchor.json from the committed inputs (no "
+            "network, no model call). --record fetches those inputs (needs METACULUS_TOKEN and the "
+            "network). --live writes the anchor reference row on a shadow tick's ledger, last and "
+            "under a time cap."
+        ),
+    )
+    mode = an.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
+    )
+    mode.add_argument(
+        "--record",
+        action="store_true",
+        help="fetch the 97 posts, every reached question's values as of its open and outcomes",
+    )
+    from augur import anchorlive
+
+    anchorlive.add_live_arguments(an)
+
+
+def _write_json(path: Path, data: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def _fresh(path: Path) -> None:
+    """The recording replaces the anchor's ledger whole: it is re-fetched, never appended to."""
+    for stale in (path, path.with_name(path.name + "-wal"), path.with_name(path.name + "-shm")):
+        stale.unlink(missing_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+async def _record(settings: Settings) -> int:
+    from augur.anchorfetch import AnchorFetcher
+    from augur.ledger import Ledger
+    from augur.llm.factory import default_http_client
+    from augur.metaculus import MetaculusClient
+    from augur.runner import code_version
+
+    if not settings.has_metaculus_token:
+        raise MissingCredentialsError("augur anchor --record", ("METACULUS_TOKEN",))
+    registry = load_registry()
+    clock = SystemClock()
+    async with default_http_client() as http:
+        client = MetaculusClient.from_settings(settings, http)
+        posts = [
+            anchoreval.slim_post(await client.get_post(pid))
+            for pid in anchoreval.in_sample_posts(registry)
+        ]
+        _write_json(anchoreval.QUESTIONS_PATH, {"posts": posts})
+        questions = anchoreval.load_questions()
+        path: Path = anchoreval.LEDGER_PATH
+        _fresh(path)
+        ledger = Ledger.open(path, clock)
+        try:
+            report, outcomes = await anchoreval.record(
+                questions=questions,
+                registry=registry,
+                fetcher=AnchorFetcher(http, clock),
+                ledger=ledger,
+                code_version=code_version(),
+            )
+        finally:
+            ledger.close()
+    _write_json(anchoreval.OUTCOMES_PATH, outcomes)
+    print(
+        f"recorded {report.recorded}, failed {report.failed}, unreached {report.unreached}; "
+        f"wrote {anchoreval.QUESTIONS_PATH}, {path} and {anchoreval.OUTCOMES_PATH}"
+    )
+    return 0
+
+
+async def main(args: argparse.Namespace, settings: Settings) -> int:
+    if args.live:
+        from augur import anchorlive
+
+        return await anchorlive.live_main(args, settings)
+    if args.record:
+        return await _record(settings)
+    status, message = anchoreval.run(check=args.check)
+    print(message)
+    if status == 0:
+        snapshot = json.loads(anchoreval.SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        for line in anchoreval.summary_lines(snapshot):
+            print(line)
+    return status

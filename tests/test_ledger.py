@@ -30,9 +30,9 @@ def _run(ledger: Ledger) -> str:
 def test_migrations_apply_once_and_reopen(tmp_path: Path, clock: FixedClock) -> None:
     path = tmp_path / "l.sqlite"
     with Ledger.open(path, clock) as first:
-        assert first.schema_version() == 9
+        assert first.schema_version() == 10
     with Ledger.open(path, clock) as again:
-        assert again.schema_version() == 9
+        assert again.schema_version() == 10
 
 
 @pytest.mark.parametrize("table", APPEND_ONLY_TABLES)
@@ -263,7 +263,7 @@ def test_a_schema_1_ledger_is_migrated_in_place(tmp_path: Path, clock: FixedCloc
     copy = tmp_path / "m1.sqlite"
     shutil.copy(original, copy)
     with Ledger.open(copy, clock) as led:
-        assert led.schema_version() == 9
+        assert led.schema_version() == 10
         assert led.count("llm_calls") == 7
         assert led.count("model_switches") == 0
     assert scan_ledger(copy) == []
@@ -283,7 +283,7 @@ def test_migration_4_keeps_every_forecast_of_an_older_ledger(tmp_path: Path) -> 
         ).fetchall()
     assert before
     with Ledger.open(copy, FixedClock(T0)) as led:
-        assert led.schema_version() == 9
+        assert led.schema_version() == 10
         conn = led.connection
         after = conn.execute(
             "SELECT forecast_id, probability, reasoning FROM forecasts ORDER BY forecast_id"
@@ -405,7 +405,7 @@ def test_migration_8_keeps_every_reference_and_admits_stat_and_blend(tmp_path: P
         before = old.execute("SELECT * FROM reference_forecasts ORDER BY reference_id").fetchall()
     assert before
     with Ledger.open(copy, FixedClock(T0)) as led:
-        assert led.schema_version() == 9
+        assert led.schema_version() == 10
         conn = led.connection
         after = conn.execute("SELECT * FROM reference_forecasts ORDER BY reference_id").fetchall()
         assert after == before

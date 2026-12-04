@@ -216,7 +216,8 @@ jobs:
   # minutes and 7 calls a question for Augur, 2 minutes and 15 calls for the
   # template, so a tick takes 4 questions by default; Augur's step stops starting
   # questions at 14 minutes, the template's at 11. M16's reader (behind the
-  # AUGUR_SHADOW_READER variable) comes last and stops starting questions at 8.
+  # AUGUR_SHADOW_READER variable) follows and stops starting questions at 8. M24's
+  # numeric anchor (no model, no secret, 150 s) is the last step, after every push.
   shadow:
     needs: poll
     if: needs.poll.outputs.has_work == 'true' && needs.poll.outputs.mode == 'shadow'
@@ -319,11 +320,28 @@ jobs:
       - name: Push the reader's forecasts to the ledger branch
         if: always() && vars.AUGUR_SHADOW_READER == 'true'
         run: bash scripts/push_shadow.sh run.sqlite run.txt "$SHADOW_NAME"
+      # Reported, never the floor's candidate (M24): the CDF from the series a numeric or
+      # discrete question resolves on, as of its open, on public keyless URLs; no model call
+      # and no secret. Last, after every other row's push, so it can delay or remove none.
+      - name: Numeric anchor (reported row, M24)
+        id: anchor
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          set -o pipefail
+          if [ ! -f run.sqlite ]; then echo "no run ledger: nothing for the anchor" | tee -a run.txt; exit 0; fi
+          echo "== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite" | tee -a run.txt
+          uv run --no-sync augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite \
+            --max-seconds 150 2>&1 | tee -a run.txt
+      - name: Push the anchor's rows to the ledger branch
+        if: always()
+        run: bash scripts/push_shadow.sh run.sqlite run.txt "$SHADOW_NAME"
       - name: Summary
         if: always()
         run: |
           {
-            echo "### Shadow tick (${{ github.event_name }}, forecast ${{ steps.forecast.outcome }}, template ${{ steps.template.outcome }}, reader ${{ steps.reader.outcome || 'off' }})"
+            echo "### Shadow tick (${{ github.event_name }}, forecast ${{ steps.forecast.outcome }}, template ${{ steps.template.outcome }}, reader ${{ steps.reader.outcome || 'off' }}, anchor ${{ steps.anchor.outcome }})"
             echo '```'
             if [ -f run.txt ]; then tail -n 60 run.txt; else echo "no output"; fi
             echo '```'
