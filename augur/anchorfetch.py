@@ -395,7 +395,9 @@ class AnchorFetcher:
             retrieved_at=self._clock.now(),
             as_of=as_of,
             date_evidence=DateEvidence.ARCHIVE_CAPTURE,
-            evidence_detail=f"captures={','.join(used)} dated={to_iso(dated)}"[:2000],
+            evidence_detail=(
+                f"dated={to_iso(dated)} captures={len(used)} first={used[0]} last={used[-1]}"
+            ),
         )
         return Fetched(tuple(values), source)
 

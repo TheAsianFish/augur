@@ -431,6 +431,31 @@ async def test_a_counter_source_is_admitted_and_a_tampered_one_is_a_violation(
     assert "2026-11-09" in violations[0].detail
 
 
+async def test_a_counter_source_from_hundreds_of_captures_keeps_its_date(
+    tmp_path: Path,
+) -> None:
+    start = datetime(2026, 7, 1, 12, 0, tzinfo=UTC)
+    pages = {}
+    for i in range(300):
+        at = start + timedelta(hours=8 * i)
+        day = (at - timedelta(days=1)).date().isoformat()
+        pages[at.strftime("%Y%m%d%H%M%S")] = hormuz_csv([(day, float(i), "false")])
+    wb = Wayback(pages)
+    f, http = fetcher(wb)
+    async with http:
+        fetched = await f.fetch(counter_match(date(2026, 11, 12)), OPEN)
+    source = fetched.source
+    assert source.published_at is not None
+    assert f"dated={to_iso(source.published_at)}" in source.evidence_detail
+    assert len(source.evidence_detail) < 200
+
+    ledger, run_id, qid, path = backtest_ledger(tmp_path)
+    ledger.record_source(source)
+    ledger.record_admission(run_id, qid, admit_source(source, OPEN, RunMode.BACKTEST))
+    ledger.close()
+    assert scan_ledger(path) == []
+
+
 async def test_a_vintaged_source_passes_the_scan(tmp_path: Path) -> None:
     f, http = fetcher(
         lambda r: httpx.Response(200, text="observation_date,X\n2026-09-01,4.3\n2026-10-01,4.4\n")
