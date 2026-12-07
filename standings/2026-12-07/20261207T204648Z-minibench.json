@@ -1,0 +1,577 @@
+{
+ "augur_username": "Augur-bot-1",
+ "fetched_at": "2026-12-07T20:46:32.593737Z",
+ "leaderboard": {
+  "bot_exclusion_status": 0,
+  "display_config": null,
+  "end_time": null,
+  "entries": [],
+  "finalize_time": null,
+  "finalized": false,
+  "human_exclusion_status": 0,
+  "id": 1083,
+  "is_primary_leaderboard": true,
+  "max_coverage": 0,
+  "name": null,
+  "prize_pool": 1000,
+  "project_id": 33204,
+  "project_name": "MiniBench",
+  "project_slug": "minibench",
+  "project_type": "question_series",
+  "score_type": "spot_peer_tournament",
+  "start_time": null
+ },
+ "questions": [
+  {
+   "closes_at": "2026-11-30T20:48:26Z",
+   "opens_at": "2026-11-30T17:48:26Z",
+   "post_id": 46832,
+   "question_id": 47090,
+   "status": "closed",
+   "title": "What will the high yield be at the U.S. Treasury's 30-year bond reopening auction on December 10, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T20:48:53Z",
+   "opens_at": "2026-11-30T17:48:53Z",
+   "post_id": 46833,
+   "question_id": 47091,
+   "status": "closed",
+   "title": "What will the Tehran free-market US dollar sell rate be, in rials, on 10 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T21:03:25Z",
+   "opens_at": "2026-11-30T18:03:25Z",
+   "post_id": 46834,
+   "question_id": 47092,
+   "status": "closed",
+   "title": "How many Russian attacks will Ukraine's General Staff report in total in the Kostiantynivka sector for 10–11 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-11-30T21:19:42Z",
+   "opens_at": "2026-11-30T18:19:42Z",
+   "post_id": 46835,
+   "question_id": 47093,
+   "status": "closed",
+   "title": "How many cumulative suspected meningitis cases in Gaza since 1 October 2026 will OCHA's most recent situation report published before 12 December 2026 report?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T21:23:01Z",
+   "opens_at": "2026-11-30T18:23:01Z",
+   "post_id": 46836,
+   "question_id": 47094,
+   "status": "closed",
+   "title": "Will any of SCB's headline November 2026 CPIF or CPIF-XE figures differ from the 4 December flash estimate?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-11-30T21:29:08Z",
+   "opens_at": "2026-11-30T18:29:08Z",
+   "post_id": 46837,
+   "question_id": 47095,
+   "status": "closed",
+   "title": "What will the U.S. federal budget deficit for November 2026 be, as reported in the Monthly Treasury Statement (in billions of dollars)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T21:37:45Z",
+   "opens_at": "2026-11-30T18:37:45Z",
+   "post_id": 46838,
+   "question_id": 47096,
+   "status": "closed",
+   "title": "What will be the overall bid-to-cover ratio of Spain's Bonos y Obligaciones auction on 10 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-11-30T21:50:05Z",
+   "opens_at": "2026-11-30T18:50:05Z",
+   "post_id": 46839,
+   "question_id": 47097,
+   "status": "closed",
+   "title": "What will be the highest report number in the IACR ePrint 2026 archive published before December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T21:52:34Z",
+   "opens_at": "2026-11-30T18:52:34Z",
+   "post_id": 46840,
+   "question_id": 47098,
+   "status": "closed",
+   "title": "Will Oracle's 5-year CDS spread be at or above 400 basis points on 10 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-11-30T22:06:36Z",
+   "opens_at": "2026-11-30T19:06:36Z",
+   "post_id": 46841,
+   "question_id": 47099,
+   "status": "closed",
+   "title": "How many cumulative confirmed Ebola cases will DR Congo's INSP report for 9 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T22:26:40Z",
+   "opens_at": "2026-11-30T19:26:40Z",
+   "post_id": 46842,
+   "question_id": 47100,
+   "status": "closed",
+   "title": "Will the Houthis claim or be reported to have attacked a Saudi Red Sea port between 10 and 11 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-11-30T22:34:10Z",
+   "opens_at": "2026-11-30T19:34:10Z",
+   "post_id": 46843,
+   "question_id": 47101,
+   "status": "closed",
+   "title": "Will Kyrgyzstan's CEC have officially registered at least one presidential candidate before 11 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-11-30T22:35:32Z",
+   "opens_at": "2026-11-30T19:35:32Z",
+   "post_id": 46844,
+   "question_id": 47102,
+   "status": "closed",
+   "title": "What will Bolivia's official exchange rate (BCB TCO, Bs/USD) be on December 11, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-11-30T23:03:20Z",
+   "opens_at": "2026-11-30T20:03:20Z",
+   "post_id": 46845,
+   "question_id": 47103,
+   "status": "closed",
+   "title": "What percentage of California's area will the U.S. Drought Monitor map released on December 10, 2026 show as abnormally dry or in drought (D0–D4)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-11-30T23:31:19Z",
+   "opens_at": "2026-11-30T20:31:19Z",
+   "post_id": 46846,
+   "question_id": 47104,
+   "status": "closed",
+   "title": "How many of the seven Centre Party MPs who voted against Ulf Kristersson on 30 November 2026 will no longer be listed as Centre Party members in the Riksdag on 11 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T00:31:50Z",
+   "opens_at": "2026-11-30T21:31:50Z",
+   "post_id": 46847,
+   "question_id": 47105,
+   "status": "closed",
+   "title": "What will Brazil's IPCA month-on-month inflation be for November 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T00:42:18Z",
+   "opens_at": "2026-11-30T21:42:18Z",
+   "post_id": 46848,
+   "question_id": 47106,
+   "status": "closed",
+   "title": "What will South Korea's year-over-year export growth be for December 1–10, 2026, as reported by the Korea Customs Service?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T01:43:59Z",
+   "opens_at": "2026-11-30T22:43:59Z",
+   "post_id": 46849,
+   "question_id": 47107,
+   "status": "closed",
+   "title": "What will SpaceX's (SPCX) closing price be on December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T02:34:38Z",
+   "opens_at": "2026-11-30T23:34:38Z",
+   "post_id": 46850,
+   "question_id": 47108,
+   "status": "closed",
+   "title": "Will the 10-year Treasury par yield be at or above 5.00% on December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T02:41:44Z",
+   "opens_at": "2026-11-30T23:41:44Z",
+   "post_id": 46851,
+   "question_id": 47109,
+   "status": "closed",
+   "title": "How many combat clashes will Ukraine's General Staff report for 10 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T03:07:43Z",
+   "opens_at": "2026-12-01T00:07:43Z",
+   "post_id": 46852,
+   "question_id": 47110,
+   "status": "closed",
+   "title": "Will Integris Medtech's shares close above ₹540 on their NSE listing day (11 December 2026)?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T03:17:10Z",
+   "opens_at": "2026-12-01T00:17:10Z",
+   "post_id": 46853,
+   "question_id": 47111,
+   "status": "closed",
+   "title": "What will the daily international sunspot number be for 10 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T03:22:40Z",
+   "opens_at": "2026-12-01T00:22:40Z",
+   "post_id": 46854,
+   "question_id": 47112,
+   "status": "closed",
+   "title": "Will the New England Patriots beat the Minnesota Vikings in their Week 14 game on December 10, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T04:29:46Z",
+   "opens_at": "2026-12-01T01:29:46Z",
+   "post_id": 46855,
+   "question_id": 47113,
+   "status": "closed",
+   "title": "What will the UKHSA weekly COVID-19 hospital admission rate for England be in the surveillance report published 10 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T05:13:49Z",
+   "opens_at": "2026-12-01T02:13:49Z",
+   "post_id": 46856,
+   "question_id": 47114,
+   "status": "closed",
+   "title": "How many earthquakes of magnitude 2.0 or greater will the USGS record within 30 km of the 28 November 2026 Manhattan Beach epicenter during 10 December 2026 (UTC)?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T05:24:11Z",
+   "opens_at": "2026-12-01T02:24:11Z",
+   "post_id": 46857,
+   "question_id": 47115,
+   "status": "closed",
+   "title": "What will Argentina's riesgo país (JP Morgan EMBI spread) close at on December 11, 2026, according to Rava Bursátil?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T05:30:46Z",
+   "opens_at": "2026-12-01T02:30:46Z",
+   "post_id": 46859,
+   "question_id": 47117,
+   "status": "closed",
+   "title": "How many attack drones will Russia launch at Ukraine during the night of 10–11 December 2026, according to Ukraine's Air Force?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T05:35:05Z",
+   "opens_at": "2026-12-01T02:35:05Z",
+   "post_id": 46861,
+   "question_id": 47119,
+   "status": "closed",
+   "title": "Will President Lee Jae-myung's job approval rating be 42% or higher in Gallup Korea's December 11, 2026 poll?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T05:58:34Z",
+   "opens_at": "2026-12-01T02:58:34Z",
+   "post_id": 46863,
+   "question_id": 47121,
+   "status": "closed",
+   "title": "What will be the highest planetary K index (Kp) recorded on 10 December 2026 (UTC)?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-01T06:33:34Z",
+   "opens_at": "2026-12-01T03:33:34Z",
+   "post_id": 46865,
+   "question_id": 47123,
+   "status": "closed",
+   "title": "How many orbital launch attempts will lift off worldwide between 00:00 UTC on 10 December and 12:00 UTC on 11 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T06:45:56Z",
+   "opens_at": "2026-12-01T03:45:56Z",
+   "post_id": 46867,
+   "question_id": 47125,
+   "status": "closed",
+   "title": "What will the ONS's first estimate of month-on-month UK GDP growth be for October 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T06:54:24Z",
+   "opens_at": "2026-12-01T03:54:24Z",
+   "post_id": 46869,
+   "question_id": 47127,
+   "status": "closed",
+   "title": "Will Swara Baby Products close above ₹111 per share on the NSE on December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T07:12:10Z",
+   "opens_at": "2026-12-01T04:12:10Z",
+   "post_id": 46871,
+   "question_id": 47129,
+   "status": "closed",
+   "title": "What will the IEA's December 2026 Oil Market Report estimate for Russia's November 2026 crude oil production be?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T09:21:06Z",
+   "opens_at": "2026-12-01T06:21:06Z",
+   "post_id": 46873,
+   "question_id": 47131,
+   "status": "closed",
+   "title": "What will USD1's circulating supply be on December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T09:45:43Z",
+   "opens_at": "2026-12-01T06:45:43Z",
+   "post_id": 46875,
+   "question_id": 47133,
+   "status": "closed",
+   "title": "Will Norse Atlantic ASA's (OSE: NORSE) closing share price on 11 December 2026 be at or above NOK 0.020?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T10:18:34Z",
+   "opens_at": "2026-12-01T07:18:34Z",
+   "post_id": 46877,
+   "question_id": 47135,
+   "status": "closed",
+   "title": "What will Argentina's dólar blue sell rate be on December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T10:49:52Z",
+   "opens_at": "2026-12-01T07:49:52Z",
+   "post_id": 46879,
+   "question_id": 47137,
+   "status": "closed",
+   "title": "Will Deshaun Watson have undergone surgery on his injured left knee before December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T12:03:03Z",
+   "opens_at": "2026-12-01T09:03:03Z",
+   "post_id": 46880,
+   "question_id": 47138,
+   "status": "closed",
+   "title": "Will the bankruptcy court enter an order granting airBaltic's priming motion before December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T12:37:14Z",
+   "opens_at": "2026-12-01T09:37:14Z",
+   "post_id": 46881,
+   "question_id": 47139,
+   "status": "closed",
+   "title": "By December 11, 2026, will a new four-way (US–Ukraine–Russia–Europe) round of Ukraine peace talks have been publicly given a specific start date on or before December 31, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T12:47:13Z",
+   "opens_at": "2026-12-01T09:47:13Z",
+   "post_id": 46882,
+   "question_id": 47140,
+   "status": "closed",
+   "title": "What will the Coinbase WLFI/USD price be at 12:00 UTC on December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T13:46:24Z",
+   "opens_at": "2026-12-01T10:46:24Z",
+   "post_id": 46883,
+   "question_id": 47141,
+   "status": "closed",
+   "title": "Will Putin say at his December 10, 2026 year-end press conference that he will personally attend the G20 summit in Miami?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T14:32:58Z",
+   "opens_at": "2026-12-01T11:32:58Z",
+   "post_id": 46884,
+   "question_id": 47142,
+   "status": "closed",
+   "title": "Will the Assemblée nationale adopt the anti-foreign-interference bill at first reading by the end of its sitting of 11 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T15:00:49Z",
+   "opens_at": "2026-12-01T12:00:49Z",
+   "post_id": 46885,
+   "question_id": 47143,
+   "status": "closed",
+   "title": "Will the SDNY bankruptcy court have entered an order authorizing airBaltic's Tranche 2 or Tranche 3 DIP borrowing by 11:59 p.m. ET on December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T15:03:38Z",
+   "opens_at": "2026-12-01T12:03:38Z",
+   "post_id": 46886,
+   "question_id": 47144,
+   "status": "closed",
+   "title": "How many companies will be removed from the Nasdaq-100 Index in the December 2026 annual reconstitution?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T15:55:27Z",
+   "opens_at": "2026-12-01T12:55:27Z",
+   "post_id": 46887,
+   "question_id": 47145,
+   "status": "closed",
+   "title": "What will cumulative flu vaccine uptake among adults aged 65 and over in England be in UKHSA's report published on 10 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-01T17:19:02Z",
+   "opens_at": "2026-12-01T14:19:02Z",
+   "post_id": 46888,
+   "question_id": 47146,
+   "status": "closed",
+   "title": "Will US spot bitcoin ETFs record more than $400 million in net outflows on 10 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T17:40:23Z",
+   "opens_at": "2026-12-01T14:40:23Z",
+   "post_id": 46889,
+   "question_id": 47147,
+   "status": "closed",
+   "title": "Will at least 10 of Quebec's 127 MNAs have taken the oath of allegiance to King Charles III by December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T18:36:32Z",
+   "opens_at": "2026-12-01T15:36:32Z",
+   "post_id": 46890,
+   "question_id": 47148,
+   "status": "closed",
+   "title": "Will Cho Hee-dae still be exercising the duties of Chief Justice of South Korea as of December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T18:53:02Z",
+   "opens_at": "2026-12-01T15:53:02Z",
+   "post_id": 46891,
+   "question_id": 47149,
+   "status": "closed",
+   "title": "Will Prime Minister Tarique Rahman hold a formal dialogue meeting with Bangladesh Jamaat-e-Islami or the 11-party alliance it leads before 12 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T18:53:15Z",
+   "opens_at": "2026-12-01T15:53:15Z",
+   "post_id": 46892,
+   "question_id": 47150,
+   "status": "closed",
+   "title": "What will the LBMA Gold Price PM be on Friday, December 11, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T19:05:56Z",
+   "opens_at": "2026-12-01T16:05:56Z",
+   "post_id": 46893,
+   "question_id": 47151,
+   "status": "closed",
+   "title": "Will Alberto Núñez Feijóo and Santiago Abascal meet in person before 12 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T19:18:54Z",
+   "opens_at": "2026-12-01T16:18:54Z",
+   "post_id": 46894,
+   "question_id": 47152,
+   "status": "closed",
+   "title": "Will the Cleveland Browns have at least four quarterbacks on their 53-man active roster on December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T19:33:09Z",
+   "opens_at": "2026-12-01T16:33:09Z",
+   "post_id": 46895,
+   "question_id": 47153,
+   "status": "closed",
+   "title": "As of December 11, 2026, will NASA report that Voyager 1 is again transmitting science or engineering data?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-01T20:49:19Z",
+   "opens_at": "2026-12-01T17:49:19Z",
+   "post_id": 46896,
+   "question_id": 47154,
+   "status": "closed",
+   "title": "What will Bitcoin's USD price be at the close of December 11, 2026 (UTC)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-01T23:53:13Z",
+   "opens_at": "2026-12-01T20:53:13Z",
+   "post_id": 46897,
+   "question_id": 47155,
+   "status": "closed",
+   "title": "Will the United States have officially invited Ukraine to the Miami G20 Leaders' Summit before December 12, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-02T02:03:45Z",
+   "opens_at": "2026-12-01T23:03:45Z",
+   "post_id": 46898,
+   "question_id": 47156,
+   "status": "closed",
+   "title": "Which chambers will have passed the FY2027 NDAA compromise by December 11, 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-02T02:28:41Z",
+   "opens_at": "2026-12-01T23:28:41Z",
+   "post_id": 46899,
+   "question_id": 47157,
+   "status": "closed",
+   "title": "Will a bill on the oath to the King be introduced in Quebec's National Assembly on or before December 11, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-02T03:41:09Z",
+   "opens_at": "2026-12-02T00:41:09Z",
+   "post_id": 46900,
+   "question_id": 47158,
+   "status": "closed",
+   "title": "What will be the next U.S. federal funding deadline set by appropriations legislation enacted by 11:59 p.m. ET on December 11, 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-02T09:27:34Z",
+   "opens_at": "2026-12-02T06:27:34Z",
+   "post_id": 46901,
+   "question_id": 47159,
+   "status": "closed",
+   "title": "Will the Constitutional Court of Korea publicly designate a lead justice (주심 재판관) for the impeachment of Supreme Court Chief Justice Cho Hee-dae by December 12, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-02T13:08:08Z",
+   "opens_at": "2026-12-02T10:08:08Z",
+   "post_id": 46902,
+   "question_id": 47160,
+   "status": "closed",
+   "title": "Will a federal funding lapse (shutdown) be in effect at 12:00 p.m. EST on December 12, 2026?",
+   "type": "binary"
+  }
+ ],
+ "round": {
+  "close_date": "2026-12-18T17:45:00Z",
+  "forecasting_end_date": "2026-12-02T13:08:08Z",
+  "id": 33204,
+  "name": "MiniBench",
+  "score_type": "spot_peer_tournament",
+  "slug": "minibench",
+  "start_date": "2026-11-30T17:45:00Z"
+ },
+ "source_url": "https://www.metaculus.com/api/leaderboards/project/33204/",
+ "version": 1
+}
