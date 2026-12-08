@@ -3728,9 +3728,9 @@ or the `blend` row.
 | The posts API for project 33204, with the token | 0 of 60 resolved. Metaculus schedules 3 resolutions for 2026-12-10, 42 for 12-11 and 15 for 12-12; a bot token sees none of them (M4), so every outcome goes in through `augur resolve --manual-file` |
 | `augur anchor --reach S` | The frozen registry reaches 3 of the round's 30 numeric and discrete titles (2 quoted series, 1 counter), so at most 3 outcomes can be read from a source the code already knows |
 | ForecastBench's question set 2026-12-06 (public, no resolution set fetched) | 495 questions: 245 market (Kalshi 104, Polymarket 104, Metaculus 37; no Manifold) and 250 dataset (`serpapi` 83, ACLED 56, FRED 56, `yfinance` 55; no Wikipedia, no DBnomics). The 2026-12-20 set does not exist yet |
-| RESULTS.md, M21's later-sets table | On the sources that make up this set's dataset half, the composite X trails the Imputed Forecaster: X − Imputed +0.0222 [−0.0001, +0.0456] pooled on 393 instances (FRED +0.0054, ACLED +0.0139), and `serpapi` is pinned at 0.5. The arms that closed the gap to "stat-v1" (Wikipedia templates, the temperature arm) have no question in this set |
+| RESULTS.md, M21's later-sets table | On the sources that make up this set's dataset half, the composite X trails the Imputed Forecaster: X − Imputed +0.0054 [−0.0037, +0.0144] on FRED's 193 instances and +0.0139 [−0.0422, +0.0712] on ACLED's 150 (the pooled +0.0222 on 393 also holds DBnomics' 50, which this set does not have), and `serpapi` is pinned at 0.5. The arms that closed the gap to "stat-v1" (Wikipedia templates, the temperature arm) have no question in this set |
 | RESULTS.md, M23 | The 14-day price needs about 5,010 questions to detect 0.01 Brier against 11,123 on outcomes, and was checked on one pair of forecasters (n = 442); P83 failed on C2's n = 24 |
-| `data/forecastbench/forecast-sets/` against `data/ledgers/m23-prices-14d.sqlite` (counted, not scored) | About 705 set-question rows of M10's extract match a market that has a 14-day price (438 distinct markets), with 65 to 136 entrants a set: the published forecasts of a whole leaderboard sit beside the later prices and have never been scored against them |
+| `data/forecastbench/forecast-sets/` against `data/ledgers/m23-prices-14d.sqlite` (counted, not scored) | 665 set-question rows of M10's extract match a market whose 14-day price belongs to that set's own freeze (438 distinct markets; matching on the id alone gives 705, the 40 extra being the 2026-05-24 set's questions against a later set's price), with 62 to 126 entrants a set: the published forecasts of a whole leaderboard sit beside the later prices and have never been scored against them |
 | The OpenRouter key, `GET /api/v1/key` | Limit $1, usage $0: `:free` routes only, about 1,000 calls a day. No AskNews keys in the build environment |
 
 What twenty-four milestones add up to:
@@ -3830,8 +3830,9 @@ pass the validator.
    M16's ledgers before 2027-01-11. The calibrated pool is named as that
    date's follow-up.
 
-A question whose draw has not returned by the registered cutoff takes
-arm 1's value and is counted. The run stops at a registered call cap (two
+Arm 3 reuses arm 2's `nemotron-3-ultra` draw, so the newer route is the
+only extra call. A question whose draw has not returned by the registered
+cutoff takes arm 1's value and is counted. The run stops at a registered call cap (two
 calls a market question) and never starts on a day the shadow job has
 MiniBench questions open.
 
@@ -3867,7 +3868,7 @@ data/forecastbench/2026-12-06-llm.open.json --arm 1 --out DIR --check`;
 `make fbsubmit-dry-run` for the sample (about 80 free calls, about an
 hour; manual).
 
-### M27: Does the two-week price order a whole leaderboard?
+### M27: Does the two-week price order a whole leaderboard? And the first port on an open set
 
 **Question.** M23 found that a market's price 14 days on gives the same
 answer as the outcome for one pair of forecasters. Does it order every
@@ -3898,7 +3899,10 @@ at most 0.6. Augur's own rank moves by at most 10 places.
   `data/surrogate/m27-entrants.json` and re-run by `make eval`: M10's
   extract of every entrant's published forecasts joined to M23's price
   ledger under M23's eligibility rule (unresolved at freeze + 14 days),
-  imputed forecasts excluded as M10 excludes them.
+  imputed forecasts excluded as M10 excludes them. A price is joined only
+  to the set whose freeze it was read against (665 rows, not the 705 an
+  id-only join gives); a test proves a later set's price is never scored
+  against an earlier set's forecasts.
 - Ranks within a set, never across sets (entrant names change); intervals
   by bootstrap over markets; the two groups (shown the freeze price, not
   shown) reported apart, since the price endpoint favours the first
@@ -3910,9 +3914,42 @@ at most 0.6. Augur's own rank moves by at most 10 places.
   kept. If the 90% holds, the registration of the first port experiment on
   an open set (next round) may name the 14-day reading as its endpoint;
   if not, it may not.
+- The first port, recorded prospectively (the round's direction: port
+  nostreambot's free stack and test each part as a new arm). Behind a flag,
+  never uploaded, never a shadow contestant: on a fixed, seeded sample of
+  60 market questions of the first ForecastBench set released after this
+  milestone's registration commit, nostreambot's diverse briefings (three
+  research passes as of the set's release, one draw on each brief)
+  against Augur's default (one brief, three draws), both on the free
+  route, run on the same day, with the sample, the endpoint (the 14-day
+  price if the 90% above held, the outcome otherwise) and the decision
+  rule committed before the set exists. About 900 free calls, split over
+  two days inside `AUGUR_SHADOW_DAILY_CALLS`'s budget. The reading is
+  under To measure with its command and date; it is not made in this
+  milestone.
 
 **Command.** `augur surrogate --entrants --check`. No model call; about a
-minute.
+minute. The port's run: `augur backtest forecastbench --questions F
+--retrieval now --sample 60 ...` for both arms (manual, about two days).
+
+### Review of this round (2026-12-08)
+
+Re-run before merging: the shadow branch rebuild (43 exports, 3,636
+rows), `augur floor` for both candidates (56 by both, n = 0, not yet
+decidable), the refusal under `minibench-2026-11-30`, `augur anchor
+--reach` (3 of 30, P85 held), the posts API (0 of 60 resolved; 3, 42 and
+15 scheduled for 12-10, 12-11 and 12-12), the 2026-12-06 question set's
+counts by source, the OpenRouter key ($1 limit, $0 used), `make check`
+and the RESULTS.md figures quoted above all reproduce. Three corrections:
+the matched count is 665 per-set rows, not 705 (an id-only join pairs the
+2026-05-24 set with a later set's price), now a test in M27; entrants
+number 62 to 126 a set; and the pooled +0.0222 against Imputed includes
+DBnomics, which the 2026-12-06 set does not have, so the table now quotes
+FRED and ACLED alone. M26 now says arm 3 reuses arm 2's draw. M27 gains
+the round's first port (diverse briefings), recorded prospectively on an
+open set, because the round's direction asks for the free stack to be
+tested as a new arm and deferring every port left that direction
+unplanned.
 
 ### Considered and not planned
 
@@ -3921,7 +3958,7 @@ minute.
   reading on the recorded draws is already +0.010 [−0.003, +0.026], an
   interval that includes 0 cannot fail at this n, and M9 measured that
   draws on one brief disagree too little to predict error (AUROC 0.507).
-  It is the first port to run once M27 says which endpoint can read it.
+  It is now M27's prospective port, on an open set rather than C2.
 - *The other ports as default changes* (gap-fill research, time budgets,
   the resolution-source fetcher as a searcher): frozen until the
   2026-12-14 round's forecasts are recorded, and judged by the same
@@ -3995,7 +4032,7 @@ minute.
 - [x] M24: A numeric anchor from the series a question resolves on — not started before every question of the MiniBench round that follows `minibench-2026-11-16` has closed with its shadow forecasts recorded (`make shadow-read`); the registration committed first with the hashed title registry (Yahoo closes, ALFRED vintages, and at most three counter families recurring in at least three of the 97 titles, each one page read through Wayback captures dated at or before the open; every other title counted as unreached by class); the `anchor` arm (the last value dated at or before the open plus the series' own same-horizon changes on the 201-point CDF, at least 2% outside each open bound, no tail widening, abstaining below a fixed history), credited to nostreambot in NOTICE and the README; `augur anchor [--check]` in `make eval`: reach on the 97 numeric and discrete questions of the 2026-10-19, 11-02 and 11-16 rounds labelled in-sample, and on reached questions whose outcome the source publishes the baseline score against a uniform CDF and the share inside the 10% to 90% band, labelled descriptive; an `anchor` reference row in shadow ticks, written after the tick's other rows are pushed and under a time cap, never read by Augur, `stat` or `blend`. Done when a fake-server test proves a value dated after the open is refused, that the row is written last and that a slow source cannot delay or remove another row; `tests/test_leakage.py` passes on the anchor's ledger; RESULTS.md holds the reach table by class, the scored table with its n, each hypothesis marked, and under To measure the reach on the 2026-12-14 round from the frozen registry and the `anchor` row against the shadow template's CDF there, each with its command; the floor rule and every registration block are byte-identical.
 - [ ] M25: The resolution file's skeleton, and the first floor verdict (Q1) — the hypotheses committed before any outcome of the 2026-11-30 round is read; `augur resolve --skeleton --standings S --ledger L --out F` (one line per question of the snapshot with the resolution text and source the shadow ledger recorded, value and evidence pre-filled only where M24's registry reads the outcome from the source itself, every other line empty); `augur floor`, `augur resolve` and `augur shadowread` accepting the round's snapshot under its dated name while its slug is still `minibench`, with the floor rule's block and code path byte-identical. Done when a test proves the skeleton holds every question of a fixture round, that a pre-filled value dated outside the question's resolution day is not written, that `--manual-file` still refuses a line without evidence and a partial round, and that a snapshot of another round is still refused; RESULTS.md holds, from the public `ledger` branch only, the counts of lines filled by the code, by hand from the question's own page and left open, and `augur floor --round minibench-2026-11-30` for `--candidate augur` and `--candidate blend` beside the round's public `metac-nemotron-3-ultra+asknews` score with each hypothesis marked held, failed or not yet readable (the verdict whichever way it falls, or under To measure with its commands if an outcome could not be read from its source); and the README's "Next decision" row states the outcome and whether 2026-12-14 is a shadow round.
 - [ ] M26: Three registered arms for ForecastBench's tournament (Q5) — the registration (the three arms, the fallback, the call cap and cutoff, the predictions) committed and pushed before the 2026-12-20 question set exists; `augur fbsubmit --question-set F --arm 1|2|3 --out DIR [--check]`: arm 1 with no model (the set's freeze value on market questions, M21's composite X on dataset questions at every resolution date), arm 2 with one draw of the free route blended one-third on market questions, arm 3 with the equal-weight log-odds mean of the two free routes in the model's place; a validator of ForecastBench's file format and of the share of each half covered; nothing uploaded by the build. Done when the validator runs in `make check` on a fixture and refuses a missing id, a missing resolution date and a forecast outside [0, 1]; arm 1's file for the published 2026-12-06 set is committed and re-checked by `make eval` with no resolution file fetched; RESULTS.md holds arm 1 on the resolved corpus sets beside "stat-v1", "statistical-v1", the Imputed and the Naive Forecaster on the same instances with intervals, labelled seen data, the timed dry run of arms 2 and 3 on a fixed 40-question sample (minutes, calls, the share of draws returned in time, the projection for the whole set), each hypothesis marked, and the organiser's Brier Index under To measure; RELEASE.md lists the maintainer's registration and upload steps for 2026-12-20 and 2027-01-03; a test proves a run never reads a resolution set and never changes a shadow row.
-- [ ] M27: Does the two-week price order a whole leaderboard? — the registration committed first (the pairs, the thresholds, the groups, what the count of matched instances showed); `augur surrogate --entrants [--check]`: every ForecastBench entrant's published, non-imputed forecasts (M10's extract) scored against the outcome and against the market's price 14 days after the freeze on M23's eligible instances, ranks within each set, pairs of entrants with at least 30 shared instances, intervals by bootstrap over markets, entrants shown the freeze price reported apart, and a day-0 stand-in (the leave-one-out entrant median) as the control. Done when RESULTS.md holds, from `make eval` with no model call, the share of pairs the two endpoints order alike above and below a 0.02 Brier outcome difference by set and group with the pair counts, the rank correlation per set, the rank shift of the entrants shown the price, Augur's rank under both endpoints, each hypothesis marked held or failed, and one sentence saying whether a port run on an open question set may be read at 14 days; a test proves the refusal of the M14, M16, M18 and M21 ledgers still holds and that an imputed forecast is never scored.
+- [ ] M27: Does the two-week price order a whole leaderboard? And the first port on an open set — the registration committed first (the pairs, the thresholds, the groups, what the count of matched instances showed); `augur surrogate --entrants [--check]`: every ForecastBench entrant's published, non-imputed forecasts (M10's extract) scored against the outcome and against the market's price 14 days after the freeze on M23's eligible instances, ranks within each set, pairs of entrants with at least 30 shared instances, intervals by bootstrap over markets, entrants shown the freeze price reported apart, and a day-0 stand-in (the leave-one-out entrant median) as the control. Done when RESULTS.md holds, from `make eval` with no model call, the share of pairs the two endpoints order alike above and below a 0.02 Brier outcome difference by set and group with the pair counts, the rank correlation per set, the rank shift of the entrants shown the price, Augur's rank under both endpoints, each hypothesis marked held or failed, and one sentence saying whether a port run on an open question set may be read at 14 days; a test proves the refusal of the M14, M16, M18 and M21 ledgers still holds, that an imputed forecast is never scored and that a price is scored only against its own set's forecasts; and the first port (nostreambot's diverse briefings against the default, 60 seeded market questions of the first ForecastBench set released after the registration, behind a flag, never uploaded and never a shadow contestant) is registered with its endpoint and rule before that set exists, both arms are recorded in a committed ledger that `tests/test_leakage.py` scans, and its reading is under To measure with its command and date.
 
 **Plan changes, 2026-11-22 (M8, decided while building it).**
 
