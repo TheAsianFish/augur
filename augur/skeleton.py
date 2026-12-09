@@ -19,10 +19,13 @@ questions were open:
 * a value is written only when it is the source's figure for the day the
   question names, and that day lies between the question's open and its
   scheduled resolution; any other value is left out and the line says why.
+  A year-over-year or month-over-month figure the registry computes from
+  index levels is never written: the source publishes its own rounded one.
 
 A person fills every other line from the page the question names, with that
 page as the evidence URL and ``filled_by = hand``. Re-running the skeleton
-keeps every hand-filled line of the file it overwrites, so it can be run again
+keeps every line of the file it overwrites that holds a value or evidence
+not written by the code (marked ``hand`` if it was left unmarked), so it can be run again
 once more outcomes are public. ``--manual-file`` reads the skeleton as it reads
 a three-column file: a line whose value and evidence are both empty is left
 open, and the file is refused while any question the ledger forecast is open.
@@ -32,6 +35,7 @@ from __future__ import annotations
 
 import csv
 import io
+import itertools
 import json
 import re
 import sqlite3
@@ -41,6 +45,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Protocol
+from urllib.parse import parse_qs, urlsplit
 
 from augur.anchor import Match, Registry, match_title
 from augur.anchorfetch import Outcome
@@ -146,13 +151,24 @@ def names_registry_source(match: Match, urls: Sequence[str]) -> bool:
             for b in bare
         )
     if match.rule == "vintaged":
-        series = match.key.lower()
-        return any(
-            b.startswith(("fred.stlouisfed.org", "alfred.stlouisfed.org")) and series in b
-            for b in bare
-        )
+        return any(_names_series(u, match.key) for u in urls)
     page = _bare(match.url)
     return any(b == page or b.startswith(page + "/") for b in bare)
+
+
+def _names_series(url: str, series: str) -> bool:
+    """A FRED or ALFRED URL naming exactly ``series`` (``/series/ID`` or ``?id=ID``)."""
+    parts = urlsplit(url)
+    host = parts.netloc.lower().removeprefix("www.")
+    if host not in ("fred.stlouisfed.org", "alfred.stlouisfed.org"):
+        return False
+    wanted = series.upper()
+    segments = [s for s in parts.path.split("/") if s]
+    after_series = any(
+        a.lower() == "series" and b.upper() == wanted for a, b in itertools.pairwise(segments)
+    )
+    ids = [v.upper() for k, vs in parse_qs(parts.query).items() if k == "id" for v in vs]
+    return after_series or wanted in ids
 
 
 def _range(q: Question) -> str:
@@ -255,6 +271,12 @@ async def code_line(base: Line, q: Question, match: Match, reader: OutcomeReader
             note=f"registry: {described}; the question names {named}, not the registry's "
             "source, so it is read by hand",
         )
+    if match.rule == "vintaged" and match.transform != "level":
+        return replace(
+            base,
+            note=f"registry: {described}; the registry computes a {match.transform} figure from "
+            "index levels, not the figure the source publishes, so it is read by hand",
+        )
     early = day_problem(q, match, match.target)
     if early is not None:
         return replace(base, note=f"registry: {described}; {early}")
@@ -291,13 +313,16 @@ def read_skeleton(path: Path) -> list[Line]:
             continue
         if len(cells) != len(COLUMNS):
             raise AugurError(f"{path} line {reader.line_num}: {len(cells)} fields, not 12")
+        where = f"{path} line {reader.line_num}"
         body = dict(zip(COLUMNS, (c.strip() for c in cells), strict=True))
-        lines.append(
-            Line(
-                post_id=int(body.pop("post_id")),
-                **body,
+        post = body.pop("post_id")
+        if not post.isdigit():
+            raise AugurError(f"{where}: post_id {post!r} is not a number")
+        if body["filled_by"] not in FILLERS:
+            raise AugurError(
+                f"{where}: filled_by {body['filled_by']!r} is not one of code, hand or empty"
             )
-        )
+        lines.append(Line(post_id=int(post), **body))
     return lines
 
 
@@ -342,8 +367,9 @@ async def build(
         q = questions.get(rq.post_id)
         base = _base_line(rq.post_id, rq.title, q)
         held = (kept or {}).get(rq.post_id)
-        if held is not None and held.filled_by == HAND:
-            lines.append(held)
+        if held is not None and held.filled_by != CODE and not held.is_open:
+            # Whatever a person wrote is kept, marked or not; only the code's lines are re-read.
+            lines.append(held if held.filled_by == HAND else replace(held, filled_by=HAND))
             continue
         line = base
         if q is not None and q.type in ("numeric", "discrete"):

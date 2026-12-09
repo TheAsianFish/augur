@@ -361,3 +361,67 @@ def test_the_floor_rules_code_path_is_unchanged() -> None:
     """``floor.decide`` and what it calls in the module, byte for byte as registered."""
     source = "".join(inspect.getsource(f) for f in (floor.decide, floor._pool, floor._peer_average))
     assert hashlib.sha256(source.encode("utf-8")).hexdigest() == DECIDE_SHA256
+
+
+# -- review fixes ---------------------------------------------------------------------
+
+
+def _vintaged(key: str, transform: str) -> Match:
+    return Match("vintaged", key, key, DAY, "diff", "monthly", transform=transform)
+
+
+@pytest.mark.parametrize(
+    ("url", "named"),
+    [
+        ("https://fred.stlouisfed.org/series/PCEPI", True),
+        ("https://alfred.stlouisfed.org/series?seid=X&id=pcepi", True),
+        ("https://fred.stlouisfed.org/series/PCEPILFE", False),
+        ("https://fred.stlouisfed.org/graph/?id=PCEPILFE", False),
+        ("https://example.test/series/PCEPI", False),
+    ],
+)
+def test_a_vintaged_series_must_be_named_exactly(url: str, named: bool) -> None:
+    assert skeleton.names_registry_source(_vintaged("PCEPI", "level"), [url]) is named
+
+
+def test_a_computed_change_is_never_written() -> None:
+    q = question_from_post(POSTS[SPCX]).model_copy(
+        update={"resolution_criteria": "See https://fred.stlouisfed.org/series/PCEPI."}
+    )
+    reader = FakeReader()
+    line = asyncio.run(
+        skeleton.code_line(skeleton.Line(post_id=SPCX), q, _vintaged("PCEPI", "yoy"), reader)
+    )
+    assert line.is_open
+    assert "read by hand" in line.note
+    assert reader.asked == []
+
+
+def test_a_rerun_keeps_a_line_a_person_filled_without_marking_it(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    lines, _ = _build(tmp_path, None)
+    edited = [
+        replace(x, value="61254", evidence=PAGE.format(BTC)) if x.post_id == BTC else x
+        for x in lines
+    ]
+    again, _ = asyncio.run(
+        skeleton.build(
+            _snapshot(),
+            [tmp_path / "shadow.sqlite"],
+            load_registry(),
+            FakeReader(),
+            kept={x.post_id: x for x in edited},
+        )
+    )
+    by = _by_post(again)
+    assert (by[BTC].value, by[BTC].filled_by) == ("61254", skeleton.HAND)
+
+
+def test_an_unknown_filler_is_refused(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    lines, _ = _build(tmp_path, None)
+    path = _write(tmp_path, [replace(lines[0], filled_by="me")])
+    with pytest.raises(AugurError, match="filled_by 'me' is not one of"):
+        skeleton.read_skeleton(path)
