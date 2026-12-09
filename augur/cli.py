@@ -49,13 +49,14 @@ from augur.backtest import (
     read_queries,
     run_forecastbench,
     sample,
+    seeded_sample,
     write_queries,
 )
 from augur.clock import Clock, SystemClock, parse_iso
 from augur.config import Settings
 from augur.errors import AugurError, ConfigError, MissingCredentialsError
 from augur.export import export_jsonl
-from augur.forecastbench import FBQuestion, load_open_set, load_set
+from augur.forecastbench import FBMarketQuestion, load_open_set, load_set
 from augur.importer import import_exports
 from augur.judge import judge_arm
 from augur.leakage import scan_ledger
@@ -330,6 +331,24 @@ def _parser() -> argparse.ArgumentParser:
         "--label",
         default="",
         help="with --research-from: a suffix naming this run's arm in the ledger",
+    )
+    fb.add_argument(
+        "--seeded-sample",
+        type=int,
+        metavar="N",
+        help="M27's registered sample: the Polymarket and Manifold questions sorted by "
+        "(source, id), then random.Random(20261119).sample of N (all if fewer), run in the "
+        "sampled order; not with --sample",
+    )
+    fb.add_argument(
+        "--briefs",
+        type=int,
+        default=1,
+        metavar="K",
+        help="with --retrieval open: K research passes a question (M27's arm B), pass k "
+        "planned and written at temperature 0.7 with seed k, member k drawing once on brief k; "
+        "AUGUR_FORECASTERS must equal K (refused otherwise). 1 (the default) is one brief "
+        "shared by every draw",
     )
     gk = bt_sub.add_parser(
         "gkg-index",
@@ -1031,6 +1050,15 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
         raise ConfigError(
             "--passes 2 needs --retrieval open or now: there is no research to deepen"
         )
+    if args.sample is not None and args.seeded_sample is not None:
+        raise ConfigError("--sample and --seeded-sample are two samples; pass one")
+    if args.briefs != 1 and args.retrieval != "open":
+        raise ConfigError("--briefs K needs --retrieval open: each brief is a research pass")
+    if args.briefs > 1 and settings.forecasters != args.briefs:
+        raise ConfigError(
+            f"--briefs {args.briefs} draws one member on each brief, so AUGUR_FORECASTERS "
+            f"must be {args.briefs} (it is {settings.forecasters})"
+        )
     if settings.is_replay:
         raise ConfigError("a backtest needs a live model; set AUGUR_PROVIDER or the chains")
     answering = settings.chains()["forecast"][0]
@@ -1045,9 +1073,7 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
         return await _backtest_open(args, settings, released, ledger_path)
     report = load_set(args.questions, args.resolutions, released=released, limit=args.limit)
     print("\n".join(report.lines()))
-    questions = sample(report.kept, args.sample)
-    if args.sample is not None:
-        print(f"  sample  {len(questions):>4} (first {args.sample} by question id)")
+    questions = _sampled(args, report.kept)
     clock = PinnedClock(SystemClock().now())
     tournament = f"forecastbench:{report.question_set}"
     research = None
@@ -1098,26 +1124,60 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
     return 1 if result.failed else 0
 
 
+def _sampled[Q: FBMarketQuestion](args: argparse.Namespace, kept: list[Q]) -> list[Q]:
+    """``--seeded-sample`` (M27's registered sample) or ``--sample`` (the first N by id)."""
+    if args.seeded_sample is not None:
+        questions = seeded_sample(kept, args.seeded_sample)
+        print(
+            f"  sample  {len(questions):>4} (seeded: {args.seeded_sample} of the Polymarket "
+            "and Manifold questions, random.Random(20261119))"
+        )
+        return questions
+    questions = sample(kept, args.sample)
+    if args.sample is not None:
+        print(f"  sample  {len(questions):>4} (first {args.sample} by question id)")
+    return questions
+
+
 async def _backtest_open(
     args: argparse.Namespace, settings: Settings, released: date, ledger_path: Path
 ) -> int:
-    """M16: forecast a set whose resolutions are not published yet, with no retrieval."""
+    """M16: forecast a set whose resolutions are not published yet.
+
+    With no retrieval (M16), or M27's ports: ``--retrieval open`` (one brief, or
+    ``--briefs K``), every source as of the question's freeze instant through the
+    leakage gate, in a backtest run. Nothing that needs a recorded or leaky arm runs here.
+    """
     if (
-        args.retrieval != "none"
+        args.retrieval == "now"
         or args.plan_out is not None
         or args.research_from is not None
         or args.prices is not None
+        or args.add_to is not None
+        or args.loop
+        or args.passes != 1
     ):
         raise ConfigError(
-            "without --resolutions only the no-retrieval arm runs (a prospective backtest); "
-            "drop --retrieval, --plan-out, --research-from and --prices, or pass the "
+            "without --resolutions only the no-retrieval arm and --retrieval open (one pass, "
+            "or --briefs K) run on an open set; drop --retrieval now, --plan-out, "
+            "--research-from, --prices, --add-to, --loop and --passes 2, or pass the "
             "resolution set"
         )
     report = load_open_set(args.questions, released=released)
     print("\n".join(report.lines()))
-    questions = sample(report.kept, args.sample)
+    questions = _sampled(args, report.kept)
     if args.limit is not None:
         questions = questions[: args.limit]
+    tournament = f"forecastbench:{report.question_set}"
+    if args.retrieval == "open":
+        return await _backtest_research(
+            args,
+            settings,
+            questions,
+            tournament,
+            ledger_path,
+            extra={"resolutions": "not published when forecast"},
+        )
     clock = PinnedClock(SystemClock().now())
     async with default_http_client() as http:
         router = build_router(settings, http, load_snapshot(), SystemClock())
@@ -1125,7 +1185,7 @@ async def _backtest_open(
             try:
                 result = await run_forecastbench(
                     questions=questions,
-                    tournament=f"forecastbench:{report.question_set}",
+                    tournament=tournament,
                     settings=settings,
                     router=router,
                     ledger=ledger,
@@ -1194,9 +1254,10 @@ def _backtest_searchers(
 async def _backtest_research(
     args: argparse.Namespace,
     settings: Settings,
-    questions: list[FBQuestion],
+    questions: Sequence[FBMarketQuestion],
     tournament: str,
     ledger_path: Path,
+    extra: dict[str, object] | None = None,
 ) -> int:
     """Q2's arms and the research loop: plan, or research as of open or now, then forecast."""
     queries: dict[int, list[str]] | None = None
@@ -1251,6 +1312,7 @@ async def _backtest_research(
                     passes=args.passes,
                     base=base,
                     per_query=1 if base is not None else 2,
+                    briefs=args.briefs,
                 )
                 result = await run_forecastbench(
                     questions=questions,
@@ -1262,7 +1324,8 @@ async def _backtest_research(
                     code_version=code_version(),
                     retrieval=retrieval,
                     wall_clock=SystemClock(),
-                    extra_settings={"queries_file": str(args.queries) if args.queries else None},
+                    extra_settings={"queries_file": str(args.queries) if args.queries else None}
+                    | (extra or {}),
                 )
         finally:
             await router.aclose()
