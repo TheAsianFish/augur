@@ -3522,8 +3522,10 @@ def render_fbsubmit(root: Path) -> str:
     dry = root / M26_DIR / "dry-run" / "dry-run-arm3.json"
     out += ["", "| Prediction | Reading | Status |", "|---|---|---|"]
     for pid, statement, value, verdict, x in rows:
-        beside = f"; M21's X: {x['value']:+.4f}, {x['verdict']}" if x else ""
-        shown = f"{value:.4f}" if pid == "P95" else f"{value:+.4f}"
+        x_value = "no data" if x is None or x["value"] is None else f"{x['value']:+.4f}"
+        beside = f"; M21's X: {x_value}, {x['verdict']}" if x else ""
+        sign = "" if pid == "P95" else "+"
+        shown = "no data" if value is None else f"{value:{sign}.4f}"
         out.append(
             f"| {pid}: {statement} (seen data) | {shown}{beside} | **{verdict.capitalize()}** |"
         )
