@@ -3888,6 +3888,89 @@ data/forecastbench/2026-12-06-llm.open.json --arm 1 --out DIR --check`;
 `make fbsubmit-dry-run` for the sample (about 80 free calls, about an
 hour; manual).
 
+<!-- m26-registration:begin -->
+**Registration (committed on 2026-12-09, before ForecastBench's
+2026-12-20 question set exists, and pushed with the milestone's branch;
+nothing below is run before this commit).**
+
+1. *The two halves.* A question whose `source` is `kalshi`, `manifold`,
+   `metaculus` or `polymarket` is a market question; every other question
+   is a dataset question. A market question gets one forecast with
+   `resolution_date` null; a dataset question gets one forecast at each
+   date its `resolution_dates` lists.
+2. *Arm 1, no model.* A market question's forecast is the question set's
+   own `freeze_datetime_value`, unchanged; a value that does not parse as
+   a number in [0, 1] is replaced by 0.5 and counted. A dataset question's
+   forecast is M21's composite X, computed by `augur.fbtemplate.arms` from
+   the pin's inputs alone (M15's extract and M18's hold-out, an outcome
+   dated D known at the set's freeze F only if D + 14 days is on or before
+   F's day), with the question's template key by M21's rule (the first
+   line of its text) and the same value at every resolution date. A
+   Meteo-France question takes B, since S needs observations no committed
+   ledger holds for a new set.
+3. *Arm 2.* Dataset questions as arm 1. A market question's forecast is
+   `augur.replay.blend(m, f)`: sigmoid(⅓ logit(m) + ⅔ logit(f)), both
+   clipped to [0.01, 0.99], where f is arm 1's value and m is one draw of
+   `openrouter:nvidia/nemotron-3-ultra-550b-a55b:free` with Augur's
+   forecaster prompt on the question as posed (no retrieval, no price
+   shown, the clock pinned at the freeze instant, member 0, seed 0).
+4. *Arm 3.* As arm 2, with m the equal-weight mean in log-odds of the
+   draws that returned from `nemotron-3-ultra` (arm 2's draw, reused, never
+   drawn twice) and from
+   `openrouter:nvidia/nemotron-3.5-super-vl:free` (member 0, seed 0).
+   Uncalibrated.
+5. *The fallback.* A market question with no draw returned in time
+   (failed, unparsed, cut off or not started) takes arm 1's value: in arm
+   2 when its one draw is missing, in arm 3 when both are. Each file
+   counts its fallbacks.
+6. *The cutoff and the cap.* No question starts after 20:00 UTC on the
+   forecast due date (a dry run: 20 hours after it starts), and a draw
+   still running then is cancelled, not waited for. Each route makes at
+   most one forecast draw per market question. Before its first call the
+   run reads the OpenRouter key's free requests remaining today and does
+   not start unless they cover its planned calls (one per route per market
+   question not yet drawn) plus 300 kept for the shadow job. (This
+   replaces the plan's "never starts on a day the shadow job has MiniBench
+   questions open": the two share one daily allowance, and the 2026-12-14
+   round may still have open questions on 2026-12-20.)
+7. *Upload.* Arm N is forecast set N (`<due date>.<organization>.<N>.json`),
+   with `model` "augur arm 1: freeze value + template rates (no model)",
+   "augur arm 2: nemotron-3-ultra, 1/3 blend with the freeze value" and
+   "ensemble (augur arm 3: nemotron-3-ultra + nemotron-3.5-super-vl, 1/3
+   blend with the freeze value)", for the 2026-12-20 and 2027-01-03 sets.
+   A file is uploaded only if `augur fbsubmit --check` passes it: every
+   market id, every dataset id at every listed date, every forecast a
+   number in [0, 1]. If arm 2 or 3 cannot run inside items 5 and 6, that
+   round uploads the arms that can, and the missing one is recorded.
+8. *Never.* No run reads a resolution set, and none writes to a ledger
+   holding a row of any other experiment (the shadow ledgers included).
+
+**Predictions.** On the resolved corpus sets (seen data, labelled so):
+
+- P93: on M21's corpus dataset instances, arm 1 − Imputed lies in
+  [0, +0.03] Brier (pooled point, instances where Imputed published).
+- P94: on the instances "stat-v1" published, arm 1 − "stat-v1" lies in
+  [−0.012, +0.012] Brier on the dataset half.
+- P95: arm 1's market half (the freeze value) scores at most 0.11 Brier
+  on C4's market instances.
+
+Prospective, on the 2026-12-20 and 2027-01-03 sets, read when the
+organiser publishes their resolutions and its leaderboard lists the
+entries (each reading names the file's commit; a reading before every
+market question has resolved is a progress reading):
+
+- P96: arm 2 − arm 1 on the resolved market questions lies in
+  [0.00, +0.03] Brier.
+- P97: arm 3 − arm 2 on the resolved market questions is at most 0.
+- P98: arm 1's overall Brier Index lies between the Naive Forecaster's
+  and "stat-v1"'s on the organiser's tournament leaderboard.
+
+On the dry run (40 market questions of the 2026-12-06 set, the first 40
+by `augur.backtest.sample`'s order, both routes):
+
+- P99: at least 90% of the draws return inside the cutoff.
+<!-- m26-registration:end -->
+
 ### M27: Does the two-week price order a whole leaderboard? And the first port on an open set
 
 **Question.** M23 found that a market's price 14 days on gives the same
