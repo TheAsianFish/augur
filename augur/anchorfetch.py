@@ -179,6 +179,8 @@ class Outcome:
     value: float | None
     evidence: str
     read_at: datetime
+    day: date | None = None
+    """The day (or the period's first day) the value is the source's figure for."""
 
 
 class AnchorFetcher:
@@ -415,7 +417,7 @@ class AnchorFetcher:
             )
             for o in series.observations:
                 if o.day == match.target:
-                    return Outcome(o.close, f"{series.url} close of {o.day}", now)
+                    return Outcome(o.close, f"{series.url} close of {o.day}", now, o.day)
             return Outcome(None, f"{symbol}: no close on {match.target}", now)
         if match.rule == "vintaged":
             day = ensure_utc(opened).date()
@@ -428,7 +430,9 @@ class AnchorFetcher:
                 )
                 if match.target in values:
                     url = f"{self._alfred_url}?id={match.key}&vintage_date={day.isoformat()}"
-                    return Outcome(values[match.target], f"{url} (first vintage holding it)", now)
+                    return Outcome(
+                        values[match.target], f"{url} (first vintage holding it)", now, match.target
+                    )
                 day += timedelta(days=1)
             return Outcome(None, f"{match.key}: no vintage to {last} holds {match.target}", now)
         start = midnight_after(match.target)
@@ -438,11 +442,13 @@ class AnchorFetcher:
                 continue
             value = PARSERS[match.parser](page, at).get(match.target)
             if value is not None:
-                return Outcome(value, f"{self._root}{stamp}/{match.url}", now)
+                return Outcome(value, f"{self._root}{stamp}/{match.url}", now, match.target)
         if match.parser == "hormuz-daily-csv":
             response = await self._get(match.url)
             if response.status_code == 200:
                 value = parse_hormuz_csv(response.text, now).get(match.target)
                 if value is not None:
-                    return Outcome(value, f"{match.url} (live, fetched {to_iso(now)})", now)
+                    return Outcome(
+                        value, f"{match.url} (live, fetched {to_iso(now)})", now, match.target
+                    )
         return Outcome(None, f"{match.url}: no capture after {match.target} holds it", now)
