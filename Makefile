@@ -58,6 +58,7 @@ eval: ## Offline and free: scan every committed ledger, re-score the backtest, c
 	$(UV) run augur readers --check
 	$(UV) run augur earlyread --check
 	$(UV) run augur surrogate --check
+	$(UV) run augur surrogate --entrants --check
 	$(UV) run augur anchor --check
 	for f in data/shadow/*.json; do [ -e "$$f" ] || continue; \
 		$(UV) run augur shadowread --round "$$(basename "$$f" .json)" --check || exit 1; done

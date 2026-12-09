@@ -18,6 +18,7 @@ from augur import (
     baseline,
     diagram,
     earlyread,
+    entrants,
     fbcompare,
     fbdataset,
     fbdataset_eval,
@@ -555,7 +556,17 @@ def _parser() -> argparse.ArgumentParser:
             "reads (M14, M16, M18, M21) is refused with exit 2 before any forecast is read."
         ),
     )
-    sg.add_argument("--out", type=Path, default=surrogate.SNAPSHOT)
+    sg.add_argument(
+        "--out",
+        type=Path,
+        help=f"default {surrogate.SNAPSHOT}, or {entrants.SNAPSHOT} with --entrants",
+    )
+    sg.add_argument(
+        "--entrants",
+        action="store_true",
+        help="M27: every ForecastBench entrant of C4's sets under the outcome, the 14-day "
+        "price and a day-0 stand-in: pairs ordered alike, ranks, P100 to P105",
+    )
     sg.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
     )
@@ -577,6 +588,22 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         default=surrogate.PRICES_LEDGER,
         help=f"the later prices (default {surrogate.PRICES_LEDGER})",
+    )
+    sg.add_argument(
+        "--outcome",
+        action="store_true",
+        help="with --ledger: every resolved question both arms forecast, on the outcome only "
+        "(M27's port reading, P106)",
+    )
+    sg.add_argument(
+        "--questions",
+        type=Path,
+        help="with --outcome: an open set's question file (<date>-llm.open.json)",
+    )
+    sg.add_argument(
+        "--resolutions",
+        type=Path,
+        help="with --outcome: its resolution file (<date>_resolution_set.open.json)",
     )
 
     sr = sub.add_parser(
@@ -1446,9 +1473,31 @@ def _shadowread(args: argparse.Namespace) -> int:
 
 def _surrogate(args: argparse.Namespace) -> int:
     today = SystemClock().now().date()
+    if args.entrants:
+        if args.ledger or args.arm:
+            raise ConfigError("--entrants reads C4's sets and M10's extract; drop --ledger, --arm")
+        surrogate.guard([args.prices, Path(fbcompare.SETS_DIR)], today)
+        snap = entrants.snapshot(Path.cwd())
+        print(entrants.summary(snap))
+        return _write_or_check(entrants.dumps(snap), args.out or entrants.SNAPSHOT, args.check)
     if args.ledger:
         if len(args.arm) != 2:
             raise ConfigError("--ledger needs two --arm tournaments: A, then B")
+        if args.outcome:
+            print(
+                surrogate.dumps(
+                    surrogate.outcome_pair(
+                        Path.cwd(),
+                        args.ledger,
+                        args.arm[0],
+                        args.arm[1],
+                        today=today,
+                        sets=_open_set_files(args),
+                    )
+                ),
+                end="",
+            )
+            return 0
         result = surrogate.ledger_pair(
             Path.cwd(), args.ledger, args.arm[0], args.arm[1], prices_path=args.prices, today=today
         )
@@ -1458,8 +1507,19 @@ def _surrogate(args: argparse.Namespace) -> int:
         raise ConfigError("--arm needs --ledger")
     surrogate.guard([args.prices], today)
     text = surrogate.dumps(surrogate.snapshot(Path.cwd()))
-    out: Path = args.out
-    if args.check:
+    return _write_or_check(text, args.out or surrogate.SNAPSHOT, args.check)
+
+
+def _open_set_files(args: argparse.Namespace) -> tuple[Path, Path] | None:
+    if (args.questions is None) != (args.resolutions is None):
+        raise ConfigError("--questions and --resolutions go together")
+    if args.questions is None:
+        return None
+    return (args.questions, args.resolutions)
+
+
+def _write_or_check(text: str, out: Path, check: bool) -> int:
+    if check:
         if not out.exists() or out.read_text(encoding="utf-8") != text:
             print(f"{out} differs from a fresh run; run augur surrogate")
             return 1

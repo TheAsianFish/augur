@@ -30,6 +30,7 @@ from typing import Any
 
 from augur import (
     earlyread,
+    entrants,
     fbcompare,
     fbdataset,
     fbdataset_eval,
@@ -3642,6 +3643,129 @@ def render_anchor(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+M27_REGISTRATION = re.compile(
+    r"<!-- m27-registration:begin -->\n(?P<body>.*?)<!-- m27-registration:end -->", re.S
+)
+
+
+def render_m27_registration(root: Path) -> str:
+    """M27's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M27_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m27-registration block")
+    return m.group("body")
+
+
+def _m27_share(c: dict[str, Any]) -> str:
+    if not c["n"]:
+        return "none"
+    text = f"{c['alike']:,}/{c['n']:,} = {c['share']:.3f}"
+    if c.get("low") is not None:
+        text += f" [{c['low']:.3f}, {c['high']:.3f}]"
+    return text
+
+
+def _m27_rho(r: dict[str, Any]) -> str:
+    return f"{r['point']:.3f} [{r['low']:.3f}, {r['high']:.3f}]"
+
+
+def _m27_count(c: dict[str, Any]) -> str:
+    return f"{c['alike']}/{c['n']}" if c["n"] else "–"
+
+
+def render_entrants(root: Path) -> str:
+    path = root / entrants.SNAPSHOT
+    if not path.exists():
+        return "M27's reading has not been run (`augur surrogate --entrants`).\n"
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    sets = snap["sets"]
+    readable = [s for s in sets if s["readable"]["ranks"]]
+    out = [
+        f"Every ForecastBench entrant of C4's sets (M10's extract of the published forecast "
+        f"sets, imputed forecasts dropped in every group) on M23's eligible instances: "
+        f"Polymarket and Manifold questions still unresolved {snap['at_days']} days after the "
+        f"freeze, with the market's own price then. An entrant is ranked, and two compared, on "
+        f"at least {snap['min_shared']} shared instances; a pair *orders alike* when the mean "
+        f"Brier difference against the price has the sign of the one against the outcome "
+        f"(a zero is not alike). "
+        f"*Large*: an outcome difference of at least {snap['band']} Brier. Intervals: "
+        f"{int(100 * snap['level'])}% percentile, {snap['resamples']:,} resamples of the set's "
+        f"markets (seed {snap['seed']}), the pairs and their bands held. ρ: Spearman between "
+        f"the entrants' mean scores under the outcome and under the price (or the day-0 "
+        f"stand-in, the median of the other entrants' forecasts). Augur is {snap['augur']}. "
+        "`augur surrogate --entrants`, no model call, $0.",
+        "",
+        "| Set | Eligible | Ranked (shown / not / external / baseline) "
+        "| Large pairs alike [90%] | Small pairs alike [90%] | ρ price [90%] "
+        "| ρ day-0 [90%] | Augur's rank: outcome → price (of N) [rise 90%] |",
+        "|---|---:|---|---|---|---|---|---|",
+    ]
+    for s in sets:
+        if not s["readable"]["ranks"]:
+            out.append(
+                f"| {s['set']} | {s['eligible']} | {s['ranked']} | not readable (fewer than "
+                f"{entrants.MIN_RANKED} entrants with {snap['min_shared']} eligible instances) "
+                "| | | | |"
+            )
+            continue
+        c = s["ranked_by_class"]
+        a = s["augur"]
+        out.append(
+            f"| {s['set']} | {s['eligible']} | {s['ranked']} ({c['shown']} / {c['not shown']} "
+            f"/ {c['external']} / {c['baseline']}) | {_m27_share(s['pairs']['large'])} "
+            f"| {_m27_share(s['pairs']['small'])} | {_m27_rho(s['rho_price'])} "
+            f"| {_m27_rho(s['rho_day0'])} | {a['rank_outcome']} → {a['rank_price']} "
+            f"(of {a['of']}) [{a['low']:+g}, {a['high']:+g}] |"
+        )
+    out += [
+        "",
+        "By pair group (pairs alike / pairs; large, then small). *Neither shown*: two of "
+        "ForecastBench's zero-shot runs without the freeze value; *both shown*: two with it; "
+        "*one shown*: one of each; *other*: an external entry or a baseline in the pair.",
+        "",
+        "| Set | Neither shown | Both shown | One shown | Other |",
+        "|---|---|---|---|---|",
+    ]
+    for s in readable:
+        g = s["by_group"]
+        cells = " | ".join(
+            f"{_m27_count(g[k]['large'])}; {_m27_count(g[k]['small'])}"
+            for k in entrants.PAIR_GROUPS
+        )
+        out.append(f"| {s['set']} | {cells} |")
+    out += [
+        "",
+        "Rank rise under the price (outcome rank − price rank, places), median by class, and "
+        "(post hoc, not registered) the day-0 stand-in's agreement with the outcome on the "
+        "same pairs, beside the price's:",
+        "",
+        "| Set | Shown | Not shown | External | Baseline "
+        "| Large alike: price / day-0 | Small alike: price / day-0 |",
+        "|---|---:|---:|---:|---:|---|---|",
+    ]
+    for s in readable:
+        m = s["median_rise"]
+        cells = " | ".join("–" if m[k] is None else f"{m[k]:+g}" for k in entrants.CLASSES)
+        ph = s["post_hoc_day0_pairs"]
+        out.append(
+            f"| {s['set']} | {cells} "
+            f"| {_m27_count(s['pairs']['large'])} / {_m27_count(ph['large'])} "
+            f"| {_m27_count(s['pairs']['small'])} / {_m27_count(ph['small'])} |"
+        )
+    out += [
+        "",
+        "Predictions registered before any entrant was scored (PLAN.md, m27-registration):",
+        "",
+        "| | Verdict | Reading |",
+        "|---|---|---|",
+    ]
+    for pid, v in snap["hypotheses"].items():
+        out.append(f"| {pid} | {v['verdict']} | {v['why']} |")
+    out += ["", f"**The decision for ports.** {snap['decision']['sentence']}"]
+    return "\n".join(out) + "\n"
+
+
 BLOCKS: dict[str, Block] = {
     b.name: b
     for b in (
@@ -3689,6 +3813,8 @@ BLOCKS: dict[str, Block] = {
         Block("anchor", render_anchor),
         Block("m26-registration", render_m26_registration),
         Block("fbsubmit", render_fbsubmit),
+        Block("m27-registration", render_m27_registration),
+        Block("entrants", render_entrants),
     )
 }
 
