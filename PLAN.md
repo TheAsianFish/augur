@@ -3756,6 +3756,7 @@ What twenty-four milestones add up to:
 **Question.** What does the registered floor rule say on the 2026-11-30
 round, for Augur's aggregate and for the blend?
 
+<!-- m25-registration:begin -->
 **Hypotheses (registered in the milestone's first commit, before any
 outcome is read).** At least 50 of the 56 questions with both forecasts
 are scored (the rest annulled or unresolved on the reading day). The
@@ -3764,6 +3765,14 @@ Augur's mean head-to-head against the shadow template lies in [−5, +8]
 with a 90% interval that includes 0, so the verdict is "not admitted" for
 both candidates. The blend's head-to-head against Augur alone (P39) is
 above 0.
+<!-- m25-registration:end -->
+
+The block's four predictions are numbered in the order written: P89 (at
+least 50 of the 56 scored), P90 (the registry pre-fills at most 3 of the
+30), P91 (the head-to-head in [−5, +8], its interval holding 0, "not
+admitted" for both candidates) and P92 (P39 above 0). Each is read from the
+two `augur floor` commands below and the skeleton's counts, and marked held,
+failed or not yet readable in RESULTS.md.
 
 **Design.**
 
