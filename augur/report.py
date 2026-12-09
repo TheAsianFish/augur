@@ -3693,7 +3693,7 @@ def render_entrants(root: Path) -> str:
         f"{int(100 * snap['level'])}% percentile, {snap['resamples']:,} resamples of the set's "
         f"markets (seed {snap['seed']}), the pairs and their bands held. ρ: Spearman between "
         f"the entrants' mean scores under the outcome and under the price (or the day-0 "
-        f"stand-in, the median of the other entrants' forecasts). Augur is {snap['augur']}. "
+        f"stand-in, the median of the other entrants' forecasts). Augur's row: {snap['augur']}. "
         "`augur surrogate --entrants`, no model call, $0.",
         "",
         "| Set | Eligible | Ranked (shown / not / external / baseline) "
