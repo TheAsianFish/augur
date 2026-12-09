@@ -171,6 +171,35 @@ uv run augur backtest dataset-closes    # the stocks' closes as of each freeze i
 uv run augur fbcompare --check          # M10's, M15's, M18's and M21's same-instance rows, as make eval runs them
 ```
 
+## Three forecast sets for ForecastBench's tournament (M26)
+
+Every ForecastBench number Augur had was scored by Augur. ForecastBench
+scores outside entries itself, for free, every two weeks, so the cheapest
+number nobody can dispute is an upload. `augur fbsubmit` writes three
+registered forecast sets for a published question set: arm 1 with no
+model (the set's freeze value on market questions, M21's template rates on
+dataset questions), arm 2 with one free-model draw blended in at one third,
+and arm 3 with two free models pooled in log-odds. A validator checks every
+file against the organiser's format and the coverage of each half before
+the maintainer uploads it, and the draws run under a registered cutoff, a
+one-draw cap and a check of the key's daily allowance, in a ledger of
+their own. Nothing in the repository uploads.
+
+On seen corpus sets arm 1's market half (the freeze value) is worse than
+ForecastBench's own Naive and Imputed Forecasters, because they read the
+price on the due date and the freeze value is ten days older. Its dataset
+half is far ahead of both baselines but behind "stat-v1". On the 2026-12-06
+set more than half of its dataset forecasts are 0.5: the set's stock and
+search-trend templates have no history in the files M21 was pinned on. The
+predictions (P93 to P99) were committed before any of this was run; the
+three seen-data ones failed.
+
+```sh
+uv run augur fbsubmit --question-set data/forecastbench/m26/2026-12-06-llm.json --arm 1 --out data/forecastbench/m26/arm1 --check
+uv run augur fbsubmit --seen --check
+make fbsubmit-dry-run
+```
+
 ## The resolution file, and the first floor verdict (M25)
 
 The floor rule decides from resolved shadow questions, but a bot token sees
@@ -302,6 +331,7 @@ Details, commands and raw output are in [RESULTS.md](../RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M26, three registered forecast sets for ForecastBench's tournament (`augur fbsubmit`; arm 1 no model, arms 2 and 3 on free routes, $0; P93 to P99 registered first) | Arm 1's file for the 2026-12-06 set is valid (1,492 forecasts, every id and date); 138 of its 250 dataset questions get 0.5 (no template history). On seen corpus sets the freeze value scores 0.1200 on C4's 920 market instances, behind the Naive (0.1067) and Imputed (0.1047) Forecasters, level with "statistical-v1" (+0.0024 [−0.0055, +0.0091]) and behind "stat-v1" (+0.0193); the dataset half beats Imputed by 0.056 and trails "stat-v1" by 0.036. P93 to P95 failed. Dry run of arms 2 and 3 on 40 market questions: 80 of 80 draws in time, 26.5 min, about 162 min projected for 245 (P99 held). P96 to P98 read from the organiser's scores after the 2026-12-20 and 2027-01-03 uploads |
 | M25, the round's resolution file and the floor rule on the 2026-11-30 round (`augur resolve --skeleton`, `augur floor`, no model, $0; P89 to P92 registered first) | 60 lines: 0 filled by the code, 0 by hand, 60 open (56 forecast by both); n = 0 scored, "not yet decidable" for both candidates on 2026-12-09 (no outcome public); P90 held (only 2 of the 30 can ever be filled by the code), P89, P91 and P92 not yet readable |
 | M24, a no-model numeric anchor from the series a question resolves on (`augur anchor`, keyless apart from the posts, no model, $0; P84 to P88 registered first) | In-sample on 97 titles of three rounds: 22 reached (12 quoted, 4 US prints, 6 counters), 21 forecast (P84, 15 to 20, failed); on 18 with an outcome, mean baseline score +24.44 (P86 held) and 16 of 18 inside the 10% to 90% band (P87 held); 0 leakage violations. P85 and P88 read on the 2026-12-14 round |
 | M23, a market's price 14 days after the freeze as the endpoint for a comparison (`make backtest-surrogate`, keyless, no model, $0; P80 to P83 registered first) | On C4's 442 instances still open at freeze + 14 days, Augur − base rate is +0.0219 [-0.0072, +0.0519] on outcomes and +0.0108 [-0.0088, +0.0307] on the later price; gap -0.0111 [-0.0335, +0.0104]; spread ratio 0.678; P80 to P82 held, P83 failed (the head-count gap is narrower than ±0.02) |

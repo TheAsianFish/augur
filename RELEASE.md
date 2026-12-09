@@ -218,3 +218,84 @@ three hours, keeps the secrets in a root-readable file and appends to a log:
 `docker run --rm -v augur-data:/data augur-forecast:0.1.0 ledger export /data/augur.db /data/augur.jsonl`.
 Do not run the container and the scheduled workflow against the same
 tournament with `--submit`: one bot account, one schedule.
+
+## ForecastBench's tournament (M26: three registered forecast sets)
+
+ForecastBench scores any team's forecast set on its fortnightly question
+sets, for free. Augur enters three registered arms (PLAN.md,
+`m26-registration`): arm 1 with no model, arm 2 with one draw of the free
+`nemotron-3-ultra` route blended in at one third, and arm 3 with the
+log-odds mean of `nemotron-3-ultra` and `nemotron-3.5-super-vl`. Nothing
+in the repository uploads; the upload is the maintainer's, from their own
+bucket.
+
+### Once, by 2026-12-17 (the maintainer)
+
+1. Register the team at <https://register.forecastbench.org/>. Within 24
+   hours the organiser emails a folder on a GCP Cloud Storage bucket, the
+   next forecast due date and an anonymous organization name
+   (`Anonymous N`).
+2. Log in to GCP and upload a test file to the folder, as the wiki asks
+   ("How to submit to ForecastBench").
+3. Decide the organization name once. An anonymous entry uses `Anonymous
+   N` for both `organization` and `model_organization`, and its files are
+   named `<due>.anonymous-N.<arm>.json`; `augur fbsubmit` does both when
+   `--organization "Anonymous N"` (or `AUGUR_FB_ORGANIZATION`) is set. The
+   `model` strings are fixed by the registration and cannot be changed
+   once posted.
+4. The OpenRouter key is the same one the shadow job uses. Arms 2 and 3
+   refuse to start unless the key's free requests left that day cover
+   their calls (one per route per market question, about 245 and 490)
+   plus 300 kept for the shadow job.
+
+### Each due date: 2026-12-20 and 2027-01-03
+
+The question set appears at 00:00 UTC (up to five minutes late); the
+upload must be timestamped by 23:59:59 UTC the same day. Arms 2 and 3
+start no question after 20:00 UTC. From a checkout of `main` that passed
+`make check`, with `OPENROUTER_API_KEY` in the environment:
+
+```sh
+DUE=2026-12-20                      # then 2027-01-03
+ORG="Anonymous N"                   # the organiser's name for the team
+SET=data/forecastbench/m26/$DUE-llm.json
+OUT=data/forecastbench/m26/$DUE
+curl -sSf -o $SET \
+  https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/datasets/question_sets/$DUE-llm.json
+
+# Arm 1: no model, under a second.
+augur fbsubmit --question-set $SET --arm 1 --out $OUT --organization "$ORG"
+# Arms 2 and 3: about 245 and 245 more free calls; resumable (rerun after a
+# failure; a question already taken up is never drawn again).
+augur fbsubmit --question-set $SET --arm 2 --out $OUT --organization "$ORG" \
+  --ledger data/ledgers/m26-$DUE.sqlite
+augur fbsubmit --question-set $SET --arm 3 --out $OUT --organization "$ORG" \
+  --ledger data/ledgers/m26-$DUE.sqlite
+
+# Check every file once more, with no call, then upload the ones that pass.
+for arm in 1 2 3; do
+  augur fbsubmit --question-set $SET --arm $arm --out $OUT --organization "$ORG" \
+    $( [ $arm = 1 ] || echo --ledger data/ledgers/m26-$DUE.sqlite ) --check
+done
+gcloud storage cp $OUT/$DUE.*.json gs://<the organiser's bucket>/<your folder>/
+```
+
+Run the commands one after another, never two at once on one ledger: each
+reads which questions are already drawn before it starts. Each command prints the file's counts (fallbacks to arm 1, draws that
+returned) and the validator's line; a file the validator refuses is not
+written, and is never uploaded. If arm 2 or 3 cannot run (the day's
+allowance, or past 20:00 UTC), upload the arms that can and record the
+missing one in RESULTS.md (item 7). Commit the question set, the three
+files and the ledger the same day, so the forecasts are on record before
+any outcome exists.
+
+### After the leaderboard lists the entry
+
+The organiser's tournament leaderboard
+(<https://www.forecastbench.org/tournament/>, CSV in
+`forecastingresearch/forecastbench-datasets`, `leaderboards/csv/`) lists an
+entry once enough of its questions have resolved. Record each arm's
+overall, market and dataset Brier Index with the file's commit in
+RESULTS.md (P98), and score P96 and P97 from the files against the
+organiser's published resolution sets. Until then they stay under To
+measure.
