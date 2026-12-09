@@ -251,6 +251,29 @@ with the shadow template (P88).
 uv run augur anchor --check   # the in-sample reading from the committed ledger, as make eval runs it
 ```
 
+## Does the two-week price order a whole leaderboard? (M27)
+
+M23's surrogate held for one pair. If a market's price two weeks after the
+freeze ordered every forecaster as the outcomes later do, a change to
+Augur could be tested on a fresh ForecastBench set and read in two weeks,
+with no leakage question at all. M27 scores every entrant ForecastBench
+published on C4's sets (imputed forecasts dropped) on the 613 instances
+still open at that point, under the outcome, the price, and a control
+that knows nothing about the outcome: the median of the other entrants'
+forecasts. Where two entrants differ by at least 0.02 Brier, the price
+orders them as the outcome does in 98.5% to 99.9% of pairs, but the
+crowd's median manages 77% to 99.8% of the same pairs. Below 0.02, where
+a port's effect lives, the price agrees in only 67% to 81% of pairs. The
+entrants shown the freeze value were not flattered (a median rise of 0
+places), and Augur's rank moved at most 6. By the rule written before the
+reading, the first port (a separate research brief for each forecaster,
+nostreambot's idea, registered on the 2026-12-20 set) will be judged on
+outcomes, not on the two-week price.
+
+```sh
+uv run augur surrogate --entrants --check   # no model call, about a minute
+```
+
 ## A market price two weeks on as the endpoint (M23)
 
 The problem this project exists for is that outcomes arrive months late.
@@ -331,6 +354,7 @@ Details, commands and raw output are in [RESULTS.md](../RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M27, every ForecastBench entrant under the outcome and the 14-day price (`augur surrogate --entrants`, no model, $0; P100 to P106 registered first) | 42,535 pairs over eight sets. Large pairs (outcome gap at least 0.02) ordered alike in 98.5% to 99.9% (P100 held), but a day-0 stand-in (the other entrants' median) manages 77% to 99.8% (post hoc); small pairs 67% to 81% (P101 held). Rank correlation 0.83 to 0.98 (P102 failed); day-0 0.60 to 0.90 (P104 failed); entrants shown the freeze value rose a median 0 places (P103 failed); Augur moved at most 6 (P105 held). Pairs of runs never shown the price fell to 88% in one set, so the briefings port (P106, registered on the 2026-12-20 set) is judged on outcomes |
 | M26, three registered forecast sets for ForecastBench's tournament (`augur fbsubmit`; arm 1 no model, arms 2 and 3 on free routes, $0; P93 to P99 registered first) | Arm 1's file for the 2026-12-06 set is valid (1,492 forecasts, every id and date); 138 of its 250 dataset questions get 0.5 (no template history). On seen corpus sets the freeze value scores 0.1200 on C4's 920 market instances, behind the Naive (0.1067) and Imputed (0.1047) Forecasters, level with "statistical-v1" (+0.0024 [−0.0055, +0.0091]) and behind "stat-v1" (+0.0193); the dataset half beats Imputed by 0.056 and trails "stat-v1" by 0.036. P93 to P95 failed. Dry run of arms 2 and 3 on 40 market questions: 80 of 80 draws in time, 26.5 min, about 162 min projected for 245 (P99 held). P96 to P98 read from the organiser's scores after the 2026-12-20 and 2027-01-03 uploads |
 | M25, the round's resolution file and the floor rule on the 2026-11-30 round (`augur resolve --skeleton`, `augur floor`, no model, $0; P89 to P92 registered first) | 60 lines: 0 filled by the code, 0 by hand, 60 open (56 forecast by both); n = 0 scored, "not yet decidable" for both candidates on 2026-12-09 (no outcome public); P90 held (only 2 of the 30 can ever be filled by the code), P89, P91 and P92 not yet readable |
 | M24, a no-model numeric anchor from the series a question resolves on (`augur anchor`, keyless apart from the posts, no model, $0; P84 to P88 registered first) | In-sample on 97 titles of three rounds: 22 reached (12 quoted, 4 US prints, 6 counters), 21 forecast (P84, 15 to 20, failed); on 18 with an outcome, mean baseline score +24.44 (P86 held) and 16 of 18 inside the 10% to 90% band (P87 held); 0 leakage violations. P85 and P88 read on the 2026-12-14 round |
