@@ -65,6 +65,7 @@ from augur.standings import (
     RoundStandings,
     load_snapshot,
     read_outcomes,
+    round_matches,
 )
 
 SNAPSHOT_DIR = Path("data/shadow")
@@ -153,10 +154,7 @@ def read_tick(path: Path) -> Tick:
 
 
 def _matches(snapshot: RoundStandings, slug: str) -> bool:
-    if snapshot.round.slug == slug:
-        return True
-    start = (snapshot.round.start_date or "")[:10]
-    return snapshot.round.slug == "minibench" and bool(start) and slug == f"minibench-{start}"
+    return round_matches(snapshot, slug)
 
 
 def round_snapshot(branch: Path, slug: str) -> tuple[RoundStandings | None, Path | None]:

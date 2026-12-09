@@ -38,7 +38,7 @@ from augur import scorecard
 from augur.clock import to_iso
 from augur.errors import AugurError
 from augur.score import DEFAULT_SEED, clustered_bootstrap, head_to_head
-from augur.standings import SAME_MODEL_TEMPLATE, RoundStandings, load_snapshot
+from augur.standings import SAME_MODEL_TEMPLATE, RoundStandings, check_round, load_snapshot
 
 LEVEL = 0.90
 RESAMPLES = 10_000
@@ -445,10 +445,11 @@ def main(args: argparse.Namespace) -> int:
     slug = rounds[0]
     path: Path = standings[0] if standings else Path("data/standings") / f"{slug}.json"
     snapshot = load_snapshot(path)
+    check_round(snapshot, slug, path)
     if snapshot.round.slug != slug:
-        raise AugurError(
-            f"{path} is the snapshot of {snapshot.round.slug}, not {slug}; give the "
-            "round's own snapshot with --standings"
+        print(
+            f"read as {slug}: {path} names its round {snapshot.round.slug!r} (project "
+            f"{snapshot.round.id}, start {snapshot.round.start_date})"
         )
     if getattr(args, "by_day", False):
         from augur import roundcov
