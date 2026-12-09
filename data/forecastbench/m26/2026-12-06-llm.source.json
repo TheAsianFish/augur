@@ -1,0 +1,8 @@
+{
+ "bytes": 1518646,
+ "fetched": "2026-12-09",
+ "licence": "ForecastBench datasets, Forecasting Research Institute, CC BY-SA 4.0",
+ "resolutions": "not requested: M26 forecasts the set before its outcomes are read",
+ "sha256": "9d30d83102680911f112d51dab272453a6f1f3fe5676ed96785bc4e10d7187f6",
+ "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/datasets/question_sets/2026-12-06-llm.json"
+}

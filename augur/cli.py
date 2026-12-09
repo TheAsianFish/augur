@@ -23,6 +23,7 @@ from augur import (
     fbdataset_eval,
     fbseason,
     fbseason_eval,
+    fbsubmitcmd,
     fbtemplate,
     fbtemplate_eval,
     floor,
@@ -520,6 +521,7 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     anchorcmd.add_parser(sub)
+    fbsubmitcmd.add_parser(sub)
 
     sg = sub.add_parser(
         "surrogate",
@@ -1699,6 +1701,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _q6(args)
         if args.command == "fbcompare":
             return _fbcompare(args)
+        if args.command == "fbsubmit":
+            return asyncio.run(fbsubmitcmd.main(args, settings))
         if args.command == "composite-pin":
             return _composite_pin(args)
         if args.ledger_command == "import":
