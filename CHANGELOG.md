@@ -3,7 +3,7 @@
 ## 0.1.0 (unreleased; the date is set when the `v0.1.0` tag is pushed)
 
 The first release on PyPI, as `augur-forecast` (the import and the CLI are
-`augur`). Milestones M1 to M24 of PLAN.md; measured results are in RESULTS.md.
+`augur`). Milestones M1 to M25 of PLAN.md; measured results are in RESULTS.md.
 
 - **Ledger and leakage gate.** An append-only SQLite ledger with numbered
   migrations: every source is written, with the evidence for its date, before
@@ -46,7 +46,9 @@ The first release on PyPI, as `augur-forecast` (the import and the CLI are
   ledger to the `ledger` branch; on by default, and `--submit` is refused in
   it. `augur floor` applies the registered rule that decides whether a model
   may submit; `augur shadowread` reads a round from public data only
-  (ticks, spacing, coverage by day, the cause of each miss).
+  (ticks, spacing, coverage by day, the cause of each miss); `augur resolve
+  --skeleton` writes a round's resolution file for outcomes a bot token
+  cannot see, pre-filled only from the page each question names.
 - **Forecasts with no model.** A statistical arm (the readable price, else a
   walk-forward base rate) and one registered blend as reference rows of
   every shadow tick; a day-of-year arm for temperature series and one base
