@@ -1477,6 +1477,10 @@ def _surrogate(args: argparse.Namespace) -> int:
         if args.ledger or args.arm:
             raise ConfigError("--entrants reads C4's sets and M10's extract; drop --ledger, --arm")
         surrogate.guard([args.prices, Path(fbcompare.SETS_DIR)], today)
+        if Path(args.prices) != Path(surrogate.PRICES_LEDGER):
+            raise ConfigError(
+                f"--entrants reads M23's prices ({surrogate.PRICES_LEDGER}) only; drop --prices"
+            )
         snap = entrants.snapshot(Path.cwd())
         print(entrants.summary(snap))
         return _write_or_check(entrants.dumps(snap), args.out or entrants.SNAPSHOT, args.check)

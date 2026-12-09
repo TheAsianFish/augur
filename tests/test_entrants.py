@@ -283,6 +283,20 @@ def test_entrants_refuses_a_registered_ledger_with_exit_2_before_reading(
     assert "refused until 2027-01-11" in capsys.readouterr().err
 
 
+def test_entrants_refuses_another_price_ledger_rather_than_ignore_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    other = _ledger_with(tmp_path, "forecastbench:2026-07-05-llm.json", "other-prices.sqlite")
+
+    def no_read(*_: object) -> object:
+        raise AssertionError("the snapshot ran with a --prices it does not read")
+
+    monkeypatch.setattr(entrants, "snapshot", no_read)
+    code = cli.main(["surrogate", "--entrants", "--prices", str(other)])
+    assert code != 0
+    assert "drop --prices" in capsys.readouterr().err
+
+
 def test_entrants_takes_no_ledger_or_arm(monkeypatch: pytest.MonkeyPatch) -> None:
     def no_read(*_: object) -> object:
         raise AssertionError("read")
