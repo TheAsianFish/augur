@@ -90,6 +90,15 @@ def _write(tmp_path: Path, questions: list[dict[str, Any]], name: str = "qs.json
     return path
 
 
+def _write_unnamed(tmp_path: Path) -> Path:
+    path = tmp_path / "unnamed.json"
+    path.write_text(
+        json.dumps({"forecast_due_date": "2026-12-06", "questions": [_market("m1")]}),
+        encoding="utf-8",
+    )
+    return path
+
+
 def _fixture(tmp_path: Path) -> QuestionSet:
     return load_question_set(
         _write(tmp_path, [_market("m1"), _market("m2", "kalshi", "0.7"), _dataset()])
@@ -225,6 +234,8 @@ def test_a_resolution_set_is_never_read(tmp_path: Path) -> None:
 
 
 def test_combination_and_duplicate_questions_are_refused(tmp_path: Path) -> None:
+    with pytest.raises(SubmitError, match="no question_set"):
+        load_question_set(_write_unnamed(tmp_path))
     with pytest.raises(SubmitError, match="combination"):
         load_question_set(_write(tmp_path, [{**_market("m1"), "id": ["a", "b"]}]))
     with pytest.raises(SubmitError, match="listed twice"):
@@ -406,8 +417,35 @@ async def test_no_question_starts_after_the_cutoff(tmp_path: Path) -> None:
     assert "past the cutoff" in skipped[0][1]
     # The one draw was recorded after the cutoff: it is not read, so arm 2 falls back.
     assert fbsubmit.read_draws(db, qs, (ULTRA,))[ULTRA] == {}
-    with pytest.raises(SubmitError, match="past the cutoff"):
-        await _draw(qs, db, clock, routes=(ULTRA,), cutoff=cutoff)
+    # Past the cutoff nothing is drawn, and the file is still written from arm 1 (item 5).
+    later = await _draw(qs, db, clock, routes=(ULTRA,), cutoff=cutoff)
+    assert later.calls == 1  # the skipped question is still owed, but never drawn now
+    assert _rows(db, "SELECT COUNT(*) FROM llm_calls") == [(1,)]
+    doc, counts = forecast_set(2, qs, _base(qs), fbsubmit.read_draws(db, qs, (ULTRA,)), "a")
+    assert counts.draw_fallbacks == 2
+    assert validate(doc, qs).ok
+
+
+async def test_a_dry_runs_draws_never_reach_the_real_file(tmp_path: Path) -> None:
+    qs = _fixture(tmp_path)
+    db = tmp_path / "draws.sqlite"
+    clock = FixedClock(datetime(2026, 12, 6, 1, tzinfo=UTC))
+    await _draw(qs, db, clock, routes=(ULTRA,), dry_run=True)
+    assert fbsubmit.read_draws(db, qs, (ULTRA,), dry_run=True)[ULTRA] != {}
+    assert fbsubmit.read_draws(db, qs, (ULTRA,))[ULTRA] == {}
+    # ...and the real run still owes every draw.
+    real = await _draw(qs, db, clock, routes=(ULTRA,))
+    assert real.calls == 2
+
+
+async def test_a_real_draw_after_twenty_hundred_is_never_read(tmp_path: Path) -> None:
+    qs = _fixture(tmp_path)
+    db = tmp_path / "draws.sqlite"
+    clock = FixedClock(datetime(2026, 12, 6, 21, tzinfo=UTC))
+    # A run whose own recorded cutoff is later than the registered one.
+    await _draw(qs, db, clock, routes=(ULTRA,), cutoff=datetime(2026, 12, 7, tzinfo=UTC))
+    assert _rows(db, "SELECT COUNT(*) FROM llm_calls") == [(2,)]
+    assert fbsubmit.read_draws(db, qs, (ULTRA,))[ULTRA] == {}
 
 
 def test_a_bare_open_day_is_read_as_utc_midnight(tmp_path: Path) -> None:
@@ -513,7 +551,7 @@ async def test_the_dry_run_report_reads_the_ledger(tmp_path: Path) -> None:
     qs = load_question_set(_write(tmp_path, [_market(f"m{i}") for i in range(6)]))
     db = tmp_path / "dry.sqlite"
     clock = FixedClock(datetime(2026, 12, 9, 1, tzinfo=UTC))
-    await _draw(qs, db, clock, sample=4, router_for=_router_for(failing={SUPER_VL}))
+    await _draw(qs, db, clock, sample=4, router_for=_router_for(failing={SUPER_VL}), dry_run=True)
     report = fbsubmit.dry_run_report(db, qs, (ULTRA, SUPER_VL))
     assert report["sample"] == 4
     assert report["draws_planned"] == 8
@@ -522,6 +560,7 @@ async def test_the_dry_run_report_reads_the_ledger(tmp_path: Path) -> None:
     assert report["routes"][SUPER_VL]["outcomes"] == {"failed": 4}
     assert report["p99"]["verdict"] == "failed"
     assert report["market_questions"] == 6
+    assert report["wall_minutes"] == 0.0  # the fixed clock never moves
     assert fbsubmit.dumps_report(report) == fbsubmit.dumps_report(
         fbsubmit.dry_run_report(db, qs, (ULTRA, SUPER_VL))
     )

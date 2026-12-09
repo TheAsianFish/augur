@@ -123,8 +123,9 @@ async def main(args: argparse.Namespace, settings: Settings) -> int:
             code_version=code_version(),
             sample=args.sample,
             remaining=remaining,
+            dry_run=args.dry_run,
         )
-    draws = fbsubmit.read_draws(args.ledger, qs, routes) if routes else {}
+    draws = fbsubmit.read_draws(args.ledger, qs, routes, args.dry_run) if routes else {}
     doc, counts = fbsubmit.forecast_set(args.arm, qs, base, draws, organization)
     name = fbsubmit.filename(qs.due, organization, args.arm)
     text = fbsubmit.dumps(doc)

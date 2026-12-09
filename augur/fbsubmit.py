@@ -158,7 +158,7 @@ def load_question_set(path: Path) -> QuestionSet:
             raise SubmitError(f"{path}: {source}:{qid} is listed twice")
         seen.add((source, qid))
         dates = raw.get("resolution_dates")
-        listed = tuple(str(d)[:10] for d in dates) if isinstance(dates, list) else ()
+        listed = tuple(str(d) for d in dates) if isinstance(dates, list) else ()
         if source not in MARKET_SOURCES and not listed:
             raise SubmitError(f"{path}: dataset question {source}:{qid} lists no resolution date")
         items.append(
@@ -172,8 +172,10 @@ def load_question_set(path: Path) -> QuestionSet:
                 raw=raw,
             )
         )
+    if not isinstance(doc.get("question_set"), str) or not doc["question_set"].strip():
+        raise SubmitError(f"{path} has no question_set name")
     return QuestionSet(
-        name=str(doc.get("question_set")),
+        name=str(doc["question_set"]),
         due=due,
         items=tuple(items),
         sha256=hashlib.sha256(data).hexdigest(),
@@ -514,8 +516,13 @@ def validate(
 # -- the draws (arms 2 and 3) ------------------------------------------------------------------
 
 
-def tournament(qs: QuestionSet, route: str) -> str:
-    return f"{TOURNAMENT_PREFIX}{qs.name}:{route}"
+DUE_DAY_SUFFIX = ":due-day"
+
+
+def tournament(qs: QuestionSet, route: str, dry_run: bool = False) -> str:
+    """A route's draws on a set; a dry run's are kept apart from the real run's."""
+    base = f"{TOURNAMENT_PREFIX}{qs.name}:{route}"
+    return base if dry_run else base + DUE_DAY_SUFFIX
 
 
 def check_own_ledger(path: Path) -> None:
@@ -605,7 +612,13 @@ class DrawPlan:
         return sum(len(v) for v in self.todo.values())
 
 
-def plan(qs: QuestionSet, routes: Sequence[str], ledger: Ledger, sample: int | None) -> DrawPlan:
+def plan(
+    qs: QuestionSet,
+    routes: Sequence[str],
+    ledger: Ledger,
+    sample: int | None,
+    dry_run: bool = False,
+) -> DrawPlan:
     from augur.backtest import sample as take
 
     asked: list[FBMarketQuestion] = []
@@ -619,7 +632,7 @@ def plan(qs: QuestionSet, routes: Sequence[str], ledger: Ledger, sample: int | N
     chosen = take(asked, sample) if sample is not None else asked
     todo = {}
     for r in routes:
-        done = attempted(ledger, tournament(qs, r))
+        done = attempted(ledger, tournament(qs, r, dry_run))
         todo[r] = [q for q in chosen if q.question_id not in done]
     return DrawPlan(chosen, unaskable, todo)
 
@@ -637,6 +650,7 @@ async def draw(
     remaining: Callable[[], Awaitable[int | None]] | None = None,
     out: Callable[[str], None] = print,
     router_for: Callable[[str], Router] | None = None,
+    dry_run: bool = False,
 ) -> DrawPlan:
     """One draw per route on each market question not yet taken up, inside the cutoff.
 
@@ -651,16 +665,16 @@ async def draw(
 
     check_own_ledger(ledger_path)
     with Ledger.open(ledger_path, clock) as ledger:
-        p = plan(qs, routes, ledger, sample)
+        p = plan(qs, routes, ledger, sample, dry_run)
         if p.unaskable:
             out(f"{len(p.unaskable)} market question(s) have no close date: arm 1's value")
         if p.calls == 0:
             out("every planned draw is already in the ledger; no call")
             return p
         if clock.now() >= cutoff:
-            raise SubmitError(
-                f"past the cutoff ({cutoff.isoformat()}): no draw starts after it (item 6)"
-            )
+            # Item 5: what returned in time stands, every other question takes arm 1's value.
+            out(f"past the cutoff ({cutoff.isoformat()}): no draw starts after it (item 6)")
+            return p
         if not settings.is_replay:
             left = await remaining() if remaining is not None else None
             if left is None:
@@ -712,7 +726,7 @@ async def draw(
                     await asyncio.wait_for(
                         run_forecastbench(
                             questions=todo,
-                            tournament=tournament(qs, route),
+                            tournament=tournament(qs, route, dry_run),
                             settings=own,
                             router=router,
                             ledger=ledger,
@@ -735,17 +749,25 @@ async def draw(
                 finally:
                     await router.aclose()
 
-            await asyncio.gather(*(one(r) for r in routes))
+            got = await asyncio.gather(*(one(r) for r in routes), return_exceptions=True)
+            for g in got:
+                if isinstance(g, BaseException):
+                    raise g
     return p
 
 
 def read_draws(
-    ledger_path: Path, qs: QuestionSet, routes: Sequence[str]
+    ledger_path: Path, qs: QuestionSet, routes: Sequence[str], dry_run: bool = False
 ) -> dict[str, dict[tuple[str, str], float]]:
-    """Each route's draws that returned by its run's cutoff, by (source, id)."""
+    """Each route's draws that returned in time, by (source, id).
+
+    A draw counts only if recorded by its own run's cutoff and, for the real
+    run, also by 20:00 UTC on the due date (item 6), whatever a run recorded.
+    """
     out: dict[str, dict[tuple[str, str], float]] = {r: {} for r in routes}
     if not ledger_path.exists():
         return out
+    due_cut = cutoff_for(qs, datetime.min.replace(tzinfo=UTC), False)
     with closing(sqlite3.connect(f"file:{ledger_path}?mode=ro", uri=True)) as conn:
         for r in routes:
             rows = conn.execute(
@@ -753,11 +775,14 @@ def read_draws(
                 "FROM forecasts f JOIN runs r ON r.run_id = f.run_id "
                 "JOIN questions q ON q.run_id = f.run_id AND q.question_id = f.question_id "
                 "WHERE r.tournament = ? AND f.kind = 'aggregate' ORDER BY f.recorded_at",
-                (tournament(qs, r),),
+                (tournament(qs, r, dry_run),),
             )
             for payload, prob, recorded, settings_json in rows:
                 cut = json.loads(settings_json).get("cutoff")
-                if cut is None or parse_iso(str(recorded)) > parse_iso(str(cut)):
+                if cut is None:
+                    continue
+                bound = parse_iso(str(cut)) if dry_run else min(parse_iso(str(cut)), due_cut)
+                if parse_iso(str(recorded)) > bound:
                     continue
                 pl = json.loads(payload)
                 out[r].setdefault((str(pl["source"]), str(pl["fb_id"])), float(prob))
@@ -768,54 +793,55 @@ def read_draws(
 
 
 def dry_run_report(ledger_path: Path, qs: QuestionSet, routes: Sequence[str]) -> dict[str, Any]:
-    """Minutes, calls, the share of draws returned in time and the projection, from the ledger."""
+    """Minutes, calls, the share of draws returned in time and the projection, from the ledger.
+
+    The denominator is the sample (a question cut off mid-draw counts as not
+    returned); each draw is judged against its own run's cutoff; wall time is
+    the sum of each run's span, so a pause between resumed runs is not counted.
+    """
     if not ledger_path.exists():
         raise SubmitError(f"no dry-run ledger at {ledger_path}")
+    askable = sum(market_question(i) is not None for i in qs.market)
     per: dict[str, Any] = {}
-    starts: list[datetime] = []
-    ends: list[datetime] = []
+    spans: dict[str, float] = {}
     planned_total = returned_total = calls_total = 0
     sample: int | None = None
     with closing(sqlite3.connect(f"file:{ledger_path}?mode=ro", uri=True)) as conn:
         for r in routes:
-            name = tournament(qs, r)
+            name = tournament(qs, r, dry_run=True)
             runs = conn.execute(
                 "SELECT run_id, started_at, settings_json FROM runs WHERE tournament = ?",
                 (name,),
             ).fetchall()
             if not runs:
                 raise SubmitError(f"{ledger_path} has no run of {name}")
-            settings = [json.loads(x[2]) for x in runs]
-            sample = settings[0].get("sample")
-            cut = max(parse_iso(str(s["cutoff"])) for s in settings)
-            starts += [parse_iso(str(x[1])) for x in runs]
-            planned = conn.execute(
-                "SELECT COUNT(*) FROM (SELECT q.question_id FROM questions q JOIN runs r "
-                "ON r.run_id = q.run_id WHERE r.tournament = ? UNION SELECT o.question_id "
-                "FROM question_outcomes o JOIN runs r ON r.run_id = o.run_id "
-                "WHERE r.tournament = ?)",
-                (name, name),
-            ).fetchone()[0]
+            cuts = {str(x[0]): parse_iso(str(json.loads(x[2])["cutoff"])) for x in runs}
+            sample = json.loads(runs[0][2]).get("sample")
+            planned = min(sample, askable) if sample is not None else askable
             agg = conn.execute(
-                "SELECT f.recorded_at FROM forecasts f JOIN runs r ON r.run_id = f.run_id "
-                "WHERE f.kind = 'aggregate' AND r.tournament = ?",
+                "SELECT f.run_id, f.recorded_at FROM forecasts f JOIN runs r "
+                "ON r.run_id = f.run_id WHERE f.kind = 'aggregate' AND r.tournament = ?",
                 (name,),
             ).fetchall()
-            in_time = sum(parse_iso(str(a)) <= cut for (a,) in agg)
+            in_time = sum(parse_iso(str(a)) <= cuts[str(run)] for run, a in agg)
             calls = conn.execute(
                 "SELECT c.latency_ms, c.error FROM llm_calls c JOIN runs r "
                 "ON r.run_id = c.run_id WHERE r.tournament = ?",
                 (name,),
             ).fetchall()
             done = conn.execute(
-                "SELECT o.recorded_at, o.status FROM question_outcomes o JOIN runs r "
+                "SELECT o.run_id, o.recorded_at, o.status FROM question_outcomes o JOIN runs r "
                 "ON r.run_id = o.run_id WHERE r.tournament = ?",
                 (name,),
             ).fetchall()
-            ends += [parse_iso(str(a)) for a, _s in done]
             status: dict[str, int] = {}
-            for _a, st in done:
+            for _run, _a, st in done:
                 status[str(st)] = status.get(str(st), 0) + 1
+            for run_id, started, _s in runs:
+                ends = [parse_iso(str(a)) for run, a, _st in done if run == run_id]
+                if ends:
+                    span = (max(ends) - parse_iso(str(started))).total_seconds()
+                    spans[str(run_id)] = max(span, 0.0)
             lat = [ms / 1000 for ms, _e in calls]
             per[r] = {
                 "questions": planned,
@@ -831,7 +857,13 @@ def dry_run_report(ledger_path: Path, qs: QuestionSet, routes: Sequence[str]) ->
             planned_total += planned
             returned_total += in_time
             calls_total += len(calls)
-    wall = (max(ends) - min(starts)).total_seconds() / 60 if ends else 0.0
+    # The routes run side by side, so the wall time is the longest route's runs.
+    by_route: dict[str, float] = {}
+    with closing(sqlite3.connect(f"file:{ledger_path}?mode=ro", uri=True)) as conn:
+        for run_id, t in conn.execute("SELECT run_id, tournament FROM runs"):
+            if str(run_id) in spans:
+                by_route[str(t)] = by_route.get(str(t), 0.0) + spans[str(run_id)]
+    wall = max(by_route.values(), default=0.0) / 60
     n = max((v["questions"] for v in per.values()), default=0)
     share = returned_total / planned_total if planned_total else 0.0
     return {
@@ -844,10 +876,10 @@ def dry_run_report(ledger_path: Path, qs: QuestionSet, routes: Sequence[str]) ->
         "share_returned_in_time": round(share, 4),
         "calls": calls_total,
         "wall_minutes": round(wall, 1),
-        "market_questions": len(qs.market),
-        "projected_minutes_whole_set": round(wall * len(qs.market) / n, 1) if n else None,
-        "projection": "wall minutes × market questions / sampled questions: the routes run "
-        "side by side, each one question at a time, as the real run does",
+        "market_questions": askable,
+        "projected_minutes_whole_set": round(wall * askable / n, 1) if n else None,
+        "projection": "wall minutes × market questions with a close date / sampled questions: "
+        "the routes run side by side, each one question at a time, as the real run does",
         "p99": {
             "rule": "at least 90% of the draws return inside the cutoff",
             "verdict": "held" if share >= 0.9 else "failed",
