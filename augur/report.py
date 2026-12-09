@@ -3413,6 +3413,160 @@ def render_m24_registration(root: Path) -> str:
     return m.group("body")
 
 
+M26_REGISTRATION = re.compile(
+    r"<!-- m26-registration:begin -->\n(?P<body>.*?)<!-- m26-registration:end -->", re.S
+)
+
+
+def render_m26_registration(root: Path) -> str:
+    """M26's registration exactly as PLAN.md committed it (so a drift fails ``make eval``)."""
+    plan = (root / "PLAN.md").read_text(encoding="utf-8")
+    m = M26_REGISTRATION.search(plan)
+    if m is None:
+        raise ReportError("PLAN.md has no m26-registration block")
+    return m.group("body")
+
+
+M26_DIR = Path("data/forecastbench/m26")
+
+
+def _m26_interval(d: dict[str, Any]) -> str:
+    if d.get("low") is None:
+        return f"{d['mean']:+.4f}"
+    return f"{d['mean']:+.4f} [{d['low']:+.4f}, {d['high']:+.4f}]"
+
+
+def _m26_arm1_file(root: Path) -> list[str]:
+    files = sorted((root / M26_DIR / "arm1").glob("*.1.json"))
+    if not files:
+        return ["Arm 1's file has not been written (`augur fbsubmit --arm 1`).", ""]
+    path = files[0]
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    groups: dict[tuple[str, str], list[float]] = {}
+    for r in doc["forecasts"]:
+        rule = str(r["reasoning"]).split(":", 1)[0]
+        if r["resolution_date"] is None:
+            rule = "freeze value" if rule.startswith("freeze value") else rule
+        groups.setdefault((str(r["source"]), rule), []).append(float(r["forecast"]))
+    out = [
+        f"`{path.relative_to(root)}` ({len(doc['forecasts'])} forecasts for "
+        f"`{doc['question_set']}`), by source and the rule that gave each forecast:",
+        "",
+        "| Source | Rule | Forecasts | Distinct values | Mean |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for (source, rule), ps in sorted(groups.items()):
+        out.append(
+            f"| {source} | {rule} | {len(ps)} | {len(set(ps))} | {statistics.fmean(ps):.3f} |"
+        )
+    return [*out, ""]
+
+
+def render_fbsubmit(root: Path) -> str:
+    """M26: arm 1's file, arm 1 on the resolved corpus sets, the dry run, P93 to P99."""
+    out = _m26_arm1_file(root)
+    seen_path = root / "data" / "forecastbench" / "m26-arm1-seen.json"
+    if not seen_path.exists():
+        return "\n".join(
+            [*out, "The seen-data table has not been run (`augur fbsubmit --seen`).\n"]
+        )
+    seen = json.loads(seen_path.read_text(encoding="utf-8"))
+    mk, ds = seen["market"], seen["dataset"]
+    out += [
+        f"Arm 1 on the resolved corpus sets: {seen['label']}. Differences are Brier(arm 1) − "
+        "Brier(entry), paired on the instances both forecast, with a 95% bootstrap interval "
+        "(10,000 resamples, seed 20261119) clustered by market on the market half and by series "
+        "on the dataset half; positive means the entry did better.",
+        "",
+        f"Market half: C4's {mk['instances']} market instances ({mk['markets']} markets, "
+        f"{', '.join(mk['sets'][:1])} to {mk['sets'][-1]}), arm 1 (the freeze value) Brier "
+        f"{_m26_interval(mk['arm1_brier'])}; {mk['fallbacks']} fallbacks to 0.5; "
+        f"{mk['left_out_not_market']} INFER instances left out (not a market source in item 1).",
+        "",
+        "| Entry | Sets | n | Arm 1 | Entry | Arm 1 − entry |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    for e in mk["entrants"]:
+        if not e.get("n"):
+            out.append(f"| {e['entrant']} | | 0 | | | {e.get('note', '')} |")
+            continue
+        sets = e["sets"][0] if len(e["sets"]) == 1 else f"{len(e['sets'])} sets"
+        out.append(
+            f"| {e['entrant']} | {sets} | {e['n']} | {e['arm1_brier']:.4f} | "
+            f"{e['entrant_brier']:.4f} | {_m26_interval(e['diff'])} |"
+        )
+    out += [
+        "",
+        f"Dataset half: M21's corpus ({ds['instances']} instances, {ds['series']} series, "
+        f"{ds['sets'][0]} to {ds['sets'][-1]}). Arm 1 as registered takes B on the "
+        f"{ds['meteo_france']} Meteo-France instances; M21's X (S there) is beside it. Brier: "
+        f"arm 1 {ds['brier']['arm 1']:.4f}, X {ds['brier']['X']:.4f}.",
+        "",
+        "| Entry | n | Arm 1 | X | Entry | Arm 1 − entry | X − entry |",
+        "|---|---:|---:|---:|---:|---|---|",
+    ]
+    for e in ds["entrants"]:
+        if not e.get("n"):
+            out.append(f"| {e['entrant']} | 0 | | | | {e.get('note', '')} | |")
+            continue
+        b = e["brier"]
+        out.append(
+            f"| {e['entrant']} | {e['n']} | {b['arm 1']:.4f} | {b['X']:.4f} | "
+            f"{b[e['entrant']]:.4f} | {_m26_interval(e['diff']['arm 1'])} | "
+            f"{_m26_interval(e['diff']['X'])} |"
+        )
+    rows = [
+        (h["id"], h["statement"], h["value"], h["verdict"], h.get("x_with_s_on_meteo"))
+        for h in seen["hypotheses"]
+    ]
+    dry = root / M26_DIR / "dry-run" / "dry-run-arm3.json"
+    out += ["", "| Prediction | Reading | Status |", "|---|---|---|"]
+    for pid, statement, value, verdict, x in rows:
+        x_value = "no data" if x is None or x["value"] is None else f"{x['value']:+.4f}"
+        beside = f"; M21's X: {x_value}, {x['verdict']}" if x else ""
+        sign = "" if pid == "P95" else "+"
+        shown = "no data" if value is None else f"{value:{sign}.4f}"
+        out.append(
+            f"| {pid}: {statement} (seen data) | {shown}{beside} | **{verdict.capitalize()}** |"
+        )
+    for pid, statement in (
+        ("P96", "arm 2 − arm 1 on the resolved market questions in [0.00, +0.03]"),
+        ("P97", "arm 3 − arm 2 on the resolved market questions at most 0"),
+        ("P98", "arm 1's overall Brier Index between the Naive Forecaster's and stat-v1's"),
+    ):
+        out.append(f"| {pid}: {statement} | no upload yet | **Not yet readable** |")
+    if dry.exists():
+        r = json.loads(dry.read_text(encoding="utf-8"))
+        out.append(
+            f"| P99: at least 90% of the dry run's draws return inside the cutoff | "
+            f"{r['draws_returned_in_time']} of {r['draws_planned']} "
+            f"({r['share_returned_in_time']:.1%}) | **{r['p99']['verdict'].capitalize()}** |"
+        )
+        out += [
+            "",
+            f"The dry run (`make fbsubmit-dry-run`, `{dry.relative_to(root)}`): {r['sample']} "
+            f"market questions of `{r['question_set']}`, both routes side by side, each one "
+            f"question at a time; {r['calls']} calls, {r['wall_minutes']} minutes wall time, "
+            f"projected {r['projected_minutes_whole_set']} minutes for all "
+            f"{r['market_questions']} market questions.",
+            "",
+            "| Route | Questions | Returned in time | Calls | Call errors | Median latency (s) "
+            "| Max latency (s) |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for route, v in r["routes"].items():
+            out.append(
+                f"| `{route}` | {v['questions']} | {v['returned_in_time']} | {v['calls']} | "
+                f"{v['call_errors']} | {v['latency_s']['median']} | {v['latency_s']['max']} |"
+            )
+    else:
+        out.append(
+            "| P99: at least 90% of the dry run's draws return inside the cutoff | "
+            "not run (`make fbsubmit-dry-run`) | **Not yet readable** |"
+        )
+    return "\n".join(out) + "\n"
+
+
 _AN_CLASS = {
     "quoted": "Quoted price or index",
     "us-macro": "US statistical release",
@@ -3533,6 +3687,8 @@ BLOCKS: dict[str, Block] = {
         Block("surrogate", render_surrogate),
         Block("m24-registration", render_m24_registration),
         Block("anchor", render_anchor),
+        Block("m26-registration", render_m26_registration),
+        Block("fbsubmit", render_fbsubmit),
     )
 }
 

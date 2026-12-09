@@ -3,7 +3,7 @@
 ## 0.1.0 (unreleased; the date is set when the `v0.1.0` tag is pushed)
 
 The first release on PyPI, as `augur-forecast` (the import and the CLI are
-`augur`). Milestones M1 to M25 of PLAN.md; measured results are in RESULTS.md.
+`augur`). Milestones M1 to M26 of PLAN.md; measured results are in RESULTS.md.
 
 - **Ledger and leakage gate.** An append-only SQLite ledger with numbered
   migrations: every source is written, with the evidence for its date, before
@@ -56,6 +56,12 @@ The first release on PyPI, as `augur-forecast` (the import and the CLI are
   forecasts pinned by hash before their outcomes exist (`augur fbcompare`,
   `augur composite-pin`); a numeric anchor from the series a question
   resolves on, as of its open (`augur anchor`).
+- **ForecastBench's tournament.** `augur fbsubmit` writes the three
+  registered forecast sets for a published question set (no model; one free
+  draw blended in at one third; two free routes pooled in log-odds), with a
+  cutoff, a one-draw-per-route cap and a check of the key's daily
+  allowance, and validates each file against the organiser's format before
+  the maintainer uploads it.
 - **Reading experiments honestly.** Dated news in the backtest (`gdelt`
   discovery bounded at the cutoff, text from Wayback captures); a newer free
   model against the current route under a rule written first (`augur

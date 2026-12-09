@@ -30,6 +30,7 @@ goes live.
 | Season | Fall 2026 is the shakedown. No scored forecast yet, on purpose: the bot posts only once a model clears the submit floor |
 | Running now | Shadow ticks every ~30 minutes, unattended ([ledger branch](https://github.com/TheAsianFish/augur/tree/ledger)); the 2026-11-30 round closed with Augur and the template on 56 of its 60 questions, nothing posted |
 | Next decision | The floor verdict on the 2026-11-30 round is not yet readable: on 2026-12-09 none of its 60 outcomes was public (they resolve 2026-12-10 to 12-12), so n = 0. 2026-12-14 is a shadow round unless a reading from a snapshot fetched by 2026-12-13 admits a candidate |
+| Outside score | Three registered forecast sets for ForecastBench's own tournament (`augur fbsubmit`), validated against the organiser's format; the first upload is 2026-12-20, once the maintainer has registered |
 | Target | Spring 2027 |
 
 ## What the backtests found
