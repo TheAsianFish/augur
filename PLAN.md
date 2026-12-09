@@ -4051,6 +4051,133 @@ at most 0.6. Augur's own rank moves by at most 10 places.
 minute. The port's run: `augur backtest forecastbench --questions F
 --retrieval now --sample 60 ...` for both arms (manual, about two days).
 
+**M27's registration, committed on 2026-12-09 before any M27 code, before
+any entrant is scored under either endpoint, and before ForecastBench's
+2026-12-20 question set exists; pushed with the milestone's branch (the
+build machine cannot push).** What had been seen when it was written:
+M23's result (one pair, P80 held, the surrogate ordering Augur against the
+base rate as the outcome did); M10's same-question row (every entrant
+scored against outcomes on all of C4's instances, not on the eligible
+ones, and never against a later price); and one count run for this block
+on the committed files, reading no outcome, no price value and no
+forecast value: under M23's item 2, 613 of C4's instances across the nine
+sets are eligible (94, 77, 74, 83, 91, 53, 60, 52 and 29 from 2026-06-21
+to 2026-10-11); the entrants with at least 30 eligible instances that are
+published and not flagged imputed number 61, 92, 104, 109, 124, 110, 111,
+106 and 0 (2026-10-11 has 29 eligible instances, so none reaches 30); in
+each of the first eight sets 20 to 32 of them are zero-shot runs shown no
+freeze value, as many again were shown it, 16 to 58 are external entries
+and 4 are baselines. RESULTS.md carries the block between these markers
+byte for byte.
+
+<!-- m27-registration:begin -->
+1. *Instances.* C4's instances (`augur.q4.load_corpus`), each kept only
+   if eligible by M23's registration, item 2: Polymarket or Manifold, the
+   market's own resolution time after T14 = freeze + 14 days, and a price
+   at T14 in `data/ledgers/m23-prices-14d.sqlite` dated at or before T14.
+   The price is read only from the run of the instance's own set
+   (`forecastbench:<set>-llm.json:prices-at-14d`), never by market id
+   across sets. The outcome is C4's, as M10 and M23 score it.
+2. *Entrants.* Every file of the set's extract in
+   `data/forecastbench/forecast-sets/` (M10's), named as M10 names it,
+   scored on each eligible instance where its forecast is published and
+   not flagged imputed, in every group: unlike M10, a baseline's imputed
+   rows are dropped too. Forecasts are scored as published, unclipped. An
+   entrant enters a set's ranks and pairs only with at least 30 such
+   instances. Augur is C4's raw forecast clipped to [0.01, 0.99], ranked
+   as one more entrant in each set and kept out of the pairs.
+3. *Groups.* Shown: ForecastBench's zero-shot runs with freeze values
+   (`zero-shot-freeze`); not shown: its zero-shot runs without
+   (`zero-shot`); external entries and baselines are classes of their
+   own. A pair is *neither shown* (both not shown), *both shown*, *one
+   shown* (one of each) or *other* (an external entry or a baseline in
+   it).
+4. *Endpoints,* per entrant forecast f on an instance: the outcome,
+   (f − y)²; the 14-day price, (f − q)²; the day-0 stand-in, (f − m)²,
+   with m the median of every other entrant's scored forecast on that
+   instance (Augur not among them).
+5. *Pairs.* Every two entrants of one set with at least 30 instances
+   scored for both. On those instances D is the mean of (a − y)² −
+   (b − y)² and S the mean of (a − q)² − (b − q)². The pair orders alike
+   when D × S > 0 (a zero is not alike). Large: |D| ≥ 0.02; small:
+   |D| < 0.02.
+6. *Ranks,* within a set only: each ranked entrant's mean over its own
+   scored instances under each endpoint; rank 1 is the lowest; places
+   are competition ranks (1 + the entrants strictly lower), and a rise is
+   the outcome rank minus the price rank. The rank correlation is
+   Spearman's, with average ranks for ties, over every ranked entrant
+   and Augur.
+7. *Intervals.* A 90% percentile interval from 1,000 resamples of the
+   set's markets (seed 20261119), with the pairs and ranked entrants held
+   as in the full sample, for each set's share of pairs alike in each
+   band, its rank correlation under the price and under the day-0
+   stand-in, and Augur's rise. By-group shares are points with their
+   counts. Pairs share models and are not independent; no percentage is
+   pooled over sets.
+8. *Readable.* A set is readable for P100 with at least 10 large pairs,
+   for P101 with at least 10 small pairs, and for P102 to P105 with at
+   least 10 ranked entrants. A prediction over sets holds when it holds
+   in every set readable for it, and is "not readable" with none.
+
+**Predictions.**
+
+- P100: in every readable set, at least 90% of large pairs order alike.
+- P101: in every readable set, at least 65% of small pairs order alike.
+- P102: the rank correlation of the outcome and the price endpoints is
+  at least 0.85 in every readable set.
+- P103: over every (readable set, shown entrant), the median rise is at
+  least 5 places.
+- P104: the rank correlation of the outcome and the day-0 stand-in is at
+  most 0.60 in every readable set.
+- P105: Augur's rank moves by at most 10 places in every readable set.
+
+*The decision for ports.* A port run on an open question set may name
+the 14-day price as its endpoint only if P100 held and, in every set
+with at least 10 large *neither shown* pairs, at least 90% of those
+order alike (the port's arms are not shown the price either); otherwise
+its endpoint is the outcome. RESULTS.md states which, in one sentence.
+
+*Kept.* M23's refusal (its item 10) is unchanged: until 2027-01-11 no
+`augur surrogate` command reads the ledgers of M14, M16, M18 or M21 or
+anything under `data/forecastbench/m18/` or `m21/`; `--entrants` reads
+only C4's nine sets and M10's extract.
+
+**The first port, registered here** (PLAN.md's round 5 backlog, item 6:
+nostreambot's diverse briefings). Behind a flag, never uploaded, never a
+shadow contestant, never a default until a later registration adopts it.
+
+9. *Set and sample.* The first ForecastBench question set released
+   after this commit (expected `2026-12-20-llm.json`), fetched with
+   `scripts/fetch_forecastbench.py --open` (no resolution set). Its
+   Polymarket and Manifold questions, sorted by (source, id), and
+   `random.Random(20261119).sample` of 60 of them (all of them if fewer).
+10. *Arm D, the default.* One research pass as of each question's freeze
+    instant (searchers `wikipedia,wayback`, Augur's planner and brief at
+    temperature 0, seed 0), three draws on that brief (members 0 to 2,
+    seed = member), the median.
+11. *Arm B, briefings.* Three research passes as of the same instant
+    with the same searchers, pass k (k = 0, 1, 2) planned and written at
+    temperature 0.7 with seed k, and member k drawing once on brief k
+    (seed k); the median of the three.
+12. *Running.* Both arms on the free route
+    `openrouter:nvidia/nemotron-3-ultra-550b-a55b:free`, one ledger,
+    `data/ledgers/m27-port-briefs.sqlite`, committed and scanned by
+    `tests/test_leakage.py`; each question's two arms on the same UTC day;
+    about 14 calls a question (840 in all), split over two days with 300
+    of each day's free calls kept for the shadow job.
+13. *Endpoint and rule.* The endpoint is the decision above: the 14-day
+    price (recorded by `augur backtest prices --at-days 14`, instances
+    eligible by M23's item 2), else the outcome from the set's published
+    resolution file. B − D is the mean of Brier(B) − Brier(D) against the
+    endpoint, with a 90% interval from 10,000 resamples of markets (seed
+    20261119). Briefings pass only if the interval lies wholly below 0;
+    otherwise the default stays. Not readable with fewer than 30 scored
+    instances.
+14. **P106.** The interval of B − D includes 0 (briefings do not pass).
+    Read on or after 2027-01-04 under the 14-day price, or when the
+    resolution file covers the sample under the outcome.
+<!-- m27-registration:end -->
+
 ### Review of this round (2026-12-08)
 
 Re-run before merging: the shadow branch rebuild (43 exports, 3,636
