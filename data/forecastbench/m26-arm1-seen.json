@@ -1,0 +1,364 @@
+{
+ "dataset": {
+  "brier": {
+   "X": 0.1643,
+   "arm 1": 0.194
+  },
+  "entrants": [
+   {
+    "brier": {
+     "X": 0.183,
+     "arm 1": 0.2102,
+     "stat-v1": 0.1739
+    },
+    "diff": {
+     "X": {
+      "clusters": 248,
+      "high": 0.0209,
+      "low": -0.0029,
+      "mean": 0.0091,
+      "n": 492,
+      "question_level": {
+       "high": 0.0186,
+       "low": -0.0005
+      }
+     },
+     "arm 1": {
+      "clusters": 248,
+      "high": 0.0537,
+      "low": 0.0194,
+      "mean": 0.0363,
+      "n": 492,
+      "question_level": {
+       "high": 0.0504,
+       "low": 0.022
+      }
+     }
+    },
+    "entrant": "stat-v1",
+    "n": 492,
+    "series": 248,
+    "sets": [
+     "2026-09-27"
+    ]
+   },
+   {
+    "entrant": "statistical-v1",
+    "n": 0,
+    "note": "no forecast by this entry on M21's corpus instances in data/forecastbench/forecast-sets-dataset"
+   },
+   {
+    "brier": {
+     "Imputed": 0.25,
+     "X": 0.1643,
+     "arm 1": 0.194
+    },
+    "diff": {
+     "X": {
+      "clusters": 1016,
+      "high": -0.0776,
+      "low": -0.0938,
+      "mean": -0.0857,
+      "n": 4398,
+      "question_level": {
+       "high": -0.0809,
+       "low": -0.0904
+      }
+     },
+     "arm 1": {
+      "clusters": 1016,
+      "high": -0.0446,
+      "low": -0.0677,
+      "mean": -0.056,
+      "n": 4398,
+      "question_level": {
+       "high": -0.0508,
+       "low": -0.0612
+      }
+     }
+    },
+    "entrant": "Imputed",
+    "n": 4398,
+    "series": 1016,
+    "sets": [
+     "2026-07-05",
+     "2026-07-19",
+     "2026-08-02",
+     "2026-08-16",
+     "2026-08-30",
+     "2026-09-13",
+     "2026-09-27"
+    ]
+   },
+   {
+    "brier": {
+     "Naive": 0.2795,
+     "X": 0.1643,
+     "arm 1": 0.194
+    },
+    "diff": {
+     "X": {
+      "clusters": 1016,
+      "high": -0.0975,
+      "low": -0.1337,
+      "mean": -0.1151,
+      "n": 4398,
+      "question_level": {
+       "high": -0.1056,
+       "low": -0.1244
+      }
+     },
+     "arm 1": {
+      "clusters": 1016,
+      "high": -0.0643,
+      "low": -0.1075,
+      "mean": -0.0855,
+      "n": 4398,
+      "question_level": {
+       "high": -0.075,
+       "low": -0.0957
+      }
+     }
+    },
+    "entrant": "Naive",
+    "n": 4398,
+    "series": 1016,
+    "sets": [
+     "2026-07-05",
+     "2026-07-19",
+     "2026-08-02",
+     "2026-08-16",
+     "2026-08-30",
+     "2026-09-13",
+     "2026-09-27"
+    ]
+   }
+  ],
+  "instances": 4398,
+  "meteo_france": 799,
+  "series": 1016,
+  "sets": [
+   "2026-07-05",
+   "2026-07-19",
+   "2026-08-02",
+   "2026-08-16",
+   "2026-08-30",
+   "2026-09-13",
+   "2026-09-27"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "P93",
+   "label": "seen data",
+   "statement": "arm 1 − Imputed (pooled point, dataset instances Imputed published) in [+0.000, +0.030] Brier",
+   "value": -0.056,
+   "verdict": "failed",
+   "x_with_s_on_meteo": {
+    "value": -0.0857,
+    "verdict": "failed"
+   }
+  },
+  {
+   "id": "P94",
+   "label": "seen data",
+   "statement": "arm 1 − stat-v1 (pooled point, dataset instances stat-v1 published) in [-0.012, +0.012] Brier",
+   "value": 0.0363,
+   "verdict": "failed",
+   "x_with_s_on_meteo": {
+    "value": 0.0091,
+    "verdict": "held"
+   }
+  },
+  {
+   "id": "P95",
+   "label": "seen data",
+   "statement": "arm 1's market Brier on C4's market instances at most 0.11",
+   "value": 0.12,
+   "verdict": "failed"
+  }
+ ],
+ "inputs": [
+  "data/forecastbench/forecast-sets",
+  "data/forecastbench/2026-06-21-llm.subset.json",
+  "data/forecastbench/2026-07-05-llm.subset.json",
+  "data/forecastbench/2026-07-19-llm.subset.json",
+  "data/forecastbench/2026-08-02-llm.subset.json",
+  "data/forecastbench/2026-08-16-llm.subset.json",
+  "data/forecastbench/2026-08-30-llm.subset.json",
+  "data/forecastbench/2026-09-13-llm.subset.json",
+  "data/forecastbench/2026-09-27-llm.subset.json",
+  "data/forecastbench/2026-10-11-llm.subset.json",
+  "data/forecastbench/2026-06-21_resolution_set.subset.json",
+  "data/forecastbench/2026-07-05_resolution_set.subset.json",
+  "data/forecastbench/2026-07-19_resolution_set.subset.json",
+  "data/forecastbench/2026-08-02_resolution_set.subset.json",
+  "data/forecastbench/2026-08-16_resolution_set.subset.json",
+  "data/forecastbench/2026-08-30_resolution_set.subset.json",
+  "data/forecastbench/2026-09-13_resolution_set.subset.json",
+  "data/forecastbench/2026-09-27_resolution_set.subset.json",
+  "data/forecastbench/2026-10-11_resolution_set.subset.json",
+  "data/ledgers/m8-c4.sqlite",
+  "data/ledgers/m5-replay-c2.sqlite",
+  "data/calibration/m8-resolution-times.json",
+  "data/forecastbench/dataset",
+  "data/ledgers/m15-dataset-closes.sqlite",
+  "data/forecastbench/forecast-sets-dataset",
+  "data/ledgers/m18-dbnomics.sqlite",
+  "data/forecastbench/m18/holdout",
+  "data/forecastbench/m21/templates.json"
+ ],
+ "label": "seen data: the resolved corpus sets were looked at before M26's registration; raw Brier on matched instances, never a Brier Index",
+ "market": {
+  "arm1_brier": {
+   "clusters": 536,
+   "high": 0.138,
+   "low": 0.1031,
+   "mean": 0.12,
+   "n": 920
+  },
+  "base_rate": 0.3489,
+  "entrants": [
+   {
+    "arm1_brier": 0.1266,
+    "diff": {
+     "clusters": 85,
+     "high": 0.0376,
+     "low": 0.0047,
+     "mean": 0.0193,
+     "n": 85
+    },
+    "entrant": "stat-v1",
+    "entrant_brier": 0.1073,
+    "imputed_excluded": 0,
+    "markets": 85,
+    "missing": 0,
+    "model": "stat-v1 (calibrated market anchor + dataset base rates)",
+    "n": 85,
+    "organization": "Anonymous 39",
+    "question_level": {
+     "high": 0.0376,
+     "low": 0.0047
+    },
+    "sets": [
+     "2026-09-27"
+    ]
+   },
+   {
+    "arm1_brier": 0.0953,
+    "diff": {
+     "clusters": 125,
+     "high": 0.0091,
+     "low": -0.0055,
+     "mean": 0.0024,
+     "n": 125
+    },
+    "entrant": "statistical-v1",
+    "entrant_brier": 0.0929,
+    "imputed_excluded": 0,
+    "markets": 125,
+    "missing": 0,
+    "model": "statistical-v1",
+    "n": 125,
+    "organization": "Anonymous 20",
+    "question_level": {
+     "high": 0.0091,
+     "low": -0.0055
+    },
+    "sets": [
+     "2026-08-02"
+    ]
+   },
+   {
+    "arm1_brier": 0.12,
+    "diff": {
+     "clusters": 536,
+     "high": 0.0208,
+     "low": 0.0101,
+     "mean": 0.0154,
+     "n": 920
+    },
+    "entrant": "Imputed",
+    "entrant_brier": 0.1047,
+    "imputed_excluded": 0,
+    "markets": 536,
+    "missing": 0,
+    "model": "Imputed Forecaster",
+    "n": 920,
+    "organization": "ForecastBench",
+    "question_level": {
+     "high": 0.0214,
+     "low": 0.0099
+    },
+    "sets": [
+     "2026-06-21",
+     "2026-07-05",
+     "2026-07-19",
+     "2026-08-02",
+     "2026-08-16",
+     "2026-08-30",
+     "2026-09-13",
+     "2026-09-27",
+     "2026-10-11"
+    ]
+   },
+   {
+    "arm1_brier": 0.12,
+    "diff": {
+     "clusters": 536,
+     "high": 0.0186,
+     "low": 0.0083,
+     "mean": 0.0133,
+     "n": 920
+    },
+    "entrant": "Naive",
+    "entrant_brier": 0.1067,
+    "imputed_excluded": 0,
+    "markets": 536,
+    "missing": 0,
+    "model": "Naive Forecaster",
+    "n": 920,
+    "organization": "ForecastBench",
+    "question_level": {
+     "high": 0.019,
+     "low": 0.008
+    },
+    "sets": [
+     "2026-06-21",
+     "2026-07-05",
+     "2026-07-19",
+     "2026-08-02",
+     "2026-08-16",
+     "2026-08-30",
+     "2026-09-13",
+     "2026-09-27",
+     "2026-10-11"
+    ]
+   }
+  ],
+  "fallbacks": 0,
+  "instances": 920,
+  "left_out_not_market": 6,
+  "markets": 536,
+  "outcome_disagreements": 0,
+  "sets": [
+   "2026-06-21",
+   "2026-07-05",
+   "2026-07-19",
+   "2026-08-02",
+   "2026-08-16",
+   "2026-08-30",
+   "2026-09-13",
+   "2026-09-27",
+   "2026-10-11"
+  ]
+ },
+ "method": {
+  "X": "M21's X as M21 scores it on its corpus (M18's S on Meteo-France temperatures)",
+  "arm 1": "the registration's dataset forecast: X, but B on a Meteo-France question (item 2: S needs observations no committed ledger holds for a new set)",
+  "bootstrap": "95%, 10,000 resamples, seed 20261119; clustered by market (market half) or series (dataset half), the question-level interval beside it",
+  "entrants": "as published, unclipped; an external entry's imputed forecasts left out, ForecastBench's baselines kept (imputed by construction)",
+  "market": "item 1: a question from kalshi, manifold, metaculus or polymarket; C4's other instances (INFER) are left out of the market half and counted",
+  "statistic": "Brier(arm 1) − Brier(entrant), paired on the instances both forecast; positive: the entrant is better"
+ }
+}

@@ -161,6 +161,11 @@ def _pin_history(root: Path) -> tuple[fbdataset.Loaded, History, TemplateHistory
 
 def corpus(root: Path, obs: Mapping[int, Mapping[date, float]]) -> dict[str, Any]:
     """M15's seven corpus sets with T, T0 and X added, beside the entrants: no verdict."""
+    return _seen("corpus", corpus_items(root, obs), CORPUS_ENTRANTS)
+
+
+def corpus_items(root: Path, obs: Mapping[int, Mapping[date, float]]) -> list[Item]:
+    """M15's corpus instances, each with M15's arms, the entrants, T, T0, X and B+S."""
     rows, _meta = fbdataset_eval.build_rows(root)
     loaded, history, templates = _pin_history(root)
     keys = fbtemplate.load_templates(root)
@@ -190,7 +195,7 @@ def corpus(root: Path, obs: Mapping[int, Mapping[date, float]]) -> dict[str, Any
             raise TemplateError(f"{r.inst.key}: B or C differs from M15's")
         values.update({"T": a.t, "T0": a.t0, "X": a.x, "B+S": a.x if meteo else a.b})
         items.append(Item(r.inst.key, r.y, values, q.series, template, t_rule=a.t_rule))
-    return _seen("corpus", items, CORPUS_ENTRANTS)
+    return items
 
 
 def holdout(root: Path) -> dict[str, Any]:
