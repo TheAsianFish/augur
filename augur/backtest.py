@@ -170,6 +170,7 @@ async def run_forecastbench[Q: FBMarketQuestion](
     retrieval: Retrieval | None = None,
     wall_clock: Clock | None = None,
     first_member: int = 0,
+    stop: Callable[[], str | None] | None = None,
 ) -> BacktestResult:
     """Forecast each question once, as of its freeze date.
 
@@ -182,6 +183,8 @@ async def run_forecastbench[Q: FBMarketQuestion](
     ``unrestricted`` run. Questions loaded before their resolutions exist
     (:func:`augur.forecastbench.load_open_set`, M16) are forecast the same
     way and scored once ``augur resolve --forecastbench`` records outcomes.
+    With ``stop`` (M26's cutoff), no question starts once it returns a reason;
+    that question and every later one is recorded as skipped with it.
     """
     if retrieval is not None and research_for is not None:
         raise AugurError("internal: give recorded research or a retrieval, not both")
@@ -236,7 +239,14 @@ async def run_forecastbench[Q: FBMarketQuestion](
     release, _basis = router.release(answering)
     n = settings.forecasters
     forecast = skipped = failed = 0
+    stopped: str | None = None
     for i, fb in enumerate(todo, start=1):
+        if stopped is None and stop is not None:
+            stopped = stop()
+        if stopped is not None:
+            skipped += 1
+            _outcome(ledger, run_id, fb, "skipped", stopped, time.monotonic())
+            continue
         q = fb.to_question()
         if mode is RunMode.UNRESTRICTED and wall_clock is not None:
             # The leaky arm: the question as it was posed, researched as of now.
