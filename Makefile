@@ -1,4 +1,4 @@
-.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read backtest-surrogate
+.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read backtest-surrogate fbsubmit-dry-run
 
 UV ?= uv
 
@@ -50,6 +50,10 @@ eval: ## Offline and free: scan every committed ledger, re-score the backtest, c
 	$(UV) run augur calibrate --check
 	$(UV) run augur q6 --check
 	$(UV) run augur fbcompare --check
+	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 1 --out data/forecastbench/m26/arm1 --check
+	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 2 $(M26_DRY) --check
+	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 3 $(M26_DRY) --check
+	$(UV) run augur fbsubmit --seen --check
 	$(UV) run augur statarm --check
 	$(UV) run augur readers --check
 	$(UV) run augur earlyread --check
@@ -173,6 +177,13 @@ backtest-reader: ## M16: both free routes, one draw, no retrieval, on the sets f
 		done; \
 	done; \
 	wait
+
+M26_SET = data/forecastbench/m26/2026-12-06-llm.json
+M26_DRY = --dry-run --sample 40 --ledger data/ledgers/m26-dry-run.sqlite --out data/forecastbench/m26/dry-run
+
+fbsubmit-dry-run: ## M26: arms 2 and 3 timed on 40 market questions of the 2026-12-06 set (80 free calls; manual)
+	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 3 $(M26_DRY)
+	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 2 $(M26_DRY)
 
 ROUND ?= minibench-2026-11-30
 SHADOW_SINCE = 2026-11-27T17:46:24Z

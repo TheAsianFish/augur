@@ -1,0 +1,33 @@
+{
+ "calls": 40,
+ "draws_planned": 40,
+ "draws_returned_in_time": 40,
+ "market_questions": 245,
+ "p99": {
+  "rule": "at least 90% of the draws return inside the cutoff",
+  "share": 1.0,
+  "verdict": "held"
+ },
+ "projected_minutes_whole_set": 162.2,
+ "projection": "wall minutes × market questions with a close date / sampled questions: the routes run side by side, each one question at a time, as the real run does",
+ "question_set": "2026-12-06-llm.json",
+ "question_set_sha256": "9d30d83102680911f112d51dab272453a6f1f3fe5676ed96785bc4e10d7187f6",
+ "routes": {
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "call_errors": 0,
+   "calls": 40,
+   "latency_s": {
+    "max": 129.0,
+    "median": 34.5
+   },
+   "outcomes": {
+    "forecast": 40
+   },
+   "questions": 40,
+   "returned_in_time": 40
+  }
+ },
+ "sample": 40,
+ "share_returned_in_time": 1.0,
+ "wall_minutes": 26.5
+}
