@@ -425,3 +425,14 @@ def test_an_unknown_filler_is_refused(tmp_path: Path) -> None:
     path = _write(tmp_path, [replace(lines[0], filled_by="me")])
     with pytest.raises(AugurError, match="filled_by 'me' is not one of"):
         skeleton.read_skeleton(path)
+
+
+def test_a_line_the_ledger_never_read_says_to_leave_it_open(tmp_path: Path) -> None:
+    lines, _ = _build(tmp_path, FakeReader())
+    assert "leave it open" in _by_post(lines)[UNPOLLED].note
+    path = _write(tmp_path, _fill(lines, {UNPOLLED: ("yes", PAGE.format(UNPOLLED))}))
+    with (
+        Ledger.open(tmp_path / "shadow.sqlite", FixedClock(NOW)) as ledger,
+        pytest.raises(AugurError, match=f"post {UNPOLLED} is not in this ledger"),
+    ):
+        resolve_manual_file(ledger, path, ROUND)

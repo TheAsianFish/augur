@@ -228,7 +228,8 @@ def _base_line(post_id: int, title: str, q: Question | None) -> Line:
         return Line(
             post_id=post_id,
             title=title,
-            note="not in the ledger (no tick read it while it was open): read it from its page",
+            note="not in the ledger (no tick read it while it was open): leave it open; "
+            "--manual-file refuses a line for a question the ledger does not hold",
         )
     urls = source_urls(q.resolution_criteria)
     return Line(
