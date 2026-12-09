@@ -348,3 +348,25 @@ def test_a_question_without_a_blend_row_is_uncovered_for_the_blend(tmp_path: Pat
     assert (result.augur, result.both, result.n, result.uncovered) == (20, 20, 20, 1)
     with pytest.raises(AugurError, match="unknown candidate"):
         floor.decide(_snapshot(qs), [ledger], "stat")
+
+
+def test_cli_reads_a_bare_minibench_snapshot_under_its_dated_name(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """M25: while the round's slug is still ``minibench``, its start date names it."""
+    qs = _strong(1, 2)
+    snap = _snapshot(qs)
+    snap = snap.model_copy(
+        update={
+            "round": snap.round.model_copy(
+                update={"slug": "minibench", "start_date": "2026-11-30T17:45:00Z"}
+            )
+        }
+    )
+    path = tmp_path / "snap.json"
+    path.write_text(snapshot_text(snap), encoding="utf-8")
+    args = ["floor", "--ledger", str(_ledger(tmp_path / "l.sqlite", qs)), "--standings", str(path)]
+    assert main([*args, "--round", "minibench-2026-11-30"]) == 0
+    assert capsys.readouterr().out.startswith("read as minibench-2026-11-30: ")
+    assert main([*args, "--round", "minibench-2026-11-16"]) == 2
+    assert "snapshot of minibench-2026-11-30 (project" in capsys.readouterr().err

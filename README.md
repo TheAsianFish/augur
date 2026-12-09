@@ -29,7 +29,7 @@ goes live.
 |---|---|
 | Season | Fall 2026 is the shakedown. No scored forecast yet, on purpose: the bot posts only once a model clears the submit floor |
 | Running now | Shadow ticks every ~30 minutes, unattended ([ledger branch](https://github.com/TheAsianFish/augur/tree/ledger)); the 2026-11-30 round closed with Augur and the template on 56 of its 60 questions, nothing posted |
-| Next decision | A rule registered before the round decides whether the free model may submit from 2026-12-14 |
+| Next decision | The floor verdict on the 2026-11-30 round is not yet readable: on 2026-12-09 none of its 60 outcomes was public (they resolve 2026-12-10 to 12-12), so n = 0. 2026-12-14 is a shadow round unless a reading from a snapshot fetched by 2026-12-13 admits a candidate |
 | Target | Spring 2027 |
 
 ## What the backtests found
@@ -354,7 +354,7 @@ outside by one command (ticks, spacing, coverage by day, the cause of each miss)
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (done) Fall
 FutureEval in the shadow schedule's reading, per day; M23 (done) whether a market's price two weeks after the freeze can
 stand in for the outcome when two forecasters are compared; M24 (done) a no-model numeric anchor from the series a
-question resolves on, as a reference row in every shadow tick; M25 (planned) the resolution file's skeleton and the
+question resolves on, as a reference row in every shadow tick; M25 (done; the verdict waits on the round's outcomes) the resolution file's skeleton and the
 first floor verdict; M26 (planned) three registered arms for ForecastBench's own tournament, scored by its organiser; M27 (planned) whether
 the two-week price orders a whole leaderboard the way outcomes do, and the first port run on an open question set.
 Details in [PLAN.md](PLAN.md).

@@ -31,7 +31,7 @@ from pydantic import BaseModel, ConfigDict
 
 from augur.clock import Clock, SystemClock, parse_iso, to_iso
 from augur.config import Settings
-from augur.errors import ConfigError, MetaculusError
+from augur.errors import AugurError, ConfigError, MetaculusError
 from augur.llm.catalog import Catalog, CatalogEntry
 from augur.log import get_logger
 from augur.metaculus import MetaculusClient
@@ -242,6 +242,38 @@ def load_snapshot(path: Path) -> RoundStandings:
             f"cannot read standings snapshot {path} ({exc}); fetch it again with "
             "augur standings --round SLUG --out PATH"
         ) from None
+
+
+CURRENT_MINIBENCH = "minibench"
+"""The slug Metaculus gives whichever MiniBench round is current (M25)."""
+
+
+def dated_name(round_: RoundInfo) -> str:
+    """The round's dated name: ``minibench-YYYY-MM-DD`` (its start, UTC) while its slug is
+    still the bare ``minibench``, else its slug."""
+    start = (round_.start_date or "")[:10]
+    if round_.slug == CURRENT_MINIBENCH and start:
+        return f"{CURRENT_MINIBENCH}-{start}"
+    return round_.slug
+
+
+def round_matches(snapshot: RoundStandings, slug: str) -> bool:
+    """Whether ``snapshot`` is the round ``slug`` names.
+
+    A snapshot matches its own slug, and while its slug is still the bare
+    ``minibench`` also its dated name, built from the start date the snapshot
+    itself records; a snapshot of another round (another start) never does.
+    """
+    return slug in (snapshot.round.slug, dated_name(snapshot.round))
+
+
+def check_round(snapshot: RoundStandings, slug: str, path: Path) -> None:
+    """Refuse a snapshot that is not the round ``slug`` names."""
+    if not round_matches(snapshot, slug):
+        raise AugurError(
+            f"{path} is the snapshot of {dated_name(snapshot.round)} (project "
+            f"{snapshot.round.id}), not {slug}; give the round's own snapshot with --standings"
+        )
 
 
 # -- classification and picking --------------------------------------------------------

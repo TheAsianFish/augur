@@ -39,7 +39,7 @@ from augur import floor, scorecard
 from augur.clock import Clock, SystemClock, to_iso
 from augur.errors import AugurError
 from augur.score import Estimate, clustered_bootstrap
-from augur.standings import RoundStandings, load_snapshot
+from augur.standings import RoundStandings, check_round, load_snapshot
 
 LEVEL = floor.LEVEL
 RESAMPLES = floor.RESAMPLES
@@ -375,11 +375,7 @@ def main(args: argparse.Namespace, clock: Clock | None = None) -> int:
     snapshots: list[RoundStandings] = []
     for slug, path in zip(rounds, paths, strict=True):
         snap = load_snapshot(path)
-        if snap.round.slug != slug:
-            raise AugurError(
-                f"{path} is the snapshot of {snap.round.slug}, not {slug}; give each round's "
-                "own snapshot with --standings"
-            )
+        check_round(snap, slug, path)
         snapshots.append(snap)
     report = pool(snapshots, args.ledger, clock=clock or SystemClock())
     for line in report.lines():

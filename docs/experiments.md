@@ -171,6 +171,28 @@ uv run augur backtest dataset-closes    # the stocks' closes as of each freeze i
 uv run augur fbcompare --check          # M10's, M15's, M18's and M21's same-instance rows, as make eval runs them
 ```
 
+## The resolution file, and the first floor verdict (M25)
+
+The floor rule decides from resolved shadow questions, but a bot token sees
+no resolution on a scored tournament, so the 2026-11-30 round's outcomes
+have to be read by hand. `augur resolve --skeleton` writes the file for that:
+one line per question, with the resolution text and source URL the shadow
+ledger recorded while the question was open. The code fills a value only
+where M24's registry reads the outcome from the page the question itself
+names, and only for the day the question names; everything else is filled
+from the question's page, and `--manual-file` refuses the file while any
+forecast question is open. The registry reaches 3 of the round's 30 numeric
+and discrete questions, and only 2 of those name its source.
+
+On the build day (2026-12-09) none of the 60 outcomes was public, so both
+candidates read "not yet decidable" with n = 0; the verdict is under To
+measure with its commands. The predictions (P89 to P92) were committed first.
+
+```sh
+uv run augur resolve --skeleton --round minibench-2026-11-30 --standings data/standings/minibench-2026-11-30.json --ledger L --out data/resolutions/minibench-2026-11-30.csv
+uv run augur floor --round minibench-2026-11-30 --ledger L --candidate blend
+```
+
 ## A numeric anchor from the series a question resolves on (M24)
 
 Many numeric questions resolve on a series that already exists, like a
@@ -280,6 +302,7 @@ Details, commands and raw output are in [RESULTS.md](../RESULTS.md).
 
 | Run | Outcome |
 |-----|---------|
+| M25, the round's resolution file and the floor rule on the 2026-11-30 round (`augur resolve --skeleton`, `augur floor`, no model, $0; P89 to P92 registered first) | 60 lines: 0 filled by the code, 0 by hand, 60 open (56 forecast by both); n = 0 scored, "not yet decidable" for both candidates on 2026-12-09 (no outcome public); P90 held (only 2 of the 30 can ever be filled by the code), P89, P91 and P92 not yet readable |
 | M24, a no-model numeric anchor from the series a question resolves on (`augur anchor`, keyless apart from the posts, no model, $0; P84 to P88 registered first) | In-sample on 97 titles of three rounds: 22 reached (12 quoted, 4 US prints, 6 counters), 21 forecast (P84, 15 to 20, failed); on 18 with an outcome, mean baseline score +24.44 (P86 held) and 16 of 18 inside the 10% to 90% band (P87 held); 0 leakage violations. P85 and P88 read on the 2026-12-14 round |
 | M23, a market's price 14 days after the freeze as the endpoint for a comparison (`make backtest-surrogate`, keyless, no model, $0; P80 to P83 registered first) | On C4's 442 instances still open at freeze + 14 days, Augur − base rate is +0.0219 [-0.0072, +0.0519] on outcomes and +0.0108 [-0.0088, +0.0307] on the later price; gap -0.0111 [-0.0335, +0.0104]; spread ratio 0.678; P80 to P82 held, P83 failed (the head-count gap is narrower than ±0.02) |
 | M22, Fall FutureEval in the shadow, read per day (`make shadow-read ROUND=fall-futureeval-2026`, no token, $0; P77 to P79 registered first) | A fake-server test of four whole ticks with both projects open: every MiniBench question served before any FutureEval one, each question and template once, nothing posted, FutureEval left unpolled when a run would pass `AUGUR_SHADOW_DAILY_CALLS`. Read 2026-11-30: no export holds a FutureEval run yet (`AUGUR_SCHEDULE=all` not in effect), so there is no switch and P77 to P79 are not yet readable; the refreshed snapshot has `opens_at` on all 203 questions, 50 opened in the 15 days from 2026-11-16 |

@@ -31,6 +31,7 @@ PINNED = {
     "m22-registration": "4a243e5722d3aaa9243820366700bdd243abf1cc358ea718ac7556e8202eb6a2",
     "m23-registration": "383f52f3f08d0c60bd816beeb83197b0e7be2a5ab988b037e26df8688c566d1a",
     "m24-registration": "01002bcd04e5c0566d104b9a09224e81b16b4167f66cb626b35bb81d5e5acaa8",
+    "m25-registration": "8f0de6ae076ee5b30fd9c6680bc39ce18f315d6e294f208adca18096bd17ca3c",
 }
 
 
