@@ -354,7 +354,9 @@ outside by one command (ticks, spacing, coverage by day, the cause of each miss)
 template on ForecastBench's dataset questions, pinned before the outcomes exist (its registered reading is 2027-01-11); M22 (done) Fall
 FutureEval in the shadow schedule's reading, per day; M23 (done) whether a market's price two weeks after the freeze can
 stand in for the outcome when two forecasters are compared; M24 (done) a no-model numeric anchor from the series a
-question resolves on, as a reference row in every shadow tick.
+question resolves on, as a reference row in every shadow tick; M25 (planned) the resolution file's skeleton and the
+first floor verdict; M26 (planned) three registered arms for ForecastBench's own tournament, scored by its organiser; M27 (planned) whether
+the two-week price orders a whole leaderboard the way outcomes do, and the first port run on an open question set.
 Details in [PLAN.md](PLAN.md).
 
 ## Development
