@@ -51,7 +51,92 @@ difference needs (Q3); M6 measures what leakage is worth on a retrieval
 backtest (Q2) and tries an iterative research loop; M5 sets the bot
 against the market price on resolved ForecastBench questions (the price
 alone wins); M4 has the first scored number and the scoring it rests on;
-the first live score waits on a scored round (see Q1 and Q5 below).
+the first live score waits on a scored round (see Q1 and Q5 below). M25 writes the 2026-11-30
+round's resolution file from the shadow ledger and reads the floor rule on
+it; on its build day no outcome of the round was public yet.
+
+## M25: the resolution file's skeleton, and the first floor verdict (2026-12-09, $0)
+
+The floor rule (M11) decides whether the free model may submit, from a
+round's resolved shadow questions. A bot token sees no resolution on a
+scored tournament (M4), so the 2026-11-30 round's outcomes have to be read
+by hand from each question's own page and entered through `augur resolve
+--manual-file`. M25 builds the file that step needs and reads the rule for
+both candidates. Its predictions (P89 to P92) were committed as PLAN.md's
+`m25-registration` block (`f00ec6b`) before any outcome was read, and the
+block is pinned by SHA-256 in `tests/test_registrations_frozen.py`.
+
+### How it was run (2026-12-09, $0, no model call)
+
+All inputs come from the public `ledger` branch (commit `3e79751`): its
+`shadow/` tree rebuilt into one ledger (43 exports, 3,636 rows, SHA-256
+`fe4b03ec…`), and its latest standings snapshot of the round
+(`standings/2026-12-08/20261208T193215Z-minibench.json`, fetched
+2026-12-08T19:31Z), committed as `data/standings/minibench-2026-11-30.json`.
+
+```sh
+git archive origin/ledger | tar -x -C branch
+augur ledger import branch/shadow --out L
+augur resolve --skeleton --round minibench-2026-11-30 \
+  --standings data/standings/minibench-2026-11-30.json --ledger L \
+  --out data/resolutions/minibench-2026-11-30.csv
+augur floor --round minibench-2026-11-30 --ledger L --candidate augur
+augur floor --round minibench-2026-11-30 --ledger L --candidate blend
+```
+
+Metaculus still names the round `minibench`. `augur floor`, `augur
+resolve --round` and `augur shadowread` now read such a snapshot under its
+dated name, built from the start date the snapshot records (2026-11-30),
+and still refuse a snapshot of any other round. `floor.decide` and the
+two functions it calls are byte-identical to `main` before M25; a test pins
+their SHA-256.
+
+### The resolution file
+
+`data/resolutions/minibench-2026-11-30.csv` has one line per question of
+the round, with the resolution criteria and the first source URL the
+ledger recorded while the question was open. The code fills a value only
+where M24's registry reads the outcome from the very page the question
+names, and only for the day the question names.
+
+| Lines | Filled by the code | Filled by hand | Left open | Open and forecast by both |
+|---:|---:|---:|---:|---:|
+| 60 | 0 | 0 | 60 | 56 |
+
+The registry reaches 3 of the 30 numeric and discrete questions. Two of
+them name the registry's own source: SpaceX's close (Yahoo's history page
+for SPCX) and the drone count for the night of 10–11 December
+(`t.me/s/kpszsu`). The third, Bitcoin's close, resolves on CoinMarketCap,
+which the registry does not read, so it is read by hand. On 2026-12-09
+neither of the two had a value for its day (Yahoo has no close for
+2026-12-11 yet, and no Wayback capture after that night exists), so both
+lines are open. Two of the 60 posts were never read by a tick and are not
+in the ledger; 2 more were read but forecast by neither side. The 56
+forecast lines are filled by hand from each question's page once it
+resolves, and `--manual-file` refuses the file while any of them is open.
+
+### The floor rule on 2026-12-09
+
+Both candidates read the same counts: 60 questions in the round, 56
+forecast by Augur and by the template, **n = 0 scored**, 56 unresolved.
+The leaderboard has scored 0 of the 60 questions and has no
+`metac-nemotron-3-ultra+asknews` entry yet, so there is no public template
+score to sit beside. Verdict, for `--candidate augur` and for
+`--candidate blend`: **not yet decidable**. P39 (the blend against Augur
+alone): n = 0. The posts API at 04:57 UTC showed 0 of 60 resolved,
+with 3 scheduled for 2026-12-10, 42 for 12-11 and 15 for 12-12.
+
+| Prediction | Status on 2026-12-09 |
+|---|---|
+| P89: at least 50 of the 56 questions with both forecasts are scored | **Not yet readable**: n = 0, no outcome public |
+| P90: the registry pre-fills at most 3 of the 30 numeric and discrete outcomes | **Held**: only 2 of the 30 can ever be filled by the code (the third reached title names another source); 0 filled so far |
+| P91: Augur's mean head-to-head in [−5, +8] with a 90% interval holding 0, "not admitted" for both | **Not yet readable** |
+| P92: the blend's head-to-head against Augur alone (P39) above 0 | **Not yet readable** |
+
+The rule's item 7 decides the 2026-12-14 round from the last snapshot
+fetched on or before 2026-12-13 (UTC). Unless a reading from such a
+snapshot admits a candidate, 2026-12-14 is a shadow round. The commands
+for the verdict are under To measure.
 
 ## M24: a numeric anchor from the series a question resolves on (2026-12-04, $0)
 
@@ -2953,6 +3038,7 @@ interval on the sum divided by the same count.
 | MiniBench - 2026-10-19 (`minibench-2026-10-19`, project 33132) | finalized, 2026-11-23 | 410 | 59 | notatrollBotV1 14.47 [7.33, 22.22], rank 1 | metac-claude-opus-5-5-high+asknews 3.10 [-4.97, 10.01], rank 106 | -2.55 [-9.12, 3.53], rank 222 | 7.58 [5.31, 10.44], rank 37 | no entry | 0 of 60 |
 | MiniBench - 2026-11-02 (`minibench-2026-11-02`, project 33135) | finalized, 2026-11-20 | 435 | 59 | takeoff.watch 22.77 [17.36, 29.05], rank 1 | metac-claude-opus-5-5-high+asknews 3.66 [-0.97, 7.94], rank 107 | -7.66 [-14.51, -0.73], rank 295 | 5.06 [4.08, 6.12], rank 80 | no entry | 0 of 60 |
 | MiniBench (`minibench`, project 33169) | open, 2026-11-23 | 0 | 0 | none | none | none | none | no entry | 0 of 60 |
+| MiniBench (`minibench`, project 33204) | open, 2026-12-08 | 0 | 0 | none | none | none | none | no entry | 0 of 60 |
 <!-- augur:end season -->
 
 ### The ForecastBench same-question row
@@ -4295,6 +4381,14 @@ Questions in the round: 60; forecast and submitted by Augur: 0; not forecast: 60
 
 #### MiniBench (`minibench`)
 
+Finalized: no. Leaderboard entries: 0. Most questions any entry covers: 0. Score type: spot_peer_tournament. Fetched 2026-12-08T19:31:59.442009Z from https://www.metaculus.com/api/leaderboards/project/33204/.
+
+The leaderboard has no entries yet (round starts 2026-11-30T17:45:00Z, closes 2026-12-18T17:45:00Z); there is nothing to compare.
+
+Questions in the round: 60; forecast and submitted by Augur: 0; not forecast: 60 no run saw it (from the committed ledgers; `augur standings --from data/standings/minibench-2026-11-30.json --ledger ...` lists each one).
+
+#### MiniBench (`minibench`)
+
 Finalized: no. Leaderboard entries: 0. Most questions any entry covers: 0. Score type: spot_peer_tournament. Fetched 2026-11-23T06:20:41.230931Z from https://www.metaculus.com/api/leaderboards/project/33169/.
 
 The leaderboard has no entries yet (round starts 2026-11-16T00:00:00Z, closes 2026-12-04T00:00:00Z); there is nothing to compare.
@@ -4894,7 +4988,7 @@ works against the real API; they say nothing yet about accuracy.
 | M12's live comparison: the primary candidate (`blend`) and the arm (`stat`) against Augur and the template on the 2026-11-30 round, P38's second half, P39 and P40 | The round opens about 2026-11-30; every shadow tick from M12's merge writes the `stat` and `blend` rows (on by default with `--shadow-ledger`) | After the round resolves, with the round's ledger and snapshot built as in the M11 row below: `augur floor --round ROUND --ledger L --standings data/standings/ROUND.json --candidate blend` (the registered candidate, if M12 merged before the round's first question opened; otherwise without `--candidate`, as M11 registered); `augur floor ... --candidate augur` beside it (reported); the `--candidate blend` run also prints P39 (the blend against Augur alone, the same 90% bootstrap); `augur score L --mode dry_run --cluster week` prints Augur against `stat`, `blend` and `template` at 95%; P38's count: `sqlite3 L "SELECT count(DISTINCT question_id) FROM reference_forecasts WHERE forecaster = 'stat' AND detail LIKE 'series:%'"` |
 | Arm G through GDELT's DOC 2.0 API (full-text search, 90 days) rather than the local GKG title index | The API answered every request from the build machine with 429, a timeout or a dropped connection on 2026-11-23, -24 and -25 (one 200 in about 15 tries); the run used registration item 7's fallback | From an address GDELT does not refuse, with a fresh cache directory so no index answer is reused: `augur backtest forecastbench --questions data/forecastbench/2026-06-21-llm.subset.json --resolutions data/forecastbench/2026-06-21_resolution_set.subset.json --sample 64 --retrieval open --searchers gdelt --add-to data/ledgers/m6-c2-open.sqlite --queries data/backtest/m6-c2-queries.json --gdelt-cache data/backtest/gdelt-cache-api --ledger data/ledgers/m13-c2-news-api.sqlite` (move the GKG index aside so the searcher cannot fall back), then the judge as in `make backtest-q2-news`; about 4 minutes of API pacing for 192 queries |
 | The series rule's five forecasts on the 2026-11-16 round, scored | Those questions resolve on 2026-11-26 and 2026-11-27; nothing was forecast or written for them (a coverage run, not a tick) | After 2026-11-27: read each close from the question page and score the committed percentiles in `data/statarm/m12-coverage-minibench-2026-11-16.json` (or re-run the arm in a dry-run ledger and `augur resolve --manual POST VALUE --evidence URL`); five questions, so a reading, not a test |
-| The 2026-11-30 round's floor reading on the registered candidate, beside the round's public nemotron template score (Q1, M11, M12, M20) | The round opens about 2026-11-30 and its questions resolve after it | After the round resolves: `bash scripts/shadow_fetch.sh branch && augur ledger import branch/shadow --out data/ledgers/m20-shadow-2026-11-30.sqlite`; `augur standings --round minibench-2026-11-30 --out data/standings/minibench-2026-11-30.json`; `augur resolve --ledger data/ledgers/m20-shadow-2026-11-30.sqlite` (or `--manual-file round.csv --standings data/standings/minibench-2026-11-30.json` where the token is blind); `augur floor --round minibench-2026-11-30 --ledger data/ledgers/m20-shadow-2026-11-30.sqlite --standings data/standings/minibench-2026-11-30.json --candidate blend` (and without `--candidate`); the template score is the `metac-nemotron-3-ultra+asknews` row `augur standings` prints |
+| M25's verdict on the 2026-11-30 round for `--candidate augur` and `--candidate blend`, beside the round's public `metac-nemotron-3-ultra+asknews` score; P89, P91 and P92; the skeleton's final counts (Q1, M11, M12, M25) | On 2026-12-09 none of the round's 60 outcomes was public (3 resolve 2026-12-10, 42 on 12-11, 15 on 12-12) and the leaderboard had no entry; a bot token sees no resolution | On 2026-12-11 to 12-13 (UTC): `git fetch origin ledger && git archive origin/ledger \| tar -x -C branch`; `augur ledger import branch/shadow --out L`; the newest `branch/standings/*/…-minibench.json` copied to `data/standings/minibench-2026-11-30.json`; `augur resolve --skeleton --round minibench-2026-11-30 --standings data/standings/minibench-2026-11-30.json --ledger L --out data/resolutions/minibench-2026-11-30.csv` (keeps hand-filled lines); fill every open forecast line from the page in its `resolution_source` column (that page as `evidence`, `filled_by` = `hand`; `annulled` where the question was annulled); `augur resolve --manual-file data/resolutions/minibench-2026-11-30.csv --standings data/standings/minibench-2026-11-30.json --round minibench-2026-11-30 --ledger L`; then `augur floor --round minibench-2026-11-30 --ledger L --candidate augur` and `--candidate blend`; the template score is the snapshot's `metac-nemotron-3-ultra+asknews` row |
 | The season's final ranks and any prize (Q5) | Fall FutureEval and the last MiniBench rounds are still open on 2026-11-23, and Augur has no scored forecast in any of them | Nothing to run by hand: the `Standings` workflow re-reads them daily onto the `ledger` branch; to render one here, `augur standings --round SLUG --out data/standings/SLUG.json && make results` |
 | Publishing 0.1.0 to PyPI and the first real run of the publish job | Publishing is the maintainer's step (trusted publisher, `pypi` environment) | RELEASE.md, "Releasing 0.1.0": `gh workflow run release.yml -f dry_run=true`, then `git tag v0.1.0 && git push origin v0.1.0` |
 | The release and standings workflows on GitHub itself | No GitHub credentials here; both ran under `act` or step by step locally (`data/runs/m10-standings-step.txt`) | `gh workflow run release.yml -f dry_run=true`; `gh workflow run standings.yml` and check `standings/` on the `ledger` branch |
