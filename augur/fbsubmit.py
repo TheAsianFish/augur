@@ -585,10 +585,16 @@ def market_question(item: FBItem) -> FBMarketQuestion | None:
 
 
 def attempted(ledger: Ledger, name: str) -> set[int]:
-    """Questions a run of ``name`` already took up: never drawn a second time (item 6)."""
+    """Questions a run of ``name`` already drew: never drawn a second time (item 6).
+
+    A draw is a forecaster call the ledger recorded, failed or not. A question
+    the run recorded but never sent to the model (the route was switched off
+    after an earlier timeout, or the run stopped) was not drawn, so a re-run
+    may still draw it.
+    """
     rows = ledger.connection.execute(
-        "SELECT DISTINCT q.question_id FROM questions q JOIN runs r ON r.run_id = q.run_id "
-        "WHERE r.tournament = ?",
+        "SELECT DISTINCT c.question_id FROM llm_calls c JOIN runs r ON r.run_id = c.run_id "
+        "WHERE r.tournament = ? AND c.role = 'forecaster'",
         (name,),
     )
     return {int(q) for (q,) in rows}
@@ -823,7 +829,8 @@ def dry_run_report(ledger_path: Path, qs: QuestionSet, routes: Sequence[str]) ->
                 "ON r.run_id = f.run_id WHERE f.kind = 'aggregate' AND r.tournament = ?",
                 (name,),
             ).fetchall()
-            in_time = sum(parse_iso(str(a)) <= cuts[str(run)] for run, a in agg)
+            # A resumed run with another --sample must not lift the share above 1.
+            in_time = min(planned, sum(parse_iso(str(a)) <= cuts[str(run)] for run, a in agg))
             calls = conn.execute(
                 "SELECT c.latency_ms, c.error FROM llm_calls c JOIN runs r "
                 "ON r.run_id = c.run_id WHERE r.tournament = ?",

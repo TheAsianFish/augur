@@ -20,6 +20,7 @@ from augur import fbsubmit
 from augur.cli import main
 from augur.clock import FixedClock
 from augur.config import Settings
+from augur.errors import ModelUnavailableError
 from augur.fbsubmit import (
     SUPER_VL,
     ULTRA,
@@ -393,6 +394,32 @@ async def test_one_draw_per_route_and_question_and_never_a_second(tmp_path: Path
     assert _rows(db, "SELECT COUNT(*) FROM llm_calls") == [(4,)]
     _, c3 = forecast_set(3, qs, _base(qs), draws, "augur")
     assert (c3.one_draw, c3.two_draws, c3.draw_fallbacks) == (2, 0, 0)
+
+
+async def test_a_question_never_sent_to_the_model_is_still_owed(tmp_path: Path) -> None:
+    # One unavailable answer switches the route off for the rest of the run: the
+    # next question is recorded but never reaches the model. It was not drawn,
+    # so a re-run must still draw it; the question that was sent is never redrawn.
+    qs = _fixture(tmp_path)
+    db = tmp_path / "draws.sqlite"
+    clock = FixedClock(datetime(2026, 12, 6, 1, tzinfo=UTC))
+
+    class Down(ScriptedProvider):
+        async def complete(self, request: Any) -> Any:
+            raise ModelUnavailableError("upstream 503 after retries")
+
+    def down(route: str) -> Router:
+        r = parse_route(route, PRESETS)
+        return Router.single(r, Down((40,)), free_catalog(r), FixedClock(clock.now()))
+
+    await _draw(qs, db, clock, routes=(ULTRA,), router_for=down)
+    sent = _rows(db, "SELECT COUNT(DISTINCT question_id) FROM llm_calls")
+    assert sent == [(1,)]
+    again = await _draw(qs, db, clock, routes=(ULTRA,))
+    assert again.calls == 1  # the question the route never saw
+    assert fbsubmit.read_draws(db, qs, (ULTRA,))[ULTRA] != {}
+    third = await _draw(qs, db, clock, routes=(ULTRA,))
+    assert third.calls == 0
 
 
 async def test_no_question_starts_after_the_cutoff(tmp_path: Path) -> None:
