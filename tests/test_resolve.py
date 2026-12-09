@@ -723,7 +723,7 @@ def test_cli_manual_file_needs_standings_and_excludes_manual(
     path = _csv(tmp_path, f"11,yes,{URL}")
     with pytest.raises(SystemExit):
         main(["resolve", "--manual-file", str(path)])
-    assert "--manual-file and --standings go together" in capsys.readouterr().err
+    assert "--standings goes with --manual-file or --skeleton" in capsys.readouterr().err
     with pytest.raises(SystemExit):
         main(["resolve", "--manual-file", str(path), "--manual", "11", "yes"])
     assert "not allowed with argument" in capsys.readouterr().err

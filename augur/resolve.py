@@ -40,6 +40,7 @@ from augur.ledger import Ledger
 from augur.metaculus import MetaculusClient
 from augur.questions import Question, question_from_post
 from augur.score import ABOVE, BELOW
+from augur.skeleton import COLUMNS as SKELETON_HEADER
 
 TERMINAL = {"annulled": "annulled", "ambiguous": "ambiguous"}
 
@@ -435,22 +436,26 @@ def read_manual_file(path: Path) -> list[tuple[int, int, str, str]]:
         raise AugurError(f"cannot read {path} ({exc}); give a post_id,value,evidence CSV") from None
     reader = csv.reader(io.StringIO(text))
     header = next(reader, None)
-    if header is None or tuple(h.strip() for h in header) != MANUAL_HEADER:
+    columns = None if header is None else tuple(h.strip() for h in header)
+    if columns not in (MANUAL_HEADER, SKELETON_HEADER):
         raise AugurError(
-            f"{path}: the first line must be the header {','.join(MANUAL_HEADER)}; "
-            "nothing was written"
+            f"{path}: the first line must be the header {','.join(MANUAL_HEADER)} (or a "
+            "skeleton's, augur resolve --skeleton); nothing was written"
         )
+    skeleton = columns == SKELETON_HEADER
     lines: list[tuple[int, int, str, str]] = []
     for cells in reader:
         where = f"{path} line {reader.line_num}"
         if not any(c.strip() for c in cells):
             continue
-        if len(cells) != len(MANUAL_HEADER):
+        if len(cells) != len(columns or ()):
             raise AugurError(
-                f"{where}: {len(cells)} fields, expected post_id,value,evidence (quote a value "
+                f"{where}: {len(cells)} fields, expected {len(columns or ())} (quote a value "
                 "that holds a comma); nothing was written"
             )
-        post, value, evidence = (c.strip() for c in cells)
+        post, value, evidence = (c.strip() for c in cells[:3])
+        if skeleton and not value and not evidence:
+            continue  # left open; the round's completeness check below still applies
         try:
             post_id = int(post)
         except ValueError:

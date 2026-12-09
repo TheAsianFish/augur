@@ -50,7 +50,7 @@ from augur.backtest import (
     sample,
     write_queries,
 )
-from augur.clock import SystemClock, parse_iso
+from augur.clock import Clock, SystemClock, parse_iso
 from augur.config import Settings
 from augur.errors import AugurError, ConfigError, MissingCredentialsError
 from augur.export import export_jsonl
@@ -434,12 +434,33 @@ def _parser() -> argparse.ArgumentParser:
         "written only if no question of the --standings round that the ledger forecast is "
         "left without a resolution",
     )
+    how.add_argument(
+        "--skeleton",
+        action="store_true",
+        help="M25: write the round's resolution file to --out, one line per post of "
+        "--standings with what the ledger recorded; value and evidence filled only where "
+        "M24's registry reads the outcome from the source the question names",
+    )
     res.add_argument("--evidence", default="", help="where a --manual resolution was read")
     res.add_argument(
         "--standings",
         type=Path,
         metavar="S",
-        help="the round's standings snapshot (augur standings --out); needed by --manual-file",
+        help="the round's standings snapshot (augur standings --out); needed by --manual-file "
+        "and --skeleton",
+    )
+    res.add_argument(
+        "--round",
+        dest="round_slug",
+        metavar="SLUG",
+        help="refuse --standings unless it is this round's snapshot (its slug, or while the "
+        "slug is still minibench, minibench-START)",
+    )
+    res.add_argument("--out", type=Path, metavar="F", help="--skeleton: the file to write")
+    res.add_argument(
+        "--offline",
+        action="store_true",
+        help="--skeleton: read no outcome (every line left open)",
     )
 
     sc = sub.add_parser(
@@ -1280,6 +1301,8 @@ async def _judge(args: argparse.Namespace, settings: Settings) -> int:
 async def _resolve(args: argparse.Namespace, settings: Settings) -> int:
     clock = SystemClock()
     ledger_path: Path = args.ledger or settings.ledger_path
+    if args.skeleton:
+        return await _skeleton(args, ledger_path, clock)
     if not ledger_path.exists():  # noqa: ASYNC240 - one stat before any I/O starts
         raise AugurError(f"no ledger at {ledger_path}")
     with Ledger.open(ledger_path, clock) as ledger:
@@ -1292,6 +1315,8 @@ async def _resolve(args: argparse.Namespace, settings: Settings) -> int:
             return 0
         if args.manual_file is not None:
             snapshot = standings.load_snapshot(args.standings)
+            if args.round_slug:
+                standings.check_round(snapshot, args.round_slug, args.standings)
             filed = resolve_manual_file(
                 ledger, args.manual_file, [q.post_id for q in snapshot.questions]
             )
@@ -1585,11 +1610,48 @@ def _ledger_check(paths: Sequence[Path]) -> int:
     return 1 if bad else 0
 
 
+async def _skeleton(args: argparse.Namespace, ledger_path: Path, clock: Clock) -> int:
+    from augur import skeleton
+    from augur.anchor import load_registry
+    from augur.anchorfetch import AnchorFetcher
+
+    snapshot = standings.load_snapshot(args.standings)
+    if args.round_slug:
+        standings.check_round(snapshot, args.round_slug, args.standings)
+    out: Path = args.out
+    kept: dict[int, skeleton.Line] = {}
+    if out.exists():  # noqa: ASYNC240 - one stat before any I/O starts
+        kept = {line.post_id: line for line in skeleton.read_skeleton(out)}
+    registry = load_registry()
+    print(f"skeleton of {skeleton.round_label(snapshot)} from {ledger_path}")
+    if args.offline:
+        lines, forecast = await skeleton.build(
+            snapshot, [ledger_path], registry, None, kept=kept, progress=print
+        )
+    else:
+        async with default_http_client() as http:
+            reader = AnchorFetcher(http, clock)
+            lines, forecast = await skeleton.build(
+                snapshot, [ledger_path], registry, reader, kept=kept, progress=print
+            )
+    skeleton.write_skeleton(out, lines)
+    print(f"{out}: {skeleton.count(lines, forecast).line()}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    if args.command == "resolve" and (args.manual_file is None) != (args.standings is None):
-        parser.error("augur resolve: --manual-file and --standings go together")
+    if args.command == "resolve":
+        needs_round = args.manual_file is not None or args.skeleton
+        if needs_round != (args.standings is not None):
+            parser.error("augur resolve: --standings goes with --manual-file or --skeleton")
+        if args.skeleton != (args.out is not None):
+            parser.error("augur resolve: --skeleton and --out go together")
+        if args.round_slug and not needs_round:
+            parser.error("augur resolve: --round checks the --standings snapshot")
+        if args.offline and not args.skeleton:
+            parser.error("augur resolve: --offline applies to --skeleton")
     try:
         settings = Settings.from_env(os.environ)
         configure_logging(settings.log_level)
