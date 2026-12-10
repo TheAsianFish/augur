@@ -24,6 +24,27 @@ def test_every_file_forced_into_the_wheel_exists_and_is_in_the_sdist() -> None:
         assert any(source.startswith(entry.strip("/")) for entry in sdist), source
 
 
+def test_the_image_build_copies_every_file_forced_into_the_wheel() -> None:
+    # The Dockerfile builds the wheel from what it copies, so a forced file it
+    # does not copy fails `make docker` (it did, once the anchor registry was bundled).
+    forced: dict[str, str] = PYPROJECT["tool"]["hatch"]["build"]["targets"]["wheel"][
+        "force-include"
+    ]
+    copied = [
+        line.split()[1]
+        for line in (ROOT / "Dockerfile").read_text(encoding="utf-8").splitlines()
+        if line.startswith("COPY ") and not line.startswith("COPY --from")
+    ]
+    kept = [
+        line[1:]
+        for line in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        if line.startswith("!")
+    ]
+    for source in forced:
+        assert any(source == entry or source.startswith(entry + "/") for entry in copied), source
+        assert any(source == entry or source.startswith(entry + "/") for entry in kept), source
+
+
 def test_the_sdist_leaves_out_the_ledgers_and_runs() -> None:
     include = PYPROJECT["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
     assert "/data" not in include
