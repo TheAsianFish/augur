@@ -230,6 +230,8 @@ class Researcher:
         cutoff: datetime,
         queries: list[str] | None = None,
         passes: int = 1,
+        temperature: float = 0.0,
+        seed: int = 0,
     ) -> ResearchResult:
         """Plan (unless ``queries`` are given), search, gate, write the brief.
 
@@ -237,6 +239,9 @@ class Researcher:
         writes the sub-questions whose answers would most change the
         forecast (evidence against the brief's lean first), searches for
         them, and the brief is rewritten from every admitted source.
+        ``temperature`` and ``seed`` are the planner's and the brief's (M27's
+        briefings arm samples pass k at 0.7 with seed k); the default is the
+        deterministic pass every earlier arm recorded.
         """
         if passes not in (1, 2):
             raise ValueError("research runs one or two passes")
@@ -244,12 +249,12 @@ class Researcher:
         result.queries = (
             list(queries[: self._max_queries])
             if queries
-            else await self._plan(run_id, q, cutoff, result)
+            else await self._plan(run_id, q, cutoff, result, temperature=temperature, seed=seed)
         )
         found = await self._search_question(q, cutoff, result)
         found += await self._search_all(result.queries, cutoff, result)
         self._gate(run_id, q, cutoff, found, result, self._max_sources)
-        await self._brief(run_id, q, cutoff, result)
+        await self._brief(run_id, q, cutoff, result, temperature=temperature, seed=seed)
         if passes == 2:
             await self.second_pass(run_id, q, cutoff, result)
         return result
@@ -463,7 +468,14 @@ class Researcher:
         return result
 
     async def _plan(
-        self, run_id: str, q: Question, cutoff: datetime, result: ResearchResult
+        self,
+        run_id: str,
+        q: Question,
+        cutoff: datetime,
+        result: ResearchResult,
+        *,
+        temperature: float = 0.0,
+        seed: int = 0,
     ) -> list[str]:
         request = LlmRequest(
             model="",  # the router sets each route's model
@@ -471,8 +483,8 @@ class Researcher:
                 Message(role="system", content=PLAN_SYSTEM.format(n=self._max_queries)),
                 Message(role="user", content=question_text(q, cutoff)),
             ),
-            temperature=0.0,
-            seed=0,
+            temperature=temperature,
+            seed=seed,
             max_tokens=PLAN_MAX_TOKENS,
         )
         ctx = CallContext(run_id=run_id, question_id=q.question_id, role="planner")
@@ -534,6 +546,9 @@ class Researcher:
         cutoff: datetime,
         result: ResearchResult,
         sub_questions: list[str] | None = None,
+        *,
+        temperature: float = 0.0,
+        seed: int = 0,
     ) -> None:
         if not result.sources:
             result.brief = "No sources dated before the cutoff were found."
@@ -556,8 +571,8 @@ class Researcher:
                     + "\n\n".join(blocks),
                 ),
             ),
-            temperature=0.0,
-            seed=0,
+            temperature=temperature,
+            seed=seed,
             max_tokens=BRIEF_MAX_TOKENS,
         )
         ctx = CallContext(run_id=run_id, question_id=q.question_id, role="researcher")

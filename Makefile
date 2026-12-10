@@ -1,4 +1,4 @@
-.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read backtest-surrogate fbsubmit-dry-run
+.PHONY: check fmt lint types test test-integration forecast results eval backtest backtest-q2 backtest-q2-news backtest-q3 power backtest-q4 calibration q6 install-check docker backtest-reader resolve-reader resolve-seasonal resolve-composite shadow-read backtest-surrogate fbsubmit-dry-run port-briefs
 
 UV ?= uv
 
@@ -58,6 +58,7 @@ eval: ## Offline and free: scan every committed ledger, re-score the backtest, c
 	$(UV) run augur readers --check
 	$(UV) run augur earlyread --check
 	$(UV) run augur surrogate --check
+	$(UV) run augur surrogate --entrants --check
 	$(UV) run augur anchor --check
 	for f in data/shadow/*.json; do [ -e "$$f" ] || continue; \
 		$(UV) run augur shadowread --round "$$(basename "$$f" .json)" --check || exit 1; done
@@ -184,6 +185,19 @@ M26_DRY = --dry-run --sample 40 --ledger data/ledgers/m26-dry-run.sqlite --out d
 fbsubmit-dry-run: ## M26: arms 2 and 3 timed on 40 market questions of the 2026-12-06 set (80 free calls; manual)
 	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 3 $(M26_DRY)
 	$(UV) run augur fbsubmit --question-set $(M26_SET) --arm 2 $(M26_DRY)
+
+PORT_MODEL = openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+PORT_LEDGER = data/ledgers/m27-port-briefs.sqlite
+N ?= 60
+PORT_ARGS = --questions $(SET) --seeded-sample $(N) $(if $(LIMIT),--limit $(LIMIT)) \
+	--retrieval open --searchers wikipedia,wayback --ledger $(PORT_LEDGER)
+
+port-briefs: ## M27's first port: arm D (one brief, 3 draws) then arm B (3 briefs) on SET's seeded sample (free model; resumable; LIMIT=30 for a day's half; manual)
+	test -n "$(SET)" || (echo "SET=data/forecastbench/<date>-llm.json is required" && exit 2)
+	AUGUR_FORECAST_MODELS=$(PORT_MODEL) AUGUR_RESEARCH_MODELS=$(PORT_MODEL) AUGUR_FORECASTERS=3 \
+		$(UV) run augur backtest forecastbench $(PORT_ARGS)
+	AUGUR_FORECAST_MODELS=$(PORT_MODEL) AUGUR_RESEARCH_MODELS=$(PORT_MODEL) AUGUR_FORECASTERS=3 \
+		$(UV) run augur backtest forecastbench $(PORT_ARGS) --briefs 3
 
 ROUND ?= minibench-2026-11-30
 SHADOW_SINCE = 2026-11-27T17:46:24Z

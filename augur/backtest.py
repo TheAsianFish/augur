@@ -10,8 +10,10 @@ question that already has an aggregate in the ledger is not forecast again.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import math
+import random
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -20,11 +22,11 @@ from pathlib import Path
 from typing import Literal
 
 from augur.agents.calls import Budget, CallRecorder
-from augur.agents.forecaster import draw_forecasts
+from augur.agents.forecaster import MemberForecast, draw_forecasts
 from augur.agents.researcher import Researcher, ResearchResult
 from augur.clock import Clock, ensure_utc
 from augur.config import Settings
-from augur.errors import AugurError, LeakageError
+from augur.errors import AugurError, ConfigError, LeakageError
 from augur.forecastbench import FBMarketQuestion, FBQuestion
 from augur.leakage import RunMode, admit_model, admit_source
 from augur.ledger import Ledger
@@ -32,6 +34,7 @@ from augur.llm.endpoints import Route
 from augur.llm.router import Router
 from augur.log import get_logger
 from augur.predictions import BinaryPrediction, aggregate, values_json
+from augur.questions import Question
 from augur.research.source import Searcher, Source
 
 log = get_logger(__name__)
@@ -83,13 +86,30 @@ class Retrieval:
     added_cap: int = 3
     """With ``base``: at most this many added sources a question."""
     base_label: str = "news"
+    briefs: int = 1
+    """M27's briefings arm: above 1, this many research passes a question, pass k planned
+    and written at ``brief_temperature`` with seed k, and member k drawing once on brief k."""
+    brief_temperature: float = 0.7
+
+    def __post_init__(self) -> None:
+        if self.briefs < 1:
+            raise ConfigError("--briefs needs at least one brief")
+        if self.briefs > 1 and (
+            self.loop_steps or self.passes != 1 or self.base is not None or self.queries
+        ):
+            raise ConfigError(
+                "--briefs K plans and writes each brief itself: do not combine it with "
+                "--loop, --passes 2, --add-to or --queries"
+            )
 
     @property
     def mode(self) -> RunMode:
         return RunMode.UNRESTRICTED if self.as_of == "now" else RunMode.BACKTEST
 
     def label(self) -> str:
-        if self.loop_steps:
+        if self.briefs > 1:
+            how = f"briefs{self.briefs}"
+        elif self.loop_steps:
             how = f"loop{self.loop_steps}"
         else:
             how = "twopass" if self.passes == 2 else "onepass"
@@ -124,6 +144,26 @@ def sample[Q: FBMarketQuestion](questions: Sequence[Q], n: int | None) -> list[Q
     """
     ordered = sorted(questions, key=lambda q: q.question_id)
     return ordered if n is None else ordered[:n]
+
+
+SEEDED_SAMPLE_SOURCES = ("manifold", "polymarket")
+SEEDED_SAMPLE_SEED = 20261119
+
+
+def seeded_sample[Q: FBMarketQuestion](questions: Sequence[Q], n: int) -> list[Q]:
+    """M27's registered sample (item 9): ``n`` Polymarket and Manifold questions, seeded.
+
+    The set's questions from those two sources sorted by (source, ForecastBench
+    id), then ``random.Random(20261119).sample`` of ``n`` of them (all of them
+    if fewer), in the order the sample drew them, which is the order they run.
+    """
+    if n < 1:
+        raise ConfigError("--seeded-sample needs a positive N")
+    pool = sorted(
+        (q for q in questions if q.source in SEEDED_SAMPLE_SOURCES),
+        key=lambda q: (q.source, q.fb_id),
+    )
+    return random.Random(SEEDED_SAMPLE_SEED).sample(pool, min(n, len(pool)))
 
 
 @dataclass(frozen=True)
@@ -191,6 +231,14 @@ async def run_forecastbench[Q: FBMarketQuestion](
     mode = retrieval.mode if retrieval is not None else RunMode.BACKTEST
     if mode is RunMode.UNRESTRICTED and wall_clock is None:
         raise AugurError("internal: the unrestricted arm needs the wall clock")
+    briefs = 1 if retrieval is None else retrieval.briefs
+    if briefs > 1 and settings.forecasters != briefs:
+        raise ConfigError(
+            f"--briefs {briefs} draws one member on each brief, so AUGUR_FORECASTERS must be "
+            f"{briefs} (it is {settings.forecasters}); set AUGUR_FORECASTERS={briefs}"
+        )
+    if briefs > 1 and first_member:
+        raise AugurError("internal: the briefings arm numbers its members from 0")
     done = done_questions(ledger, tournament, mode)
     if retrieval is not None and retrieval.base is not None:
         # A question that gained nothing is settled too: searching it again would draw
@@ -213,6 +261,11 @@ async def run_forecastbench[Q: FBMarketQuestion](
             "resumed": len(done),
             "first_member": first_member,
         }
+        | (
+            {"briefs": briefs, "brief_temperature": retrieval.brief_temperature}
+            if briefs > 1 and retrieval
+            else {}
+        )
         | (extra_settings or {}),
         code_version=code_version,
     )
@@ -248,6 +301,7 @@ async def run_forecastbench[Q: FBMarketQuestion](
             _outcome(ledger, run_id, fb, "skipped", stopped, time.monotonic())
             continue
         q = fb.to_question()
+        passes: list[ResearchResult] = []
         if mode is RunMode.UNRESTRICTED and wall_clock is not None:
             # The leaky arm: the question as it was posed, researched as of now.
             cutoff = wall_clock.now()
@@ -288,6 +342,9 @@ async def run_forecastbench[Q: FBMarketQuestion](
                         queries=planned,
                         deadline=time.monotonic() + retrieval.loop_deadline_s,
                     )
+                elif briefs > 1:
+                    passes = await _briefings(researcher, run_id, q, cutoff, retrieval)
+                    research = passes[0]
                 else:
                     research = await researcher.research(
                         run_id, q, cutoff, queries=planned, passes=retrieval.passes
@@ -316,16 +373,19 @@ async def run_forecastbench[Q: FBMarketQuestion](
                         "the research for a backtest must be dated at or before its cutoff"
                     )
         try:
-            members, errors = await draw_forecasts(
-                calls=calls,
-                run_id=run_id,
-                q=q,
-                cutoff=cutoff,
-                research=research,
-                n=n,
-                concurrency=n,
-                first_member=first_member,
-            )
+            if briefs > 1:
+                members, errors = await _draw_on_briefs(calls, run_id, q, cutoff, passes)
+            else:
+                members, errors = await draw_forecasts(
+                    calls=calls,
+                    run_id=run_id,
+                    q=q,
+                    cutoff=cutoff,
+                    research=research,
+                    n=n,
+                    concurrency=n,
+                    first_member=first_member,
+                )
             if len(members) < math.ceil(n / 2):
                 raise AugurError(f"only {len(members)} of {n} draws parsed: {'; '.join(errors)}")
             for m in members:
@@ -363,6 +423,8 @@ async def run_forecastbench[Q: FBMarketQuestion](
         how = (
             "no retrieval"
             if research_for is None and researcher is None
+            else f"{briefs} briefs, " + "+".join(str(len(p.sources)) for p in passes) + " source(s)"
+            if briefs > 1
             else f"{len(research.sources)} source(s)"
             + (f", {len(research.steps)} loop step(s)" if research.steps else "")
         )
@@ -373,6 +435,53 @@ async def run_forecastbench[Q: FBMarketQuestion](
             f"{known}({time.monotonic() - started:.0f} s)"
         )
     return BacktestResult(run_id, forecast, len(done), skipped, failed)
+
+
+async def _briefings(
+    researcher: Researcher, run_id: str, q: Question, cutoff: datetime, retrieval: Retrieval
+) -> list[ResearchResult]:
+    """M27's arm B: ``retrieval.briefs`` research passes as of one instant, pass k at seed k.
+
+    Each pass plans its own queries and writes its own brief at
+    ``retrieval.brief_temperature`` with seed k, so the briefs differ by
+    sampling alone (same searchers, same cutoff, same prompts). Every source
+    is recorded and gated, and every brief is a recorded call, before any
+    draw reads it. At most ``briefs`` passes run at once.
+    """
+    return list(
+        await asyncio.gather(
+            *(
+                researcher.research(
+                    run_id, q, cutoff, temperature=retrieval.brief_temperature, seed=k
+                )
+                for k in range(retrieval.briefs)
+            )
+        )
+    )
+
+
+async def _draw_on_briefs(
+    calls: CallRecorder, run_id: str, q: Question, cutoff: datetime, passes: list[ResearchResult]
+) -> tuple[list[MemberForecast], list[str]]:
+    """Member k draws once on brief k with seed k; the draws run at once."""
+    drawn = await asyncio.gather(
+        *(
+            draw_forecasts(
+                calls=calls,
+                run_id=run_id,
+                q=q,
+                cutoff=cutoff,
+                research=research,
+                n=1,
+                concurrency=1,
+                first_member=k,
+            )
+            for k, research in enumerate(passes)
+        )
+    )
+    members = [m for ms, _ in drawn for m in ms]
+    errors = [e for _, es in drawn for e in es]
+    return members, errors
 
 
 def _outcome(
@@ -399,7 +508,7 @@ NOTHING_ADDED = "nothing added to the base arm's evidence; its forecast stands"
 
 async def plan_queries(
     *,
-    questions: Sequence[FBQuestion],
+    questions: Sequence[FBMarketQuestion],
     tournament: str,
     settings: Settings,
     router: Router,

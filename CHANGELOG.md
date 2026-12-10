@@ -3,7 +3,7 @@
 ## 0.1.0 (unreleased; the date is set when the `v0.1.0` tag is pushed)
 
 The first release on PyPI, as `augur-forecast` (the import and the CLI are
-`augur`). Milestones M1 to M26 of PLAN.md; measured results are in RESULTS.md.
+`augur`). Milestones M1 to M27 of PLAN.md; measured results are in RESULTS.md.
 
 - **Ledger and leakage gate.** An append-only SQLite ledger with numbered
   migrations: every source is written, with the evidence for its date, before
@@ -66,5 +66,7 @@ The first release on PyPI, as `augur-forecast` (the import and the CLI are
   discovery bounded at the cutoff, text from Wayback captures); a newer free
   model against the current route under a rule written first (`augur
   readers`); what an early reading costs (`augur earlyread`); a market's
-  price two weeks on as a stand-in for the outcome (`augur surrogate`); the
+  price two weeks on as a stand-in for the outcome (`augur surrogate`), and
+  whether it orders every ForecastBench entrant as outcomes do, beside a
+  day-0 stand-in that knows no outcome (`augur surrogate --entrants`); the
   one-round rule's false-admission rate under re-reads (`augur rereads`).

@@ -709,3 +709,67 @@ def ledger_pair(
         cands.append(_candidate(q, a[q.question_id], b[q.question_id], qs))
     rows = eligible(cands, known_times(root), prices, left)
     return score(rows, left, MIN_C2) | {"a": arm_a, "b": arm_b}
+
+
+PORT_MIN = 30
+"""M27's item 13: the port's reading is not readable below this many scored instances."""
+
+
+def outcome_pair(
+    root: Path,
+    ledgers: Sequence[Path],
+    arm_a: str,
+    arm_b: str,
+    *,
+    today: date,
+    sets: tuple[Path, Path] | None = None,
+) -> dict[str, Any]:
+    """Two arms of one ForecastBench set on every resolved question both forecast (M27, P106).
+
+    The outcome endpoint of ``m27-registration`` item 13: the mean of
+    Brier(A) − Brier(B) on each question both arms forecast and the set's
+    resolution file resolves, with a 90% interval from 10,000 resamples of
+    markets (seed 20261119); "passes" only if the interval lies wholly
+    below 0. Reported, never written; refused like :func:`ledger_pair`.
+    ``sets`` is the question file and resolution file of an open set
+    (``<date>-llm.open.json``, ``<date>_resolution_set.open.json``); without
+    it the committed ``.subset.json`` pair is read.
+    """
+    if len(ledgers) not in (1, 2):
+        raise SurrogateError("give one ledger holding both arms, or one ledger per arm")
+    guard([*ledgers, *(sets or ())], today)
+    found = {
+        m.group(1)
+        for m in (
+            re.match(r"forecastbench:(\d{4}-\d{2}-\d{2})-llm\.json", t) for t in (arm_a, arm_b)
+        )
+        if m is not None
+    }
+    if len(found) != 1:
+        raise SurrogateError("both arms must be ForecastBench tournaments of one set")
+    (qs,) = found
+    a = forecasts(ledgers[0], arm_a)
+    b = forecasts(ledgers[-1], arm_b)
+    if not a or not b:
+        raise SurrogateError(f"no aggregate forecast of {arm_a if not a else arm_b!r}")
+    pool = (
+        _set_questions(root, qs, date.min)
+        if sets is None
+        else load_set(sets[0], sets[1], released=date.min).kept
+    )
+    questions = [q for q in pool if q.question_id in a and q.question_id in b]
+    diffs = [
+        (a[q.question_id] - q.outcome) ** 2 - (b[q.question_id] - q.outcome) ** 2 for q in questions
+    ]
+    out: dict[str, Any] = {
+        "a": arm_a,
+        "b": arm_b,
+        "endpoint": "the outcome",
+        "n": len(diffs),
+        "readable": len(diffs) >= PORT_MIN,
+    }
+    if len(diffs) >= 2:
+        e = _est(diffs, [f"{q.source}:{q.fb_id}" for q in questions])
+        out["difference"] = {k: e[k] for k in ("mean", "low", "high")}
+        out["passes"] = out["readable"] and e["exact"][2] < 0
+    return out

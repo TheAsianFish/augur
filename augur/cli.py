@@ -18,6 +18,7 @@ from augur import (
     baseline,
     diagram,
     earlyread,
+    entrants,
     fbcompare,
     fbdataset,
     fbdataset_eval,
@@ -49,13 +50,14 @@ from augur.backtest import (
     read_queries,
     run_forecastbench,
     sample,
+    seeded_sample,
     write_queries,
 )
 from augur.clock import Clock, SystemClock, parse_iso
 from augur.config import Settings
 from augur.errors import AugurError, ConfigError, MissingCredentialsError
 from augur.export import export_jsonl
-from augur.forecastbench import FBQuestion, load_open_set, load_set
+from augur.forecastbench import FBMarketQuestion, load_open_set, load_set
 from augur.importer import import_exports
 from augur.judge import judge_arm
 from augur.leakage import scan_ledger
@@ -331,6 +333,24 @@ def _parser() -> argparse.ArgumentParser:
         default="",
         help="with --research-from: a suffix naming this run's arm in the ledger",
     )
+    fb.add_argument(
+        "--seeded-sample",
+        type=int,
+        metavar="N",
+        help="M27's registered sample: the Polymarket and Manifold questions sorted by "
+        "(source, id), then random.Random(20261119).sample of N (all if fewer), run in the "
+        "sampled order; not with --sample",
+    )
+    fb.add_argument(
+        "--briefs",
+        type=int,
+        default=1,
+        metavar="K",
+        help="with --retrieval open: K research passes a question (M27's arm B), pass k "
+        "planned and written at temperature 0.7 with seed k, member k drawing once on brief k; "
+        "AUGUR_FORECASTERS must equal K (refused otherwise). 1 (the default) is one brief "
+        "shared by every draw",
+    )
     gk = bt_sub.add_parser(
         "gkg-index",
         help="build M13's local GDELT index from the 15-minute GKG files (no model call)",
@@ -536,7 +556,17 @@ def _parser() -> argparse.ArgumentParser:
             "reads (M14, M16, M18, M21) is refused with exit 2 before any forecast is read."
         ),
     )
-    sg.add_argument("--out", type=Path, default=surrogate.SNAPSHOT)
+    sg.add_argument(
+        "--out",
+        type=Path,
+        help=f"default {surrogate.SNAPSHOT}, or {entrants.SNAPSHOT} with --entrants",
+    )
+    sg.add_argument(
+        "--entrants",
+        action="store_true",
+        help="M27: every ForecastBench entrant of C4's sets under the outcome, the 14-day "
+        "price and a day-0 stand-in: pairs ordered alike, ranks, P100 to P105",
+    )
     sg.add_argument(
         "--check", action="store_true", help="exit 1 if the committed file differs from a re-run"
     )
@@ -558,6 +588,22 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         default=surrogate.PRICES_LEDGER,
         help=f"the later prices (default {surrogate.PRICES_LEDGER})",
+    )
+    sg.add_argument(
+        "--outcome",
+        action="store_true",
+        help="with --ledger: every resolved question both arms forecast, on the outcome only "
+        "(M27's port reading, P106)",
+    )
+    sg.add_argument(
+        "--questions",
+        type=Path,
+        help="with --outcome: an open set's question file (<date>-llm.open.json)",
+    )
+    sg.add_argument(
+        "--resolutions",
+        type=Path,
+        help="with --outcome: its resolution file (<date>_resolution_set.open.json)",
     )
 
     sr = sub.add_parser(
@@ -1031,6 +1077,15 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
         raise ConfigError(
             "--passes 2 needs --retrieval open or now: there is no research to deepen"
         )
+    if args.sample is not None and args.seeded_sample is not None:
+        raise ConfigError("--sample and --seeded-sample are two samples; pass one")
+    if args.briefs != 1 and args.retrieval != "open":
+        raise ConfigError("--briefs K needs --retrieval open: each brief is a research pass")
+    if args.briefs > 1 and settings.forecasters != args.briefs:
+        raise ConfigError(
+            f"--briefs {args.briefs} draws one member on each brief, so AUGUR_FORECASTERS "
+            f"must be {args.briefs} (it is {settings.forecasters})"
+        )
     if settings.is_replay:
         raise ConfigError("a backtest needs a live model; set AUGUR_PROVIDER or the chains")
     answering = settings.chains()["forecast"][0]
@@ -1045,9 +1100,7 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
         return await _backtest_open(args, settings, released, ledger_path)
     report = load_set(args.questions, args.resolutions, released=released, limit=args.limit)
     print("\n".join(report.lines()))
-    questions = sample(report.kept, args.sample)
-    if args.sample is not None:
-        print(f"  sample  {len(questions):>4} (first {args.sample} by question id)")
+    questions = _sampled(args, report.kept)
     clock = PinnedClock(SystemClock().now())
     tournament = f"forecastbench:{report.question_set}"
     research = None
@@ -1098,26 +1151,60 @@ async def _backtest(args: argparse.Namespace, settings: Settings) -> int:
     return 1 if result.failed else 0
 
 
+def _sampled[Q: FBMarketQuestion](args: argparse.Namespace, kept: list[Q]) -> list[Q]:
+    """``--seeded-sample`` (M27's registered sample) or ``--sample`` (the first N by id)."""
+    if args.seeded_sample is not None:
+        questions = seeded_sample(kept, args.seeded_sample)
+        print(
+            f"  sample  {len(questions):>4} (seeded: {args.seeded_sample} of the Polymarket "
+            "and Manifold questions, random.Random(20261119))"
+        )
+        return questions
+    questions = sample(kept, args.sample)
+    if args.sample is not None:
+        print(f"  sample  {len(questions):>4} (first {args.sample} by question id)")
+    return questions
+
+
 async def _backtest_open(
     args: argparse.Namespace, settings: Settings, released: date, ledger_path: Path
 ) -> int:
-    """M16: forecast a set whose resolutions are not published yet, with no retrieval."""
+    """M16: forecast a set whose resolutions are not published yet.
+
+    With no retrieval (M16), or M27's ports: ``--retrieval open`` (one brief, or
+    ``--briefs K``), every source as of the question's freeze instant through the
+    leakage gate, in a backtest run. Nothing that needs a recorded or leaky arm runs here.
+    """
     if (
-        args.retrieval != "none"
+        args.retrieval == "now"
         or args.plan_out is not None
         or args.research_from is not None
         or args.prices is not None
+        or args.add_to is not None
+        or args.loop
+        or args.passes != 1
     ):
         raise ConfigError(
-            "without --resolutions only the no-retrieval arm runs (a prospective backtest); "
-            "drop --retrieval, --plan-out, --research-from and --prices, or pass the "
+            "without --resolutions only the no-retrieval arm and --retrieval open (one pass, "
+            "or --briefs K) run on an open set; drop --retrieval now, --plan-out, "
+            "--research-from, --prices, --add-to, --loop and --passes 2, or pass the "
             "resolution set"
         )
     report = load_open_set(args.questions, released=released)
     print("\n".join(report.lines()))
-    questions = sample(report.kept, args.sample)
+    questions = _sampled(args, report.kept)
     if args.limit is not None:
         questions = questions[: args.limit]
+    tournament = f"forecastbench:{report.question_set}"
+    if args.retrieval == "open":
+        return await _backtest_research(
+            args,
+            settings,
+            questions,
+            tournament,
+            ledger_path,
+            extra={"resolutions": "not published when forecast"},
+        )
     clock = PinnedClock(SystemClock().now())
     async with default_http_client() as http:
         router = build_router(settings, http, load_snapshot(), SystemClock())
@@ -1125,7 +1212,7 @@ async def _backtest_open(
             try:
                 result = await run_forecastbench(
                     questions=questions,
-                    tournament=f"forecastbench:{report.question_set}",
+                    tournament=tournament,
                     settings=settings,
                     router=router,
                     ledger=ledger,
@@ -1194,9 +1281,10 @@ def _backtest_searchers(
 async def _backtest_research(
     args: argparse.Namespace,
     settings: Settings,
-    questions: list[FBQuestion],
+    questions: Sequence[FBMarketQuestion],
     tournament: str,
     ledger_path: Path,
+    extra: dict[str, object] | None = None,
 ) -> int:
     """Q2's arms and the research loop: plan, or research as of open or now, then forecast."""
     queries: dict[int, list[str]] | None = None
@@ -1251,6 +1339,7 @@ async def _backtest_research(
                     passes=args.passes,
                     base=base,
                     per_query=1 if base is not None else 2,
+                    briefs=args.briefs,
                 )
                 result = await run_forecastbench(
                     questions=questions,
@@ -1262,7 +1351,8 @@ async def _backtest_research(
                     code_version=code_version(),
                     retrieval=retrieval,
                     wall_clock=SystemClock(),
-                    extra_settings={"queries_file": str(args.queries) if args.queries else None},
+                    extra_settings={"queries_file": str(args.queries) if args.queries else None}
+                    | (extra or {}),
                 )
         finally:
             await router.aclose()
@@ -1383,9 +1473,35 @@ def _shadowread(args: argparse.Namespace) -> int:
 
 def _surrogate(args: argparse.Namespace) -> int:
     today = SystemClock().now().date()
+    if args.entrants:
+        if args.ledger or args.arm:
+            raise ConfigError("--entrants reads C4's sets and M10's extract; drop --ledger, --arm")
+        surrogate.guard([args.prices, Path(fbcompare.SETS_DIR)], today)
+        if Path(args.prices) != Path(surrogate.PRICES_LEDGER):
+            raise ConfigError(
+                f"--entrants reads M23's prices ({surrogate.PRICES_LEDGER}) only; drop --prices"
+            )
+        snap = entrants.snapshot(Path.cwd())
+        print(entrants.summary(snap))
+        return _write_or_check(entrants.dumps(snap), args.out or entrants.SNAPSHOT, args.check)
     if args.ledger:
         if len(args.arm) != 2:
             raise ConfigError("--ledger needs two --arm tournaments: A, then B")
+        if args.outcome:
+            print(
+                surrogate.dumps(
+                    surrogate.outcome_pair(
+                        Path.cwd(),
+                        args.ledger,
+                        args.arm[0],
+                        args.arm[1],
+                        today=today,
+                        sets=_open_set_files(args),
+                    )
+                ),
+                end="",
+            )
+            return 0
         result = surrogate.ledger_pair(
             Path.cwd(), args.ledger, args.arm[0], args.arm[1], prices_path=args.prices, today=today
         )
@@ -1395,8 +1511,19 @@ def _surrogate(args: argparse.Namespace) -> int:
         raise ConfigError("--arm needs --ledger")
     surrogate.guard([args.prices], today)
     text = surrogate.dumps(surrogate.snapshot(Path.cwd()))
-    out: Path = args.out
-    if args.check:
+    return _write_or_check(text, args.out or surrogate.SNAPSHOT, args.check)
+
+
+def _open_set_files(args: argparse.Namespace) -> tuple[Path, Path] | None:
+    if (args.questions is None) != (args.resolutions is None):
+        raise ConfigError("--questions and --resolutions go together")
+    if args.questions is None:
+        return None
+    return (args.questions, args.resolutions)
+
+
+def _write_or_check(text: str, out: Path, check: bool) -> int:
+    if check:
         if not out.exists() or out.read_text(encoding="utf-8") != text:
             print(f"{out} differs from a fresh run; run augur surrogate")
             return 1
