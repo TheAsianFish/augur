@@ -25,6 +25,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY README.md LICENSE ./
 COPY augur ./augur
 COPY data/samples ./data/samples
+COPY data/anchor/registry.json ./data/anchor/registry.json
 RUN uv sync --locked --no-dev --no-editable
 
 FROM python:3.12-slim

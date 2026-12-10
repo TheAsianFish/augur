@@ -1,5 +1,6 @@
-# The image needs pyproject.toml, uv.lock, README.md, LICENSE, augur/ and
-# data/samples/; everything else stays out of the build context.
+# The image needs pyproject.toml, uv.lock, README.md, LICENSE, augur/,
+# data/samples/ and data/anchor/registry.json; everything else stays out of
+# the build context.
 .git
 .github
 .venv
@@ -17,5 +18,8 @@ build
 *.sqlite-*
 tests
 scripts
-data
+data/*
 !data/samples
+!data/anchor
+data/anchor/*
+!data/anchor/registry.json
