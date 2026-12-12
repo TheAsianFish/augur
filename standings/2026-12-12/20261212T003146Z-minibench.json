@@ -1,0 +1,36 @@
+{
+ "augur_username": "Augur-bot-1",
+ "fetched_at": "2026-12-12T00:31:30.460731Z",
+ "leaderboard": {
+  "bot_exclusion_status": 0,
+  "display_config": null,
+  "end_time": null,
+  "entries": [],
+  "finalize_time": null,
+  "finalized": false,
+  "human_exclusion_status": 0,
+  "id": 1108,
+  "is_primary_leaderboard": true,
+  "max_coverage": 0,
+  "name": null,
+  "prize_pool": 1000,
+  "project_id": 33228,
+  "project_name": "MiniBench",
+  "project_slug": "minibench",
+  "project_type": "question_series",
+  "score_type": "spot_peer_tournament",
+  "start_time": null
+ },
+ "questions": [],
+ "round": {
+  "close_date": "2027-01-01T00:00:00Z",
+  "forecasting_end_date": "2026-12-16T23:11:45Z",
+  "id": 33228,
+  "name": "MiniBench",
+  "score_type": "spot_peer_tournament",
+  "slug": "minibench",
+  "start_date": "2026-12-14T00:00:00Z"
+ },
+ "source_url": "https://www.metaculus.com/api/leaderboards/project/33228/",
+ "version": 1
+}
