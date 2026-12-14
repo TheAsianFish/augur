@@ -1,0 +1,107 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T20:42:35.255779Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_fe99f950e88f4cf5b1cd", "source": "metaculus:minibench", "timestamp": "2026-12-14T20:42:35.405360Z"}
+shadow tick: 81 question(s) already held in shadow.sqlite
+run run_fe99f950e88f4cf5b1cd (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47343, "reason": "already in the shadow ledger", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:42:39.696230Z"}
+{"event": "question skipped", "level": "info", "question_id": 47344, "reason": "already in the shadow ledger", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:42:39.696367Z"}
+{"event": "probe: route answered", "latency_ms": 936, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:42:40.633185Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        936 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47345, "reason": "empty", "role": "forecaster", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:46:34.809162Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47345, "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:46:34.813639Z"}
+
+== What will be the total Eurojackpot stake (Spieleinsatz) for the Friday 25 December 2026 draw?
+   https://www.metaculus.com/questions/47094/ (numeric)
+   sources: 2 admitted, 0 rejected; members: median 51.0 million € (80% between 36.0 and 64.0) | median 53.5 million € (80% between 35.0 and 72.0) | median 51.0 million € (80% between 35.0 and 70.0) | median 47.0 million € (80% between 30.0 and 68.0)
+   combined: median 50.9 million € (80% between 34.0 and 68.6)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47345, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0192106823, 0.0202233875, 0.0212918178, 0.0224191981, 0.0236089511, 0.0248647114, 0.0261903388, 0.0275899332, 0.0290678517, 0.0306287249, 0.032277476, 0.0340193405, 0.0358598878, 0.0378050438, 0.0398611163, 0.0420348206, 0.0443333088, 0.0467642004, 0.0493356148, 0.0520305112, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 50.9 million € (80% between 34.0 and 68.6)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 20:42 UTC):
+   | 
+   | The two provided sources contain no information about the Eurojackpot stake (Spieleinsatz) for the Friday 25 December 2026 draw, nor any recent stake figures for reference draws. [S1] is a general Wikipedia article on Eurojackpot (dated 2026‑11‑27) describing participating countries, ticket prices, draw times, jackpot rules and notable historical wins. It does not report any Spieleinsatz values for 2026 draws. [S2] covers the 2026–27 Eredivisie football season and is entirely unrelated to the lottery. Since neither source supplies the required stake data or relevant base rates, a factual brief based solely on these sources cannot be produced.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 51.0 million € (80% between 36.0 and 64.0)) (from the model's reasoning trace) The user is asking for a forecast of the Eurojackpot stake (Spieleinsatz) for the Friday 25 December 2026 draw. Today is 2026-12-14 20:42 UTC, and the question closes in 2 hours (2026-12-14 23:09 UTC). The draw itself is on 2026-12-25. Key information from the background: - Recent Friday draws: - 13 Nov 2026: €66M jackpot, €57.56M stake - 27 Nov 2026: €10M jackpot, €39.11M stake (had winner) - 4 Dec 2026: ~€17.6M jackpot, €42.35M stake - 11 Dec 2026: €31M jackpot, €46.05M stake - Tuesday draws have lower stakes - Friday draws carry substantially more stake than Tuesday draws - Larger advertised jackpots attract more stake - Current status: Jackpot …
+   | 2. (median 53.5 million € (80% between 35.0 and 72.0)) The target draw is 11 days away (Friday 25 Dec 2026). Three draws precede it (Tue 15, Fri 18, Tue 22 Dec). The jackpot for Tue 15 is advertised at €37M and has rolled since 27 Nov. Each draw without a class-1 winner adds roughly €8–10M to the jackpot. Probability of no winner in a single draw ≈85% (recent stakes imply ~0.16 expected winners), so chance the jackpot survives all three draws ≈61%. If it survives, the Fri 25 jackpot will be ~€65–70M, historically associated with stakes of €55–60M (e.g., 13 Nov: €66M jackpot → €57.6M stake). If the jackpot is won earlier, the Fri 25 jackpot resets to €10–17M, yielding stakes of €39–43M (cf. 27 Nov: €10M jackpot → €39.1M; 4 Dec: €17.6M → €42.4M). …
+   | 3. (median 51.0 million € (80% between 35.0 and 70.0)) The target draw is 11 days away (25 Dec), but the jackpot size — the main driver of stake — will only be known after the 22 Dec draw. As of 11 Dec, the jackpot stands at €37M with four rollovers since the last win (27 Nov). Three more draws (15, 18, 22 Dec) precede the target, likely bringing the rollover count to seven and the advertised jackpot to €60–70M, similar to the 13 Nov draw (7 rollovers, €66M jackpot, €57.6M stake). Friday draws consistently attract €39–58M stake; the Christmas Day closure of German retail outlets shifts volume online but probably reduces impulse play, slightly dampening the usual jackpot-driven surge. The 13 Nov analogue suggests a base near €57M, but the …
+   | 4. (median 47.0 million € (80% between 30.0 and 68.0)) (a) The target draw is 11 days away (25 Dec), but the jackpot amount — the key driver of stake — will only be set after the 22 Dec draw. Three draws (15, 18, 22 Dec) precede it. (b) If the jackpot rolls through all three (≈59% chance given ~0.16 expected winners per draw), it reaches ~€58M; the stake–jackpot relation from recent Fridays (stake ≈ 35 + 0.35×jackpot) predicts ~€55M. Christmas retail closure in Germany may shift sales online; net effect uncertain but likely ±5–10%. (c) If a class-1 winner occurs earlier (≈41% chance), the jackpot resets to €10M and stake falls to ~€39M (cf. 27 Nov: €39.1M). (d) Low scenario: early winner + holiday dip → €30–34M. High scenario: full roll + …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Eurojackpot](https://en.wikipedia.org/w/index.php?oldid=1388354489) (wikipedia, revision of 2026-11-27)
+   | - [S2] [2026–27 Eredivisie](https://en.wikipedia.org/w/index.php?oldid=1391353009) (wikipedia, revision of 2026-12-13)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will Giannis Antetokounmpo score 30 or more points in the Heat–Celtics Christmas Day game on December 25, 2026?
+   https://www.metaculus.com/questions/47095/ (binary)
+   sources: 6 admitted, 0 rejected; members: 35% | 38% | 38% | 37% | 39%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47346, "source": "api", "probability_yes": 0.38, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 5 independent forecasts (35%, 38%, 38%, 37%, 39%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 20:46 UTC):
+   | 
+   | The six provided sources offer minimal information relevant to the specific question about Giannis Antetokounmpo’s scoring in the Heat–Celtics Christmas Day game on December 25, 2026. [S1] confirms Antetokounmpo plays for the Miami Heat as of December 13, 2026, but contains no 2026–27 season statistics, recent game logs, or injury updates. [S4] notes he was traded to Miami in 2026 alongside Bobby Portis, consistent with the trade mentioned in the background, but adds no performance data. [S2] describes the historical Celtics–Heat rivalry and past playoff meetings but does not cover the 2026–27 regular-season series or the Christmas Day matchup. [S5] outlines the general tradition of NBA Christmas games but does not list the 2026 schedule or confirm the Heat–Celtics game. [S3] and [S6] cover the 2024–25 and 2023–24 seasons, respectively, and are not current. None of the sources provide Antetokounmpo’s current scoring average (28.1 PPG per the background), his recent outputs (21, 29, 27, 36, 22), his toe soreness absence on December 7, the Heat’s upcoming schedule (Chicago on Dec. 21 and 23), Boston’s defensive rating, or the Christmas Day tip time and venue. The resolution source (NBA box score for game 0022600011) is also not among the provided sources. In short, the numbered sources say little that bears directly on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (35%) (a) Time left: 11 days until the Dec. 25 game; question closes in 2 hours. (b) Status quo: Giannis averages 28.1 PPG (60.4% FG) in 22 Heat games. Last five: 21, 29, 27, 36, 22. Missed one game Dec. 7 (toe), returned Dec. 10. Heat host Chicago Dec. 21 & 23, then travel to Boston (one day rest). (c) Base rate: For a ~28 PPG scorer, game SD ≈ 8.5 pts. P(≥30) ≈ 42% in a neutral matchup. Career Christmas: 3/6 games ≥30 (small sample). (d) Adjustments: Boston’s elite defense (104.0 DRtg, +8.4 net) and 10–1 in last 11 vs. Miami suppress scoring (–6%). Afternoon road tip, back-to-back preceding it, and toe history add risk (–3%). Christmas showcase/national TV and primary-option usage provide mild …
+   | 2. (38%) The game is 11 days away. Giannis averages 28.1 PPG (σ ≈ 8.5), giving a base ~43% chance to hit 30+. Adjustments: Boston’s elite defense (104.0 DRTG) likely shaves 2–3 points off his expectation; a three-games-in-five-days stretch with travel adds fatigue risk; his recent toe soreness bears monitoring. Offsetting factors: he’s Miami’s clear #1 option (high usage), and he has a 50% career Christmas 30+ rate (3/6). Net, the tough matchup and schedule slightly outweigh the usage and holiday boost.
+   | 3. (38%) (a) The game is 11 days away (Dec 25), but the forecast locks in 2 hours. (b) Status quo: Giannis is healthy (played 27 min Dec 10), averaging 28.1 PPG on 60.4% FG with a ~8.5-point game SD. Unadjusted P(≥30) ≈ 41%. (c) Base rates: 28 PPG scorer → ~41%; career Christmas 3/6 = 50%. (d) Adjustments: Boston’s elite defense (104.0 DRtg) and 10-1 recent edge vs Miami suppress scoring (~−2 PPG). Road back-to-back (Dec 23–25) adds fatigue risk. Offsetting: Christmas showcase, primary usage, high efficiency. Net adjustment ≈ −3 PPG → effective mean ~25.5, P(≥30) ≈ 30%. (e) Yes: Giannis attacks mismatches, draws fouls, hits 35+. No: Boston walls paint, forces tough 2s, holds him to 24. Weighting …
+   | 4. (37%) (a) Time left: The game is 11 days away (Dec 25), but the forecast locks in today. (b) Status quo: Giannis averages 28.1 PPG on 60.4% shooting for Miami, with recent outputs 21, 29, 27, 36, 22. He’s the clear #1 option, played 27 min in his last game after a minor toe issue. (c) Base rate: For a ~28 PPG scorer (σ≈8.5), the unadjusted chance of ≥30 points is ≈41%. His career Christmas rate is 3/6 (50%), but sample is tiny. (d) Adjustments: Boston’s defense (104.0 pts/100 poss, +8.4 net rating) and 10‑1 record vs. Miami recently suggest a tougher matchup, lowering expected output by ~1–2 points. Conversely, Christmas showcase and primary usage may add ~0.5 points. Net effect: shift mean to …
+   | 5. (39%) (a) The game is 11 days away (Dec 25); the forecast locks in 2 hours. (b) Status quo: Giannis averages 28.1 PPG on 60.4% FG in 22 Heat games. Last five: 21, 29, 27, 36, 22. He missed one game (toe soreness) but returned for 21 pts in 27 min. Heat play back-to-back vs Chicago (Dec 21, 23) before one rest day. (c) Base rate: For a 28 PPG scorer (σ ≈ 8.5), P(≥30) ≈ 42%. Career Christmas: 3/6 (50%), but tiny sample. (d) Adjustments: Boston’s elite defense (104.0 DRtg, +8.4 net) and 10-1 in last 11 vs Miami suppress scoring (−6%). Primary-option usage and Christmas spotlight add slight upside (+3%). Toe soreness and back-to-back fatigue are minor downside risks. (e) Yes: Giannis attacks Boston’s …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Giannis Antetokounmpo](https://en.wikipedia.org/w/index.php?oldid=1391218374) (wikipedia, revision of 2026-12-13)
+   | - [S2] [Celtics–Heat rivalry](https://en.wikipedia.org/w/index.php?oldid=1391216531) (wikipedia, revision of 2026-12-13)
+   | - [S3] [2024–25 NBA season](https://en.wikipedia.org/w/index.php?oldid=1390859539) (wikipedia, revision of 2026-12-11)
+   | - [S4] [Bobby Portis](https://en.wikipedia.org/w/index.php?oldid=1388999272) (wikipedia, revision of 2026-12-01)
+   | - [S5] [NBA Christmas games](https://en.wikipedia.org/w/index.php?oldid=1387943752) (wikipedia, revision of 2026-11-26)
+   | - [S6] [2023–24 NBA season](https://en.wikipedia.org/w/index.php?oldid=1390855816) (wikipedia, revision of 2026-12-11)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47347, "reason": "empty", "role": "forecaster", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:51:13.871138Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47347, "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:51:13.871689Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47347, "reason": "empty", "role": "forecaster", "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:51:48.621139Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47347, "run_id": "run_fe99f950e88f4cf5b1cd", "timestamp": "2026-12-14T20:51:48.621714Z"}
+
+== How many poultry-farm HPAI cases will Japan have reported in the 2026–27 season by 25 December 2026?
+   https://www.metaculus.com/questions/47096/ (discrete)
+   sources: 3 admitted, 0 rejected; members: median 11.0 cases (80% between 8 and 16.0) | median 13.0 cases (80% between 8 and 22.0) | median 11.0 cases (80% between 8 and 14.0)
+   combined: median 11.0 cases (80% between 8 and 17.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47347, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0606593179, 0.1499119731, 0.2829385263, 0.4491232349, 0.5765942325, 0.665351519, 0.7429976944, 0.8032412826, 0.8438835038, 0.8760938446, 0.9026890415, 0.9217684684, 0.9344636325, 0.9459581547, 0.9566185885, 0.9664314751]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 11.0 cases (80% between 8 and 17.0)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 20:48 UTC):
+   | 
+   | The three provided sources (S1–S3) are general Wikipedia articles on avian influenza, the H5N1 subtype, and the global 2020–2026 H5N1 outbreak. They contain no information about Japan’s 2026–27 HPAI season, MAFF case announcements, poultry-farm case counts, or the specific epidemiological situation in Japan as of December 2026. Consequently, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 3. (median 11.0 cases (80% between 8 and 16.0)) The2026–27 season has recorded 7 poultry-farm cases as of 10 December, with a recent lull (no new cases 6–10 Dec). Historical patterns show acceleration in late December: the 2025–26 season added 4 cases in the final week of December (from 8 on 23 Dec to 12 by 30 Dec). With 15 days until 25 Dec, wide virus circulation (58 HPAI-positive wild birds), active restriction zones, and ordinary MAFF operations on 24–25 Dec (Thursday–Friday), a modest uptick is likely. However, the current daily rate (~0.3/day) and the possibility of a continued lull argue for a wide distribution.
+   | 4. (median 13.0 cases (80% between 8 and 22.0)) The2026–27 HPAI season in Japan has recorded 7 poultry-farm cases by 10 December, with a recent lull (no new cases 6–10 Dec). Historical patterns show acceleration in late December as migratory waterfowl peak and temperatures drop; the 2025–26 season added 4 cases in the last week of December. Wild-bird detections (58 so far) indicate widespread virus circulation. Christmas (24–25 Dec) are normal working days for MAFF. Given the short 11-day window, a moderate increase is most likely, but clustering in restriction zones or a sudden surge could push numbers higher. Wide intervals reflect uncertainty about the timing of the seasonal acceleration and potential undetected clusters.
+   | 5. (median 11.0 cases (80% between 8 and 14.0)) The2026–27 season has recorded 7 poultry-farm cases in 24 days (≈0.29/day) through 10 December, with a 5-day pause 6–10 December. Historical analogues (2025–26) show a sharp late-December acceleration: 4 cases in 7 days (24–30 Dec) after a slower early December. Wide wild-bird circulation (58 HPAI-positive birds) and active restriction zones around existing outbreaks increase clustering risk. Christmas (24–25 Dec) are normal MAFF working days. With 11 days remaining (15–25 Dec), a continuation of the current pace yields ~3–4 more cases (total 10–11); acceleration to 0.5/day adds ~5–6 (total 12–13); a 2025–26-style surge could add 6–8 (total 13–15). Low outcome: no further clusters, only …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Avian influenza](https://en.wikipedia.org/w/index.php?oldid=1386337571) (wikipedia, revision of 2026-11-18)
+   | - [S2] [Influenza A virus subtype H5N1](https://en.wikipedia.org/w/index.php?oldid=1386049875) (wikipedia, revision of 2026-11-16)
+   | - [S3] [2020–2026 H5N1 outbreak](https://en.wikipedia.org/w/index.php?oldid=1387276673) (wikipedia, revision of 2026-11-23)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_fe99f950e88f4cf5b1cd", "skipped": 2, "timestamp": "2026-12-14T20:52:30.655625Z"}
+coverage: 5 listed; 3 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47092/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47093/ already in the shadow ledger
+ledger: run.sqlite (run run_fe99f950e88f4cf5b1cd)
