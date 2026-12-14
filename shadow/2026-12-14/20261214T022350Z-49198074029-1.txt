@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T02:23:52.918840Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_e00643112dd34d649eb1", "source": "metaculus:minibench", "timestamp": "2026-12-14T02:23:53.568962Z"}
+shadow tick: 57 question(s) already held in shadow.sqlite
+run run_e00643112dd34d649eb1 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47319, "reason": "already in the shadow ledger", "run_id": "run_e00643112dd34d649eb1", "timestamp": "2026-12-14T02:23:54.782272Z"}
+{"event": "probe: route answered", "latency_ms": 1513, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_e00643112dd34d649eb1", "timestamp": "2026-12-14T02:23:56.295805Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1513 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== How many combined total yards will the Packers and Bears gain in their Christmas Day game on December 25, 2026?
+   https://www.metaculus.com/questions/47069/ (numeric)
+   sources: 5 admitted, 0 rejected; members: median 640.0 yards (80% between 520.0 and 770.0) | median 680.0 yards (80% between 540.0 and 850.0) | median 610.0 yards (80% between 500.0 and 740.0) | median 645.0 yards (80% between 480.0 and 820.0) | median 650.0 yards (80% between 540.0 and 770.0)
+   combined: median 643.3 yards (80% between 514.1 and 790.7)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47320, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0294046039, 0.0308821516, 0.0324358388, 0.0340696929, 0.03578796, 0.0375951169, 0.0394958841, 0.0414952396, 0.0435984329, 0.0458110005, 0.0481387818, 0.0505879362, 0.053164961, 0.0558591057, 0.0586590017, 0.0615707381, 0.0646007594, 0.0677558861, 0.0710433377, 0.0744707549, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 643.3 yards (80% between 514.1 and 790.7)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 02:23 UTC):
+   | 
+   | The numbered sources provide limited information relevant to forecasting combined yardage for the December 25, 2026 Packers–Bears game. **Current state of affairs:** The 2026 Packers (S1) lost their home opener to Atlanta 35–14, then fell to Minnesota in Week 1 after leading 22–10, before beating the Jets in Week 2. The 2026 Bears (S2) opened with a 59-point outburst at Carolina (six rushing touchdowns), but lost to Minnesota 3–0 at Soldier Field in Week 2 with quarterback Caleb Williams suffering a Grade 2 hamstring strain. Neither source provides current records, offensive/defensive yardage averages, or recent form beyond the first three weeks. **Relevant base rates:** The Bears–Packers rivalry (S4) is the NFL’s most-played matchup (213 meetings), with Green Bay leading the all-time series 110–98–6. The 2012 Bears season (S3) and 2025 Packers season (S5) offer no direct bearing on 2026 performance. **Scheduled events before resolution:** Both sources confirm the Week 16 game is fixed for Christmas Day at Soldier Field and exempt from flexible scheduling (S1, S2). However, neither source lists the intervening Weeks 14–15 opponents (the background notes Packers host Buffalo Dec. 13 and Miami Dec. 20; Bears visit Miami Dec. 13 and Buffalo Dec. 19). Injury updates, weather forecasts, and late-season form — critical for yardage projection — are absent from the numbered sources. In sum, the sources say little that is relevant for a precise yardage estimate. [S1] [S2] [S4]
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 640.0 yards (80% between 520.0 and 770.0)) The game is 11 days away (Dec 25), but the forecast question closes in 3 hours. Key factors: Chicago's league-leading time of possession (33:13) and Green Bay's last-ranked TOP (27:54) will compress total drives; Soldier Field in late December brings cold/wind that suppresses passing yards; sportsbooks' ~47-point total implies moderate scoring; first meeting was a 31-7 Packers win (low combined yards). Chicago's offense (377.8 ypg) vs GB defense (327.7 allowed) and GB offense (334.2) vs CHI defense (324.9 allowed) suggest ~680 combined yards in a vacuum, but pace and weather pull it down 60–80 yards. Injuries in Weeks 14–15 (both teams face BUF/MIA) add uncertainty.
+   | 2. (median 680.0 yards (80% between 540.0 and 850.0)) (from the model's reasoning trace) We need to forecast combined total yards for Packers vs Bears on Dec 25, 2026. Today is Dec 14, 2026, question closes in 3 hours (so before game). We have background info: Chicago offense averages 377.8 total yards per game (4th), Green Bay 334.2 (14th). Chicago defense allows 324.9, Green Bay defense allows 327.7. But note: Chicago's ball-control style shortens games, fewer possessions, holds down combined yardage. Also weather: Soldier Field late December cold and windy, suppresses passing yardage. Point total ~47 implies league-average scoring. Recent form: Chicago last six games: scores 27,39,21,27,34,30 points; Green Bay: 33,13,10,45 (but only four …
+   | 3. (median 610.0 yards (80% between 500.0 and 740.0)) (a) The game is 11 days away (Dec 25), but the question closes in 3 hours. Both teams play this weekend (Dec 13) and next weekend before Christmas, so injuries and form will shift. (b) Baseline: Bears offense (378 yds/g) vs Packers defense (328 allowed) ≈ 350; Packers offense (334) vs Bears defense (325 allowed) ≈ 330. Combined ≈ 680. Adjust down 40–50 yds for Bears’ league-leading time of possession (33:13) shortening the game, and another 30–50 yds for late-December Soldier Field wind/cold suppressing passing. Trend estimate: 600–630 yards. (c) Sportsbook total ~47 points implies ~470–520 yards if using 10–11 yds/point, but that metric is noisy; market likely bakes in weather/TOP. (d) Low …
+   | 4. (median 645.0 yards (80% between 480.0 and 820.0)) The game is 11 days away (Dec 25), with the forecast closing in 3 hours. Key drivers: Chicago’s elite ball-control offense (33:13 TOP, 4th in total yards) faces a Packers defense allowing 327.7 yds/gm; Green Bay’s offense (334.2 yds/gm, 30th in TOP) faces a Bears defense allowing 324.9 yds/gm. Soldier Field in late December typically brings cold/wind, suppressing passing volume. Bears’ TOP dominance shortens games, reducing possessions for both teams. Sportsbook total ~47 points implies ~650–680 combined yards in neutral conditions; weather and pace effects pull the median down to ~620–650. Upside comes from playoff-intensity shootout or overtime; downside from extreme weather, defensive …
+   | 5. (median 650.0 yards (80% between 540.0 and 770.0)) The game is 11 days away (Dec 25), but the question closes in 3 hours. Key drivers: Chicago’s elite time of possession (33:13) compresses possessions; Soldier Field in late December typically brings cold/wind that suppresses passing; sportsbooks imply a modest 47-point total. Base projection: Bears offense (377.8 ypg) vs Packers defense (327.7 allowed) ≈ 350; Packers offense (334.2) vs Bears defense (324.9 allowed) ≈ 330. Combined ≈ 680, adjusted down ~30 yards for fewer drives and weather → ~650 median. Tail risks: blowout with heavy run clock (low), or shootout/OT in decent weather (high).
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Green Bay Packers season](https://en.wikipedia.org/w/index.php?oldid=1391391200) (wikipedia, revision of 2026-12-14)
+   | - [S2] [2026 Chicago Bears season](https://en.wikipedia.org/w/index.php?oldid=1391368932) (wikipedia, revision of 2026-12-13)
+   | - [S3] [2012 Chicago Bears season](https://en.wikipedia.org/w/index.php?oldid=1389000766) (wikipedia, revision of 2026-12-01)
+   | - [S4] [Bears–Packers rivalry](https://en.wikipedia.org/w/index.php?oldid=1388583651) (wikipedia, revision of 2026-11-28)
+   | - [S5] [2025 Green Bay Packers season](https://en.wikipedia.org/w/index.php?oldid=1388165644) (wikipedia, revision of 2026-11-26)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_e00643112dd34d649eb1", "skipped": 1, "timestamp": "2026-12-14T02:25:53.436933Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47068/ already in the shadow ledger
+ledger: run.sqlite (run run_e00643112dd34d649eb1)
