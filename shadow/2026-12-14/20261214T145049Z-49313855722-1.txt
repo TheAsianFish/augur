@@ -60,3 +60,1189 @@ coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/47088/ already in the shadow ledger
   failed: https://www.metaculus.com/questions/47089/ only 0 of 5 forecasters answered (need 3): member 1: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped
 ledger: run.sqlite (run run_013883dda45449f5a2e8)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. Film opens December 18, 2026 (Friday)
+2. Christmas Eve is December 24, 2026 (Thursday) - day 7 of release
+3. Historical comparison: Star Wars: The Force Awakens opened same calendar date (Dec 18, 2015) and made $27.4M on Christmas Eve (day 7), down 27.9% from previous day
+4. No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+5. Massive pre-sales: $150M+ domestic by Dec 4, $336M worldwide by Dec 7
+6. Opening weekend projections: $270M-$452M range from various trackers
+7. All-time opening record: Spider-Man: Brand New Day $360.1M (July 2026)
+8. First week record: Spider-Man: Brand New Day ~$510.1M
+
+Key factors for Christmas Eve performance:
+- Historically weak moviegoing day (evening shows empty)
+- Day 7 of release - typically significant drop from weekend
+- Holiday period but Christmas Eve specifically is family/time-sensitive
+- No IMAX but premium formats available
+- Massive opening weekend means large front-loading possible
+
+Let me think about the Force Awakens comparison:
+- TFA opened to $247.9M weekend (3-day), $288.1M including Thursday previews
+- Day 7 (Christmas Eve): $27.4M, down 27.9% from Day 6 ($38.0M)
+- 7-day total: $390.9M
+
+Doomsday is projected to open much higher ($300M-$450M+ vs $248M for TFA). But higher opening often means more front-loading.
+
+If Doomsday opens at $350M weekend:
+- Typical MCU drop patterns: Friday-Saturday up, Sunday down, Monday big drop, Tuesday-Wednesday hold, Thursday (Christmas Eve) drop
+- Christmas Eve is notoriously bad - many theaters close early, family obligations
+- TFA dropped 27.9% from Dec 23 to Dec 24
+
+But Doomsday has no IMAX, which could hurt premium revenue on a day when premium formats matter more for die-hards.
+
+Let me estimate:
+- If opening weekend ~$380M (mid-range of projections)
+- 7-day total might be ~$500-550M (challenging Brand New Day's $510M)
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total for event films in holiday period
+- TFA: $27.4M / $390.9M = 7.0% of 7-day total on day 7
+- But TFA had stronger legs (opened lower relative to total)
+
+For a more front-loaded film: maybe 4-6% of 7-day total on day 7
+If 7-day = $520M, day 7 = $20-30M range
+If 7-day = $480M, day 7 = $19-29M
+
+But Christmas Eve is uniquely bad. Some comps:
+- TFA (Dec 18 open): $27.4M day 7
+- The Last Jedi (Dec 15 open): Day 10 (Christmas Eve) was $27.1M but different day count
+- Rogue One (Dec 16 open): Day 9 (Christmas Eve) $26.5M
+- Avatar: Way of Water (Dec 16 open): Day 9 (Christmas Eve) $18.9M
+
+Actually, for films opening Dec 18, Christmas Eve is day 7. For films opening Dec 15-16, it's day 9-10.
+
+The most direct comp is TFA: $27.4M on day 7 (Christmas Eve).
+
+Doomsday will have much bigger
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a J...```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. Film opens December 18, 2026 (Friday)
+2. Christmas Eve is December 24, 2026 (Thursday) - day 7 of release
+3. Historical comparison: Star Wars: The Force Awakens opened same calendar date (Dec 18, 2015) and made $27.4M on Christmas Eve (day 7), down 27.9% from previous day
+4. No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+5. Massive pre-sales: $150M+ domestic by Dec 4, $336M worldwide by Dec 7
+6. Opening weekend projections: $270M-$452M range from various trackers
+7. All-time opening record: Spider-Man: Brand New Day $360.1M (July 2026)
+8. First week record: Spider-Man: Brand New Day ~$510.1M
+
+Key factors for Christmas Eve performance:
+- Historically weak moviegoing day (evening shows empty)
+- Day 7 of release - typically significant drop from weekend
+- Holiday period but Christmas Eve specifically is family/time-sensitive
+- No IMAX but premium formats available
+- Massive opening weekend means large front-loading possible
+
+Let me think about the Force Awakens comparison:
+- TFA opened to $247.9M weekend (3-day), $288.1M including Thursday previews
+- Day 7 (Christmas Eve): $27.4M, down 27.9% from Day 6 ($38.0M)
+- 7-day total: $390.9M
+
+Doomsday is projected to open much higher ($300M-$450M+ vs $248M for TFA). But higher opening often means more front-loading.
+
+If Doomsday opens at $350M weekend:
+- Typical MCU drop patterns: Friday-Saturday up, Sunday down, Monday big drop, Tuesday-Wednesday hold, Thursday (Christmas Eve) drop
+- Christmas Eve is notoriously bad - many theaters close early, family obligations
+- TFA dropped 27.9% from Dec 23 to Dec 24
+
+But Doomsday has no IMAX, which could hurt premium revenue on a day when premium formats matter more for die-hards.
+
+Let me estimate:
+- If opening weekend ~$380M (mid-range of projections)
+- 7-day total might be ~$500-550M (challenging Brand New Day's $510M)
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total for event films in holiday period
+- TFA: $27.4M / $390.9M = 7.0% of 7-day total on day 7
+- But TFA had stronger legs (opened lower relative to total)
+
+For a more front-loaded film: maybe 4-6% of 7-day total on day 7
+If 7-day = $520M, day 7 = $20-30M range
+If 7-day = $480M, day 7 = $19-29M
+
+But Christmas Eve is uniquely bad. Some comps:
+- TFA (Dec 18 open): $27.4M day 7
+- The Last Jedi (Dec 15 open): Day 10 (Christmas Eve) was $27.1M but different day count
+- Rogue One (Dec 16 open): Day 9 (Christmas Eve) $26.5M
+- Avatar: Way of Water (Dec 16 open): Day 9 (Christmas Eve) $18.9M
+
+Actually, for films opening Dec 18, Christmas Eve is day 7. For films opening Dec 15-16, it's day 9-10.
+
+The most direct comp is TFA: $27.4M on day 7 (Christmas Eve).
+
+Doomsday will have much bigger
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a J...```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. Film opens December 18, 2026 (Friday)
+2. Christmas Eve is December 24, 2026 (Thursday) - day 7 of release
+3. Historical comparison: Star Wars: The Force Awakens opened same calendar date (Dec 18, 2015) and made $27.4M on Christmas Eve (day 7), down 27.9% from previous day
+4. No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+5. Massive pre-sales: $150M+ domestic by Dec 4, $336M worldwide by Dec 7
+6. Opening weekend projections: $270M-$452M range from various trackers
+7. All-time opening record: Spider-Man: Brand New Day $360.1M (July 2026)
+8. First week record: Spider-Man: Brand New Day ~$510.1M
+
+Key factors for Christmas Eve performance:
+- Historically weak moviegoing day (evening shows empty)
+- Day 7 of release - typically significant drop from weekend
+- Holiday period but Christmas Eve specifically is family/time-sensitive
+- No IMAX but premium formats available
+- Massive opening weekend means large front-loading possible
+
+Let me think about the Force Awakens comparison:
+- TFA opened to $247.9M weekend (3-day), $288.1M including Thursday previews
+- Day 7 (Christmas Eve): $27.4M, down 27.9% from Day 6 ($38.0M)
+- 7-day total: $390.9M
+
+Doomsday is projected to open much higher ($300M-$450M+ vs $248M for TFA). But higher opening often means more front-loading.
+
+If Doomsday opens at $350M weekend:
+- Typical MCU drop patterns: Friday-Saturday up, Sunday down, Monday big drop, Tuesday-Wednesday hold, Thursday (Christmas Eve) drop
+- Christmas Eve is notoriously bad - many theaters close early, family obligations
+- TFA dropped 27.9% from Dec 23 to Dec 24
+
+But Doomsday has no IMAX, which could hurt premium revenue on a day when premium formats matter more for die-hards.
+
+Let me estimate:
+- If opening weekend ~$380M (mid-range of projections)
+- 7-day total might be ~$500-550M (challenging Brand New Day's $510M)
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total for event films in holiday period
+- TFA: $27.4M / $390.9M = 7.0% of 7-day total on day 7
+- But TFA had stronger legs (opened lower relative to total)
+
+For a more front-loaded film: maybe 4-6% of 7-day total on day 7
+If 7-day = $520M, day 7 = $20-30M range
+If 7-day = $480M, day 7 = $19-29M
+
+But Christmas Eve is uniquely bad. Some comps:
+- TFA (Dec 18 open): $27.4M day 7
+- The Last Jedi (Dec 15 open): Day 10 (Christmas Eve) was $27.1M but different day count
+- Rogue One (Dec 16 open): Day 9 (Christmas Eve) $26.5M
+- Avatar: Way of Water (Dec 16 open): Day 9 (Christmas Eve) $18.9M
+
+Actually, for films opening Dec 18, Christmas Eve is day 7. For films opening Dec 15-16, it's day 9-10.
+
+The most direct comp is TFA: $27.4M on day 7 (Christmas Eve).
+
+Doomsday will have much bigger
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. **Release date**: December 18, 2026 (Friday)
+2. **Christmas Eve**: December 24, 2026 (Thursday) - Day 7 of release
+3. **Historical comparison**: Star Wars: The Force Awakens (Dec 18, 2015 opening) earned $27.4M on Christmas Eve (day 7), down 27.9% from previous day
+4. **Opening weekend projections**: Very high - $270M-$452M range from various trackers
+5. **First week record**: Spider-Man: Brand New Day ~$510M, Endgame $473.9M, Force Awakens $390.9M
+6. **Key constraint**: No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+7. **Presales**: $150M+ domestic by Dec 4, $336M worldwide by Dec 7, 33.8M tickets sold globally by Dec 10
+
+Today is December 14, 2026 (4 days before release, 10 days before Christmas Eve).
+
+The question asks for the domestic gross on December 24, 2026 specifically, in millions of dollars.
+
+Let me think through the forecasting approach:
+
+**Base case analysis using Force Awakens as primary comp:**
+- Force Awakens Day 7 (Christmas Eve): $27.4M
+- Force Awakens Day 6: $38.0M
+- Drop: 27.9%
+
+**But Doomsday is projected to open MUCH higher than Force Awakens:**
+- Force Awakens opening weekend: $247.9M
+- Doomsday projections: $270M-$452M (let's say ~$350M midpoint)
+- That's roughly 1.4x Force Awakens opening
+
+**However, Christmas Eve is a terrible moviegoing day** - evening shows empty. The drop from Day 6 to Day 7 is typically steep.
+
+**Factors for Doomsday vs Force Awakens:**
+- Higher opening = more frontloaded? Or more legs?
+- No IMAX = lower average ticket price, but premium "Infinity Vision" screens
+- Unprecedented presales suggest massive frontloading
+- Christmas Eve 2026 is a Thursday (same as 2015)
+
+**Daily pattern for event films during holiday week:**
+- Fri-Sun: Huge
+- Mon-Thu: Steady but declining
+- Christmas Eve: Sharp drop (evening shows empty)
+- Christmas Day: Huge rebound
+
+**Force Awakens daily domestic (approx):**
+- Fri: $119.1M
+- Sat: $68.2M  
+- Sun: $60.6M
+- Mon: $40.1M
+- Tue: $37.3M
+- Wed: $38.0M
+- Thu (Xmas Eve): $27.4M
+- Fri (Xmas Day): $49.3M
+
+**Scaling approach:**
+If Doomsday opens ~$350M weekend (1.41x Force Awakens), and assuming similar daily pattern but potentially more frontloaded due to unprecedented presales...
+
+But wait - the presales of $150M+ by Dec 4 (2 weeks before release) is INSANE. Force Awakens had ~$50M presales 2 weeks out? This suggests extreme frontloading.
+
+**Alternative approach: Look at first week totals**
+- Force Awakens 7-day: $390.9M
+- Endgame 7-day: $473.9M (but opened in April, no holiday boost)
+- Spider-Man: Brand New Day 7-day: ~$510M (July release)
+
+Doomsday 7-day could be $450M-$550M range.
+
+If 7-day is ~$500M, and first 6 days (Fri-Wed) are ~$470M, then Christmas Eve (day 7) would be ~$30M.
+
+But the drop from Wednesday to Christmas Eve is key. Force Awakens: Wed $38.0M -> Thu $27.4M (-27.9%).
+
+For a more frontloaded film, the drop might be steeper. For a film with more "legs" (walk-up business), less steep.
+
+**Current date: Dec 14. Release: Dec 18. Target: Dec 24.**
+We have 4 days until release, 10 days until target date.
+By Dec 23, we'll know Fri-Wed actuals.
+
+**My forecast distribution:**
+- Low end: $15M (extreme frontloading, terrible Christmas Eve)
+- High end: $45M (legs like Force Awakens but scaled up)
+- Most likely: $25-$35M
+
+Let me think about percentiles:
+- 10th: $18M
+- 20th: $22M  
+- 40th: $28M
+- 60th: $32M
+- 80th: $38M
+- 90th: $45M
+
+Wait, the question creator says "likely not lower than 5.0" and "likely not higher than 70.0". So my range should be within that.
+
+Let me refine based on more careful analysis.
+
+**Detailed modeling:**
+
+Assume Doomsday opening weekend: $350M (midpoint of tracking)
+Force Awakens opening weekend: $247.9M
+Ratio: 1.41x
+
+Force Awakens daily breakdown (from Box Office Mojo):
+- Fri Dec 18: $119.1M
+- Sat Dec 19: $68.2M
+- Sun Dec 20: $60.6
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a J...```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. **Release date**: December 18, 2026 (Friday)
+2. **Christmas Eve**: December 24, 2026 (Thursday) - Day 7 of release
+3. **Historical comparison**: Star Wars: The Force Awakens (opened Dec 18, 2015) earned $27.4M on Christmas Eve (Day 7), down 27.9% from previous day
+4. **Opening weekend projections**: Very high - $270M-$452M range from various trackers
+5. **First week record**: Spider-Man: Brand New Day ~$510M (7-day), Endgame $473.9M
+6. **Key constraint**: No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+7. **Presales**: Record-breaking - $150M+ domestic by Dec 4
+
+**Today is December 14, 2026** - so 4 days before opening, 10 days before Christmas Eve.
+
+Let me think through the forecasting:
+
+**Opening Weekend Scenarios:**
+- Conservative: ~$280M (NRG revised)
+- Moderate: ~$330M (mid-range of Deadline/Box Office Pro)
+- Aggressive: ~$400M+ (Box Office Theory high end)
+
+**Daily Pattern for Holiday Blockbusters:**
+- Friday: Huge opening day
+- Saturday: Similar or slightly higher
+- Sunday: Strong but slight drop
+- Monday-Thursday: Steady weekday holds, with Christmas Eve being weak
+
+**Force Awakens Pattern (2015):**
+- Opening weekend: $247.9M
+- Day 7 (Christmas Eve): $27.4M (27.9% drop from Day 6)
+- 7-day total: $390.9M
+
+**But Doomsday is projected to open MUCH higher than Force Awakens.**
+
+Let me model different opening scenarios and apply typical holiday hold patterns:
+
+**Scenario 1: $280M opening (conservative)**
+- Typical 7-day multiplier for Dec blockbusters: ~1.6-1.8x
+- 7-day total: ~$450-500M
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total
+- Christmas Eve: ~$22-35M
+
+**Scenario 2: $350M opening (moderate)**
+- 7-day total: ~$560-630M
+- Christmas Eve: ~$28-44M
+
+**Scenario 3: $420M opening (aggressive)**
+- 7-day total: ~$670-750M
+- Christmas Eve: ~$33-52M
+
+**Force Awakens specific ratio:**
+- Opening: $247.9M
+- Christmas Eve: $27.4M
+- Ratio: 11.1% of opening weekend
+- 7-day total: $390.9M, so Christmas Eve = 7.0% of 7-day total
+
+**But Doomsday has no IMAX** - this could reduce premium revenue, but Infinity Vision screens may compensate.
+
+**Christmas Eve specific factors:**
+- Historically weak evening shows
+- Family obligations
+- But this is a massive event film - may overperform typical Christmas Eve drops
+
+**Key insight**: The question creator thinks the range is 5-70M, which is very wide. The Force Awakens did $27.4M. With much higher opening, Doomsday should do more, but Christmas Eve is notoriously weak.
+
+Let me think about the daily trajectory:
+- Dec 18 (Fri): Opening day ~$100-150M
+- Dec 19 (Sat): ~$100-130M
+- Dec 20 (Sun): ~$70-100M
+- Dec 21 (Mon): ~$30-50M
+- Dec 22 (Tue): ~$25-40M
+- Dec 23 (Wed): ~$20-35M
+- Dec 24 (Thu - Christmas Eve): ~$15-30M (big drop from Wed evening)
+
+The Force Awakens dropped 27.9% from Wed to Thu (Christmas Eve). If Doomsday follows similar pattern...
+
+But wait - Force Awakens Wednesday (Day 6) was $38.0M, Thursday (Day 7) $27.4M.
+
+For a much bigger opening film, the weekday grosses would be higher in absolute terms.
+
+Let me estimate based on opening weekend:
+
+If opening weekend = $350M (mid-high estimate):
+- Fri: $130M
+- Sat: $120M
+- Sun: $100M
+- Mon: $45M
+- Tue: $38M
+- Wed: $32M
+- Thu (Xmas Eve): ~$23M (28% drop from Wed)
+
+If opening weekend = $400M:
+- Fri: $150M
+- Sat: $135M
+- Sun: $115M
+- Mon: $52M
+- Tue: $44M
+- Wed: $37M
+- Thu: ~$27M
+
+If opening weekend = $300M:
+- Fri: $110M
+- Sat: $100M
+- Sun: $90M
+- Mon: $38M
+- Tue: $32M
+- Wed: $27M
+- Thu: ~$19M
+
+The no-IMAX factor might reduce these by 5-10% on premium days, but Christmas Eve is less premium-dependent.
+
+Also, the film is 2h 40m per rumors, which limits showtimes.
+
+**Expert expectations**: Tracking suggests $280M-$450M opening. Most analysts seem to be converging around $320M-$380M.
+
+**Market expectations**: Presales are record-breaking, suggesting massive frontloading. This could mean steeper weekday drops.
+
+**Unexpected low scenario**: 
+- Bad word of mouth (CinemaScore below A)
+- Major theater outages (weather, technical)
+- Dune: Part Three overperforms and splits audience
+- Christmas Eve weather event across major markets
+- Runtime limits showtimes more than expected
+
+**Unexpected high scenario**:
+- Phenomenal word of mouth (A+ CinemaScore)
+- "Must see in theaters" cultural moment
+- Families make it a Christmas Eve tradition
+- Strong walk-up business despite presales
+- Infinity Vision format drives premium pricing
+
+Now, the question creator's bounds: 5-70M. Force Awakens did 27.4M. With 40-70% higher opening, 25-45M seems reasonable base case.
+
+But I
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a J...```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. **Release date**: December 18, 2026 (Friday)
+2. **Christmas Eve**: December 24, 2026 (Thursday) - Day 7 of release
+3. **Historical comparison**: Star Wars: The Force Awakens (opened Dec 18, 2015) earned $27.4M on Christmas Eve (Day 7), down 27.9% from previous day
+4. **Opening weekend projections**: Very high - $270M-$452M range from various trackers
+5. **First week record**: Spider-Man: Brand New Day ~$510M (7-day), Endgame $473.9M
+6. **Key constraint**: No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+7. **Presales**: Record-breaking - $150M+ domestic by Dec 4
+
+**Today is December 14, 2026** - so 4 days before opening, 10 days before Christmas Eve.
+
+Let me think through the forecasting:
+
+**Opening Weekend Scenarios:**
+- Conservative: ~$280M (NRG revised)
+- Moderate: ~$330M (mid-range of Deadline/Box Office Pro)
+- Aggressive: ~$400M+ (Box Office Theory high end)
+
+**Daily Pattern for Holiday Blockbusters:**
+- Friday: Huge opening day
+- Saturday: Similar or slightly higher
+- Sunday: Strong but slight drop
+- Monday-Thursday: Steady weekday holds, with Christmas Eve being weak
+
+**Force Awakens Pattern (2015):**
+- Opening weekend: $247.9M
+- Day 7 (Christmas Eve): $27.4M (27.9% drop from Day 6)
+- 7-day total: $390.9M
+
+**But Doomsday is projected to open MUCH higher than Force Awakens.**
+
+Let me model different opening scenarios and apply typical holiday hold patterns:
+
+**Scenario 1: $280M opening (conservative)**
+- Typical 7-day multiplier for Dec blockbusters: ~1.6-1.8x
+- 7-day total: ~$450-500M
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total
+- Christmas Eve: ~$22-35M
+
+**Scenario 2: $350M opening (moderate)**
+- 7-day total: ~$560-630M
+- Christmas Eve: ~$28-44M
+
+**Scenario 3: $420M opening (aggressive)**
+- 7-day total: ~$670-750M
+- Christmas Eve: ~$33-52M
+
+**Force Awakens specific ratio:**
+- Opening: $247.9M
+- Christmas Eve: $27.4M
+- Ratio: 11.1% of opening weekend
+- 7-day total: $390.9M, so Christmas Eve = 7.0% of 7-day total
+
+**But Doomsday has no IMAX** - this could reduce premium revenue, but Infinity Vision screens may compensate.
+
+**Christmas Eve specific factors:**
+- Historically weak evening shows
+- Family obligations
+- But this is a massive event film - may overperform typical Christmas Eve drops
+
+**Key insight**: The question creator thinks the range is 5-70M, which is very wide. The Force Awakens did $27.4M. With much higher opening, Doomsday should do more, but Christmas Eve is notoriously weak.
+
+Let me think about the daily trajectory:
+- Dec 18 (Fri): Opening day ~$100-150M
+- Dec 19 (Sat): ~$100-130M
+- Dec 20 (Sun): ~$70-100M
+- Dec 21 (Mon): ~$30-50M
+- Dec 22 (Tue): ~$25-40M
+- Dec 23 (Wed): ~$20-35M
+- Dec 24 (Thu - Christmas Eve): ~$15-30M (big drop from Wed evening)
+
+The Force Awakens dropped 27.9% from Wed to Thu (Christmas Eve). If Doomsday follows similar pattern...
+
+But wait - Force Awakens Wednesday (Day 6) was $38.0M, Thursday (Day 7) $27.4M.
+
+For a much bigger opening film, the weekday grosses would be higher in absolute terms.
+
+Let me estimate based on opening weekend:
+
+If opening weekend = $350M (mid-high estimate):
+- Fri: $130M
+- Sat: $120M
+- Sun: $100M
+- Mon: $45M
+- Tue: $38M
+- Wed: $32M
+- Thu (Xmas Eve): ~$23M (28% drop from Wed)
+
+If opening weekend = $400M:
+- Fri: $150M
+- Sat: $135M
+- Sun: $115M
+- Mon: $52M
+- Tue: $44M
+- Wed: $37M
+- Thu: ~$27M
+
+If opening weekend = $300M:
+- Fri: $110M
+- Sat: $100M
+- Sun: $90M
+- Mon: $38M
+- Tue: $32M
+- Wed: $27M
+- Thu: ~$19M
+
+The no-IMAX factor might reduce these by 5-10% on premium days, but Christmas Eve is less premium-dependent.
+
+Also, the film is 2h 40m per rumors, which limits showtimes.
+
+**Expert expectations**: Tracking suggests $280M-$450M opening. Most analysts seem to be converging around $320M-$380M.
+
+**Market expectations**: Presales are record-breaking, suggesting massive frontloading. This could mean steeper weekday drops.
+
+**Unexpected low scenario**: 
+- Bad word of mouth (CinemaScore below A)
+- Major theater outages (weather, technical)
+- Dune: Part Three overperforms and splits audience
+- Christmas Eve weather event across major markets
+- Runtime limits showtimes more than expected
+
+**Unexpected high scenario**:
+- Phenomenal word of mouth (A+ CinemaScore)
+- "Must see in theaters" cultural moment
+- Families make it a Christmas Eve tradition
+- Strong walk-up business despite presales
+- Infinity Vision format drives premium pricing
+
+Now, the question creator's bounds: 5-70M. Force Awakens did 27.4M. With 40-70% higher opening, 25-45M seems reasonable base case.
+
+But I
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a J...```
+Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a forecast distribution for a numeric question.
+- This text is trying to answer the numeric question: "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?".
+- The text may contain multiple percentile distributions (e.g. forecasts for several related questions/entities, or intermediate drafts before a final answer). You must return exactly ONE distribution: the single final distribution that answers the question stated above.
+- Never merge or concatenate percentile lists that refer to different entities, options, or scenarios. Each percentile should appear at most once in your output.
+- If there are multiple final distributions and you cannot tell which one answers the question stated above, do not guess or combine them. Instead indicate that the answer is not explicitly given in the text.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+- When parsing the text, please make sure to give the values (the ones assigned to percentiles) in terms of the correct units.
+- The units for the forecast are: million $
+- Your work will be shown publicly with these units stated verbatim after the numbers your parse.
+- As an example, someone else guessed that the answer will be between 5.0 million $ and 70.0 million $, so the numbers parsed from an answer like this would be verbatim "5.0" and "70.0".
+- If the answer doesn't give the answer in the correct units, you should parse it in the right units. For instance if the answer gives numbers as $500,000,000 and units are "B $" then you should parse the answer as 0.5 (since $500,000,000 is $0.5 billion).
+- If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
+- Turn any values that are in scientific notation into regular numbers.
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to forecast the domestic box office gross for "Avengers: Doomsday" on Christmas Eve (December 24, 2026). This is a specific forecasting question with detailed background information.
+
+Let me analyze the key information:
+
+1. **Release date**: December 18, 2026 (Friday)
+2. **Christmas Eve**: December 24, 2026 (Thursday) - Day 7 of release
+3. **Historical comparison**: Star Wars: The Force Awakens (opened Dec 18, 2015) earned $27.4M on Christmas Eve (Day 7), down 27.9% from previous day
+4. **Opening weekend projections**: Very high - $270M-$452M range from various trackers
+5. **First week record**: Spider-Man: Brand New Day ~$510M (7-day), Endgame $473.9M
+6. **Key constraint**: No IMAX screens (Dune: Part Three has exclusivity), but ~5,500 "Infinity Vision" premium screens
+7. **Presales**: Record-breaking - $150M+ domestic by Dec 4
+
+**Today is December 14, 2026** - so 4 days before opening, 10 days before Christmas Eve.
+
+Let me think through the forecasting:
+
+**Opening Weekend Scenarios:**
+- Conservative: ~$280M (NRG revised)
+- Moderate: ~$330M (mid-range of Deadline/Box Office Pro)
+- Aggressive: ~$400M+ (Box Office Theory high end)
+
+**Daily Pattern for Holiday Blockbusters:**
+- Friday: Huge opening day
+- Saturday: Similar or slightly higher
+- Sunday: Strong but slight drop
+- Monday-Thursday: Steady weekday holds, with Christmas Eve being weak
+
+**Force Awakens Pattern (2015):**
+- Opening weekend: $247.9M
+- Day 7 (Christmas Eve): $27.4M (27.9% drop from Day 6)
+- 7-day total: $390.9M
+
+**But Doomsday is projected to open MUCH higher than Force Awakens.**
+
+Let me model different opening scenarios and apply typical holiday hold patterns:
+
+**Scenario 1: $280M opening (conservative)**
+- Typical 7-day multiplier for Dec blockbusters: ~1.6-1.8x
+- 7-day total: ~$450-500M
+- Day 7 (Christmas Eve) typically 5-7% of 7-day total
+- Christmas Eve: ~$22-35M
+
+**Scenario 2: $350M opening (moderate)**
+- 7-day total: ~$560-630M
+- Christmas Eve: ~$28-44M
+
+**Scenario 3: $420M opening (aggressive)**
+- 7-day total: ~$670-750M
+- Christmas Eve: ~$33-52M
+
+**Force Awakens specific ratio:**
+- Opening: $247.9M
+- Christmas Eve: $27.4M
+- Ratio: 11.1% of opening weekend
+- 7-day total: $390.9M, so Christmas Eve = 7.0% of 7-day total
+
+**But Doomsday has no IMAX** - this could reduce premium revenue, but Infinity Vision screens may compensate.
+
+**Christmas Eve specific factors:**
+- Historically weak evening shows
+- Family obligations
+- But this is a massive event film - may overperform typical Christmas Eve drops
+
+**Key insight**: The question creator thinks the range is 5-70M, which is very wide. The Force Awakens did $27.4M. With much higher opening, Doomsday should do more, but Christmas Eve is notoriously weak.
+
+Let me think about the daily trajectory:
+- Dec 18 (Fri): Opening day ~$100-150M
+- Dec 19 (Sat): ~$100-130M
+- Dec 20 (Sun): ~$70-100M
+- Dec 21 (Mon): ~$30-50M
+- Dec 22 (Tue): ~$25-40M
+- Dec 23 (Wed): ~$20-35M
+- Dec 24 (Thu - Christmas Eve): ~$15-30M (big drop from Wed evening)
+
+The Force Awakens dropped 27.9% from Wed to Thu (Christmas Eve). If Doomsday follows similar pattern...
+
+But wait - Force Awakens Wednesday (Day 6) was $38.0M, Thursday (Day 7) $27.4M.
+
+For a much bigger opening film, the weekday grosses would be higher in absolute terms.
+
+Let me estimate based on opening weekend:
+
+If opening weekend = $350M (mid-high estimate):
+- Fri: $130M
+- Sat: $120M
+- Sun: $100M
+- Mon: $45M
+- Tue: $38M
+- Wed: $32M
+- Thu (Xmas Eve): ~$23M (28% drop from Wed)
+
+If opening weekend = $400M:
+- Fri: $150M
+- Sat: $135M
+- Sun: $115M
+- Mon: $52M
+- Tue: $44M
+- Wed: $37M
+- Thu: ~$27M
+
+If opening weekend = $300M:
+- Fri: $110M
+- Sat: $100M
+- Sun: $90M
+- Mon: $38M
+- Tue: $32M
+- Wed: $27M
+- Thu: ~$19M
+
+The no-IMAX factor might reduce these by 5-10% on premium days, but Christmas Eve is less premium-dependent.
+
+Also, the film is 2h 40m per rumors, which limits showtimes.
+
+**Expert expectations**: Tracking suggests $280M-$450M opening. Most analysts seem to be converging around $320M-$380M.
+
+**Market expectations**: Presales are record-breaking, suggesting massive frontloading. This could mean steeper weekday drops.
+
+**Unexpected low scenario**: 
+- Bad word of mouth (CinemaScore below A)
+- Major theater outages (weather, technical)
+- Dune: Part Three overperforms and splits audience
+- Christmas Eve weather event across major markets
+- Runtime limits showtimes more than expected
+
+**Unexpected high scenario**:
+- Phenomenal word of mouth (A+ CinemaScore)
+- "Must see in theaters" cultural moment
+- Families make it a Christmas Eve tradition
+- Strong walk-up business despite presales
+- Infinity Vision format drives premium pricing
+
+Now, the question creator's bounds: 5-70M. Force Awakens did 27.4M. With 40-70% higher opening, 25-45M seems reasonable base case.
+
+But I
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+list[forecasting_tools.data_models.numeric_report.Percentile]
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"percentile": {"description": "A number between 0 and 1 (e.g. '90% of people are age 60 or younger' translates to '0.9')", "title": "Percentile", "type": "number"}, "value": {"description": "The number matching the percentile (e.g. '90% of people are age 60 or younger' translates to '60')", "title": "Value", "type": "number"}}, "required": ["percentile", "value"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Encountered errors while predicting: ["ValueError: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\nlist[forecasting_tools.data_models.numeric_report.Percentile]\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please return a J...```", "ValueError: Error transforming response to type list[forecasting_tools.data_models.numeric_report.Percentile]: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\nlist[forecasting_tools.data_models.numeric_report.Percentile]\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please return a J...```"]
+{"event": "baseline_recorded", "level": "info", "post_id": 47090, "question_id": 47341, "question_type": "numeric", "timestamp": "2026-12-14T15:07:01.333782Z"}
+shadow template on 1 question(s)
+post 47090 (numeric): template CDF of 201 points; p10=17.12, p20=21.9, p40=27.99, p60=32.17, p80=40.63, p90=52.08
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
