@@ -1,0 +1,45 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T18:55:35.119881Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_a7d77a0748254e418b0b", "source": "metaculus:minibench", "timestamp": "2026-12-14T18:55:35.366140Z"}
+shadow tick: 79 question(s) already held in shadow.sqlite
+run run_a7d77a0748254e418b0b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47342, "reason": "already in the shadow ledger", "run_id": "run_a7d77a0748254e418b0b", "timestamp": "2026-12-14T18:55:36.513293Z"}
+{"event": "probe: route answered", "latency_ms": 1317, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_a7d77a0748254e418b0b", "timestamp": "2026-12-14T18:55:37.831391Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1317 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Linux Mint 27 "Adrien" be released on or before December 25, 2026?
+   https://www.metaculus.com/questions/47092/ (binary)
+   sources: 4 admitted, 0 rejected; members: 55% | 65% | 70% | 45% | 25%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47343, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (55%, 65%, 70%, 45%, 25%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 18:55 UTC):
+   | 
+   | The provided sources (S1–S4) are general Wikipedia articles about Linux Mint, Linux distributions, and MX Linux. None of them contain any information about Linux Mint 27 "Adrien," its beta release, the project's monthly news posts, historical beta-to-stable intervals, or the Linux Mint blog's December 2026 archive. Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (55%) (a) Time left: 11 days until the Dec 25 cutoff (question closes in 3 hours, but resolution checks blog through Dec 25). (b) Status quo: Beta released Nov 27; as of Dec 11 monthly news, “a few critical issues” remain, no stable announcement yet. (c) Base rate: Only one prior Christmas-targeted release (21.1 Vera) – beta to stable in 14 days, landing Dec 20. The last four cycles averaged ~28 days, with two slipping into January. (d) Research: Mint’s Oct update said they were “tagging and freezing” for Christmas; Dec 11 news notes critical bugs but no date. Third parties split between “~Dec 25” and “early Jan”. (e) Yes scenario: Critical bugs resolved quickly; team pushes to meet Christmas …
+   | 2. (65%) (a) Time left: The question resolves on 26 Dec 2026 based on blog posts dated ≤25 Dec. Today is 14 Dec, so 11 days remain for a release announcement to appear. (b) Status quo: Linux Mint 27 beta was released 27 Nov (17 days ago). The November monthly news (11 Dec) reports the beta is going well but notes “a few critical issues.” No stable release announcement has appeared on the blog yet. (c) Base rate: Of the last five cycles, three had beta‑to‑stable gaps of 14–23 days (Vera 14, Zara 23, Zena 22) and two had 33–35 days (Virginia, Xia). The only explicitly Christmas‑targeted release (Vera) landed 5 days before Christmas. (d) Research: The project states the release is “scheduled for …
+   | 3. (70%) (a) Time left: The question resolves on 26 Dec 2026, but the cutoff for a “Yes” is a blog post dated ≤25 Dec 2026. As of 14 Dec 2026 there are 11 days until that deadline. (b) Status quo: Linux Mint 27 beta launched 27 Nov 2026; the 11 Dec Monthly News reports “a few critical issues” but calls the beta “extremely well”. No stable build has been approved on the ISO tracker. The project has repeatedly said it is targeting Christmas but refuses to give a firm date. (c) Base rate: Five recent beta→stable gaps: 14 d (Vera, explicit Christmas target), 23 d (Zara), 22 d (Zena), 33 d (Virginia), 35 d (Xia). Vera is the only Christmas-targeted major release and it landed 5 days before Christmas. The …
+   | 4. (45%) (a) Time left: 11 days until the December 25 deadline; the question closes in 3 hours. (b) Status quo: Beta released November 27 (17 days ago); no stable build approved on the ISO tracker as of December 11; “a few critical issues” remain; project has not announced a firm date. (c) Base rate: Of five recent beta-to-stable intervals, three (14, 22, 23 days) would land before Christmas, two (33, 35 days) would slip to January. The two most recent cycles (2025) were 22–23 days. (d) Research: The project explicitly targets Christmas, but the only prior Christmas-targeted release (21.1 Vera) used a 14-day gap under the old cadence. The new 12-month cycle and critical issues add uncertainty. (e) …
+   | 5. (25%) (a) **Time left:** 11 days until the Dec 25 cutoff (today is Dec 14). The question closes in 3 hours, but resolution depends on blog posts appearing by Dec 25. (b) **Status quo:** Beta launched Nov 27 (17 days ago). Nov 11 Monthly News notes “a few critical issues” found during beta; no stable ISO approved on tracker; no release date announced. Mint never pre-announces exact day. (c) **Base rate:** Four December-beta cycles: 21.1 Vera (14 days, hit Dec 20), 21.3 Virginia (33 days → Jan), 22.1 Xia (35 days → Jan), 22.3 Zena (22 days → Jan). Only 1 of 4 Christmas-targeted or Dec-beta releases made it before Dec 25; three slipped to January. (d) **Research adjustment:** The “critical issues” …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Linux Mint](https://en.wikipedia.org/w/index.php?oldid=1390530631) (wikipedia, revision of 2026-12-09)
+   | - [S2] [Comparison of Linux distributions](https://en.wikipedia.org/w/index.php?oldid=1390513966) (wikipedia, revision of 2026-12-09)
+   | - [S3] [MX Linux](https://en.wikipedia.org/w/index.php?oldid=1390858608) (wikipedia, revision of 2026-12-11)
+   | - [S4] [Linux distribution](https://en.wikipedia.org/w/index.php?oldid=1391151179) (wikipedia, revision of 2026-12-12)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_a7d77a0748254e418b0b", "skipped": 1, "timestamp": "2026-12-14T18:58:26.033733Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47091/ already in the shadow ledger
+ledger: run.sqlite (run run_a7d77a0748254e418b0b)
