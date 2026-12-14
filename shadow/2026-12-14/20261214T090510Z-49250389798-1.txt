@@ -1,0 +1,53 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T09:05:13.611966Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_bdd7a89ce2c140c09859", "source": "metaculus:minibench", "timestamp": "2026-12-14T09:05:13.979388Z"}
+shadow tick: 70 question(s) already held in shadow.sqlite
+run run_bdd7a89ce2c140c09859 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47329, "reason": "already in the shadow ledger", "run_id": "run_bdd7a89ce2c140c09859", "timestamp": "2026-12-14T09:05:18.132921Z"}
+{"event": "question skipped", "level": "info", "question_id": 47330, "reason": "already in the shadow ledger", "run_id": "run_bdd7a89ce2c140c09859", "timestamp": "2026-12-14T09:05:18.133121Z"}
+{"event": "question skipped", "level": "info", "question_id": 47331, "reason": "already in the shadow ledger", "run_id": "run_bdd7a89ce2c140c09859", "timestamp": "2026-12-14T09:05:18.133208Z"}
+{"event": "question skipped", "level": "info", "question_id": 47332, "reason": "already in the shadow ledger", "run_id": "run_bdd7a89ce2c140c09859", "timestamp": "2026-12-14T09:05:18.133272Z"}
+{"event": "probe: route answered", "latency_ms": 3640, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_bdd7a89ce2c140c09859", "timestamp": "2026-12-14T09:05:21.774315Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       3640 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will the ICE Brent February 2027 futures settlement price be on 24 December 2026?
+   https://www.metaculus.com/questions/47082/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 88.5 $/bbl (80% between 72.0 and 105.0) | median 89.0 $/bbl (80% between 65.0 and 112.0) | median 84.5 $/bbl (80% between 72.0 and 100.0) | median 84.5 $/bbl (80% between 68.0 and 105.0) | median 92.0 $/bbl (80% between 70.0 and 110.0)
+   combined: median 87.3 $/bbl (80% between 69.5 and 107.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47333, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0539958455, 0.0557922324, 0.0576345846, 0.0595246558, 0.061464268, 0.0634553145, 0.0654997623, 0.0675996553, 0.0697571173, 0.0719743553, 0.0742536625, 0.0765974222, 0.0790081109, 0.0814883024, 0.0840343692, 0.0866281092, 0.0892697536, 0.0919611612, 0.0947042653, 0.0975010767, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 87.3 $/bbl (80% between 69.5 and 107.0)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 09:05 UTC):
+   | 
+   | The provided sources discuss the 2026 Iran war and its impact on oil markets earlier in the year, but contain no data on December 2026 futures prices or the ICE Brent February 2027 contract settlement for 24 December 2026. Sources [S2], [S3], [S5], and [S6] detail the conflict that began 28 February 2026, the closure of the Strait of Hormuz, and resulting price volatility. They report Brent crude peaked near $118–$126/bbl in March 2026, fell to ~$70 by 1 July, rebounded above $100 in late July, and fluctuated $87–$97 through August, with a surge to $109 in early September [S3]. The economic impact analysis notes prices fell from a March 31 peak of $118.35 to $71.57 on 1 July, then rose to $100.69 on 23 July before closing at $96.78 on 24 July [S2]. The Strait of Hormuz crisis page describes a dual blockade and ceasefire attempts through June–July 2026 [S5]. The Iran war page notes a ceasefire collapsed on 8 July after Iranian attacks on commercial vessels [S6]. None of the sources extend to December 2026, mention the February 2027 futures contract (BG7/CBG27), or provide settlement prices for the 24 December 2026 session. Source [S1] is unrelated (music albums). The question resolves in approximately three hours, but the available sources do not bear on the specific settlement value.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 88.5 $/bbl (80% between 72.0 and 105.0)) The settlement is 10 days away (24 Dec). As of 11 Dec the Feb-27 contract traded ~$84.5/bbl, down from $90.18 on 10 Dec, with recent daily moves >5%. Forecasts for Dec 2026/early 2027 cluster $84–$97 (EIA $95, Morgan Stanley $95, Kpler $97/$84, Saxo $85–$95). The 24 Dec session is a thin half-day before a two-day holiday, amplifying algorithmic and risk-reduction flows. Geopolitical risk (Hormuz tanker attacks, Russian infrastructure) supports upside; record Gulf exports and OPEC+ policy uncertainty (next meeting June 2027) support downside. The 52-week range ($59–$110) and current volatility imply wide tails.
+   | 2. (median 89.0 $/bbl (80% between 65.0 and 112.0)) (a) Ten days remain until the 24 December half‑session settlement; thin holiday liquidity can amplify moves. (b) The Feb‑27 contract traded ~$84.5/bbl on 11 Dec (down 6% on the day) and has seen daily swings >5%. If the recent downtrend persists, prices could slide further. (c) Analyst forecasts for December Dated Brent cluster at $85–97/bbl (EIA $95, Morgan Stanley $95, Kpler $97, Saxo $85–95), well above the current futures level, suggesting fundamental upside. (d) Low scenario: demand collapse, OPEC+ surprise increase, or recession fears drive prices toward $60. High scenario: renewed Hormuz/Russian supply disruptions or short‑covering in the illiquid 24 Dec session spikes prices above …
+   | 3. (median 84.5 $/bbl (80% between 72.0 and 100.0)) The February 2027 Brent contract traded ~$84.5/bbl on 11 Dec (down from $90.18 on 10 Dec), with forecasts clustering $84–$97 for December. Ten days out, high volatility (recent daily moves >5%), thin half-session liquidity on 24 Dec, and geopolitical uncertainty (Hormuz tensions, OPEC+ policy vacuum until June) argue for wide intervals. Base case tracks current levels with a modest risk premium; left tail reflects demand scare/liquidity gap; right tail reflects supply disruption/short squeeze in thin market.
+   | 4. (median 84.5 $/bbl (80% between 68.0 and 105.0)) The February 2027 Brent contract settled at $90.18 on 10 Dec and traded ~$84.50 on 11 Dec, a sharp drop. With only 10 calendar days until the 24 Dec half-session (thin liquidity, holiday algorithms), and recent daily moves >5%, the distribution should be wide around the current ~$84–85 level. Expert forecasts cluster $84–97, but the 52-week range ($59–110) and November’s $30 Dated collapse show tail risk. OPEC+ uncertainty and Strait of Hormuz tensions persist, while US/Israel political easing and record Gulf exports weigh. The half-session can amplify moves in either direction.
+   | 5. (median 92.0 $/bbl (80% between 70.0 and 110.0)) The February 2027 Brent contract traded around $84.5/bbl on 11 December, down sharply from $90.18 on 10 December, illustrating extreme volatility (daily moves >5%). Institutional forecasts for December 2026 cluster in the $85–$95 range (EIA $95, Morgan Stanley $95, Kpler $97, Saxo $85–$95), but the thin half-session on 24 December could amplify algorithmic and risk-reduction flows, producing a wider distribution. Geopolitical risks (Strait of Hormuz, Russian infrastructure) and the lack of an OPEC+ meeting before year-end add upside tail risk, while easing tensions and record Gulf exports provide downside pressure. With only ten days until settlement and no scheduled catalysts, a log-normal …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of 2026 albums (January–June)](https://en.wikipedia.org/w/index.php?oldid=1391418808) (wikipedia, revision of 2026-12-14)
+   | - [S2] [Economic impact of the 2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391267717) (wikipedia, revision of 2026-12-13)
+   | - [S3] [2026 Iran war fuel crisis](https://en.wikipedia.org/w/index.php?oldid=1390000504) (wikipedia, revision of 2026-12-06)
+   | - [S4] [Second presidency of Donald Trump](https://en.wikipedia.org/w/index.php?oldid=1391435395) (wikipedia, revision of 2026-12-14)
+   | - [S5] [2026 Strait of Hormuz crisis](https://en.wikipedia.org/w/index.php?oldid=1391389727) (wikipedia, revision of 2026-12-14)
+   | - [S6] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391441057) (wikipedia, revision of 2026-12-14)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_bdd7a89ce2c140c09859", "skipped": 4, "timestamp": "2026-12-14T09:09:43.027248Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47078/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47079/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47080/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47081/ already in the shadow ledger
+ledger: run.sqlite (run run_bdd7a89ce2c140c09859)
