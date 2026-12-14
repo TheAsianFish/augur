@@ -21,3 +21,10 @@ coverage: 2 listed; 0 forecast in time (0 submitted), 0 missed, 1 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/47090/ already in the shadow ledger
   failed: https://www.metaculus.com/questions/47089/ only 0 of 5 forecasters answered (need 3): member 2: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 4: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped
 ledger: run.sqlite (run run_9041493c96284f11b999)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+shadow template on 0 question(s)
+ledger: run.sqlite: 0 recorded, 0 skipped, 0 failed
