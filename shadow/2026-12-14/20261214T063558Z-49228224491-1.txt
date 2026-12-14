@@ -1,0 +1,88 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T06:36:01.372356Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_7c57eadde6864fc99539", "source": "metaculus:minibench", "timestamp": "2026-12-14T06:36:01.481237Z"}
+shadow tick: 66 question(s) already held in shadow.sqlite
+run run_7c57eadde6864fc99539 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/47078/", "retry_after": 10.0, "run_id": "run_7c57eadde6864fc99539", "status_code": 429, "timestamp": "2026-12-14T06:36:08.508070Z"}
+{"event": "question skipped", "level": "info", "question_id": 47322, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.947922Z"}
+{"event": "question skipped", "level": "info", "question_id": 47323, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948031Z"}
+{"event": "question skipped", "level": "info", "question_id": 47324, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948068Z"}
+{"event": "question skipped", "level": "info", "question_id": 47325, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948116Z"}
+{"event": "question skipped", "level": "info", "question_id": 47326, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948160Z"}
+{"event": "question skipped", "level": "info", "question_id": 47327, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948199Z"}
+{"event": "question skipped", "level": "info", "question_id": 47328, "reason": "already in the shadow ledger", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:18.948232Z"}
+{"event": "probe: route answered", "latency_ms": 1618, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:36:20.567252Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1618 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== What will the Paraguay River level at Asunción be on 24 December 2026?
+   https://www.metaculus.com/questions/47078/ (numeric)
+   sources: 3 admitted, 0 rejected; members: median 8 m (80% between 7 and 9.1) | median 8.05 m (80% between 7.2 and 9.1) | median 7.65 m (80% between 6.5 and 9.1) | median 7.7 m (80% between 6.8 and 8.6) | median 7.6 m (80% between 6.2 and 8.9)
+   combined: median 7.83 m (80% between 6.72 and 8.97)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47329, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0072361138, 0.0075606606, 0.0078989846, 0.0082517284, 0.0086195654, 0.0090032015, 0.0094044022, 0.0098356007, 0.010285873, 0.0107561373, 0.0112473578, 0.0117605476, 0.0122967702, 0.0128571431, 0.0134428404, 0.0140550956, 0.0146962302, 0.0153792636, 0.01609389, 0.0168416794, 0.0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 7.83 m (80% between 6.72 and 8.97)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 06:36 UTC):
+   | 
+   | The three provided sources contain no information about the Paraguay River level at Asunción, DMH hydrological readings, flood projections, or any related hydrological data. S1 and S2 are general Wikipedia entries for Asunción and Paraguay (geography, history, demographics), and S3 concerns a Shakira concert tour. None address the river gauge, current levels, forecasts, or scheduled measurements. Therefore, based solely on the numbered sources, nothing relevant can be reported.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 8 m (80% between 7 and 9.1)) The Paraguay River at Asunción stood at 6.08 m on 11 December, rising 14–21 cm/day. With 13 days until 24 December, simple extrapolation gives 8.0–8.7 m, but the crest timing is highly uncertain. DMH’s 7 December bulletin projected only 5.98 m for 21 December, yet officials now warn of reaching the 2015 peak (7.88 m) or 8 m by year‑end, with an outside chance of exceeding 9 m in January. Upstream gauges are at record highs, and exceptional Pantanal inflows will sustain high water for months. The rise could decelerate as the flood wave flattens, or accelerate if heavy rains continue in the upper basin. Given the wide range of credible trajectories, intervals must be broad.
+   | 2. (median 8.05 m (80% between 7.2 and 9.1)) The question resolves in 10 days (24 Dec 2026). Current level 6.08 m (11 Dec), rising ~15–20 cm/day with acceleration. DMH projects 7.88–8 m before year-end; ANNP warns of >9 m in January. Upstream stations at record highs, exceptional basin rainfall (600 mm vs 120 mm normal), Pantanal inflows sustaining flow. Crest timing highly uncertain: could peak before or after 24 Dec. Wide intervals reflect genuine hydrological uncertainty.
+   | 3. (median 7.65 m (80% between 6.5 and 9.1)) The Paraguay River at Asunción stood at 6.08 m on 11 Dec, rising 14–21 cm/day. Upstream gauges are at historic highs, feeding a flood wave that will reach Asunción over the next 1–3 weeks. The 7 Dec DMH bulletin projected only 5.98 m for 21 Dec — already exceeded — while hydrologists now expect the river to match or exceed the 2015 peak (7.88 m) before year-end, with an outside chance of approaching the 1983 record (9.01 m) in January. The crest timing is highly uncertain: the wave could arrive by 24 Dec (pushing levels above 8 m) or be delayed, leaving the level in the mid-7 m range. Rainfall in the upper basin remains extreme.
+   | 4. (median 7.7 m (80% between 6.8 and 8.6)) The river stood at 6.08 m on 11 December and has been rising 14–21 cm/day. Ten days later (24 Dec) a simple extrapolation gives 7.5–8.3 m, but the crest timing is highly uncertain. Upstream gauges are at record highs, and officials have warned of a possible 7.9–8.0 m peak before year‑end, with an outside chance of exceeding 9 m in January. The DMH’s 7 Dec bulletin (already overtaken) projected only 5.98 m for 21 Dec. Given the rapid recent rise, a level near the 2015 peak (7.88 m) is plausible, but the river could also begin to flatten as it approaches its crest. Low‑side risks include an earlier peak or slower inflow; high‑side risks include sustained heavy rainfall in the upper basin and …
+   | 5. (median 7.6 m (80% between 6.2 and 8.9)) The river stood at 6.08 m on 11 Dec, rising ~20 cm/day. Ten days to 24 Dec implies a linear extrapolation of ~8.1 m, but the rise may accelerate as upstream peaks (Concepción 7.18 m, Rosario 6.71 m, Alberdi 6.62 m) arrive, or decelerate if rainfall eases. DMH officials project the 2015 peak (7.88 m) and possibly 8 m before year‑end; the dredging chief warns of >9 m in January. The weekly bulletin (5.98 m for 21 Dec ±20 cm) is already obsolete. A low scenario: rainfall stops, inflow drops, level ~6.5 m. A high scenario: extreme rain persists, upstream peaks synchronize, level ~8.8 m. Wide uncertainty warrants a broad distribution.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Asunción](https://en.wikipedia.org/w/index.php?oldid=1387952047) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Paraguay](https://en.wikipedia.org/w/index.php?oldid=1389427162) (wikipedia, revision of 2026-12-03)
+   | - [S3] [Las Mujeres Ya No Lloran World Tour](https://en.wikipedia.org/w/index.php?oldid=1389259194) (wikipedia, revision of 2026-12-02)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47330, "reason": "empty", "role": "forecaster", "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:41:15.344884Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47330, "run_id": "run_7c57eadde6864fc99539", "timestamp": "2026-12-14T06:41:15.345506Z"}
+
+== What will the Treasury General Account balance be for the week ended December 23, 2026, as reported in the H.4.1 released December 24, 2026?
+   https://www.metaculus.com/questions/47079/ (numeric)
+   sources: 5 admitted, 0 rejected; members: median 820.2 $bn (80% between 700.0 and 920.0) | median 830.2 $bn (80% between 700.0 and 950.0) | median 835.2 $bn (80% between 750.0 and 930.0) | median 815.2 $bn (80% between 700.0 and 920.0)
+   combined: median 824.9 $bn (80% between 712.0 and 932.2)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47330, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0117386542, 0.0124446408, 0.0131885056, 0.0139724612, 0.0148001325, 0.0156975866, 0.0166453316, 0.0176464381, 0.0187041709, 0.0198220021, 0.0210036246, 0.0222529674, 0.0235742111, 0.024971805, 0.0264504856, 0.0280152957, 0.029671606, 0.0314251372, 0.0332819846, 0.0352486437, 0. …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 824.9 $bn (80% between 712.0 and 932.2)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 06:37 UTC):
+   | 
+   | The provided sources do not contain any information about the Treasury General Account balance, the Federal Reserve's H.4.1 release, or U.S. Treasury cash balances for December 2026. The sources are general Wikipedia articles on cash flow forecasting [S1], the 2026 Iran war [S2], balance sheet accounting [S3], Australian government debt [S4], and U.S. Treasury securities [S5] — none of which report the specific H.4.1 data needed to answer the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 820.2 $bn (80% between 700.0 and 920.0)) (a) The H.4.1 release for the week ended December 23, 2026 will be published on December 24, 2026 — 10 days from now. The question closes in 3 hours, well before the release. (b) The TGA stood at $823.0bn on December 9 and has been declining ~$20–25bn per business day since the November 30 month-end peak of $1,031.8bn. If that pace continues through December 23 (10 business days), the balance would fall to roughly $570–620bn. However, Treasury’s November refunding guidance explicitly targets an $850bn balance at end-December 2026, implying the drawdown must slow or reverse soon. (c) Treasury’s stated $850bn end-December target and the 2025 seasonal pattern (Dec 24: $801.5bn → Dec 31: …
+   | 2. (median 830.2 $bn (80% between 700.0 and 950.0)) The Treasury General Account (TGA) stood at $823.0 bn on December 9. Treasury’s November guidance targets an $850 bn year‑end balance, but the account has been falling sharply (roughly –$20 bn/day in early December). Corporate tax payments around December 15 could provide a temporary boost, while continued spending and debt redemptions drain cash. The December 23 level (the Wednesday before year‑end) has historically been below the December 31 level (e.g., 2025: $801.5 bn vs. $872.9 bn). Given the current downtrend and the need to rebuild to $850 bn by December 31, the December 23 figure will likely be somewhat below the target but with wide uncertainty due to daily volatility and policy …
+   | 3. (median 835.2 $bn (80% between 750.0 and 930.0)) The TGA stood at $823.025bn on December 9, down sharply from a late-November peak near $1.025tn. Treasury’s November guidance targets an $850bn end-December balance, implying a modest rebuild from current levels over the 10 business days to December 23. However, daily volatility has been large (±$15–40bn), and the comparable 2025 print was $801.5bn. The downward momentum could persist if outflows exceed issuance, while a large coupon settlement or tax inflow could push the balance above $900bn. With only three hours until the question closes and the H.4.1 release still 10 days away, uncertainty remains high.
+   | 4. (median 815.2 $bn (80% between 700.0 and 920.0)) The TGA has fallen sharply from a late-November peak near $1.03 trillion to $823 billion on December 9. Treasury’s November guidance targets an $850 billion year-end balance, and the comparable 2025 week (ended Dec 24) printed $801.5 billion. With only two weeks until the December 23 observation, the balance could dip further if outflows persist, but Treasury typically rebuilds cash in the final week of December. The wide intervals reflect uncertainty around the timing of tax receipts, debt issuance, and any fiscal surprises.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Cash flow forecasting](https://en.wikipedia.org/w/index.php?oldid=1390681465) (wikipedia, revision of 2026-12-10)
+   | - [S2] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391353632) (wikipedia, revision of 2026-12-13)
+   | - [S3] [Balance sheet](https://en.wikipedia.org/w/index.php?oldid=1386977951) (wikipedia, revision of 2026-11-21)
+   | - [S4] [Australian government debt](https://en.wikipedia.org/w/index.php?oldid=1390781554) (wikipedia, revision of 2026-12-10)
+   | - [S5] [United States Treasury security](https://en.wikipedia.org/w/index.php?oldid=1386591409) (wikipedia, revision of 2026-11-19)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_7c57eadde6864fc99539", "skipped": 7, "timestamp": "2026-12-14T06:41:15.357517Z"}
+coverage: 9 listed; 2 forecast in time (0 submitted), 0 missed, 7 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47071/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47072/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47073/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47074/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47075/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47076/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47077/ already in the shadow ledger
+ledger: run.sqlite (run run_7c57eadde6864fc99539)

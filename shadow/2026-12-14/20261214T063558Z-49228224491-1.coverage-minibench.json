@@ -1,0 +1,111 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 2,
+ "listed": 9,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 1.1,
+   "post_id": 47071,
+   "question_id": 47322,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 20.1,
+   "post_id": 47072,
+   "question_id": 47323,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 21.6,
+   "post_id": 47073,
+   "question_id": 47324,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 27.9,
+   "post_id": 47074,
+   "question_id": 47325,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 51.7,
+   "post_id": 47075,
+   "question_id": 47326,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 75.6,
+   "post_id": 47076,
+   "question_id": 47327,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 101.6,
+   "post_id": 47077,
+   "question_id": 47328,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 152.1,
+   "post_id": 47078,
+   "question_id": 47329,
+   "reason": "",
+   "seconds": 78.1,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 168.2,
+   "post_id": 47079,
+   "question_id": 47330,
+   "reason": "",
+   "seconds": 216.7,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 7
+  }
+ },
+ "run_id": "run_7c57eadde6864fc99539",
+ "skipped": 7,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
