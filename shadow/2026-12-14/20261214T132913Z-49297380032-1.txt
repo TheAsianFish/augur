@@ -1,0 +1,53 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T13:29:16.673790Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_93c9412a28f14b2a80b9", "source": "metaculus:minibench", "timestamp": "2026-12-14T13:29:16.905952Z"}
+shadow tick: 76 question(s) already held in shadow.sqlite
+run run_93c9412a28f14b2a80b9 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47334, "reason": "already in the shadow ledger", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:22.072014Z"}
+{"event": "question skipped", "level": "info", "question_id": 47335, "reason": "already in the shadow ledger", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:22.072145Z"}
+{"event": "question skipped", "level": "info", "question_id": 47336, "reason": "already in the shadow ledger", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:22.072188Z"}
+{"event": "question skipped", "level": "info", "question_id": 47337, "reason": "already in the shadow ledger", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:22.072222Z"}
+{"event": "question skipped", "level": "info", "question_id": 47338, "reason": "already in the shadow ledger", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:22.072252Z"}
+{"event": "probe: route answered", "latency_ms": 1878, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_93c9412a28f14b2a80b9", "timestamp": "2026-12-14T13:29:23.950617Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1878 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will UKMTO report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview?
+   https://www.metaculus.com/questions/47088/ (binary)
+   sources: 4 admitted, 0 rejected; members: 55% | 55% | 65% | 70% | 55%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47339, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (55%, 55%, 65%, 70%, 55%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 13:29 UTC):
+   | 
+   | The provided Wikipedia sources (S1–S4) offer general background on the Bab el-Mandeb Strait, the Red Sea crisis, the 2026 Iran war, and the Houthi blockade of Saudi Arabia, but they contain no data from UKMTO’s Voluntary Reporting Area (VRA) Weekly Overview and no transit figures for December 2026. S1 describes the strait’s geography and history. S2 notes that as of May 2026 daily traffic was around 31 ships per day, below pre-crisis levels, but does not reference UKMTO’s “Bab El-Mandeb Transits Prior to 22 Jul 26” KPI. S3 covers the Iran–US conflict and Strait of Hormuz blockade, not Bab el-Mandeb transit trends. S4 details the Houthi embargo declared 20 July 2026 and its threat to Saudi oil flows through the strait, but provides no weekly UKMTO percentages. None of the sources report the sequence of UKMTO figures (-24% on 30 Oct, -22% on 20 Nov, -20% on 27 Nov, -20% on 4 Dec, -18% on 11 Dec) or the ~1 percentage-point-per-week recovery trend mentioned in the question background. They also do not address the publication schedule for the 25 December 2026 edition or the resolution criteria. In short, the numbered sources say little that is directly relevant to the specific UKMTO metric and edition that will resolve this question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (55%) (a) The question closes in 2 hours, but the resolving UKMTO edition (week ending 25 Dec) publishes ~11 days later. (b) Status quo: the KPI has improved ~1 ppt/week (-24% → -18% over 6 weeks). Extrapolating two weeks from -18% gives -16%, exactly the YES/NO threshold. (c) Base rate: post‑conflict shipping recoveries (Red Sea 2023‑24, Suez 2021) show steady but noisy weekly gains; a 2‑ppt move in a fortnight occurs roughly half the time. (d) Research: JMIC notes recent volatility (32→27 transits/day) and calls the strait “open but volatile”; Al Jazeera cites analysts expecting full normalization only in Q1 2027, implying a slow grind. This supports continued gradual improvement but also risk …
+   | 2. (55%) (a) Time left: The question closes in 2 hours (2026‑12‑14 15:22 UTC), but the resolving edition (week ending 25 Dec) will be published around 25 Dec. The intervening 18 Dec edition will appear after this forecast closes, so we must project from the 11 Dec figure (‑18%). (b) Status quo: UKMTO’s “Bab El‑Mandeb Transits Prior to 22 Jul 26” KPI has improved from ‑24% (30 Oct) to ‑18% (11 Dec) – a ~6 pp gain over 6 weeks, roughly 1 pp/week, with one flat week. No attacks since 24 Aug; shipping lines are slowly returning but container services only ~⅔ restored. (c) Base rate: Post‑conflict shipping recoveries in the Red Sea have been gradual and non‑linear, often plateauing for weeks before …
+   | 3. (65%) (a) Time left: The question closes in 2 hours, but the resolving UKMTO edition is dated 25 December 2026 (11 days ahead). (b) Status quo: The KPI has improved ~1 ppt/week for six weeks: –24% (30 Oct) → –22% → –20% → –20% → –18% (11 Dec). No attacks since 24 Aug; container lines are shifting back from the Cape; Saudi crude flows are ~8× last year’s rate. (c) Base rate: The observed 1 ppt/week recovery is the only direct base rate. Projecting two weeks gives –16%, exactly the YES/NO threshold. (d) Research: JMIC (10 Dec) calls the strait “open but volatile” with ~27 transits/day vs ~33 pre-embargo. Analysts cite Q1 2027 for fuller normalisation. The flat week (27 Nov–4 Dec) shows recovery can …
+   | 4. (70%) The UKMTO series shows a steady recovery of roughly 1 percentage point per week: –24% (30 Oct), –22% (20 Nov), –20% (27 Nov), –20% (4 Dec), –18% (11 Dec). With two weeks until the 25 December edition, a linear extrapolation points to about –16%. The trend has been remarkably consistent, with only one flat week, and external sources (JMIC, IMF PortWatch, Al Jazeera) all describe a gradual, incomplete normalisation. A stall would need to be sharper than any seen so far to push the figure above –15.5% (the NO threshold). Given the slow-moving nature of shipping rerouting decisions and the absence of new attacks since August, the status‑quo trajectory strongly favours a reading at or below …
+   | 5. (55%) The UKMTO series shows a steady ~1 p.p./week recovery: –24% (30 Oct), –22% (20 Nov), –20% (27 Nov), –20% (4 Dec), –18% (11 Dec). Two more weekly steps to the 25 Dec edition would bring the figure to –16% if the trend holds exactly. No attacks have occurred since 24 Aug, and analysts expect full normalization only in Q1 2027, supporting continued gradual improvement rather than a sudden jump. However, weekly noise (one flat week, one 2 p.p. week) and possible holiday reporting quirks add uncertainty. The status‑quo trajectory points to the threshold, so a slight majority weight goes to YES.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Bab al-Mandab Strait](https://en.wikipedia.org/w/index.php?oldid=1380777431) (wikipedia, revision of 2026-10-17)
+   | - [S2] [Red Sea crisis](https://en.wikipedia.org/w/index.php?oldid=1388057714) (wikipedia, revision of 2026-11-26)
+   | - [S3] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391466403) (wikipedia, revision of 2026-12-14)
+   | - [S4] [Houthi blockade of Saudi Arabia](https://en.wikipedia.org/w/index.php?oldid=1382326193) (wikipedia, revision of 2026-10-28)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_93c9412a28f14b2a80b9", "skipped": 5, "timestamp": "2026-12-14T13:33:53.968410Z"}
+coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 5 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47083/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47084/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47085/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47086/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47087/ already in the shadow ledger
+ledger: run.sqlite (run run_93c9412a28f14b2a80b9)
