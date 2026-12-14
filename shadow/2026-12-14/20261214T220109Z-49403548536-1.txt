@@ -42,3 +42,12 @@ coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/47095/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/47096/ already in the shadow ledger
 ledger: run.sqlite (run run_24277920a0e24d53b18b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47097, "question_id": 47348, "question_type": "multiple_choice", "timestamp": "2026-12-14T22:09:52.158895Z"}
+shadow template on 1 question(s)
+post 47097 (multiple_choice): template A new human A(H5) case (H5N1, H5N6 or unsubtyped H5) is reported, whether or not a non-H5 case is also reported 27.8%, No new human A(H5) case, but at least one new human case of another avian influenza A virus (e.g. A(H9N2)) is reported 49.6%, No new human case of any avian influenza A virus is reported 22.6%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
