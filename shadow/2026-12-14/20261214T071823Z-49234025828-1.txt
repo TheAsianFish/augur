@@ -82,3 +82,15 @@ coverage: 7 listed; 2 forecast in time (0 submitted), 0 missed, 5 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/47078/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/47079/ already in the shadow ledger
 ledger: run.sqlite (run run_27bb944a925941479335)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47080, "question_id": 47331, "question_type": "discrete", "timestamp": "2026-12-14T07:28:42.377802Z"}
+Encountered errors while predicting: ["ValueError: Sampled outputs from structure_output are not the same. There is ambiguity in the text being structured:\nFirst Sample:\npredicted_options=[PredictedOption(option_name='The KMT holds both the speakership and the deputy speakership', probability=0.3), PredictedOption(option_name='The KMT holds the speakership but not the deputy speakership', probability=0.38), PredictedOption(option_name='Any other outcome not covered above', probability=0.08), PredictedOption(option_name='The DPP holds the speakership', probability=0.24)]\n\nSample 2:\npredicted_options=[PredictedOption(option_name='The KMT holds both the speakership and the deputy speakership', probability=0.3), PredictedOption(option_name='The KMT holds the speakership but not the deputy speakership', probability=0.38), PredictedOption(option_name='The DPP holds the speakership', probability=0.08), PredictedOption(option_name='Any other outcome not covered above', probability=0.24)]."]
+{"event": "baseline_recorded", "level": "info", "post_id": 47081, "question_id": 47332, "question_type": "multiple_choice", "timestamp": "2026-12-14T07:33:53.691784Z"}
+shadow template on 2 question(s)
+post 47080 (discrete): template CDF of 32 points; p10=2.221, p20=2.486, p40=2.789, p60=3.02, p80=3.409, p90=3.699
+post 47081 (multiple_choice): template The KMT holds both the speakership and the deputy speakership 41.2%, The KMT holds the speakership but not the deputy speakership 36.2%, The DPP holds the speakership 15.5%, Any other outcome not covered above 7.0%
+ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
