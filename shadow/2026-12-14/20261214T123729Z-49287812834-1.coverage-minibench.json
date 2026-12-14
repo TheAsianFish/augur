@@ -1,0 +1,83 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 3,
+ "listed": 6,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 93.9,
+   "post_id": 47083,
+   "question_id": 47334,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 108.2,
+   "post_id": 47084,
+   "question_id": 47335,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 135.4,
+   "post_id": 47085,
+   "question_id": 47336,
+   "reason": "",
+   "seconds": 137.3,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 138.3,
+   "post_id": 47086,
+   "question_id": 47337,
+   "reason": "",
+   "seconds": 239.2,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 137.6,
+   "post_id": 47087,
+   "question_id": 47338,
+   "reason": "",
+   "seconds": 188.5,
+   "status": "forecast",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 151.7,
+   "post_id": 47088,
+   "question_id": 47339,
+   "reason": "only 2 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; 2 of 5 draws stopped at the question's deadline",
+   "seconds": 237.5,
+   "status": "failed",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 2
+  }
+ },
+ "run_id": "run_f318a9d37d98457bb215",
+ "skipped": 2,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
