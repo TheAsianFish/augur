@@ -1,0 +1,49 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T02:58:32.503604Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_822d376ec99040d79f55", "source": "metaculus:minibench", "timestamp": "2026-12-14T02:58:32.791563Z"}
+shadow tick: 58 question(s) already held in shadow.sqlite
+run run_822d376ec99040d79f55 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47319, "reason": "already in the shadow ledger", "run_id": "run_822d376ec99040d79f55", "timestamp": "2026-12-14T02:58:35.081384Z"}
+{"event": "question skipped", "level": "info", "question_id": 47320, "reason": "already in the shadow ledger", "run_id": "run_822d376ec99040d79f55", "timestamp": "2026-12-14T02:58:35.081524Z"}
+{"event": "probe: route answered", "latency_ms": 1612, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_822d376ec99040d79f55", "timestamp": "2026-12-14T02:58:36.694566Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1612 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47321, "reason": "empty", "role": "forecaster", "run_id": "run_822d376ec99040d79f55", "timestamp": "2026-12-14T03:01:44.520419Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47321, "run_id": "run_822d376ec99040d79f55", "timestamp": "2026-12-14T03:01:44.521011Z"}
+
+== What percent of the 1991–2020 median will Upper Colorado River Basin snowpack be on December 25, 2026?
+   https://www.metaculus.com/questions/47070/ (discrete)
+   sources: 5 admitted, 0 rejected; members: median 99.0% (80% between 75.0 and 122.0) | median 100.0% (80% between 80.0 and 120.0) | median 100.0% (80% between 75.0 and 125.0) | median 92.0% (80% between 68.0 and 118.0)
+   combined: median 98.0% (80% between 74.0 and 121.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47321, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0083873344, 0.0092848906, 0.0102789012, 0.0113797843, 0.01259909, 0.013949625, 0.0154455891, 0.017102729, 0.0189385076, 0.0209722924, 0.023225565, 0.0257221539, 0.0284884927, 0.0315539074, 0.0349509356, 0.0387156812, 0.0428882085, 0.047512981, 0.052639348, 0.0582903093, 0.06432 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 98.0% (80% between 74.0 and 121.0)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 02:58 UTC):
+   | 
+   | The five provided sources are entirely unrelated to the Upper Colorado River Basin snowpack or NRCS SNOTEL data. They cover Aneroid Lake in Oregon [S1], the 2027 Indian census [S2], general Colorado state information [S3], artificial intelligence [S4], and the city of Gunnison, Colorado [S5]. None contain snow water equivalent measurements, basin index values, NRCS reports, or weather forecasts for the basin. The sources say nothing relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 99.0% (80% between 75.0 and 122.0)) (a) The target date is December 25, 2026, 11 days from now; the NRCS report will be published on or after December 26. (b) Current trend: the basin index fell from 105% (Dec 5) to 98% (Dec 11). In dry weather the index typically drifts down 1–2 points per day as the seasonal median rises faster than accumulation. Extrapolating gives a mid‑80s value by Dec 25. (c) Expert guidance: NOAA’s winter outlook favors wetter conditions to the south, with the central Rockies near the wet‑dry boundary. OpenSnow flags a storm around Dec 22–23 that could add 5–15 points. (d) Low surprise: persistent blocking keeps storms south, index drops to 70–80. High surprise: a train of strong Pacific storms tracks …
+   | 2. (median 100.0% (80% between 80.0 and 120.0)) The Upper Colorado River Basin SWE index was 98% of median on Dec 11, with basin-average SWE at 3.87″ (median 3.98″). Over the next 11 days, the median SWE for Dec 25 will rise to ~4.5″. Without new snow, the index would drift down ~0.5%/day to ~92%. OpenSnow flags a storm Dec 22–23 as likely; such storms typically add 5–15 index points. El Niño favors wetter conditions south, but the central Rockies sit near the wet/dry boundary. Statewide, Colorado (85%) and Wyoming (72%) are below median, while Arizona (136%) and California (118%) are above. Given forecast uncertainty, the distribution centers near 100% with a left skew (dry downside limited by median rise) and a right tail from storm …
+   | 3. (median 100.0% (80% between 75.0 and 125.0)) (a) The NRCS report for December 25, 2026 will be published on or after December 26, 11 days from now. (b) As of December 11 the basin index was 98%, down from 105% on December 5. In dry weather the index typically falls 1–2 points per day as the median SWE rises; continuing that trend would put the index near 85% by December 25. (c) OpenSnow (December 11) highlighted a storm around December 22–23 for Colorado. NOAA’s winter outlook favors wetter conditions across the southern tier, with the central Rockies near the wet/dry boundary. No prediction markets exist for this index. (d) Low scenario: the storm misses or is weak, and dry weather persists → index ~75%. High scenario: the storm …
+   | 4. (median 92.0% (80% between 68.0 and 118.0)) The Upper Colorado River Basin snowpack was 98 % of median on 11 Dec. With the median SWE rising ~0.1 in/day, dry weather would drop the index ~1–2 % per day, reaching the low 80s by 25 Dec. A storm favored around 22–23 Dec could add 5–15 percentage points. El Niño tilts odds toward a wetter southern basin but drier north. Balancing decay and storm potential gives a wide distribution.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Aneroid Lake](https://en.wikipedia.org/w/index.php?oldid=1390148126) (wikipedia, revision of 2026-12-07)
+   | - [S2] [2027 census of India](https://en.wikipedia.org/w/index.php?oldid=1391124161) (wikipedia, revision of 2026-12-12)
+   | - [S3] [Colorado](https://en.wikipedia.org/w/index.php?oldid=1391078007) (wikipedia, revision of 2026-12-12)
+   | - [S4] [Artificial intelligence](https://en.wikipedia.org/w/index.php?oldid=1391214311) (wikipedia, revision of 2026-12-13)
+   | - [S5] [Gunnison, Colorado](https://en.wikipedia.org/w/index.php?oldid=1389240267) (wikipedia, revision of 2026-12-02)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_822d376ec99040d79f55", "skipped": 2, "timestamp": "2026-12-14T03:01:52.714423Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47068/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47069/ already in the shadow ledger
+ledger: run.sqlite (run run_822d376ec99040d79f55)
