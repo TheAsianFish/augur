@@ -1,0 +1,93 @@
+{
+ "cost_usd": 0.0,
+ "failed": 2,
+ "forecast": 0,
+ "listed": 7,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 13.0,
+   "post_id": 47084,
+   "question_id": 47335,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 42.5,
+   "post_id": 47085,
+   "question_id": 47336,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 49.5,
+   "post_id": 47086,
+   "question_id": 47337,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 51.9,
+   "post_id": 47087,
+   "question_id": 47338,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 70.0,
+   "post_id": 47088,
+   "question_id": 47339,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 151.7,
+   "post_id": 47089,
+   "question_id": 47340,
+   "reason": "only 1 of 5 forecasters answered (need 3): member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 4: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 3: no model in the forecast chain could answer: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 223.2,
+   "status": "failed",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 169.5,
+   "post_id": 47090,
+   "question_id": 47341,
+   "reason": "only 0 of 5 forecasters answered (need 3): member 0: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 5.7,
+   "status": "failed",
+   "submitted": false,
+   "type": "numeric"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 2
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 5
+  }
+ },
+ "run_id": "run_ab2e6d60ab82400d859b",
+ "skipped": 5,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
