@@ -111,3 +111,16 @@ coverage: 6 listed; 3 forecast in time (0 submitted), 0 missed, 2 skipped, 1 fai
   skipped: https://www.metaculus.com/questions/47084/ already in the shadow ledger
   failed: https://www.metaculus.com/questions/47088/ only 2 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; 2 of 5 draws stopped at the question's deadline
 ledger: run.sqlite (run run_f318a9d37d98457bb215)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47085, "question_id": 47336, "question_type": "binary", "timestamp": "2026-12-14T12:53:30.350552Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 47086, "question_id": 47337, "question_type": "binary", "timestamp": "2026-12-14T12:56:23.997649Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 47087, "question_id": 47338, "question_type": "multiple_choice", "timestamp": "2026-12-14T12:58:32.201333Z"}
+shadow template on 3 question(s)
+post 47085 (binary): template 18.0%
+post 47086 (binary): template 42.0%
+post 47087 (multiple_choice): template Less than €80.00 3.8%, €80.00 to less than €82.00 7.2%, €82.00 to less than €84.00 18.2%, €84.00 to less than €86.00 37.0%, €86.00 to less than €88.00 19.8%, €88.00 to less than €90.00 8.8%, €90.00 to less than €92.00 3.4%, €92.00 or more 1.8%
+ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
