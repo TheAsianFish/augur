@@ -1654,3 +1654,6 @@ Error while processing question url: 'https://www.metaculus.com/questions/47088'
 shadow template on 1 question(s)
 post 47088: failed, TemplateFailedError: ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47088': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['ExceptionGroup: 5 sub-exceptions -> Error while running research and predictions: Errors: ["ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_re
 ledger: run.sqlite: 0 recorded, 0 skipped, 1 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 0 question(s) of run.sqlite
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 0 skipped, 0 failed; no model call
