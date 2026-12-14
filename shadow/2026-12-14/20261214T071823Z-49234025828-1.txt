@@ -94,3 +94,7 @@ shadow template on 2 question(s)
 post 47080 (discrete): template CDF of 32 points; p10=2.221, p20=2.486, p40=2.789, p60=3.02, p80=3.409, p90=3.699
 post 47081 (multiple_choice): template The KMT holds both the speakership and the deputy speakership 41.2%, The KMT holds the speakership but not the deputy speakership 36.2%, The DPP holds the speakership 15.5%, Any other outcome not covered above 7.0%
 ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47080: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
