@@ -1,0 +1,29 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 1,
+ "listed": 1,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 159.9,
+   "post_id": 47068,
+   "question_id": 47319,
+   "reason": "",
+   "seconds": 140.1,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {}
+ },
+ "run_id": "run_85992ec81790464ca6a0",
+ "skipped": 0,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
