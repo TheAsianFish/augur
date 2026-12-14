@@ -1,0 +1,83 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 1,
+ "listed": 6,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 4.4,
+   "post_id": 47085,
+   "question_id": 47336,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 11.3,
+   "post_id": 47086,
+   "question_id": 47337,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 13.7,
+   "post_id": 47087,
+   "question_id": 47338,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 31.8,
+   "post_id": 47088,
+   "question_id": 47339,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 114.4,
+   "post_id": 47089,
+   "question_id": 47340,
+   "reason": "only 0 of 5 forecasters answered (need 3): member 1: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped",
+   "seconds": 171.1,
+   "status": "failed",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 126.3,
+   "post_id": 47090,
+   "question_id": 47341,
+   "reason": "",
+   "seconds": 358.9,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 4
+  }
+ },
+ "run_id": "run_013883dda45449f5a2e8",
+ "skipped": 4,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}

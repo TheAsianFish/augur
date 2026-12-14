@@ -1,0 +1,62 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T14:50:52.473531Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_013883dda45449f5a2e8", "source": "metaculus:minibench", "timestamp": "2026-12-14T14:50:52.637331Z"}
+shadow tick: 77 question(s) already held in shadow.sqlite
+run run_013883dda45449f5a2e8 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47336, "reason": "already in the shadow ledger", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:50:57.905029Z"}
+{"event": "question skipped", "level": "info", "question_id": 47337, "reason": "already in the shadow ledger", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:50:57.905172Z"}
+{"event": "question skipped", "level": "info", "question_id": 47338, "reason": "already in the shadow ledger", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:50:57.905230Z"}
+{"event": "question skipped", "level": "info", "question_id": 47339, "reason": "already in the shadow ledger", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:50:57.905292Z"}
+{"event": "probe: route answered", "latency_ms": 1976, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:50:59.882053Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1976 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:52:23.106701Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:52:24.913609Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:52:45.356963Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:53:18.898266Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:53:51.025199Z"}
+{"error": "only 0 of 5 forecasters answered (need 3): member 1: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "question failed", "level": "error", "question_id": 47340, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:53:51.025444Z"}
+{"error": "polymarket request failed with HTTP 410; check the API URL or run without the markets searcher", "event": "markets_search_failed", "level": "warning", "platform": "polymarket", "question_id": 47341, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:54:16.015957Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47341, "reason": "empty", "role": "forecaster", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:59:22.932264Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47341, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:59:22.932954Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47341, "reason": "empty", "role": "forecaster", "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:59:49.951421Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47341, "run_id": "run_013883dda45449f5a2e8", "timestamp": "2026-12-14T14:59:49.952017Z"}
+
+== What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?
+   https://www.metaculus.com/questions/47090/ (numeric)
+   sources: 5 admitted, 0 rejected; members: median 31.5 million $ (80% between 12.0 and 60.0) | median 30.0 million $ (80% between 12.0 and 52.0) | median 28.0 million $ (80% between 14.0 and 46.0)
+   combined: median 29.6 million $ (80% between 12.7 and 52.3)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47341, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0262701779, 0.0277957462, 0.0294104834, 0.0311196384, 0.0329287716, 0.0348437732, 0.0368708831, 0.0390167121, 0.0412882634, 0.0436929571, 0.0462386542, 0.0489336838, 0.0517868707, 0.0548075654, 0.0580056755, 0.0613916996, 0.0649767623, 0.068772652, 0.0727918612, 0.0770476282, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 29.6 million $ (80% between 12.7 and 52.3)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 14:53 UTC):
+   | 
+   | The sources confirm the domestic release dates for both films but do not provide daily box-office figures for Christmas Eve. - **Avengers: Doomsday** is scheduled for U.S. release on December 18, 2026, with a world premiere on December 14, 2026 [S1][S5]. - **Star Wars: The Force Awakens** opened in the U.S. on December 18, 2015 [S2][S4], making it the closest calendar match for a Friday‑December‑18 launch. Neither the *Avengers: Doomsday* nor the *Force Awakens* Wikipedia entries include daily domestic grosses, and the other sources (MCU features, sequel‑trilogy overview) are unrelated to box‑office performance. Consequently, the numbered sources offer no data on how either film performed on its seventh day (Christmas Eve) and say little that is directly relevant to forecasting the December 24, 2026 gross for *Avengers: Doomsday*.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 31.5 million $ (80% between 12.0 and 60.0)) The film opens Friday Dec 18; Christmas Eve is day 7. The closest calendar analogue is *Star Wars: The Force Awakens* (opened Fri Dec 18, 2015), which grossed $27.4M on its day 7 (Thu Dec 24), a 27.9% drop from the prior Wednesday. *Doomsday* has record presales ($150M+ domestic by Dec 4) and tracking points to a $280M–$450M opening weekend—far above *Force Awakens*’ $248M debut. However, extreme front-loading from presales, no IMAX screens (Dune: Part Three holds exclusivity), and the traditional Christmas Eve evening collapse suggest a steeper percentage drop than the 28% benchmark. If the 7-day total lands near the $510M record (Spider-Man: Brand New Day), day 7 would be ~6–8% of that …
+   | 2. (median 30.0 million $ (80% between 12.0 and 52.0)) The film hasn't opened yet (opens Dec 18), so we have zero actual daily data—only tracking estimates for the opening weekend ($280M–$452M range). The only calendar match is *The Force Awakens* (Dec 18, 2015), which earned $27.4M on its day-7 Christmas Eve (down 27.9% from Wednesday). *Doomsday* lacks IMAX but has ~5,500 premium "Infinity Vision" screens and record presales ($150M+ domestic). If it opens ~$350M and holds like *TFA*, day-7 would be ~$35M. But Christmas Eve evening shows are historically empty; a steeper drop (35–40%) or a front-loaded opening could push it below $20M. Conversely, unprecedented legs could push it above $45M. With no actuals yet, uncertainty is extreme.
+   | 4. (median 28.0 million $ (80% between 14.0 and 46.0)) The film hasn't opened yet (Dec 18), so we must model from comparable December tentpoles. The closest calendar match is *Star Wars: The Force Awakens* (opened Fri Dec 18, 2015), which earned $27.4M on its seventh day (Christmas Eve), down 27.9% from the prior Wednesday. *Avengers: Doomsday* is tracking a much larger opening ($280M–$450M+ vs. $248M 3-day for *Force Awakens*), but will be more front-loaded (MCU vs. Star Wars legs) and lacks IMAX screens (Dune: Part Three holds exclusivity), partially offset by 5,500 "Infinity Vision" premium screens. Christmas Eve evening shows are historically empty, likely suppressing the Thursday drop to 30–35% from Wednesday. If Doomsday opens to ~$350M …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Avengers: Doomsday](https://en.wikipedia.org/w/index.php?oldid=1391439694) (wikipedia, revision of 2026-12-14)
+   | - [S2] [Star Wars: The Force Awakens](https://en.wikipedia.org/w/index.php?oldid=1389753946) (wikipedia, revision of 2026-12-05)
+   | - [S3] [Features of the Marvel Cinematic Universe](https://en.wikipedia.org/w/index.php?oldid=1391427160) (wikipedia, revision of 2026-12-14)
+   | - [S4] [Star Wars sequel trilogy](https://en.wikipedia.org/w/index.php?oldid=1389501958) (wikipedia, revision of 2026-12-04)
+   | - [S5] [Marketing of Avengers: Doomsday](https://en.wikipedia.org/w/index.php?oldid=1391344522) (wikipedia, revision of 2026-12-13)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_013883dda45449f5a2e8", "skipped": 4, "timestamp": "2026-12-14T14:59:49.960057Z"}
+coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47085/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47086/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47087/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47088/ already in the shadow ledger
+  failed: https://www.metaculus.com/questions/47089/ only 0 of 5 forecasters answered (need 3): member 1: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped
+ledger: run.sqlite (run run_013883dda45449f5a2e8)
