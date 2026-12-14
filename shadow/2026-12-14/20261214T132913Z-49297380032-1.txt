@@ -51,3 +51,1606 @@ coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 5 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/47086/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/47087/ already in the shadow ledger
 ledger: run.sqlite (run run_93c9412a28f14b2a80b9)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free returned no message content; falling back to reasoning content as the answer.
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+(a) **Time left:** The resolving edition is the UKMTO VRA Weekly Overview dated 25 December 2026 (11 days from today). UKMTO publishes on Fridays; 25 December is a Thursday (Christmas Day), so publication may slip to 26–29 December. The 18 December edition will be released in 4 days and will give the penultimate data point.
+
+(b) **Status quo outcome:** The series has improved by roughly 1 percentage point per week on average (–24% → –22% → –20% → –20% → –18%), with one flat week. Extrapolating that trend for two more weeks (18 Dec and 25 Dec editions) puts the 25 December reading at approximately **–16%**, which meets the “≤ –16%” threshold for a YES resolution.
+
+(c) **No scenario:** Recovery accelerates to the 2 pp/week pace seen between 27 Nov and 11 Dec (–20% → –18%), perhaps because the 107-day attack-free period finally convinces major container lines to fully restore Red Sea sailings over the holidays. The 18 Dec edition prints –15% or better, and the 25 Dec edition prints –14% or –13% (resolves NO).
+
+(d) **Yes scenario:** The gradual, volatile recovery persists: another flat week occurs (as on 4 Dec), or seasonal holiday thinning of schedules offsets the underlying uptrend. The 18 Dec edition prints –17% and the 25 Dec edition prints –16% or –17% (resolves YES). Analyst commentary (Al Jazeera, 5 Dec) noting full normalization only expected in Q1 2027 supports this slower path.
+
+**Rationale:** The world changes slowly; the 1 pp/week trend has held across five weekly prints with only one pause. Two weeks out, the status-quo projection lands exactly on the –16% boundary, and the resolution rule treats –16% as YES. The main risk to YES is an acceleration that the 18 Dec edition will reveal, but until
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current situation (as of 11 December 2026):**
+- UKMTO reports -18% (11 Dec edition)
+- Trend: -24% (30 Oct), -22% (20 Nov), -20% (27 Nov), -20% (4 Dec), -18% (11 Dec)
+- Recovery rate: ~1 percentage point per week, with one flat week
+- No attacks since 24 August 2026 (107 days as of 11 Dec)
+- No suspicious activity in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec)
+- Al Jazeera (5 Dec): Container lines shifting back from Cape routing, Saudi crude flows up, fuller normalization expected Q1 2027
+
+**Question:** Will the figure be -16% or below (i.e., at least 16% below) in the week ending 25 December 2026 edition?
+
+**Timeline:**
+- Today: 14 December 2026
+- Next edition: 18 December 2026 (will be available before forecasting opens, per background)
+- Resolving edition: 25 December 2026 (Christmas Day, may be delayed)
+- Time until outcome known: ~11 days until 25 Dec edition, possibly a few more if delayed
+
+**Trend analysis:**
+- 30 Oct: -24%
+- 20 Nov: -22% (3 weeks, -2% total, ~0.67%/week)
+- 27 Nov: -20% (1 week, -2%)
+- 4 Dec: -20% (1 week, 0% - flat)
+- 11 Dec: -18% (1 week, -2%)
+- 18 Dec: ? (will be known)
+- 25 Dec: ? (resolving)
+
+The trend shows roughly 1-2 percentage points improvement per week, with one flat week. From -18% on 11 Dec to the 25 Dec edition is 2 weeks (18 Dec and 25 Dec editions).
+
+If trend continues at ~1%/week: -17% on 18 Dec, -16% on 25 Dec → borderline
+If trend continues at ~2%/week: -16% on 18 Dec, -14% on 25 Dec → NO
+If flat week occurs: -18% on 18 Dec, -17% on 25 Dec → YES
+If recovery accelerates (container lines returning, Saudi crude up): could reach -15% or higher → NO
+
+**Key factors:**
+1. No attacks for 107+ days - positive for recovery
+2. Container lines shifting back from Cape routing - positive
+3. Saudi crude flows at 8x last year's rate - positive
+4. Analyst expectations of fuller normalization only in Q1 2027 - suggests gradual recovery
+5. JMIC shows slight dip from 32 to 27/day in early Dec - volatility
+6. Holiday period may affect shipping volumes
+7. Iran-US conflict in Hormuz may divert some traffic?
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+1. **Current date**: 2026-12-14 (today)
+2. **Resolution date**: The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026)
+3. **Current trend**: Recent values of "Bab El-Mandeb Transits Prior to 22 Jul 26" field:
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+4. **Trend analysis**: Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec stayed at -20%)
+5. **Current status (11 Dec edition)**: -18%, no attacks since 24 Aug 2026 (107 days), no suspicious activity in last 30 days
+6. **Other data points**:
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline**: Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Recent editions: Dec 4, Dec 11. Next would be Dec 18, then Dec 25 (Christmas). The question says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the Dec 18 edition is not yet available. Actually, wait - the question says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." But today is Dec 14, so the Dec 18 edition hasn't been published yet. It will be published this Friday (Dec 18).
+
+**Time until outcome known**: The resolving edition is Dec 25. If published on time, we'll know around Dec 25-26. If delayed due to holidays, possibly a few days later. So roughly 11-14 days from now.
+
+**Status quo outcome if nothing changed**: The trend is -24% → -22% → -20% → -20% → -18% over ~6 weeks. That's roughly 1% improvement per week. From Dec 11 (-18%) to Dec 25 is 2 weeks. If trend continues at 1%/week, we'd expect -16% by Dec 25. But there was a flat week (Nov 27 to Dec 4). Also, the JMIC data shows a dip from 32 to 27 transits/day in early Dec, which might slow
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me analyze the information provided:
+
+**Current situation (as of 11 December 2026):**
+- Recent values of the KPI field "Bab El-Mandeb Transits Prior to 22 Jul 26":
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+- Trend: Slow recovery of ~1 percentage point per week, with one flat week (27 Nov to 4 Dec)
+- As of 11 Dec: -18% (transits remain ~18% below pre-embargo level)
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 August 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline:**
+- Today is 2026-12-14 (per research assistant)
+- The resolving edition is the week ending 25 December 2026 (edition dated 25 December 2026)
+- UKMTO publishes weekly on Fridays
+- 25 Dec 2026 is a Friday (Christmas Day)
+- The 18 Dec edition would have been published already (since today is 14 Dec, and 18 Dec is a Friday)
+- The 25 Dec edition is the resolving one
+
+**Key question:** Will the figure be ≤ -16% (i.e., -16% or lower/more negative)?
+
+**Current trend:** -18% as of 11 Dec, improving ~1% per week
+- If trend continues: 18 Dec edition might be ~-17%, 25 Dec edition might be ~-16%
+- But there was a flat week (27 Nov to 4 Dec both -20%)
+- Recovery could accelerate, decelerate, or stall
+
+**Factors to consider:**
+1. Trend continuation: ~1% improvement per week suggests -17% on 18 Dec, -16% on 25 Dec
+2. Holiday season: Christmas week might see reduced shipping activity
+3. No attacks for 107+ days - positive for recovery
+4. Analysts expect fuller normalization only in Q1 2027
+5. Saudi crude flows up significantly
+6. Container lines shifting back from Cape routing
+7. Strait described as "open but volatile"
+8. Iran-US conflict suppressing Hormuz traffic (may divert some traffic?)
+
+**Resolution criteria:**
+- YES if figure ≤ -16% (i.e., -16%, -18%, -23%, etc.)
+- NO if figure > -16% (i.e., -15.5%, -15%, 0%, positive)
+- Cutoff applied exactly as reported, no rounding
+- "~16%" treated as stated number (so "~16%" = 16% = NO since it's not ≤ -16%)
+
+Wait, let me re-read: "It resolves YES if that figure is -16% or below, i.e. a reported shortfall of at least 16% (for example -16%, -18% and -23% all resolve YES). It resolves NO if the figure is anything else, including -15.5%, -15%, and any zero or positive value"
+
+So YES = shortfall ≥ 16% (more negative or equal to -16%)
+NO = shortfall < 16% (less negative than -16%, including -15.5%, -15%, 0, positive)
+
+Current value: -18% (YES territory)
+Trend: Improving toward zero (less negative)
+Question: Will it still be ≤ -16% by 25 Dec edition?
+
+If trend continues at 1%/week: 11 Dec (-18%) → 18 Dec (-17%) → 25 Dec (-16%) → exactly at threshold
+But there was a flat week, so could be slower
+Holiday week might cause dip (fewer transits) or could be normal
+Analysts say fuller normalization Q1 2027, suggesting still below pre-embargo levels
+
+Let me structure my answer as requested:
+(a) Time left until outcome known
+(b) Status quo outcome if nothing changed
+(c) Scenario for NO outcome
+(d) Scenario for YES outcome
+Then probability
+
+Today is 2026-12-14. The resolving edition is dated 25 Dec 2026 (Friday). That's 11 days from now. The 18 Dec edition should already be out or coming very soon (18 Dec is 4 days from now). Actually, wait - if today is 14 Dec (Monday), then:
+- 18 Dec (Friday) edition: 4 days away
+- 25 Dec (Friday) edition: 11 days away
+
+But the prompt says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests the 18 Dec edition is already known. But the research assistant says "Today is 2026-12-14." There's a slight inconsistency. I'll assume the 18 Dec edition value is known to me
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+1. **Current date**: 2026-12-14 (today)
+2. **Resolution date**: The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026)
+3. **Current trend**: Recent values of "Bab El-Mandeb Transits Prior to 22 Jul 26" field:
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+4. **Trend analysis**: Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec stayed at -20%)
+5. **Current status (11 Dec edition)**: -18%, no attacks since 24 Aug 2026 (107 days), no suspicious activity in last 30 days
+6. **Other data points**:
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline**: Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Recent editions: Dec 4, Dec 11. Next would be Dec 18, then Dec 25 (Christmas). The question says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the Dec 18 edition is not yet available. Actually, wait - the question says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." But today is Dec 14, so the Dec 18 edition hasn't been published yet. It will be published this Friday (Dec 18).
+
+**Time until outcome known**: The resolving edition is Dec 25. If published on time, we'll know around Dec 25-26. If delayed due to holidays, possibly a few days later. So roughly 11-14 days from now.
+
+**Status quo outcome if nothing changed**: The trend is -24% → -22% → -20% → -20% → -18% over ~6 weeks. That's roughly 1% improvement per week. From Dec 11 (-18%) to Dec 25 is 2 weeks. If trend continues at 1%/week, we'd expect -16% by Dec 25. But there was a flat week (Nov 27 to Dec 4). Also, the JMIC data shows a dip from 32 to 27 transits/day in early Dec, which might slow
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current situation (as of 11 December 2026):**
+- UKMTO reports -18% (11 Dec edition)
+- Trend: -24% (30 Oct), -22% (20 Nov), -20% (27 Nov), -20% (4 Dec), -18% (11 Dec)
+- Recovery rate: ~1 percentage point per week, with one flat week
+- No attacks since 24 August 2026 (107 days as of 11 Dec)
+- No suspicious activity in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec)
+- Al Jazeera (5 Dec): Container lines shifting back from Cape routing, Saudi crude flows up, fuller normalization expected Q1 2027
+
+**Question:** Will the figure be -16% or below (i.e., at least 16% below) in the week ending 25 December 2026 edition?
+
+**Timeline:**
+- Today: 14 December 2026
+- Next edition: 18 December 2026 (will be available before forecasting opens, per background)
+- Resolving edition: 25 December 2026 (Christmas Day, may be delayed)
+- Time until outcome known: ~11 days until 25 Dec edition, possibly a few more if delayed
+
+**Trend analysis:**
+- 30 Oct: -24%
+- 20 Nov: -22% (3 weeks, -2% total, ~0.67%/week)
+- 27 Nov: -20% (1 week, -2%)
+- 4 Dec: -20% (1 week, 0% - flat)
+- 11 Dec: -18% (1 week, -2%)
+- 18 Dec: ? (will be known)
+- 25 Dec: ? (resolving)
+
+The trend shows roughly 1-2 percentage points improvement per week, with one flat week. From -18% on 11 Dec to the 25 Dec edition is 2 weeks (18 Dec and 25 Dec editions).
+
+If trend continues at ~1%/week: -17% on 18 Dec, -16% on 25 Dec → borderline
+If trend continues at ~2%/week: -16% on 18 Dec, -14% on 25 Dec → NO
+If flat week occurs: -18% on 18 Dec, -17% on 25 Dec → YES
+If recovery accelerates (container lines returning, Saudi crude up): could reach -15% or higher → NO
+
+**Key factors:**
+1. No attacks for 107+ days - positive for recovery
+2. Container lines shifting back from Cape routing - positive
+3. Saudi crude flows at 8x last year's rate - positive
+4. Analyst expectations of fuller normalization only in Q1 2027 - suggests gradual recovery
+5. JMIC shows slight dip from 32 to 27/day in early Dec - volatility
+6. Holiday period may affect shipping volumes
+7. Iran-US conflict in Hormuz may divert some traffic?
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current date:** 2026-12-14
+**Resolution date:** The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026, published on or around that date)
+
+**Recent data points (published Fridays):**
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+
+**Trend:** Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec both at -20%)
+
+**Current status as of 11 Dec edition:**
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 Aug 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 Jul baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Key calculation:** -18% corresponds to ~27 transits/day vs ~33/day pre-22 July baseline.
+
+**Timeline:** Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Dec 25 is a Friday. However, there may be a holiday delay - "UKMTO has previously published its weekly report in the days immediately after Christmas, but a holiday-week delay is possible."
+
+The 18 Dec edition will be available before forecasting opens (but today is Dec 14, so 18 Dec is 4 days away). Actually, the prompt says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the 18 Dec edition hasn't been published yet. Wait, the prompt says "Today is 2026-12-14" and "By the time forecasting opens, the 18 December edition will already be available". This seems contradictory. Let me re-read: "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests that in the actual forecasting scenario, the 18 Dec edition would be known. But for this interview, today is Dec 14, so I don't have the 18 Dec data yet.
+
+Actually, I think the prompt is setting up a scenario where I'm interviewing on Dec 14, and the 18 Dec edition will be published this Friday (4 days from now), before the resolving edition on Dec 25. So I should consider that I'll have one more data point (Dec 18) before the resolution.
+
+**Trend analysis:**
+- Oct 30: -24%
+- Nov 20: -22% (3 weeks later, -2% total, ~0.67%/week)
+- Nov 27: -20% (1 week, -2%)
+- Dec 4: -20% (1 week, 0%)
+- Dec 11: -18% (1 week, -2%)
+
+Average improvement: ~1.2% per week over 6 weeks, but last 3 weeks: -2%, 0%, -2% = -1.33%/week.
+
+If trend continues at ~1-2% improvement per week:
+- Dec 18: likely -16% to -17%
+- Dec 25: likely -14% to -16%
+
+The threshold is -16% or below (i.e., more negative than -16%, meaning at least 16% below). So -16%, -17%, -18% all resolve YES. -15.5%, -15% resolve NO.
+
+Given the current -18% on Dec 11, and ~1-2% improvement per week, by Dec 25 (two weeks later) we'd expect roughly -16% to -14%.
+
+But there are complicating factors:
+1. Holiday season - shipping patterns may change
+2. The trend has been uneven (one flat week)
+3. JMIC reported a dip from 32 to 27 transits/day in early Dec
+4. Al Jazeera says analysts expect fuller normalization only in Q1 2027
+5. Container lines continuing to shift back from Cape routing
+6. Saudi crude flows up 8x
+
+The "selective embargo" announced July 22 targets Saudi-linked shipping. Saudi crude flows are up 8x, which suggests Saudi shipping is returning. But the embargo is still in place theoretically.
+
+No attacks since Aug 24 (107 days as of Dec 11). That's a strong positive signal.
+
+However, the Houthi "selective embargo" declaration on July 22 is still the reference point. The fact that it's "selective" (only Saudi-linked) and non-Saudi vessels "may transit safely" suggests the risk is lower but not zero. Shipping companies may still be cautious.
+
+The trend shows steady but slow recovery. At -18% on Dec 11, with two weeks to Dec 25, if improvement continues at 1-2%/week, we'd hit -16% to -14%. Right at the threshold.
+
+But the Dec 4 to Dec 11 improvement was 2% (from -20% to -18%). If that pace continues, Dec 18 would be -16%, Dec 25 would be -14% (NO). If pace slows to 1%/week, Dec 18: -17%, Dec 25: -16% (YES, exactly at threshold). If flat week like Nov 27-Dec 4, Dec 18: -18%, Dec 25: -16% to -18% (YES).
+
+Also need to consider: the resolving edition is "week ending 25 December". The data in that edition would reflect the week leading up to Dec 25. The Dec 18 edition reflects week ending Dec 18. So there's a one-week lag in data.
+
+Given the status quo bias (world changes slowly), the trend of ~1-2% improvement per week is likely to continue. But the threshold is exactly at the boundary of where the trend would put us in two weeks.
+
+Let me think about scenarios:
+
+**Scenario for NO (figure > -16%, e.g., -15%, -14%):**
+- Recovery accelerates as
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+1. **Current date**: 2026-12-14 (today)
+2. **Resolution date**: The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026)
+3. **Current trend**: Recent values of "Bab El-Mandeb Transits Prior to 22 Jul 26" field:
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+4. **Trend analysis**: Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec stayed at -20%)
+5. **Current status (11 Dec edition)**: -18%, no attacks since 24 Aug 2026 (107 days), no suspicious activity in last 30 days
+6. **Other data points**:
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline**: Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Recent editions: Dec 4, Dec 11. Next would be Dec 18, then Dec 25 (Christmas). The question says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the Dec 18 edition is not yet available. Actually, wait - the question says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." But today is Dec 14, so the Dec 18 edition hasn't been published yet. It will be published this Friday (Dec 18).
+
+**Time until outcome known**: The resolving edition is Dec 25. If published on time, we'll know around Dec 25-26. If delayed due to holidays, possibly a few days later. So roughly 11-14 days from now.
+
+**Status quo outcome if nothing changed**: The trend is -24% → -22% → -20% → -20% → -18% over ~6 weeks. That's roughly 1% improvement per week. From Dec 11 (-18%) to Dec 25 is 2 weeks. If trend continues at 1%/week, we'd expect -16% by Dec 25. But there was a flat week (Nov 27 to Dec 4). Also, the JMIC data shows a dip from 32 to 27 transits/day in early Dec, which might slow
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current date:** 2026-12-14
+**Resolution date:** The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026, published on or around that date)
+
+**Recent data points (published Fridays):**
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+
+**Trend:** Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec both at -20%)
+
+**Current status as of 11 Dec edition:**
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 Aug 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 Jul baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Key calculation:** -18% corresponds to ~27 transits/day vs ~33/day pre-22 July baseline.
+
+**Timeline:** Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Dec 25 is a Friday. However, there may be a holiday delay - "UKMTO has previously published its weekly report in the days immediately after Christmas, but a holiday-week delay is possible."
+
+The 18 Dec edition will be available before forecasting opens (but today is Dec 14, so 18 Dec is 4 days away). Actually, the prompt says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the 18 Dec edition hasn't been published yet. Wait, the prompt says "Today is 2026-12-14" and "By the time forecasting opens, the 18 December edition will already be available". This seems contradictory. Let me re-read: "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests that in the actual forecasting scenario, the 18 Dec edition would be known. But for this interview, today is Dec 14, so I don't have the 18 Dec data yet.
+
+Actually, I think the prompt is setting up a scenario where I'm interviewing on Dec 14, and the 18 Dec edition will be published this Friday (4 days from now), before the resolving edition on Dec 25. So I should consider that I'll have one more data point (Dec 18) before the resolution.
+
+**Trend analysis:**
+- Oct 30: -24%
+- Nov 20: -22% (3 weeks later, -2% total, ~0.67%/week)
+- Nov 27: -20% (1 week, -2%)
+- Dec 4: -20% (1 week, 0%)
+- Dec 11: -18% (1 week, -2%)
+
+Average improvement: ~1.2% per week over 6 weeks, but last 3 weeks: -2%, 0%, -2% = -1.33%/week.
+
+If trend continues at ~1-2% improvement per week:
+- Dec 18: likely -16% to -17%
+- Dec 25: likely -14% to -16%
+
+The threshold is -16% or below (i.e., more negative than -16%, meaning at least 16% below). So -16%, -17%, -18% all resolve YES. -15.5%, -15% resolve NO.
+
+Given the current -18% on Dec 11, and ~1-2% improvement per week, by Dec 25 (two weeks later) we'd expect roughly -16% to -14%.
+
+But there are complicating factors:
+1. Holiday season - shipping patterns may change
+2. The trend has been uneven (one flat week)
+3. JMIC reported a dip from 32 to 27 transits/day in early Dec
+4. Al Jazeera says analysts expect fuller normalization only in Q1 2027
+5. Container lines continuing to shift back from Cape routing
+6. Saudi crude flows up 8x
+
+The "selective embargo" announced July 22 targets Saudi-linked shipping. Saudi crude flows are up 8x, which suggests Saudi shipping is returning. But the embargo is still in place theoretically.
+
+No attacks since Aug 24 (107 days as of Dec 11). That's a strong positive signal.
+
+However, the Houthi "selective embargo" declaration on July 22 is still the reference point. The fact that it's "selective" (only Saudi-linked) and non-Saudi vessels "may transit safely" suggests the risk is lower but not zero. Shipping companies may still be cautious.
+
+The trend shows steady but slow recovery. At -18% on Dec 11, with two weeks to Dec 25, if improvement continues at 1-2%/week, we'd hit -16% to -14%. Right at the threshold.
+
+But the Dec 4 to Dec 11 improvement was 2% (from -20% to -18%). If that pace continues, Dec 18 would be -16%, Dec 25 would be -14% (NO). If pace slows to 1%/week, Dec 18: -17%, Dec 25: -16% (YES, exactly at threshold). If flat week like Nov 27-Dec 4, Dec 18: -18%, Dec 25: -16% to -18% (YES).
+
+Also need to consider: the resolving edition is "week ending 25 December". The data in that edition would reflect the week leading up to Dec 25. The Dec 18 edition reflects week ending Dec 18. So there's a one-week lag in data.
+
+Given the status quo bias (world changes slowly), the trend of ~1-2% improvement per week is likely to continue. But the threshold is exactly at the boundary of where the trend would put us in two weeks.
+
+Let me think about scenarios:
+
+**Scenario for NO (figure > -16%, e.g., -15%, -14%):**
+- Recovery accelerates as
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+(a) **Time left:** The resolving edition is the UKMTO VRA Weekly Overview dated 25 December 2026 (11 days from today). UKMTO publishes on Fridays; 25 December is a Thursday (Christmas Day), so publication may slip to 26–29 December. The 18 December edition will be released in 4 days and will give the penultimate data point.
+
+(b) **Status quo outcome:** The series has improved by roughly 1 percentage point per week on average (–24% → –22% → –20% → –20% → –18%), with one flat week. Extrapolating that trend for two more weeks (18 Dec and 25 Dec editions) puts the 25 December reading at approximately **–16%**, which meets the “≤ –16%” threshold for a YES resolution.
+
+(c) **No scenario:** Recovery accelerates to the 2 pp/week pace seen between 27 Nov and 11 Dec (–20% → –18%), perhaps because the 107-day attack-free period finally convinces major container lines to fully restore Red Sea sailings over the holidays. The 18 Dec edition prints –15% or better, and the 25 Dec edition prints –14% or –13% (resolves NO).
+
+(d) **Yes scenario:** The gradual, volatile recovery persists: another flat week occurs (as on 4 Dec), or seasonal holiday thinning of schedules offsets the underlying uptrend. The 18 Dec edition prints –17% and the 25 Dec edition prints –16% or –17% (resolves YES). Analyst commentary (Al Jazeera, 5 Dec) noting full normalization only expected in Q1 2027 supports this slower path.
+
+**Rationale:** The world changes slowly; the 1 pp/week trend has held across five weekly prints with only one pause. Two weeks out, the status-quo projection lands exactly on the –16% boundary, and the resolution rule treats –16% as YES. The main risk to YES is an acceleration that the 18 Dec edition will reveal, but until
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to analyze the question about UKMTO reporting Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current situation (as of 11 December 2026):**
+- UKMTO reports -18% (11 Dec edition)
+- Trend: -24% (30 Oct), -22% (20 Nov), -20% (27 Nov), -20% (4 Dec), -18% (11 Dec)
+- Recovery rate: ~1 percentage point per week, with one flat week
+- No attacks since 24 August 2026 (107 days as of 11 Dec)
+- No suspicious activity in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec)
+- Al Jazeera (5 Dec): Container lines shifting back from Cape routing, Saudi crude flows up, fuller normalization expected Q1 2027
+
+**Question:** Will the figure be -16% or below (i.e., at least 16% below) in the week ending 25 December 2026 edition?
+
+**Timeline:**
+- Today: 14 December 2026
+- Next edition: 18 December 2026 (will be available before forecasting opens, per background)
+- Resolving edition: 25 December 2026 (Christmas Day, may be delayed)
+- Time until outcome known: ~11 days until 25 Dec edition, possibly a few more if delayed
+
+**Trend analysis:**
+- 30 Oct: -24%
+- 20 Nov: -22% (3 weeks, -2% total, ~0.67%/week)
+- 27 Nov: -20% (1 week, -2%)
+- 4 Dec: -20% (1 week, 0% - flat)
+- 11 Dec: -18% (1 week, -2%)
+- 18 Dec: ? (will be known)
+- 25 Dec: ? (resolving)
+
+The trend shows roughly 1-2 percentage points improvement per week, with one flat week. From -18% on 11 Dec to the 25 Dec edition is 2 weeks (18 Dec and 25 Dec editions).
+
+If trend continues at ~1%/week: -17% on 18 Dec, -16% on 25 Dec → borderline
+If trend continues at ~2%/week: -16% on 18 Dec, -14% on 25 Dec → NO
+If flat week occurs: -18% on 18 Dec, -17% on 25 Dec → YES
+If recovery accelerates (container lines returning, Saudi crude up): could reach -15% or higher → NO
+
+**Key factors:**
+1. No attacks for 107+ days - positive for recovery
+2. Container lines shifting back from Cape routing - positive
+3. Saudi crude flows at 8x last year's rate - positive
+4. Analyst expectations of fuller normalization only in Q1 2027 - suggests gradual recovery
+5. JMIC shows slight dip from 32 to 27/day in early Dec - volatility
+6. Holiday period may affect shipping volumes
+7. Iran-US conflict in Hormuz may divert some traffic?
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me analyze the information provided:
+
+**Current situation (as of 11 December 2026):**
+- Recent values of the KPI field "Bab El-Mandeb Transits Prior to 22 Jul 26":
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+- Trend: Slow recovery of ~1 percentage point per week, with one flat week (27 Nov to 4 Dec)
+- As of 11 Dec: -18% (transits remain ~18% below pre-embargo level)
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 August 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline:**
+- Today is 2026-12-14 (per research assistant)
+- The resolving edition is the week ending 25 December 2026 (edition dated 25 December 2026)
+- UKMTO publishes weekly on Fridays
+- 25 Dec 2026 is a Friday (Christmas Day)
+- The 18 Dec edition would have been published already (since today is 14 Dec, and 18 Dec is a Friday)
+- The 25 Dec edition is the resolving one
+
+**Key question:** Will the figure be ≤ -16% (i.e., -16% or lower/more negative)?
+
+**Current trend:** -18% as of 11 Dec, improving ~1% per week
+- If trend continues: 18 Dec edition might be ~-17%, 25 Dec edition might be ~-16%
+- But there was a flat week (27 Nov to 4 Dec both -20%)
+- Recovery could accelerate, decelerate, or stall
+
+**Factors to consider:**
+1. Trend continuation: ~1% improvement per week suggests -17% on 18 Dec, -16% on 25 Dec
+2. Holiday season: Christmas week might see reduced shipping activity
+3. No attacks for 107+ days - positive for recovery
+4. Analysts expect fuller normalization only in Q1 2027
+5. Saudi crude flows up significantly
+6. Container lines shifting back from Cape routing
+7. Strait described as "open but volatile"
+8. Iran-US conflict suppressing Hormuz traffic (may divert some traffic?)
+
+**Resolution criteria:**
+- YES if figure ≤ -16% (i.e., -16%, -18%, -23%, etc.)
+- NO if figure > -16% (i.e., -15.5%, -15%, 0%, positive)
+- Cutoff applied exactly as reported, no rounding
+- "~16%" treated as stated number (so "~16%" = 16% = NO since it's not ≤ -16%)
+
+Wait, let me re-read: "It resolves YES if that figure is -16% or below, i.e. a reported shortfall of at least 16% (for example -16%, -18% and -23% all resolve YES). It resolves NO if the figure is anything else, including -15.5%, -15%, and any zero or positive value"
+
+So YES = shortfall ≥ 16% (more negative or equal to -16%)
+NO = shortfall < 16% (less negative than -16%, including -15.5%, -15%, 0, positive)
+
+Current value: -18% (YES territory)
+Trend: Improving toward zero (less negative)
+Question: Will it still be ≤ -16% by 25 Dec edition?
+
+If trend continues at 1%/week: 11 Dec (-18%) → 18 Dec (-17%) → 25 Dec (-16%) → exactly at threshold
+But there was a flat week, so could be slower
+Holiday week might cause dip (fewer transits) or could be normal
+Analysts say fuller normalization Q1 2027, suggesting still below pre-embargo levels
+
+Let me structure my answer as requested:
+(a) Time left until outcome known
+(b) Status quo outcome if nothing changed
+(c) Scenario for NO outcome
+(d) Scenario for YES outcome
+Then probability
+
+Today is 2026-12-14. The resolving edition is dated 25 Dec 2026 (Friday). That's 11 days from now. The 18 Dec edition should already be out or coming very soon (18 Dec is 4 days from now). Actually, wait - if today is 14 Dec (Monday), then:
+- 18 Dec (Friday) edition: 4 days away
+- 25 Dec (Friday) edition: 11 days away
+
+But the prompt says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests the 18 Dec edition is already known. But the research assistant says "Today is 2026-12-14." There's a slight inconsistency. I'll assume the 18 Dec edition value is known to me
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Retrying function __invoke_and_transform_to_type due to error: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please r...```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me break down the key information:
+
+**Current date:** 2026-12-14
+**Resolution date:** The UKMTO VRA Weekly Overview for the week ending 25 December 2026 (edition dated 25 December 2026, published on or around that date)
+
+**Recent data points (published Fridays):**
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+
+**Trend:** Slow recovery of roughly 1 percentage point per week, with one flat week (27 Nov to 4 Dec both at -20%)
+
+**Current status as of 11 Dec edition:**
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 Aug 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 Jul baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Key calculation:** -18% corresponds to ~27 transits/day vs ~33/day pre-22 July baseline.
+
+**Timeline:** Today is Dec 14. The resolving edition is dated Dec 25 (Christmas Day). UKMTO publishes weekly on Fridays. Dec 25 is a Friday. However, there may be a holiday delay - "UKMTO has previously published its weekly report in the days immediately after Christmas, but a holiday-week delay is possible."
+
+The 18 Dec edition will be available before forecasting opens (but today is Dec 14, so 18 Dec is 4 days away). Actually, the prompt says "By the time forecasting opens, the 18 December edition will already be available" - but today is Dec 14, so the 18 Dec edition hasn't been published yet. Wait, the prompt says "Today is 2026-12-14" and "By the time forecasting opens, the 18 December edition will already be available". This seems contradictory. Let me re-read: "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests that in the actual forecasting scenario, the 18 Dec edition would be known. But for this interview, today is Dec 14, so I don't have the 18 Dec data yet.
+
+Actually, I think the prompt is setting up a scenario where I'm interviewing on Dec 14, and the 18 Dec edition will be published this Friday (4 days from now), before the resolving edition on Dec 25. So I should consider that I'll have one more data point (Dec 18) before the resolution.
+
+**Trend analysis:**
+- Oct 30: -24%
+- Nov 20: -22% (3 weeks later, -2% total, ~0.67%/week)
+- Nov 27: -20% (1 week, -2%)
+- Dec 4: -20% (1 week, 0%)
+- Dec 11: -18% (1 week, -2%)
+
+Average improvement: ~1.2% per week over 6 weeks, but last 3 weeks: -2%, 0%, -2% = -1.33%/week.
+
+If trend continues at ~1-2% improvement per week:
+- Dec 18: likely -16% to -17%
+- Dec 25: likely -14% to -16%
+
+The threshold is -16% or below (i.e., more negative than -16%, meaning at least 16% below). So -16%, -17%, -18% all resolve YES. -15.5%, -15% resolve NO.
+
+Given the current -18% on Dec 11, and ~1-2% improvement per week, by Dec 25 (two weeks later) we'd expect roughly -16% to -14%.
+
+But there are complicating factors:
+1. Holiday season - shipping patterns may change
+2. The trend has been uneven (one flat week)
+3. JMIC reported a dip from 32 to 27 transits/day in early Dec
+4. Al Jazeera says analysts expect fuller normalization only in Q1 2027
+5. Container lines continuing to shift back from Cape routing
+6. Saudi crude flows up 8x
+
+The "selective embargo" announced July 22 targets Saudi-linked shipping. Saudi crude flows are up 8x, which suggests Saudi shipping is returning. But the embargo is still in place theoretically.
+
+No attacks since Aug 24 (107 days as of Dec 11). That's a strong positive signal.
+
+However, the Houthi "selective embargo" declaration on July 22 is still the reference point. The fact that it's "selective" (only Saudi-linked) and non-Saudi vessels "may transit safely" suggests the risk is lower but not zero. Shipping companies may still be cautious.
+
+The trend shows steady but slow recovery. At -18% on Dec 11, with two weeks to Dec 25, if improvement continues at 1-2%/week, we'd hit -16% to -14%. Right at the threshold.
+
+But the Dec 4 to Dec 11 improvement was 2% (from -20% to -18%). If that pace continues, Dec 18 would be -16%, Dec 25 would be -14% (NO). If pace slows to 1%/week, Dec 18: -17%, Dec 25: -16% (YES, exactly at threshold). If flat week like Nov 27-Dec 4, Dec 18: -18%, Dec 25: -16% to -18% (YES).
+
+Also need to consider: the resolving edition is "week ending 25 December". The data in that edition would reflect the week leading up to Dec 25. The Dec 18 edition reflects week ending Dec 18. So there's a one-week lag in data.
+
+Given the status quo bias (world changes slowly), the trend of ~1-2% improvement per week is likely to continue. But the threshold is exactly at the boundary of where the trend would put us in two weeks.
+
+Let me think about scenarios:
+
+**Scenario for NO (figure > -16%, e.g., -15%, -14%):**
+- Recovery accelerates as
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+(a) **Time left:** The resolving edition is the UKMTO VRA Weekly Overview dated 25 December 2026 (11 days from today). UKMTO publishes on Fridays; 25 December is a Thursday (Christmas Day), so publication may slip to 26–29 December. The 18 December edition will be released in 4 days and will give the penultimate data point.
+
+(b) **Status quo outcome:** The series has improved by roughly 1 percentage point per week on average (–24% → –22% → –20% → –20% → –18%), with one flat week. Extrapolating that trend for two more weeks (18 Dec and 25 Dec editions) puts the 25 December reading at approximately **–16%**, which meets the “≤ –16%” threshold for a YES resolution.
+
+(c) **No scenario:** Recovery accelerates to the 2 pp/week pace seen between 27 Nov and 11 Dec (–20% → –18%), perhaps because the 107-day attack-free period finally convinces major container lines to fully restore Red Sea sailings over the holidays. The 18 Dec edition prints –15% or better, and the 25 Dec edition prints –14% or –13% (resolves NO).
+
+(d) **Yes scenario:** The gradual, volatile recovery persists: another flat week occurs (as on 4 Dec), or seasonal holiday thinning of schedules offsets the underlying uptrend. The 18 Dec edition prints –17% and the 25 Dec edition prints –16% or –17% (resolves YES). Analyst commentary (Al Jazeera, 5 Dec) noting full normalization only expected in Q1 2027 supports this slower path.
+
+**Rationale:** The world changes slowly; the 1 pp/week trend has held across five weekly prints with only one pause. Two weeks out, the status-quo projection lands exactly on the –16% boundary, and the resolution rule treats –16% as YES. The main risk to YES is an acceleration that the 18 Dec edition will reveal, but until
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>```. Input was: ```You are a data analyst helping to convert text into structured data.
+You will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)
+Please convert the text to the following python parsable type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+General instructions:
+- When you give your answer, give no reasoning. Just output the final type w/o any other words.
+- If the type requires fields (e.g. dict or pydantic type):
+    - Please return a JSON object (i.e. a dict)
+    - Only fill in fields that are explicitly given in the text
+    - Do not guess the fields
+    - Do not fill in fields that are not explicitly given in the text
+- Do not summarize any of the text. Only give direct quotes (with only slight formatting changes)
+- If the text is completely unrelated to the requested type please just say "<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>"
+- If 'final answers' are mentioned, please prioritize using them to fill your structured response (i.e. avoid using intermediary steps)
+- Do not exclude any misc information that might be difficult to copy (assuming its part of the intended answer)
+    - For example, include full URLs if they are provided with the intended answer. Copy all them exactly as they are shown in the text. Do not skip them.
+
+Additional instructions from the your manager:
+
+The text given to you is trying to give a probability forecast for a binary question.
+- If the text concludes that the question has already resolved *in the past* (i.e. it treats the question as decided rather than something to forecast), please DO NOT return a parsed output, even if a final forecast is also given. Instead indicate that the answer is not explicitly given in the text.
+
+
+
+Here is the text:
+
+<><><><><><><><><><><> START TEXT <><><><><><><><><><><>
+
+
+
+The user is asking me to act as a professional forecaster interviewing for a job. I need to answer a specific forecasting question about whether UKMTO will report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview.
+
+Let me analyze the information provided:
+
+**Current situation (as of 11 December 2026):**
+- Recent values of the KPI field "Bab El-Mandeb Transits Prior to 22 Jul 26":
+- 30 Oct: -24%
+- 20 Nov: -22%
+- 27 Nov: -20%
+- 4 Dec: -20%
+- 11 Dec: -18%
+- Trend: Slow recovery of ~1 percentage point per week, with one flat week (27 Nov to 4 Dec)
+- As of 11 Dec: -18% (transits remain ~18% below pre-embargo level)
+- No attacks on shipping in Red Sea/Bab el-Mandeb since 24 August 2026 (107 days)
+- No suspicious activity reported in last 30 days
+- JMIC Advisory (10 Dec): ~27 transits/day (6-9 Dec), down from ~32/day (3-5 Dec), pre-22 July baseline ~33/day, 2023 baseline ~61/day
+- IMF PortWatch: 30.0 vessels/day (7-day avg to 6 Dec), 5.4 container ships/day
+- Al Jazeera (5 Dec): Sept 1,215, Oct 1,363, Nov 1,380 crossings; ~2/3 of pre-crisis container sailings restored, ~half for other ship types; Saudi crude flows ~8x last year's rate; analysts expect fuller normalization only in Q1 2027
+
+**Timeline:**
+- Today is 2026-12-14 (per research assistant)
+- The resolving edition is the week ending 25 December 2026 (edition dated 25 December 2026)
+- UKMTO publishes weekly on Fridays
+- 25 Dec 2026 is a Friday (Christmas Day)
+- The 18 Dec edition would have been published already (since today is 14 Dec, and 18 Dec is a Friday)
+- The 25 Dec edition is the resolving one
+
+**Key question:** Will the figure be ≤ -16% (i.e., -16% or lower/more negative)?
+
+**Current trend:** -18% as of 11 Dec, improving ~1% per week
+- If trend continues: 18 Dec edition might be ~-17%, 25 Dec edition might be ~-16%
+- But there was a flat week (27 Nov to 4 Dec both -20%)
+- Recovery could accelerate, decelerate, or stall
+
+**Factors to consider:**
+1. Trend continuation: ~1% improvement per week suggests -17% on 18 Dec, -16% on 25 Dec
+2. Holiday season: Christmas week might see reduced shipping activity
+3. No attacks for 107+ days - positive for recovery
+4. Analysts expect fuller normalization only in Q1 2027
+5. Saudi crude flows up significantly
+6. Container lines shifting back from Cape routing
+7. Strait described as "open but volatile"
+8. Iran-US conflict suppressing Hormuz traffic (may divert some traffic?)
+
+**Resolution criteria:**
+- YES if figure ≤ -16% (i.e., -16%, -18%, -23%, etc.)
+- NO if figure > -16% (i.e., -15.5%, -15%, 0%, positive)
+- Cutoff applied exactly as reported, no rounding
+- "~16%" treated as stated number (so "~16%" = 16% = NO since it's not ≤ -16%)
+
+Wait, let me re-read: "It resolves YES if that figure is -16% or below, i.e. a reported shortfall of at least 16% (for example -16%, -18% and -23% all resolve YES). It resolves NO if the figure is anything else, including -15.5%, -15%, and any zero or positive value"
+
+So YES = shortfall ≥ 16% (more negative or equal to -16%)
+NO = shortfall < 16% (less negative than -16%, including -15.5%, -15%, 0, positive)
+
+Current value: -18% (YES territory)
+Trend: Improving toward zero (less negative)
+Question: Will it still be ≤ -16% by 25 Dec edition?
+
+If trend continues at 1%/week: 11 Dec (-18%) → 18 Dec (-17%) → 25 Dec (-16%) → exactly at threshold
+But there was a flat week, so could be slower
+Holiday week might cause dip (fewer transits) or could be normal
+Analysts say fuller normalization Q1 2027, suggesting still below pre-embargo levels
+
+Let me structure my answer as requested:
+(a) Time left until outcome known
+(b) Status quo outcome if nothing changed
+(c) Scenario for NO outcome
+(d) Scenario for YES outcome
+Then probability
+
+Today is 2026-12-14. The resolving edition is dated 25 Dec 2026 (Friday). That's 11 days from now. The 18 Dec edition should already be out or coming very soon (18 Dec is 4 days from now). Actually, wait - if today is 14 Dec (Monday), then:
+- 18 Dec (Friday) edition: 4 days away
+- 25 Dec (Friday) edition: 11 days away
+
+But the prompt says "By the time forecasting opens, the 18 December edition will already be available, so forecasters will know the value one week before the resolving edition." This suggests the 18 Dec edition is already known. But the research assistant says "Today is 2026-12-14." There's a slight inconsistency. I'll assume the 18 Dec edition value is known to me
+
+
+
+<><><><><><><><><><><> END TEXT <><><><><><><><><><><>
+
+
+Please convert the text to the following type:
+<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>
+
+
+The output should be formatted as a unified JSON object that conforms to the JSON schema below. If multiple json instances are requested give them as a unified list.
+
+As an example, for the schema {"properties": {"foo": {"title": "Foo", "description": "a list of strings", "type": "array", "items": {"type": "string"}}}, "required": ["foo"]}
+the object {"foo": ["bar", "baz"]} is a well-formatted instance of the schema. The object {"properties": {"foo": ["bar", "baz"]}} is not well-formatted.
+
+Here is the output schema:
+```
+{"properties": {"prediction_in_decimal": {"title": "Prediction In Decimal", "type": "number"}}, "required": ["prediction_in_decimal"]}
+```
+
+
+
+Please return an answer in the format given to you, and remember to keep URLs in text if they are included as part of the intended answer!```
+Encountered errors while predicting: ["ValueError: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\n<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please r...```", "ValueError: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\n<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please r...```", "ValueError: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\n<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please r...```", "ValueError: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\n<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please r...```", "ValueError: Error transforming response to type <class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with 'start' and 'end' tags)\nPlease convert the text to the following python parsable type:\n<class 'forecasting_tools.data_models.binary_report.BinaryPrediction'>\n\nGeneral instructions:\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\n- If the type requires fields (e.g. dict or pydantic type):\n    - Please r...```"]
+Encountered errors while researching: ['ExceptionGroup: 5 sub-exceptions -> Error while running research and predictions: Errors: ["ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```"] (5 sub-exceptions)']
+Error while processing question url: 'https://www.metaculus.com/questions/47088': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['ExceptionGroup: 5 sub-exceptions -> Error while running research and predictions: Errors: ["ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```", "ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>: No JSON found in the text. Full response in warning log. Response in triple backticks was: ```<<REQUESTED TYPE WAS NOT FOUND IN TEXT>>...```. Input was: ```You are a data analyst helping to convert text into structured data.\\nYou will receive text in between a bunch of <><><><><><><><><><><><> (each with \'start\' and \'end\' tags)\\nPlease convert the text to the following python parsable type:\\n<class \'forecasting_tools.data_models.binary_report.BinaryPrediction\'>\\n\\nGeneral instructions:\\n- When you give your answer, give no reasoning. Just output the final type w/o any other words.\\n- If the type requires fields (e.g. dict or pydantic type):\\n    - Please r...```"] (5 sub-exceptions)'] (1 sub-exception)
+{"error": "TemplateFailedError: ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47088': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['ExceptionGroup: 5 sub-exceptions -> Error while running research and predictions: Errors: [\"ValueError: Error transforming response to type <class \\'forecasting_tools.data_models.binary_re", "event": "baseline_failed", "level": "warning", "post_id": 47088, "question_id": 47339, "timestamp": "2026-12-14T13:41:48.697055Z"}
+shadow template on 1 question(s)
+post 47088: failed, TemplateFailedError: ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47088': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['ExceptionGroup: 5 sub-exceptions -> Error while running research and predictions: Errors: ["ValueError: Error transforming response to type <class \'forecasting_tools.data_models.binary_re
+ledger: run.sqlite: 0 recorded, 0 skipped, 1 failed
