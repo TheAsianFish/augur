@@ -1,0 +1,47 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T20:05:06.936441Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_84cc7fe2dc474384ba6b", "source": "metaculus:minibench", "timestamp": "2026-12-14T20:05:07.179912Z"}
+shadow tick: 80 question(s) already held in shadow.sqlite
+run run_84cc7fe2dc474384ba6b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47343, "reason": "already in the shadow ledger", "run_id": "run_84cc7fe2dc474384ba6b", "timestamp": "2026-12-14T20:05:08.441049Z"}
+{"event": "probe: route answered", "latency_ms": 2626, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_84cc7fe2dc474384ba6b", "timestamp": "2026-12-14T20:05:11.068294Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2626 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the Kuomintang's nominee for Speaker of the Taipei City Council receive at least 32 votes in the first round of voting on December 25, 2026?
+   https://www.metaculus.com/questions/47093/ (binary)
+   sources: 6 admitted, 0 rejected; members: 53% | 60% | 55% | 58% | 58%
+   combined: 58%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47344, "source": "api", "probability_yes": 0.58, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 58%**, the median of 5 independent forecasts (53%, 60%, 55%, 58%, 58%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 20:05 UTC):
+   | 
+   | The provided sources contain little information relevant to the specific question about the December 25, 2026 Taipei City Council speakership election. [S1] describes the Taipei City Council composition following the 2022 elections, not the 2026 elections referenced in the question. [S2] covers the 2024 legislative election, not the 2026 local elections or council leadership vote. [S4] discusses the 2026 Taiwanese local elections generally but does not provide the Taipei City Council seat breakdown (KMT 28, DPP 23, TPP 6, etc.) or details on speaker nominations and coalition dynamics. [S3], [S5], and [S6] concern U.S. congressional caucuses and a TPP politician's biography, which are unrelated. None of the sources report the KMT's nominee (Chen Ping-fu), the December 18 party primary, the TPP's bloc-voting stance, the pan-blue allies (New Party, independents), or the 2022 precedent where the KMT candidate received 38 votes with TPP support. The vote threshold calculation (31 for majority, 32 requiring TPP crossover) and the December 25 election date under the Local Government Act are also absent from the sources.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (53%) The election is 11 days away. The KMT’s 28 seats plus three pan-blue allies give a firm floor of 31 votes—exactly the majority threshold—so the nominee needs at least one TPP vote to reach 32. The TPP’s six-member bloc is the sole pivot; it votes as a unit and has ruled out no coalition, saying it will decide around the swearing-in. In 2022 the TPP backed the KMT speaker (38 votes), but the DPP now holds the presidency and is actively courting the TPP with the SDP and wavering independents. The KMT offers more committee chairs by virtue of size; the DPP offers central-government resources. Both sides have credible paths to a majority (KMT+TPP = 37; DPP+TPP+SDP+Hsu = 31). With the TPP …
+   | 2. (60%) (a) The speakership election is 11 days away (25 Dec); the forecast window closes in 3 hours. (b) Status quo: KMT (28) + New Party (1) + two independents (2) = 31 votes — a bare majority. Reaching 32 requires at least one TPP vote; the TPP’s 6 councillors vote as a bloc. (c) Base rate: The only direct precedent (2022) shows the TPP bloc backing the KMT speaker candidate (38 votes). In Taiwan’s local councils, pivotal small parties have usually sided with the largest party. (d) Current signals: TPP says it will decide “around or after the swearing-in,” rules out no cooperation, and one independent may follow the TPP if it backs the DPP. The DPP is actively courting the TPP; the KMT primary …
+   | 3. (55%) (a) The speakership election is 11 days away (25 Dec), but the forecast market closes in 3 hours; we must judge on current information. (b) Status quo: KMT (28) + New Party (1) + two pan‑blue independents (2) = 31 votes – a bare majority with zero margin. Reaching 32 requires at least one TPP vote (6 seats, bloc voting). (c) Base rate: Only one direct precedent (2022), when TPP backed the KMT speaker, yielding 38 votes. (d) Research moves me slightly toward Yes: TPP says it will decide “around or after the swearing‑in” and rules out no cooperation; both KMT and DPP are courting them. KMT’s fragile 31‑vote floor makes it more desperate to offer committee chairs, etc., while the 2022 …
+   | 4. (58%) The election is 11 days away (Dec 25), but the market closes in 3 hours. The status quo is a KMT bloc of 31 votes (28 KMT + 3 pan‑blue allies) – exactly the majority threshold. Reaching 32 votes requires at least one TPP councillor to back the KMT nominee; the TPP’s six votes move as a bloc. In the 2022 speakership election, the TPP supported the KMT candidate (38 votes), giving a modest base‑rate lean toward KMT. However, the KMT now holds a bare majority without the TPP, reducing its dependence on them, while the DPP is actively courting the TPP and one independent (Hsu) may defect if the TPP sides with the DPP. The TPP has said it will decide only around the swearing‑in, maximising its …
+   | 5. (58%) (a) The election is 11 days away (Dec 25), but the forecast locks in 3 hours (Dec 14 23:01 UTC). (b) Status quo: KMT (28) + 3 pan‑blue allies = 31 votes — exactly the majority threshold. To reach 32+ requires ≥1 TPP vote; TPP (6) votes as a bloc and says it will decide only around the swearing‑in. (c) Base rate: In 2022 the KMT speaker candidate won 38 votes with TPP support, showing TPP willingness to back KMT for the speakership. (d) Research moves me slightly toward Yes: TPP explicitly “rules out no cooperation” and maximizes leverage by deciding late; the DPP is courting them, but the 2022 precedent and TPP’s past alignment with pan‑blue on council leadership weigh against a …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Taipei City Council](https://en.wikipedia.org/w/index.php?oldid=1388745293) (wikipedia, revision of 2026-11-29)
+   | - [S2] [2024 Taiwanese legislative election](https://en.wikipedia.org/w/index.php?oldid=1391212652) (wikipedia, revision of 2026-12-13)
+   | - [S3] [Congressional Progressive Caucus](https://en.wikipedia.org/w/index.php?oldid=1390727408) (wikipedia, revision of 2026-12-10)
+   | - [S4] [2026 Taiwanese local elections](https://en.wikipedia.org/w/index.php?oldid=1390996271) (wikipedia, revision of 2026-12-11)
+   | - [S5] [Huang Kuo-chang](https://en.wikipedia.org/w/index.php?oldid=1388234041) (wikipedia, revision of 2026-11-27)
+   | - [S6] [Freedom Caucus](https://en.wikipedia.org/w/index.php?oldid=1391408989) (wikipedia, revision of 2026-12-14)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_84cc7fe2dc474384ba6b", "skipped": 1, "timestamp": "2026-12-14T20:08:34.880879Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47092/ already in the shadow ledger
+ledger: run.sqlite (run run_84cc7fe2dc474384ba6b)
