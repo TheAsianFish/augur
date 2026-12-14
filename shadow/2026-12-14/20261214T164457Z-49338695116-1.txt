@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T16:45:00.426010Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_93bcaf3be32c426d9be7", "source": "metaculus:minibench", "timestamp": "2026-12-14T16:45:00.690118Z"}
+shadow tick: 78 question(s) already held in shadow.sqlite
+run run_93bcaf3be32c426d9be7 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47341, "reason": "already in the shadow ledger", "run_id": "run_93bcaf3be32c426d9be7", "timestamp": "2026-12-14T16:45:02.921869Z"}
+{"event": "probe: route answered", "latency_ms": 2288, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_93bcaf3be32c426d9be7", "timestamp": "2026-12-14T16:45:05.210718Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2288 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47342, "reason": "empty", "role": "forecaster", "run_id": "run_93bcaf3be32c426d9be7", "timestamp": "2026-12-14T16:49:28.663188Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47342, "run_id": "run_93bcaf3be32c426d9be7", "timestamp": "2026-12-14T16:49:28.664005Z"}
+
+== What will be the total precipitation recorded at Brest-Guipavas on 25 December 2026 (mm)?
+   https://www.metaculus.com/questions/47091/ (numeric)
+   sources: 3 admitted, 0 rejected; members: median 8 mm (80% between 0 and 38.0) | median 5.5 mm (80% between 0 and 30.0) | median 3 mm (80% between 0 and 30.0) | median 5.5 mm (80% between 0 and 30.0)
+   combined: median 5.12 mm (80% between 0.129 and 32.1)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47342, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.1545, 0.2016666667, 0.2332063492, 0.2551746032, 0.2771428572, 0.2905, 0.3038571428, 0.3172142857, 0.3305714286, 0.3439285714, 0.3572857143, 0.3706428572, 0.384, 0.3973571428, 0.4107142857, 0.4200714286, 0.4294285714, 0.4387857143, 0.4481428572, 0.4575, 0.46525, 0.473, 0.48 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 5.12 mm (80% between 0.129 and 32.1)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 16:45 UTC):
+   | 
+   | The three provided sources are general reference articles that do not contain any precipitation data for Brest‑Guipavas on 25 December 2026. [S1] describes France’s overall climate zones and long‑term trends but gives no station‑level or daily rainfall figures. [S2] is a historical and demographic overview of the city of Brest, with no meteorological observations. [S3] summarizes the climate of nearby Lanvéoc, including its average annual rainfall (1,030 mm) and wettest month (December), but does not provide daily totals for Brest‑Guipavas or any forecast for late December 2026. None of the sources supply the Meteociel “Précipitations 24h” value for 25 December 2026, nor any high‑resolution forecast that would bear on that single‑day total. The resolution will therefore depend on data published after the question closes (Meteociel’s monthly table for station 7110, Météo‑France’s station records, or other credible observational sources), which are not included in the supplied material.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 8 mm (80% between 0 and 38.0)) The question closes in 3 hours but targets 25 December (11 days out). Medium-range guidance signals a shift to an unsettled, westerly regime around Christmas with elevated rain chances for western France (Météo-Consult ~65% on a rainy Christmas scenario), though single-day skill at this lead is low. Climatology: December is wet (2025: 220.6 mm/15 wet days), but daily totals are highly skewed — many dry days, occasional 20–40 mm fronts, record 82.6 mm. Current December dry spell (15.2 mm to 11 Dec, none since 4 Dec) ends soon per guidance. Main uncertainty: frontal timing, showery vs. steady rain, possible convective enhancement.
+   | 2. (median 5.5 mm (80% between 0 and 30.0)) The question closes today (14 Dec), 11 days before the target date. Medium-range guidance signals a shift to an unsettled westerly/north-westerly flow around Christmas with elevated rain chances for western France, but two-week forecasts have minimal skill for a single station-day. The high-resolution models that will narrow the spread (frontal timing, showery vs. steady rain, convection) are not yet available. Climatologically, late December at Brest-Guipavas sees a ~50% chance of ≥1 mm, with a highly skewed distribution: many dry days, frequent light-moderate events (2–10 mm), and occasional heavy falls (15–40 mm). The current dry spell (15.2 mm month-to-date, none since 3 Dec) and the …
+   | 3. (median 3 mm (80% between 0 and 30.0)) The question asks for the 24‑hour precipitation at Brest‑Guipavas on 25 December 2026, 11 days ahead. As of 14 December the month has been dry (15.2 mm total, none since 4 Dec) under high pressure. However, medium‑range guidance consistently signals a shift to an unsettled, westerly regime around Christmas, with multiple sources highlighting “bons cumuls de pluie”, flood risk, and a 65 % chance of a rainy Christmas for western France. Two‑week forecasts have low skill for a single station‑day, so the true distribution remains wide. If the current high pressure persists (≈30 % chance), the day stays dry → 0 mm. If the Atlantic flow establishes as predicted (≈70 % chance), a frontal passage …
+   | 5. (median 5.5 mm (80% between 0 and 30.0)) Time left: 11 days until 25 Dec; question closes in 3 hours. Current trend: dry since 4 Dec under high pressure. Medium-range guidance (Actu.fr, Tamétéo, Météo‑Consult) signals a shift to an unsettled westerly regime around Christmas with “bons cumuls de pluie” and flood risk, giving ~65 % chance of a rainy Christmas scenario for western France. However, 2‑week forecasts have low skill for a single station‑day; high‑res models on 24 Dec will dominate. If the trend continues, a frontal passage on 25 Dec could yield 10–20 mm; if the ridge holds, <1 mm. Low surprise: blocking high persists, yielding 0 mm. High surprise: a deep low stalls over Brittany, producing 30–50 mm (record 82.6 mm). …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Climate of France](https://en.wikipedia.org/w/index.php?oldid=1388919467) (wikipedia, revision of 2026-11-30)
+   | - [S2] [Brest, France](https://en.wikipedia.org/w/index.php?oldid=1382389456) (wikipedia, revision of 2026-10-28)
+   | - [S3] [Lanvéoc](https://en.wikipedia.org/w/index.php?oldid=1381996624) (wikipedia, revision of 2026-10-25)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 1, "run_id": "run_93bcaf3be32c426d9be7", "skipped": 1, "timestamp": "2026-12-14T16:50:01.749888Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 1 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47090/ already in the shadow ledger
+  missed: https://www.metaculus.com/questions/47089/ too little time left (0.0 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_93bcaf3be32c426d9be7)
