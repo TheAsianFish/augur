@@ -60,3 +60,8 @@ Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
 shadow template on 1 question(s)
 post 47082 (numeric): template CDF of 201 points; p10=69.82, p20=75.87, p40=82.99, p60=89.06, p80=96.24, p90=103.4
 ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+{"event": "anchor_recorded", "key": "BZ=F", "level": "info", "post_id": 47082, "question_id": 47333, "rule": "quoted", "timestamp": "2026-12-14T09:12:35.947897Z"}
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47082 (numeric): anchor quoted: Brent crude front-month futures (BZ=F): last value 84.77 on 2026-12-11, 9-step log changes to 2026-12-24 from 495 past windows; 10/50/90% 75.54 / 84.89 / 94.57
+ledger: run.sqlite: 1 anchor row(s) written, 0 abstained, 0 skipped, 0 failed; no model call
