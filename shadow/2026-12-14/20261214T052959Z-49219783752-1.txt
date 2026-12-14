@@ -1,0 +1,60 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T05:30:02.346129Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_8d70aa66bad544b68a7d", "source": "metaculus:minibench", "timestamp": "2026-12-14T05:30:02.587826Z"}
+shadow tick: 65 question(s) already held in shadow.sqlite
+run run_8d70aa66bad544b68a7d (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/47077/", "retry_after": 10.0, "run_id": "run_8d70aa66bad544b68a7d", "status_code": 429, "timestamp": "2026-12-14T05:30:09.598822Z"}
+{"event": "question skipped", "level": "info", "question_id": 47321, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915075Z"}
+{"event": "question skipped", "level": "info", "question_id": 47322, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915173Z"}
+{"event": "question skipped", "level": "info", "question_id": 47323, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915211Z"}
+{"event": "question skipped", "level": "info", "question_id": 47324, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915266Z"}
+{"event": "question skipped", "level": "info", "question_id": 47325, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915321Z"}
+{"event": "question skipped", "level": "info", "question_id": 47326, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915358Z"}
+{"event": "question skipped", "level": "info", "question_id": 47327, "reason": "already in the shadow ledger", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:19.915389Z"}
+{"event": "probe: route answered", "latency_ms": 632, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_8d70aa66bad544b68a7d", "timestamp": "2026-12-14T05:30:20.548368Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        632 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will the minimum temperature at Central Park be on December 24, 2026?
+   https://www.metaculus.com/questions/47077/ (discrete)
+   sources: 6 admitted, 0 rejected; members: median 38.0 °F (80% between 25.0 and 48.0) | median 36.0 °F (80% between 20.0 and 50.0) | median 36.0 °F (80% between 22.0 and 49.0) | median 38.0 °F (80% between 24.0 and 49.0) | median 36.0 °F (80% between 20.0 and 47.0)
+   combined: median 36.0 °F (80% between 22.0 and 49.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47328, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0282834703, 0.0333774429, 0.0394045829, 0.0465388335, 0.0549871311, 0.0649957714, 0.076734353, 0.0897489219, 0.1040898348, 0.1195797794, 0.1362872246, 0.1537142857, 0.1724285714, 0.1942380953, 0.2196190476, 0.248, 0.2797142857, 0.3134285714, 0.3471428571, 0.382, 0.4196666667, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 36.0 °F (80% between 22.0 and 49.0)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 05:30 UTC):
+   | 
+   | The 2026–27 North American winter is being shaped by a strong-to-very-strong El Niño (“Super El Niño”) that is forecast to influence weather patterns across the continent [S5]. The NOAA Climate Prediction Center’s October 15, 2026 U.S. Winter Outlook calls for above‑average temperatures across most of the Northern United States and East Coast, with near‑average temperatures in the Southeast, reflecting the expected El Niño influence [S5]. The 2026 Atlantic hurricane season was extremely inactive, a pattern attributed to the same very strong El Niño [S1]. Seasonal activity to date includes a rare September nor’easter, remnants of Hurricane Rachel producing snow in Montana in mid‑October, a subsequent nor’easter that became Subtropical Storm Josephine, and a late‑November coastal storm bringing light snow to Labrador [S5]. El Niño–Southern Oscillation (ENSO) warm phases typically favor mild, wet conditions in the Northeast U.S. during winter, with coastal storms tending to produce rain rather than snow [S2]. The official minimum temperature for December 24, 2026 at Central Park will be published in the NWS Daily Climate Report (CLINYC) issued around 1:30 AM EST on December 25, 2026. None of the provided sources give a specific forecast for that date’s minimum temperature or current observed conditions as of mid‑December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 38.0 °F (80% between 25.0 and 48.0)) (a) The question resolves in 10 days (Dec 24), with the official NWS CLI report issued Dec 25. (b) Current trend: a strong El Niño has kept December 10–15 °F above normal; extended forecasts for Dec 22–26 depict mild, cloudy, wet weather with highs in the mid‑40s, pointing to a minimum in the 30s–low 40s. (c) CPC 6–14‑day outlooks strongly favor above‑normal temperatures; no prediction‑market data is available. (d) Low surprise: a late‑Dec 23 cold front followed by clear, calm conditions could yield radiational cooling into the 20s. High surprise: a persistent warm, moist southerly flow with thick clouds could hold the minimum near 50 °F. Given the large ensemble spread at this lead time, I …
+   | 2. (median 36.0 °F (80% between 20.0 and 50.0)) (a) The target date is December 24, 2026 (10 days away); the resolving NWS report will be issued December 25 ~06:22 UTC. Ten-day minimum-temperature skill is low. (b) Current trend: December is running 10–15°F above normal (normal Dec 24 min 32°F). If the mild pattern holds, the minimum would likely be in the upper 30s to low 40s. (c) Expert guidance: CPC outlooks favor above-normal temperatures; extended forecasts suggest highs in the mid-30s to upper-40s, implying overnight lows in the 30s to low 40s. Consensus centers near 38–40°F. (d) Low surprise: a late-day cold front with clearing/calm winds yields radiational cooling, min in the teens/low 20s. High surprise: strong warm advection …
+   | 3. (median 36.0 °F (80% between 22.0 and 49.0)) (a) The question resolves when the NWS issues the full-day CLINYC report for December 24, 2026, around 06:22 UTC on December 25. Today is December 14, so the target date is 10 days away and the verification report is 11 days away. The forecast window closes in 3 hours. (b) If the current exceptionally mild pattern (December running 10–15 °F above average) persists, the minimum would be near 42–47 °F. However, extended guidance suggests the anomaly will moderate, with highs in the mid‑40s and lows in the mid‑30s, pointing to a minimum around 35–38 °F. (c) The CPC 6–10 and 8–14 day outlooks strongly favor above‑normal temperatures across the Northeast due to a strong El Niño. Public forecasts …
+   | 4. (median 38.0 °F (80% between 24.0 and 49.0)) The question resolves in 10 days (Dec 24). Current trends show a strong El Niño driving well-above-normal temperatures across the Northeast; December is running 10–15 °F above average. Extended guidance for Dec 22–26 suggests highs in the mid‑40s and lows in the 30s to low‑40s, implying a minimum around 35–42 °F. However, ensemble spread is large: a clear, calm night after a cold‑front passage could drop the minimum into the 20s, while persistent warm advection and cloud cover could hold it near 50 °F. The climatological normal minimum is 32 °F, but the El Niño signal shifts the distribution warmer. Accounting for both the strong seasonal signal and the inherent uncertainty of a 10‑day …
+   | 5. (median 36.0 °F (80% between 20.0 and 47.0)) (a) The minimum temperature for December 24, 2026 will be reported in the NWS CLINYC product issued around 06:30 UTC on December 25, about 11 days from now. The question closes in 3 hours, so this forecast must rely on medium-range guidance. (b) Current trends show December running 10–15°F above normal, with a strong El Niño favoring mild, wet conditions. If this pattern holds, the December 24 minimum would likely be in the upper 30s to low 40s. (c) Extended public forecasts for December 22–26 indicate highs in the mid-30s to upper-40s and a Christmas Day high near 46°F, implying a December 24 minimum in the 30s or low 40s. CPC outlooks strongly favor above-normal temperatures. (d) Low …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Atlantic hurricane season](https://en.wikipedia.org/w/index.php?oldid=1391344963) (wikipedia, revision of 2026-12-13)
+   | - [S2] [El Niño–Southern Oscillation](https://en.wikipedia.org/w/index.php?oldid=1391198868) (wikipedia, revision of 2026-12-12)
+   | - [S3] [New Year's Eve](https://en.wikipedia.org/w/index.php?oldid=1390147410) (wikipedia, revision of 2026-12-07)
+   | - [S4] [2022–23 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391345107) (wikipedia, revision of 2026-12-13)
+   | - [S5] [2026–27 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391411465) (wikipedia, revision of 2026-12-14)
+   | - [S6] [Macy's Thanksgiving Day Parade](https://en.wikipedia.org/w/index.php?oldid=1390713595) (wikipedia, revision of 2026-12-10)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_8d70aa66bad544b68a7d", "skipped": 7, "timestamp": "2026-12-14T05:32:53.103682Z"}
+coverage: 8 listed; 1 forecast in time (0 submitted), 0 missed, 7 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47070/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47071/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47072/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47073/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47074/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47075/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47076/ already in the shadow ledger
+ledger: run.sqlite (run run_8d70aa66bad544b68a7d)

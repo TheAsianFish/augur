@@ -1,0 +1,101 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 1,
+ "listed": 8,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 17.4,
+   "post_id": 47070,
+   "question_id": 47321,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 67.1,
+   "post_id": 47071,
+   "question_id": 47322,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 86.1,
+   "post_id": 47072,
+   "question_id": 47323,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 87.6,
+   "post_id": 47073,
+   "question_id": 47324,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 93.9,
+   "post_id": 47074,
+   "question_id": 47325,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 117.7,
+   "post_id": 47075,
+   "question_id": 47326,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 141.6,
+   "post_id": 47076,
+   "question_id": 47327,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 165.0,
+   "post_id": 47077,
+   "question_id": 47328,
+   "reason": "",
+   "seconds": 152.6,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 7
+  }
+ },
+ "run_id": "run_8d70aa66bad544b68a7d",
+ "skipped": 7,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
