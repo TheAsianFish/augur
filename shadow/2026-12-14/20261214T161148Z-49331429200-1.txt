@@ -1,0 +1,22 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T16:11:51.510788Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_38fae7aa0ff14bc0bdc8", "source": "metaculus:minibench", "timestamp": "2026-12-14T16:11:51.739096Z"}
+shadow tick: 78 question(s) already held in shadow.sqlite
+run run_38fae7aa0ff14bc0bdc8 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47341, "reason": "already in the shadow ledger", "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:11:52.995594Z"}
+{"event": "probe: route answered", "latency_ms": 1740, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:11:54.736586Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1740 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47340, "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:13:21.950119Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47340, "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:13:27.664435Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47340, "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:13:49.089092Z"}
+{"error": "no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47340, "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:14:07.545028Z"}
+{"error": "only 1 of 5 forecasters answered (need 3): member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 2: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (\u5289\u5efa\u570b)'; the draw is dropped", "event": "question failed", "level": "error", "question_id": 47340, "run_id": "run_38fae7aa0ff14bc0bdc8", "timestamp": "2026-12-14T16:14:07.545209Z"}
+{"cost_usd": 0.0, "event": "run finished", "failed": 1, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_38fae7aa0ff14bc0bdc8", "skipped": 1, "timestamp": "2026-12-14T16:14:07.546380Z"}
+coverage: 2 listed; 0 forecast in time (0 submitted), 0 missed, 1 skipped, 1 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47090/ already in the shadow ledger
+  failed: https://www.metaculus.com/questions/47089/ only 1 of 5 forecasters answered (need 3): member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 2: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 3: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped
+ledger: run.sqlite (run run_38fae7aa0ff14bc0bdc8)
