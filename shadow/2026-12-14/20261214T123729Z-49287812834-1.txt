@@ -124,3 +124,6 @@ post 47085 (binary): template 18.0%
 post 47086 (binary): template 42.0%
 post 47087 (multiple_choice): template Less than €80.00 3.8%, €80.00 to less than €82.00 7.2%, €82.00 to less than €84.00 18.2%, €84.00 to less than €86.00 37.0%, €86.00 to less than €88.00 19.8%, €88.00 to less than €90.00 8.8%, €90.00 to less than €92.00 3.4%, €92.00 or more 1.8%
 ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 0 question(s) of run.sqlite
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 0 skipped, 0 failed; no model call
