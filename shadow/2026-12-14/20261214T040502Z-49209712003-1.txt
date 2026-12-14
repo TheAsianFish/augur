@@ -155,3 +155,8 @@ post 47072 (numeric): template CDF of 201 points; p10=884.2, p20=1095, p40=1299,
 post 47073 (discrete): template CDF of 23 points; p10=23.88, p20=25.92, p40=29.03, p60=32.19, p80=37.23, p90=41.27
 post 47074 (multiple_choice): template NORMAL 2.4%, ADVISORY 64.0%, WATCH 30.8%, WARNING 2.8%
 ledger: run.sqlite: 4 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 2 question(s) of run.sqlite
+post 47072: not reached by the registry; no row
+post 47073: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 2 skipped, 0 failed; no model call
