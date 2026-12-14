@@ -38,3 +38,12 @@ coverage: 7 listed; 0 forecast in time (0 submitted), 0 missed, 5 skipped, 2 fai
   failed: https://www.metaculus.com/questions/47089/ only 1 of 5 forecasters answered (need 3): member 0: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 4: no 'Option: NN%' line for option 'Liu Chien-kuo (劉建國)'; the draw is dropped; member 3: no model in the forecast chain could answer: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later
   failed: https://www.metaculus.com/questions/47090/ only 0 of 5 forecasters answered (need 3): member 0: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) is unreachable (ReadError); check the network or the endpoint's URL; add models to AUGUR_FORECAST_MODELS or retry later
 ledger: run.sqlite (run run_ab2e6d60ab82400d859b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47088, "question_id": 47339, "question_type": "binary", "timestamp": "2026-12-14T14:20:05.271060Z"}
+shadow template on 1 question(s)
+post 47088 (binary): template 55.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
