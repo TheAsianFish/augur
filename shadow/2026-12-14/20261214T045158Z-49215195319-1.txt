@@ -85,3 +85,14 @@ coverage: 8 listed; 2 forecast in time (0 submitted), 0 missed, 6 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/47073/ already in the shadow ledger
   skipped: https://www.metaculus.com/questions/47074/ already in the shadow ledger
 ledger: run.sqlite (run run_62887126f71846d799b7)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47075, "question_id": 47326, "question_type": "multiple_choice", "timestamp": "2026-12-14T04:58:12.200947Z"}
+{"event": "baseline_recorded", "level": "info", "post_id": 47076, "question_id": 47327, "question_type": "numeric", "timestamp": "2026-12-14T04:59:20.175562Z"}
+shadow template on 2 question(s)
+post 47075 (multiple_choice): template Gemini 4 Carbon (Google, any reasoning level) 50.0%, Gemini 4 Argon (Google, any reasoning level) 25.6%, Gemini 4 Neon (Google, any reasoning level) 8.0%, Any other Google model 2.6%, Any Anthropic (Claude) model 6.8%, Any Meta (Muse) model 4.4%, Any OpenAI (GPT) model 1.6%, Any other model not listed above 1.1%
+post 47076 (numeric): template CDF of 201 points; p10=0.02288, p20=0.02642, p40=0.0295, p60=0.03206, p80=0.03617, p90=0.04034
+ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
