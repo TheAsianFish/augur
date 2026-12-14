@@ -96,3 +96,7 @@ shadow template on 2 question(s)
 post 47075 (multiple_choice): template Gemini 4 Carbon (Google, any reasoning level) 50.0%, Gemini 4 Argon (Google, any reasoning level) 25.6%, Gemini 4 Neon (Google, any reasoning level) 8.0%, Any other Google model 2.6%, Any Anthropic (Claude) model 6.8%, Any Meta (Muse) model 4.4%, Any OpenAI (GPT) model 1.6%, Any other model not listed above 1.1%
 post 47076 (numeric): template CDF of 201 points; p10=0.02288, p20=0.02642, p40=0.0295, p60=0.03206, p80=0.03617, p90=0.04034
 ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47076: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
