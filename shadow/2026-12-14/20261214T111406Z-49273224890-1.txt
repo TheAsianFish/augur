@@ -1,0 +1,45 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T11:14:09.761950Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_974dbfe89df042008ec4", "source": "metaculus:minibench", "timestamp": "2026-12-14T11:14:10.078551Z"}
+shadow tick: 71 question(s) already held in shadow.sqlite
+run run_974dbfe89df042008ec4 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47333, "reason": "already in the shadow ledger", "run_id": "run_974dbfe89df042008ec4", "timestamp": "2026-12-14T11:14:11.192081Z"}
+{"event": "probe: route answered", "latency_ms": 1237, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_974dbfe89df042008ec4", "timestamp": "2026-12-14T11:14:12.429851Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1237 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47334, "reason": "empty", "role": "forecaster", "run_id": "run_974dbfe89df042008ec4", "timestamp": "2026-12-14T11:17:02.177593Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47334, "run_id": "run_974dbfe89df042008ec4", "timestamp": "2026-12-14T11:17:02.178252Z"}
+
+== What will be the highest number of outage queues (черги) in Ukrenergo's announced hourly outage schedules for 25 December 2026?
+   https://www.metaculus.com/questions/47083/ (discrete)
+   sources: 3 admitted, 0 rejected; members: median 3.5 queues (80% between 2 and 4) | median 3.5 queues (80% between 2 and 4.5) | median 3.5 queues (80% between 2.5 and 4.5) | median 3.5 queues (80% between 2 and 4)
+   combined: median 3.5 queues (80% between 2 and 4.5)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47334, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0025425286, 0.0069113095, 0.018786887, 0.0510680535, 0.1276632665, 0.2625, 0.45, 0.775, 0.894673467, 0.958516959, 0.984739242, 0.9943858809, 0.997934681]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 3.5 queues (80% between 2 and 4.5)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 11:14 UTC):
+   | 
+   | The three provided sources contain no information about Ukrenergo's hourly outage schedules (ГПВ) or queue counts for any date in December 2026, including 25 December 2026. - [S1] covers the Russo-Ukrainian war timeline only through 31 December 2024. - [S2] summarizes Russian attacks on civilians through 2026 but does not mention electricity outage schedules or Ukrenergo announcements. - [S3] describes Ukraine’s electricity sector as of 2025 and does not reference any December 2026 outage regimes. None of the sources cite Ukrenergo’s Telegram posts, Facebook posts, or any numeric queue ranges for the period in question. Therefore, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 3.5 queues (80% between 2 and 4)) The announcement for 25 December (a Christmas holiday) will be posted 23–25 Dec, after this forecast closes. Recent weekday maxima have been 3.5 queues; the last Saturday (12 Dec) was capped at 3 queues. Holiday demand reduction pulls toward the weekend pattern, but the intense early-December attack wave (≈150 strikes/week) and ongoing emergency outages in three oblasts keep upward risk. The fallback rule would use the latest December figure (3.5 from 11 Dec) if no new number appears.
+   | 2. (median 3.5 queues (80% between 2 and 4.5)) The announcement for 25 Dec (a holiday Friday) will be posted 23–25 Dec. Recent weekday maxima have been 3.5 queues; the last weekend (12 Dec) was 3 queues. Escalating Russian strikes (≈150 attacks in first week of Dec) push risk upward, but holiday demand reduction and possible repair progress push downward. The outcome hinges on weather, new damage, nuclear availability, and imports over the next 11 days.
+   | 3. (median 3.5 queues (80% between 2.5 and 4.5)) The question resolves on Ukrenergo's Telegram posts of 23–25 Dec 2026 (9–11 days out). Recent upper-bound queues: weekdays 3.5 (28 Nov–11 Dec), Saturday 12 Dec dropped to 3. 25 Dec is a Friday public holiday (Christmas), which the background notes “typically lowers industrial and commercial demand — weekend announcements have tended to sit at the lower end.” However, Russia has sharply escalated strikes (~150 attacks in first week of Dec, roughly double prior week), damage is accumulating, and winter heating demand is rising. The holiday demand reduction may be offset by generation losses from new strikes and slower repairs. The most recent weekday (11 Dec) was 3.5; the most recent weekend …
+   | 4. (median 3.5 queues (80% between 2 and 4)) The announcement for 25 December will be posted on 23–25 December, so the outcome is still uncertain. Recent weekday upper bounds have been 3.5 queues (11 Dec), while the most recent weekend (12 Dec) was 3 queues. 25 December is a Friday but a public holiday, which typically reduces demand and pulls the regime toward weekend levels. However, the intense Russian strike campaign (≈150 attacks in the first week of December) and potential cold‑weather heating demand create upside risk. The distribution below reflects a base case near 3–3.5 queues with a tail toward higher values if infrastructure damage worsens.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Timeline of the Russo-Ukrainian war (1 August – 31 December 2024)](https://en.wikipedia.org/w/index.php?oldid=1387963306) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Russian attacks on civilians in the Russo-Ukrainian war (2022–present)](https://en.wikipedia.org/w/index.php?oldid=1390961258) (wikipedia, revision of 2026-12-11)
+   | - [S3] [Electricity in Ukraine](https://en.wikipedia.org/w/index.php?oldid=1388667545) (wikipedia, revision of 2026-11-29)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_974dbfe89df042008ec4", "skipped": 1, "timestamp": "2026-12-14T11:17:02.214256Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47082/ already in the shadow ledger
+ledger: run.sqlite (run run_974dbfe89df042008ec4)
