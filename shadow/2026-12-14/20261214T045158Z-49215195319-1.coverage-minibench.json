@@ -1,0 +1,101 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 2,
+ "listed": 8,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 22.7,
+   "post_id": 47069,
+   "question_id": 47320,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 55.4,
+   "post_id": 47070,
+   "question_id": 47321,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 105.1,
+   "post_id": 47071,
+   "question_id": 47322,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 124.1,
+   "post_id": 47072,
+   "question_id": 47323,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 125.6,
+   "post_id": 47073,
+   "question_id": 47324,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 131.9,
+   "post_id": 47074,
+   "question_id": 47325,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 153.0,
+   "post_id": 47075,
+   "question_id": 47326,
+   "reason": "",
+   "seconds": 157.7,
+   "status": "forecast",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 175.4,
+   "post_id": 47076,
+   "question_id": 47327,
+   "reason": "",
+   "seconds": 93.7,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 6
+  }
+ },
+ "run_id": "run_62887126f71846d799b7",
+ "skipped": 6,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
