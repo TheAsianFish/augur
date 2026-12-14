@@ -43,3 +43,12 @@ estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $
 coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
   skipped: https://www.metaculus.com/questions/47091/ already in the shadow ledger
 ledger: run.sqlite (run run_a7d77a0748254e418b0b)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47092, "question_id": 47343, "question_type": "binary", "timestamp": "2026-12-14T19:03:47.521454Z"}
+shadow template on 1 question(s)
+post 47092 (binary): template 40.0%
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
