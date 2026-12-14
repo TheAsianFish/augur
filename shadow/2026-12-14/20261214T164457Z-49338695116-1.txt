@@ -44,3 +44,12 @@ coverage: 3 listed; 1 forecast in time (0 submitted), 1 missed, 1 skipped, 0 fai
   skipped: https://www.metaculus.com/questions/47090/ already in the shadow ledger
   missed: https://www.metaculus.com/questions/47089/ too little time left (0.0 min before its deadline, under the 4 a forecast needs)
 ledger: run.sqlite (run run_93bcaf3be32c426d9be7)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47091, "question_id": 47342, "question_type": "numeric", "timestamp": "2026-12-14T16:53:42.103074Z"}
+shadow template on 1 question(s)
+post 47091 (numeric): template CDF of 201 points; p10=0.4629, p20=0.5864, p40=3.183, p60=8.456, p80=18.99, p90=30.89
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
