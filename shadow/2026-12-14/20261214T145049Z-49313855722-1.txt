@@ -1246,3 +1246,7 @@ Encountered errors while predicting: ["ValueError: Error transforming response t
 shadow template on 1 question(s)
 post 47090 (numeric): template CDF of 201 points; p10=17.12, p20=21.9, p40=27.99, p60=32.17, p80=40.63, p90=52.08
 ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47090: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
