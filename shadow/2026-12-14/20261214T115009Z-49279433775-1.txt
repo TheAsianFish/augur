@@ -1,0 +1,39 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T11:50:13.193595Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_54e5446d914946cdae0b", "source": "metaculus:minibench", "timestamp": "2026-12-14T11:50:13.396376Z"}
+shadow tick: 72 question(s) already held in shadow.sqlite
+run run_54e5446d914946cdae0b (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47334, "reason": "already in the shadow ledger", "run_id": "run_54e5446d914946cdae0b", "timestamp": "2026-12-14T11:50:14.644873Z"}
+{"event": "probe: route answered", "latency_ms": 1116, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_54e5446d914946cdae0b", "timestamp": "2026-12-14T11:50:15.761814Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1116 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 1, "outcome": "exhausted", "question_id": 47335, "reason": "empty", "role": "forecaster", "run_id": "run_54e5446d914946cdae0b", "timestamp": "2026-12-14T11:52:19.198262Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 1, "question_id": 47335, "run_id": "run_54e5446d914946cdae0b", "timestamp": "2026-12-14T11:52:19.198813Z"}
+{"error": "no 'Probability: NN%' line in the answer; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47335, "run_id": "run_54e5446d914946cdae0b", "timestamp": "2026-12-14T11:53:03.120921Z"}
+
+== Will an M4.0 or larger earthquake occur within 175 km of the 30 November 2026 M7.4 Aleutian epicenter between 2026-12-24 00:00 UTC and 2026-12-25 12:00 UTC?
+   https://www.metaculus.com/questions/47084/ (binary)
+   sources: 0 admitted, 0 rejected; members: 12% | 28% | 22%
+   combined: 22%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47335, "source": "api", "probability_yes": 0.22, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 22%**, the median of 3 independent forecasts (12%, 28%, 22%) by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 11:50 UTC):
+   | 
+   | No sources dated before the cutoff were found.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (12%) a) Time left: The 36‑hour counting window (2026‑12‑24 00:00 to 2026‑12‑25 12:00 UTC) starts in ~9.5 days; the sequence will be ~3.5 weeks old. b) Status quo: Aftershock rate is decaying faster than Omori (p > 1); no M5+ since 8 Dec, only one M4.0 on 7 Dec in the last week. Background M4+ rate in this area is ≪1% per 36 h. c) Base rate: USGS OAF (6 Dec) gave M4+ 98% for the following week; by 9 Dec the M5+ weekly probability fell to 39%. Extrapolating a modified Omori decay (p ≈ 1.3) from day 6 to day 24 reduces the daily M4+ rate to ~15‑20% of its day‑6 value. d) Research: The ongoing Buldir swarm (active since Mar 2026) adds a poorly quantified but likely small residual hazard; however, …
+   | 3. (28%) (a) Time left: The forecast window (2026-12-24 00:00 to 2026-12-25 12:00 UTC) begins in ~10 days and spans 36 hours. The question closes in 3 hours, but the target window is fixed. (b) Status quo: The aftershock sequence is decaying rapidly. No M4.0+ event has occurred since 7 December (7 days ago), and no M5.0+ since 8 December (6 days ago). The observed decay is faster than Omori (p > 1), and the USGS OAF from 9 December already shows M5+ probability dropping to 9% for a single day at that time. (c) Base rate: For a mature aftershock sequence (~24 days post-mainshock), a 36-hour M4+ probability is typically 20–40% depending on p-value and b-value. Background seismicity contributes <1%. …
+   | 5. (22%) (a) The 36-hour window (2026-12-24 00:00 to 2026-12-25 12:00 UTC) starts in 9.5 days and ends in 11 days. The question closes in 3 hours, but resolution occurs on 2026-12-25 18:00 UTC. (b) Status quo: the aftershock sequence is decaying rapidly (p > 1, b ≈ 1). No M5+ since 8 December (6 days ago); last M4+ was 8 December. Background M4+ rate in this region is negligible (<1% per 36 h). (c) Base rate from USGS OAF (9 Dec): M4+ ~5/week at t=9 days. Extrapolating with p=1.2 to t=24 days gives ~1.5/week (0.21/day). For 1.5 days, λ ≈ 0.32 → P ≈ 27%. The 6 Dec OAF (M4+ 98%/week at t=6 days) implies a lower rate at t=24 days (λ ≈ 0.15 → P ≈ 14%). (d) Research: the 8 December M5.4/M5.1 doublet ran …
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_54e5446d914946cdae0b", "skipped": 1, "timestamp": "2026-12-14T11:54:09.127956Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47083/ already in the shadow ledger
+ledger: run.sqlite (run run_54e5446d914946cdae0b)
