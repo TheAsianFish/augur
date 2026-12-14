@@ -1,0 +1,142 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-14T04:05:05.298907Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_d5a41d89e6a445149ca8", "source": "metaculus:minibench", "timestamp": "2026-12-14T04:05:05.547429Z"}
+shadow tick: 59 question(s) already held in shadow.sqlite
+run run_d5a41d89e6a445149ca8 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47319, "reason": "already in the shadow ledger", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:05:11.682468Z"}
+{"event": "question skipped", "level": "info", "question_id": 47320, "reason": "already in the shadow ledger", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:05:11.682616Z"}
+{"event": "question skipped", "level": "info", "question_id": 47321, "reason": "already in the shadow ledger", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:05:11.682667Z"}
+{"event": "probe: route answered", "latency_ms": 1600, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:05:13.283686Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1600 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+
+== Will the S&P 500 close above 7,000 on 24 December 2026 (NYSE/Nasdaq early-close session)?
+   https://www.metaculus.com/questions/47071/ (binary)
+   sources: 6 admitted, 0 rejected; members: 75% | 68% | 70% | 58% | 62%
+   combined: 68%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47322, "source": "api", "probability_yes": 0.68, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 68%**, the median of 5 independent forecasts (75%, 68%, 70%, 58%, 62%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 04:05 UTC):
+   | 
+   | The provided sources contain no information relevant to the S&P 500’s current level, recent price action, implied volatility, scheduled macroeconomic events, or the 24 December 2026 early-close session. S1 describes the index’s history and methodology but gives no 2026 data. S2, S3, S4, S5, and S6 cover unrelated topics (Christmas TV episodes, a transportation index, a Senate election, Christmas films, and general crash history). Therefore, the sources say little that bears on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (75%) (a) Time left: 9 trading sessions (Dec 14–24) until the early-close session on 24 Dec. The forecast deadline is in 3 hours, but resolution occurs at the 1:00 p.m. ET close on 24 Dec. (b) Status quo: The S&P 500 closed at 7,066.17 on 11 Dec, only 0.94% above the 7,000 threshold. The hurdle is tiny — the index needs to avoid a modest decline over nine sessions in a historically strong seasonal window. (c) Base rate: With VIX at 26.2 (≈1.6% daily vol), nine-session volatility is ~4.8%. A 0.94% drop is just 0.2σ. Assuming zero drift, the chance of finishing below 7,000 is ~42%. However, December seasonality (avg +1.5% for the month) and the Santa Claus rally (last 5 days + first 2 of Jan, avg …
+   | 2. (68%) (a) Nine trading sessions remain until the 24 December early close (1:00 p.m. ET). (b) Status quo: the index closed at 7,066 on 11 December, 0.94 % above the 7,000 threshold. If prices simply drifted sideways, the answer would be Yes. (c) Base rate: December is historically the strongest month for the S&P 500 (average gain ~1.5 %), and the “Santa Claus rally” window (which includes 24 Dec) has posted positive returns roughly 75 % of the time. With only a 1 % buffer needed, comparable “index slightly above a round number with two weeks to go” situations resolve Yes about 70 % of the time. (d) Research: VIX at 26 implies ~1.6 % daily vol (≈4.8 % over nine sessions). A 0.94 % drop is only ~0.2 …
+   | 3. (70%) (a) Only 3 hours remain until the forecast deadline; the S&P 500’s last official close (11 Dec) was 7,066.17, already 0.94% above the 7,000 threshold. Nine trading sessions (including today’s) separate that close from the 24 Dec early-close settlement. (b) Status quo: the index is above 7,000 now. If nothing changes, the answer is Yes. (c) Base rate: with the VIX at 26.2 (≈1.6% daily σ), a 9-session move has a ∼4.8% standard deviation. A 0.94% buffer implies roughly a 55–60% chance of staying above 7,000 assuming zero drift; December seasonality and the Santa Claus rally window add a modest positive drift. (d) Research adds little; the provided sources are irrelevant. The main drivers are …
+   | 4. (58%) (a) Time left: 9 trading sessions (Dec 14–24) until the early-close on 24 Dec. (b) Status quo: S&P 500 closed 7,066.17 on 11 Dec, only 0.94% above the 7,000 threshold. (c) Base rate: With VIX ≈26 (daily σ≈1.6%), 9-day σ≈4.8%. A zero-drift normal model gives ~59% chance of staying above –0.94%. Historical December/Santa‑Claus rally adds a small positive drift (~0.02%/day), lifting the probability to ~60%. (d) Research: No scheduled macro events; recent 2.9% one‑day drop shows tail risk. Early-close sessions are thin, which can amplify moves but also attract year‑end window‑dressing buying. (e) Yes scenario: Mild bounce into year‑end, Santa‑Claus rally starts, index holds above 7,000. No …
+   | 5. (62%) (a) Time left: 9 trading sessions (14–18, 21–24 Dec) until the 24 Dec early close. (b) Status quo: The S&P 500 closed at 7,066 on 11 Dec, 0.94% above the 7,000 threshold. If prices simply drift sideways, the answer is Yes. (c) Base rate: VIX at 26.2 implies ~1.6% daily volatility. Over 9 sessions, σ ≈ 4.8%. With zero drift, the chance of a >0.94% drop is Φ(-0.94/4.8) ≈ 42%, so ~58% chance of staying above 7,000. (d) Research adjustment: December seasonality adds ~0.6% expected return over 9 sessions, lifting the probability to ~62%. No scheduled macro events; the 24 Dec session opens the Santa‑rally window, which historically favors modest gains. However, elevated yields (4.9%), AI‑capex …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [S&P 500](https://en.wikipedia.org/w/index.php?oldid=1388016766) (wikipedia, revision of 2026-11-26)
+   | - [S2] [List of United States Christmas television episodes](https://en.wikipedia.org/w/index.php?oldid=1391359760) (wikipedia, revision of 2026-12-13)
+   | - [S3] [Dow Jones Transportation Average](https://en.wikipedia.org/w/index.php?oldid=1389757896) (wikipedia, revision of 2026-12-05)
+   | - [S4] [2026 United States Senate election in Mississippi](https://en.wikipedia.org/w/index.php?oldid=1390306505) (wikipedia, revision of 2026-12-08)
+   | - [S5] [List of Christmas films](https://en.wikipedia.org/w/index.php?oldid=1390718122) (wikipedia, revision of 2026-12-10)
+   | - [S6] [Stock market crash](https://en.wikipedia.org/w/index.php?oldid=1383411922) (wikipedia, revision of 2026-11-02)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47323, "reason": "empty", "role": "forecaster", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:09:20.169514Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47323, "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:09:20.170195Z"}
+
+== What will Deribit's ETH-USD delivery price be on 25 December 2026?
+   https://www.metaculus.com/questions/47072/ (numeric)
+   sources: 4 admitted, 0 rejected; members: median 1,475 $ (80% between 1,100 and 2,000) | median 1,275 $ (80% between 850.0 and 2,100) | median 1,250 $ (80% between 750.0 and 1,850) | median 1,275 $ (80% between 900.0 and 1,750)
+   combined: median 1,323 $ (80% between 885.4 and 1,912)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47323, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0232470156, 0.0244494437, 0.0257150433, 0.0270471934, 0.0284494572, 0.0299255927, 0.0314795634, 0.0331155496, 0.0348379609, 0.0366514488, 0.0385609203, 0.0405715524, 0.0426888068, 0.0449184467, 0.047266553, 0.0497395426, 0.0523429332, 0.0550455024, 0.0578346609, 0.0607154634, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1,323 $ (80% between 885.4 and 1,912)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 04:07 UTC):
+   | 
+   | The provided sources [S1]–[S4] contain no information about Deribit’s ETH‑USD delivery prices, the Deribit API endpoint `get_delivery_prices`, or any ETH price data for December 2026. They cover EMV payment standards, general cryptocurrency history, marketing touchpoints, and cryptocurrency bubbles — none of which bear on the specific settlement value requested. Consequently, the sources say little that is relevant to resolving the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 1,475 $ (80% between 1,100 and 2,000)) The delivery price on 25 Dec will be the 07:30–08:00 UTC time‑weighted average of Deribit’s ETH index. With only 11 days until expiry, the current price (~1,438) and high realised volatility (~79% annualised) imply a wide log‑normal range. The persistent downtrend (≈‑30% over the past month) and hawkish macro backdrop skew the distribution lower, but the large call open interest at $3,200 and resumed ETF inflows provide upside optionality. Unknown unknowns (e.g., a fresh “quantum‑fear” event or a sudden policy pivot) warrant fat tails.
+   | 3. (median 1,275 $ (80% between 850.0 and 2,100)) (from the model's reasoning trace) We need to forecast Deribit's ETH-USD delivery price on 25 Dec 2026. Today is 14 Dec 2026 04:07 UTC. Question closes in 3 hours (06:56 UTC). The delivery price is the time-weighted average of Deribit's ETH index between 07:30 and 08:00 UTC on 25 Dec 2026. That's 11 days from now. We have recent delivery prices (daily at 08:00 UTC) from 12 Nov to 11 Dec 2026. They show a decline from ~2047 to ~1437. The latest (11 Dec) is 1437.51. Spot ETH is near $1,455 as of 11 Dec. 30-day realized vol ~79% annualized. Bear market, down 55% over 12 months. Macro hawkish. Put/call OI ratio 0.44, largest call strike at $3,200 (far OTM). Heavy positioning for downside or …
+   | 4. (median 1,250 $ (80% between 750.0 and 1,850)) The question closes in 3 hours, but the delivery price is determined 11 days later (25 Dec, 08:00 UTC). Current ETH ~$1,438 (last Deribit delivery 11 Dec). Thirty-day realised vol is 79% annualised (~5% daily), implying an 11-day 1σ move of ~16.5%. The downtrend has been ~30% over the past month (~1%/day), but daily moves are noisy (±3–4%). Macro is hawkish (Fed 4.00–4.25%, more hikes priced), yet spot ETF inflows have resumed. The $1.09bn quarterly OI and 0.44 put/call ratio (large $3,200 call wall) suggest heavy overwriting/range positioning, not outright bullish bets. Christmas Day does not halt crypto trading. Wide intervals reflect regime uncertainty (quantum-fear low $1,245 only 15% …
+   | 5. (median 1,275 $ (80% between 900.0 and 1,750)) The delivery price will be set on 25 Dec 2026 (11 days away) as the 07:30–08:00 UTC TWAP. Current Deribit prints cluster around $1,440, down ~30% in a month. 30-day realised vol is 79% annualised (~16.5% for 11 days). The strong downtrend and hawkish macro argue for further decline, but 11 days is short and the 0.44 put/call ratio with heavy $3,200 call selling suggests dealers are short far-OTM upside, limiting gamma squeeze risk. Christmas does not halt crypto trading. Wide intervals reflect tail risk from “quantum-fear” sentiment and thin holiday liquidity.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [EMV](https://en.wikipedia.org/w/index.php?oldid=1391100824) (wikipedia, revision of 2026-12-12)
+   | - [S2] [Cryptocurrency](https://en.wikipedia.org/w/index.php?oldid=1389619737) (wikipedia, revision of 2026-12-04)
+   | - [S3] [Touchpoint](https://en.wikipedia.org/w/index.php?oldid=1383942321) (wikipedia, revision of 2026-11-05)
+   | - [S4] [Cryptocurrency bubble](https://en.wikipedia.org/w/index.php?oldid=1390953828) (wikipedia, revision of 2026-12-11)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47324, "reason": "empty", "role": "forecaster", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:11:33.851820Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47324, "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:11:33.852338Z"}
+{"error": "no 'Percentile NN: value' line for 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47324, "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:12:08.483693Z"}
+
+== How many HPAI cases in poultry and other captive birds will England have confirmed in the 2026-27 season by 24 December 2026?
+   https://www.metaculus.com/questions/47073/ (discrete)
+   sources: 4 admitted, 0 rejected; members: median 31.0 cases (80% between 24.0 and 38.0) | median 30.0 cases (80% between 24.0 and 38.0) | median 30.0 cases (80% between 23.0 and 41.0)
+   combined: median 30.0 cases (80% between 24.0 and 39.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47324, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0491432499, 0.0878443814, 0.15, 0.2138888889, 0.2777777778, 0.3444444445, 0.4083333333, 0.4694444444, 0.5305555556, 0.5888888889, 0.6427777778, 0.695, 0.7472222222, 0.7911111111, 0.8266666667, 0.8597222222, 0.8894012183, 0.9137312893, 0.9335267861, 0.9498232216, 0.9622150134, 0 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 30.0 cases (80% between 24.0 and 39.0)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 04:09 UTC):
+   | 
+   | The provided sources contain no relevant information on the current HPAI case count in England for the 2026‑27 season. [S1] describes ferret biology, [S2] and [S3] give general background on the global H5N1 outbreak and avian influenza, and [S4] covers the 2009 swine flu pandemic. None report Defra/APHA confirmation data, the England total as of 11 December (23 cases), recent weekly confirmation rates, or any other specifics needed to project the 24 December total.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 31.0 cases (80% between 24.0 and 38.0)) The season began 1 Oct; as of 11 Dec England has 23 confirmed premises. In the prior three days four new cases appeared (≈1.3/day), but the longer‑term weekly rate has been 3–4 cases. With 13 days left until 24 Dec, a continuation of the recent burst would add ~15 cases (≈38 total), while the steadier weekly pace adds only ~5–6 (≈28–29). Housing orders and pre‑Christmas reporting lulls argue for a slowdown, yet existing clusters near Driffield and Northallerton often generate linked detections as zones are sampled. Balancing these forces gives a central estimate near 30 with a right‑skewed tail.
+   | 2. (median 30.0 cases (80% between 24.0 and 38.0)) The current England total is 23 cases as of 11 December. Over the preceding three days, four new cases were confirmed (≈1.3/day), driven by cluster investigations around Driffield and Northallerton. With mandatory housing in force since 13 November, the underlying incursion rate may be lower, but surveillance of existing zones will likely yield additional linked premises over the next 10 days. A reasonable central expectation is 6–9 further cases by 24 December (total 29–32). Low scenario: clusters are contained quickly, adding only 1–2 cases (total 24–25). High scenario: clusters expand and new unrelated incursions appear, adding 12+ cases (total 35+). Wide intervals reflect uncertainty …
+   | 4. (median 30.0 cases (80% between 23.0 and 41.0)) (a) Time left: 10 days (15–24 Dec) for new confirmations to be announced; the question resolves on 24 Dec 2026. (b) Current trend: 23 cases as of 11 Dec; 4 cases in the prior 3 days (≈1.3/day), driven by cluster testing around Driffield and Northallerton. If this pace persists, ~13 more cases → ~36 total. However, the mandatory housing order (since 13 Nov) and enhanced biosecurity should dampen new incursions, so a slower rate of 0.5–0.8/day (5–8 cases) is more plausible, giving ~28–31 total. (c) Expert/market signals: BFREPA notes Europe’s slowest season since 2020, with UK cases at ~⅓ of last year. No formal forecasts for the 24 Dec cutoff, but the trend suggests a modest rise. (d) Low …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Ferret](https://en.wikipedia.org/w/index.php?oldid=1389421546) (wikipedia, revision of 2026-12-03)
+   | - [S2] [2020–2026 H5N1 outbreak](https://en.wikipedia.org/w/index.php?oldid=1387276673) (wikipedia, revision of 2026-11-23)
+   | - [S3] [Avian influenza](https://en.wikipedia.org/w/index.php?oldid=1386337571) (wikipedia, revision of 2026-11-18)
+   | - [S4] [2009 swine flu pandemic](https://en.wikipedia.org/w/index.php?oldid=1388583370) (wikipedia, revision of 2026-11-28)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47325, "reason": "empty", "role": "forecaster", "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:14:13.859647Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47325, "run_id": "run_d5a41d89e6a445149ca8", "timestamp": "2026-12-14T04:14:13.860226Z"}
+
+== What volcano alert level will USGS HVO list for Kīlauea in the daily update issued on December 25, 2026?
+   https://www.metaculus.com/questions/47074/ (multiple_choice)
+   sources: 5 admitted, 0 rejected; members: NORMAL 3%, ADVISORY 57%, WATCH 38%, WARNING 2% | NORMAL 1%, ADVISORY 50%, WATCH 45%, WARNING 4% | NORMAL 1%, ADVISORY 35%, WATCH 62%, WARNING 2% | NORMAL 3%, ADVISORY 75%, WATCH 20%, WARNING 2%
+   combined: NORMAL 2%, ADVISORY 54%, WATCH 42%, WARNING 2%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47325, "source": "api", "probability_yes": null, "probability_yes_per_category": {"NORMAL": 0.020202020202020204, "ADVISORY": 0.5404040404040403, "WATCH": 0.4191919191919192, "WARNING": 0.020202020202020204}, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: NORMAL 2%, ADVISORY 54%, WATCH 42%, WARNING 2%**, the per-option median, normalised, of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-14 04:12 UTC):
+   | 
+   | The provided sources contain no information relevant to the specific question. [S1] gives only general background on Kīlauea’s eruptive history through late 2026 but does not mention alert levels, HVO update schedules, or the December 25, 2026 daily update. [S2], [S3], [S4], and [S5] are entirely unrelated to Hawaiian volcanology or USGS alert-level practices. No base rates, current status, or scheduled events bearing on the December 25, 2026 alert level can be derived from these sources.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (NORMAL 3%, ADVISORY 57%, WATCH 38%, WARNING 2%) Based on the ~18-day episode cycle and HVO's alert-level pattern: Episode 57 ended Nov 23; Episode 58 was forecast for Dec 10–12 and likely occurred then, dropping the level to ADVISORY within a day. Episode 59 precursors would next appear ~Dec 28–30. December 25 falls squarely in the inter-episode pause, when HVO consistently holds ADVISORY/YELLOW. A modest chance remains that Episode 58 was delayed (keeping WATCH) or Episode 59 precursors begin early (returning to WATCH). NORMAL hasn't been used since the eruption began; WARNING is reserved for major hazardous events not seen in this summit-confined sequence.
+   | 2. (NORMAL 1%, ADVISORY 50%, WATCH 45%, WARNING 4%) Based on the ~18–19 day episode spacing (ep. 57 ended 23 Nov; ep. 58 forecast 10–12 Dec) and HVO’s practice of raising to WATCH/ORANGE only a few days before fountaining, December 25 falls near the start of the next precursory window (Dec 24–30). If episode 58 occurred on schedule, the volcano would likely be in a pause at ADVISORY/YELLOW by 25 Dec; if episode 58 was delayed or episode 59 precursors begin early, it would be at WATCH/ORANGE. WARNING/RED has not been used in 2026 (hazards confined to closed caldera), and NORMAL/GREEN has not been used since the eruption began.
+   | 3. (NORMAL 1%, ADVISORY 35%, WATCH 62%, WARNING 2%) The eruption has followed a roughly 18‑day cycle between episode starts (Oct 17, Nov 5, Nov 23). Episode 58 was forecast for Dec 10‑12 and likely ended by ~Dec 13, after which HVO would have dropped the level to ADVISORY/YELLOW. The next episode (59) is therefore expected to start around Dec 28‑30, with precursory overflows (and a raise to WATCH/ORANGE) beginning a few days earlier—potentially Dec 24‑26. The Dec 25 daily update (issued ~08‑10 HST) catches the very start of that precursory window. There is a modest chance the precursory activity begins a day or two later, leaving the level at ADVISORY on the 25th. WARNING/RED has not been used in 2026, and NORMAL/GREEN has not been used …
+   | 4. (NORMAL 3%, ADVISORY 75%, WATCH 20%, WARNING 2%) The question resolves in 3 hours but asks about the Dec 25 daily update (11 days ahead). As of Dec 10, the level was WATCH with episode 58 forecast for Dec 10–12. Episodes last ~6 hours; HVO drops to ADVISORY within a day after each ends. The ~18–19 day recurrence (55→56: 19 days, 56→57: 18 days) puts episode 59 around Dec 28–31 if episode 58 occurred on schedule. December 25 falls squarely in the expected pause, when the level is ADVISORY. NORMAL hasn’t been used since the eruption began; WARNING hasn’t been used in 2026 because hazards remain confined. A small chance remains that episode 58 was delayed (keeping WATCH) or that episode 59 precursors start early (raising to WATCH), but the …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Kīlauea](https://en.wikipedia.org/w/index.php?oldid=1390855162) (wikipedia, revision of 2026-12-11)
+   | - [S2] [Ripley's Believe It or Not! (1982 TV series)](https://en.wikipedia.org/w/index.php?oldid=1386715064) (wikipedia, revision of 2026-11-20)
+   | - [S3] [United States](https://en.wikipedia.org/w/index.php?oldid=1390664755) (wikipedia, revision of 2026-12-10)
+   | - [S4] [Mauna Loa](https://en.wikipedia.org/w/index.php?oldid=1391201313) (wikipedia, revision of 2026-12-13)
+   | - [S5] [List of Equinox episodes](https://en.wikipedia.org/w/index.php?oldid=1382825960) (wikipedia, revision of 2026-10-30)
+   stat arm (abstains): the arm does not answer multiple_choice questions; blend: Augur unchanged (the arm does not answer multiple_choice questions)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 4, "level": "info", "missed": 0, "run_id": "run_d5a41d89e6a445149ca8", "skipped": 3, "timestamp": "2026-12-14T04:14:13.867408Z"}
+coverage: 7 listed; 4 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47068/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47069/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47070/ already in the shadow ledger
+ledger: run.sqlite (run run_d5a41d89e6a445149ca8)
