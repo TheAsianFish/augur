@@ -1,0 +1,108 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T01:51:17.554079Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_a5440aa40dad42bb8133", "source": "metaculus:minibench", "timestamp": "2026-12-15T01:51:17.586575Z"}
+shadow tick: 87 question(s) already held in shadow.sqlite
+run run_a5440aa40dad42bb8133 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47349, "reason": "already in the shadow ledger", "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:51:21.868156Z"}
+{"event": "question skipped", "level": "info", "question_id": 47350, "reason": "already in the shadow ledger", "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:51:21.868288Z"}
+{"event": "probe: route answered", "latency_ms": 2508, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:51:24.376646Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       2508 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 3 (caps $0.50 a question, $0.00 a run)
+
+== Will emergency (аварійні) power outages be in effect in Kharkiv Oblast at any point on December 25, 2026?
+   https://www.metaculus.com/questions/47100/ (binary)
+   sources: 4 admitted, 0 rejected; members: 58% | 70% | 55% | 55% | 42%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47351, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (58%, 70%, 55%, 55%, 42%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 01:51 UTC):
+   | 
+   | The provided sources consist of Wikipedia timelines covering military events up to December 2024 (S1), January–May 2026 (S3), and September 2026 onward (S2, dated 2026-12-14 but showing only early September entries), plus a general Ukraine article (S4). None of the sources contain information about Ukraine’s power grid status, Ukrenergo or Kharkivoblenergo announcements, emergency outage regimes, or scheduled events for December 25, 2026. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (58%) The question resolves on December 25, 2026 (10 days from now), based on Ukrenergo/Kharkivoblenergo announcements that day. **Status quo:** Kharkiv Oblast has seen emergency outages on 6 of the last 9 days (Dec 3–11) due to accumulated battle damage and depressed high-voltage network voltage. The grid remains degraded. **Base rate:** Recent empirical frequency ≈ 67% (6/9 days), but this is a short wartime window, not a stable peacetime rate. **Drivers from research/background:** - *Negative for outages:* 25 Dec is a public holiday (Christmas); industrial/commercial load drops sharply, historically letting operators relax restrictions. - *Positive for outages:* Residential heating demand …
+   | 2. (70%) The question asks whether Kharkiv Oblast will be under an operator-announced emergency outage regime (аварійні відключення) at any point on 25 December 2026. Today is 15 December; the target date is 10 days away. **Time left:** 10 days until resolution; forecasting closes in 3 hours. **Status quo:** Emergency outages have been declared in Kharkiv Oblast on 6 of the last 9 days (3, 4, 8, 9, 10, 11 Dec). The grid remains degraded from cumulative damage; voltage in the high‑voltage network is depressed, so emergency regimes can be triggered even without a fresh strike. **Base rate:** Recent frequency ≈ 67 %. In the two previous winters, frontline regions saw emergency outages on a majority of …
+   | 3. (55%) (a) Time left: The question closes in ~3 hours (2026-12-15 04:23 UTC), but the target date is 2026-12-25 — 10 days ahead. No new data will arrive before closure. (b) Status quo: Emergency outages have hit Kharkiv Oblast on 6 of the last 9 days (Dec 3–11) due to accumulated battle damage and depressed high-voltage network voltage. The grid remains degraded; scheduled hourly outages run nearly 24/7. (c) Base rate: ~67% daily frequency in the recent window, but this reflects an active escalation period, not a steady state. (d) Research: Christmas Day (25 Dec) is a public holiday since 2023; industrial/commercial load drops sharply, which historically lets operators relax restrictions. However, …
+   | 4. (55%) The question resolves in 10 days (25 Dec). The status quo: Kharkiv Oblast has seen emergency outages on 6 of the last 9 days (3–11 Dec) due to extensive grid damage and depressed voltage, a regime that can trigger without new strikes. Base rate from this short window is ~67%. However, 25 Dec is a public holiday (Christmas), which historically cuts industrial/commercial load and lets operators relax restrictions, though residential heating demand stays high in mid‑winter. Weather and new strikes are swing factors; with no fresh data, the holiday demand reduction likely lowers the probability somewhat from the recent elevated frequency, but the degraded grid means emergency outages remain …
+   | 5. (42%) (a) Time left: 10 days until December 25, 2026 (question closes in 3 hours but resolves on Dec 25). (b) Status quo: Emergency outages (аварійні відключення) have been declared in Kharkiv Oblast on 6 of the last 9 days (Dec 3, 4, 8, 9, 10, 11). The grid is degraded; scheduled hourly outages run 00:00–24:00. (c) Base rate: ~67% daily frequency in early December 2026 under active strikes and damaged infrastructure. (d) Research adjustments: December 25 is a public holiday (Christmas) — industrial/commercial load drops sharply, which historically lets operators relax restrictions. However, residential heating demand stays high in mid-winter, the high-voltage network remains voltage-depressed, …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Timeline of the Russo-Ukrainian war (1 August – 31 December 2024)](https://en.wikipedia.org/w/index.php?oldid=1387963306) (wikipedia, revision of 2026-11-26)
+   | - [S2] [Timeline of the Russo-Ukrainian war (1 September 2026 – present)](https://en.wikipedia.org/w/index.php?oldid=1391541390) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Timeline of the Russo-Ukrainian war (1 January 2026 – 31 May 2026)](https://en.wikipedia.org/w/index.php?oldid=1388081437) (wikipedia, revision of 2026-11-26)
+   | - [S4] [Ukraine](https://en.wikipedia.org/w/index.php?oldid=1391023712) (wikipedia, revision of 2026-12-11)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+
+== Will the Houthis claim responsibility for an attack on Riyadh city or Riyadh Province on December 24 or 25, 2026?
+   https://www.metaculus.com/questions/47101/ (binary)
+   sources: 4 admitted, 0 rejected; members: 62% | 60% | 65% | 60% | 60%
+   combined: 60%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47352, "source": "api", "probability_yes": 0.6, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 60%**, the median of 5 independent forecasts (62%, 60%, 65%, 60%, 60%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 01:53 UTC):
+   | 
+   | The provided sources are Wikipedia articles dated 3–14 December 2026 that describe the broader Houthi–Saudi conflict and the October 2026 airport attacks, but they contain no information about Houthi attack claims or mediation efforts in the period immediately preceding 24–25 December 2026. [S1] covers the October 2026 missile and drone strikes on King Khalid International Airport (Riyadh Province) and other Saudi airports. [S2] and [S3] give background on the 2026 Yemen offensives and the long‑running Houthi–Saudi conflict. [S4] concerns 2025 Israeli strikes in Yemen. None of the sources report on the late‑November/early‑December 2026 escalation, the Houthi peace initiative, or any scheduled events that would bear on whether a Riyadh‑targeted claim will be issued on 24–25 December. The sources therefore say little that is relevant to the specific question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (62%) (a) Time left: The question asks about claims published 24–25 December 2026 (UTC+3), which is 9–10 days from now (15 December). The forecasting window is only two days long. (b) Status quo: Since late November, Houthi military spokesman Yahya Saree has claimed Riyadh-targeted strikes roughly every 2–3 days (Al Faisaliah Tower early Dec, Kingdom Tower 9 Dec, drones intercepted 11 Dec). Oman-mediated talks have not produced a ceasefire; the UN envoy calls the gap “significant.” No Saudi public response to the Houthi peace initiative has been reported. The escalation trend is intact. (c) Base rate: At a cadence of one Riyadh claim every 2.5 days, the chance of at least one claim in a random …
+   | 2. (60%) (a) Time left: The resolution window (24–25 Dec 2026, UTC+3) is 9–10 days away; the question closes in 3 hours. (b) Status quo: Houthi claims of Riyadh-targeted drone/missile strikes have occurred roughly every 2–3 days since late November (Al Faisaliah Tower early Dec, Kingdom Tower 9 Dec, two drones 11 Dec). No ceasefire has been accepted; Oman’s mediation is described as difficult and Riyadh has not publicly responded to the Houthi peace initiative. (c) Base rate: ~0.3–0.4 Riyadh claims per day recently → ~55–65% chance of at least one claim in a two-day window. (d) Research: No specific intelligence on 24–25 Dec; the sources provided are outdated. The escalation trend and symbolic date …
+   | 3. (65%) (a) Time left: The resolution window (24–25 Dec 2026, UTC+3) is 9–10 days away; the question closes in 3 hours. (b) Status quo: Houthi claims of Riyadh-targeted drone/missile strikes have occurred roughly every 2–3 days since late November (29 Nov, early Dec, 9 Dec, 11 Dec). No Saudi response to the Houthi peace initiative; mediation is “difficult” and the conflict “sharpened” rather than de-escalated. (c) Base rate: With a ~0.4 daily probability of a Riyadh claim (one every 2.5 days), the chance of at least one claim in a 2-day window is ~1−(0.6)² ≈ 64%. (d) Research: Provided sources are irrelevant to the immediate period; the background indicates sustained escalation, not a truce. …
+   | 4. (60%) The conflict has been escalating with Riyadh-targeted attacks roughly every 2–3 days since late November. That implies a daily claim probability of ~35–50%. Over a 48‑hour window (24–25 Dec) the Poisson probability of at least one claim is 1 − e^(−λ) with λ≈0.7–1.0, yielding 50–63%. Mediation is ongoing but described as difficult with no Saudi response to the Houthi initiative; the status quo of regular strikes is the strongest predictor. Christmas timing could provide symbolic motivation, but a brief pause is also possible. Weighting the recent tempo heavily gives a probability near the upper end of the base‑rate range.
+   | 5. (60%) (a) Time left: The event window (24–25 Dec) is 9–10 days away; resolution deadline is 26 Dec. (b) Status quo: Houthi claims on Riyadh have occurred roughly every 2–3 days in early December (Al Faisaliah Tower early Dec, Kingdom Tower 9 Dec, drones 11 Dec). No ceasefire has been accepted; Oman mediation is described as difficult. (c) Base rate: In the recent escalation period, Riyadh-targeted claims appear at ~0.3–0.5 per day. Over a 2‑day window, a Poisson model gives ~45–63% chance of at least one claim. (d) Research: Provided sources only give background; they do not alter the recent tempo or indicate a scheduled pause. (e) Scenarios: **Yes** – Houthis maintain pressure with another …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Houthi attacks on Saudi airports](https://en.wikipedia.org/w/index.php?oldid=1389372886) (wikipedia, revision of 2026-12-03)
+   | - [S2] [2026 Yemen offensives](https://en.wikipedia.org/w/index.php?oldid=1391389359) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Houthi–Saudi conflict](https://en.wikipedia.org/w/index.php?oldid=1391466925) (wikipedia, revision of 2026-12-14)
+   | - [S4] [2025 Israeli attacks in Yemen](https://en.wikipedia.org/w/index.php?oldid=1387378079) (wikipedia, revision of 2026-11-23)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47353, "reason": "empty", "role": "forecaster", "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:59:12.638789Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47353, "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:59:12.639256Z"}
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47353, "run_id": "run_a5440aa40dad42bb8133", "timestamp": "2026-12-15T01:59:35.540138Z"}
+
+== How many cumulative confirmed Bundibugyo Ebola cases will the DRC's INSP bulletin for 23 December 2026 report?
+   https://www.metaculus.com/questions/47102/ (numeric)
+   sources: 6 admitted, 0 rejected; members: median 14,000 cases (80% between 13,700 and 14,350) | median 14,000 cases (80% between 13,700 and 14,350) | median 14,041 cases (80% between 13,800 and 14,250)
+   combined: median 14,016 cases (80% between 13,726 and 14,310)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47353, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0290364722, 0.0308465179, 0.0327674082, 0.0348059975, 0.0369695636, 0.0392658349, 0.0417030173, 0.0442898244, 0.0470355083, 0.0499498935, 0.0530434118, 0.0563271403, 0.0598128408, 0.0635130027, 0.0674408875, 0.0716105768, 0.0760370229, 0.0807226802, 0.0855055374, 0.0903357215,  …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 14,016 cases (80% between 13,726 and 14,310)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 01:56 UTC):
+   | 
+   | The numbered sources provide minimal information relevant to forecasting the 23 December 2026 INSP bulletin figure. Source [S2] (2026 Ebola epidemic, Wikipedia, dated 2026-12-14) notes only that there have been “6,545 confirmed deaths in the DRC… as of the second week of December” and does not report cumulative confirmed cases, daily trends, or INSP bulletin data. Sources [S1], [S3], [S4], [S5], and [S6] cover historical outbreaks or general disease background and contain no current case counts or reporting cadence for the 2026 Bundibugyo outbreak. Consequently, the sources do not supply the baseline (13,037 confirmed cases on 9 December), the recent daily increment (~70 cases/day), or the INSP publication schedule needed to project the 23 December figure.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 14,000 cases (80% between 13,700 and 14,350)) The last INSP bulletin (9 Dec) reported 13,037 confirmed cases. The 7‑day average is ~70 new cases/day, with day‑to‑day variation of roughly ±15. From 9 Dec to 23 Dec is 14 days. A simple projection gives 13,037 + 14 × 70 ≈ 14,017. However, vaccination and clinical trials may gradually reduce transmission, while reporting gaps or a superspreading event could push the count higher. The distribution is roughly symmetric around 14,000 with a standard deviation of ~150 cases.
+   | 4. (median 14,000 cases (80% between 13,700 and 14,350)) (a) The INSP bulletin for 23 December 2026 will be published around 24–25 December 2026, about 9–10 days after this forecast. The last solid data point is 13,037 confirmed cases on 9 December (Bulletin No. 209). (b) Extrapolating the recent 7-day average of ~70 cases/day over 14 days gives 13,037 + 980 ≈ 14,017. The trend has been creeping up (66 → 70/day), so a straight-line projection points to 14,000–14,100. (c) No formal expert/market forecast is available; the question background itself suggests “roughly 13,950–14,100.” (d) Low surprise: vaccination and clinical-trial scale-up cuts transmission to ~50/day → ~13,740. High surprise: a super-spreading event or reporting backlog pushes …
+   | 5. (median 14,041 cases (80% between 13,800 and 14,250)) The INSP bulletin for 9 December reported 13,037 confirmed cases. From 1–9 December the daily increment averaged ~70 cases (range 51–90), with a slight upward trend in the 7-day average (66→70). Fourteen days elapse from 9 to 23 December. At 70 cases/day the projection is ~14,017; at 65/day ~13,947; at 75/day ~14,087. Vaccination (38k+ doses) and clinical trials may gradually slow transmission, but widespread active transmission in 44/69 zones and occasional reporting gaps argue against a sharp drop. Weekend/holiday reporting effects are minimal (23 Dec is a Wednesday). The main uncertainties are a sudden surge from undetected chains or a data-reconciliation dip.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of Ebola outbreaks](https://en.wikipedia.org/w/index.php?oldid=1391216571) (wikipedia, revision of 2026-12-13)
+   | - [S2] [2026 Ebola epidemic](https://en.wikipedia.org/w/index.php?oldid=1391539463) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Western African Ebola epidemic](https://en.wikipedia.org/w/index.php?oldid=1390174415) (wikipedia, revision of 2026-12-07)
+   | - [S4] [Kivu Ebola epidemic](https://en.wikipedia.org/w/index.php?oldid=1389358456) (wikipedia, revision of 2026-12-03)
+   | - [S5] [Ebola](https://en.wikipedia.org/w/index.php?oldid=1390063978) (wikipedia, revision of 2026-12-07)
+   | - [S6] [2023–2026 mpox epidemic](https://en.wikipedia.org/w/index.php?oldid=1389594361) (wikipedia, revision of 2026-12-04)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 0, "run_id": "run_a5440aa40dad42bb8133", "skipped": 2, "timestamp": "2026-12-15T01:59:35.545623Z"}
+coverage: 5 listed; 3 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47098/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47099/ already in the shadow ledger
+ledger: run.sqlite (run run_a5440aa40dad42bb8133)
