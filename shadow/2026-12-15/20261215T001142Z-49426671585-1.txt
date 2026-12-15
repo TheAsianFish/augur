@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T00:11:45.353600Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_f0725f95ba00494b8ba8", "source": "metaculus:minibench", "timestamp": "2026-12-15T00:11:45.658633Z"}
+shadow tick: 85 question(s) already held in shadow.sqlite
+run run_f0725f95ba00494b8ba8 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47348, "reason": "already in the shadow ledger", "run_id": "run_f0725f95ba00494b8ba8", "timestamp": "2026-12-15T00:11:46.791887Z"}
+{"event": "probe: route answered", "latency_ms": 11250, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_f0725f95ba00494b8ba8", "timestamp": "2026-12-15T00:11:58.043041Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered      11250 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Minneapolis–St. Paul International Airport report at least 1 inch of snow depth on December 25, 2026 (a 'white Christmas')?
+   https://www.metaculus.com/questions/47098/ (binary)
+   sources: 5 admitted, 0 rejected; members: 3% | 5% | 3% | 3% | 5%
+   combined: 3%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47349, "source": "api", "probability_yes": 0.03, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 3%**, the median of 5 independent forecasts (3%, 5%, 3%, 3%, 5%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 00:11 UTC):
+   | 
+   | The provided sources contain minimal information relevant to the question. Source [S1] discusses the 2025–26 North American winter season, which concluded in March 2026, noting a historic blizzard in the Upper Midwest that month, but does not address the current 2026–27 season or conditions leading up to December 25, 2026. Sources [S2], [S3], [S4], and [S5] are unrelated to Minneapolis snowfall or climate data. No source provides current snow depth, recent weather observations, or forecasts for MSP in December 2026. Therefore, the numbered sources say little that is relevant to determining whether MSP will report at least 1 inch of snow depth on December 25, 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (3%) (a) Time left: 10 days until Christmas Day (Dec 25). The question closes in ~3 hours, but the outcome depends on weather through Dec 25. (b) Status quo: Zero snow depth at MSP all month; no measurable snow all season (record latest). Ground is bare. (c) Base rate: Historically ~73% chance of ≥1″ snow depth on Dec 25 at MSP. (d) Research/forecast override: CPC 6–10 and 8–14 day outlooks (issued Dec 10) show 80–90% probabilities of above-normal temperatures across the Upper Midwest through Dec 24. Local NWS meteorologists describe white-Christmas chances as “the slimmest of opportunities.” The latest first 1″ snow depth on record is Dec 24, 1960; achieving it on Dec 25 would require an …
+   | 2. (5%) (a) Time left: 10 days until Christmas Day 2026; the market closes in 3 hours but the event is Dec 25. (b) Status quo: MSP has 0" snow depth on Dec 15, record-latest first measurable snow, 267 days since last measurable snow, and Dec 1–10 averaged 14°F above normal. (c) Base rate: 71–74% of years have ≥1" snow depth on Dec 25 (1899–present). (d) Research adjustment: This season is a historic outlier. CPC 6–14 day outlooks show 80–90% probabilities of above-normal temperatures through Dec 24. The latest first 1" depth on record is Dec 24, 1960; achieving 1" by Dec 25 would require an unprecedented pattern flip and heavy snow in <10 days. Local forecasters call chances "the slimmest of …
+   | 3. (3%) (a) Time left: 10 days until Christmas Day (Dec 25); the CLI report finalizes early Dec 26. (b) Status quo: MSP snow depth is 0″ and has been all month; the season has had **zero measurable snow**—latest first snow on record. Ground is warm after a December averaging ~14°F above normal. (c) Base rate: Long-term white-Christmas probability at MSP is ~74% (≥1″), but that assumes a typical seasonal progression, which this year is not. (d) Research/forecast shift: NOAA CPC 6–10 and 8–14 day outlooks (issued Dec 10) show **80–90% probabilities of above-normal temperatures** for Dec 16–24. Local NWS calls white-Christmas chances “the slimmest of opportunities.” Any precipitation in a warm pattern …
+   | 4. (3%) (a) Time left: The question closes in 3 hours, but the target date (Dec 25) is 10 days away; the NWS CLI report finalizing snow depth will appear early Dec 26. (b) Status quo: As of Dec 11, MSP has recorded **zero** measurable snow all season (latest first snow on record), snow depth has been 0″ all month, and Dec 1‑10 averaged 14 °F above normal. The ground is bare and warm. (c) Base rate: Long‑term white‑Christmas probability at MSP is ~72 %. However, years with no snow by mid‑December and such extreme warmth are virtually unprecedented; the latest first 1″ depth on record is Dec 24, 1960. (d) Research/forecast shift: CPC outlooks (Dec 10) show 80‑90 % confidence for above‑normal …
+   | 5. (5%) (a) Time left: 10 days until Christmas Day 2026. The question closes in 3 hours, but the outcome depends on weather over the next 10 days. (b) Status quo: As of Dec 11, MSP has recorded zero measurable snow all season, snow depth is 0 inches, and Dec 1‑10 averaged 14.3 °F above normal. The ground is warm and the pattern has been persistently mild. (c) Base rate: Climatology (1991‑2020) gives a 74 % chance of ≥1 inch snow depth on Dec 25. However, this year is a extreme outlier—the latest first measurable snow on record and the latest first 1‑inch depth on record is Dec 24, 1960. (d) Research/forecast: The Dec 10 CPC 6‑10 and 8‑14 day outlooks show 80‑90 % probabilities of above‑normal …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2025–26 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391345223) (wikipedia, revision of 2026-12-13)
+   | - [S2] [List of Skydance television programs](https://en.wikipedia.org/w/index.php?oldid=1391456757) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Minneapolis](https://en.wikipedia.org/w/index.php?oldid=1390656216) (wikipedia, revision of 2026-12-10)
+   | - [S4] [List of United States Christmas television episodes](https://en.wikipedia.org/w/index.php?oldid=1391530653) (wikipedia, revision of 2026-12-14)
+   | - [S5] [Casablanca](https://en.wikipedia.org/w/index.php?oldid=1391042743) (wikipedia, revision of 2026-12-12)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_f0725f95ba00494b8ba8", "skipped": 1, "timestamp": "2026-12-15T00:14:02.044820Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47097/ already in the shadow ledger
+ledger: run.sqlite (run run_f0725f95ba00494b8ba8)
