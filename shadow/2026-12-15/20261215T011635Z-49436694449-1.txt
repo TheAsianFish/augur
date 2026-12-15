@@ -1,0 +1,45 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T01:16:37.476095Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_594cda3292ad451fb188", "source": "metaculus:minibench", "timestamp": "2026-12-15T01:16:37.716219Z"}
+shadow tick: 86 question(s) already held in shadow.sqlite
+run run_594cda3292ad451fb188 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47349, "reason": "already in the shadow ledger", "run_id": "run_594cda3292ad451fb188", "timestamp": "2026-12-15T01:16:38.846957Z"}
+{"event": "probe: route answered", "latency_ms": 1126, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_594cda3292ad451fb188", "timestamp": "2026-12-15T01:16:39.974171Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1126 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== What will Dune: Part Three's India net collection be on Thursday, 24 December 2026?
+   https://www.metaculus.com/questions/47099/ (numeric)
+   sources: 4 admitted, 0 rejected; members: median 1 ₹ cr (80% between 0.45 and 1.65) | median 1.21 ₹ cr (80% between 0.45 and 2.4) | median 1.05 ₹ cr (80% between 0.25 and 3) | median 1.06 ₹ cr (80% between 0.4 and 2.2) | median 1.15 ₹ cr (80% between 0.5 and 2.2)
+   combined: median 1.08 ₹ cr (80% between 0.409 and 2.28)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47350, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0193158346, 0.0220884671, 0.0252534705, 0.028868028, 0.0329977714, 0.0377180466, 0.0431153691, 0.0492891012, 0.056287643, 0.0640113095, 0.0725552023, 0.0820476603, 0.0926372303, 0.1043935354, 0.1171492834, 0.1305624436, 0.1445657944, 0.1593165311, 0.1740672679, 0.188818004 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 1.08 ₹ cr (80% between 0.409 and 2.28)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 01:16 UTC):
+   | 
+   | The four numbered sources provided are Wikipedia entries for *Avengers: Doomsday*, *Dunki*, *The Odyssey* (2026), and *The Greatest of All Time*. None of them contain any information about *Dune: Part Three*, its India release, box-office tracking, or Sacnilk reporting. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 1 ₹ cr (80% between 0.45 and 1.65)) The film opens 18 Dec; 24 Dec is Day 7 (Thursday, Christmas Eve) and the opening day of *King*, a massive SRK multi-lingual release that will strip most conventional multiplex shows from *Dune: Part Three*, leaving only its exclusive IMAX screens. *Dune: Part Two*’s Day 7 net was ₹1.15 Cr with a full screen count. *Part Three*’s pre-sales imply a ~60% higher opening, but the *King* screen loss cuts conventional capacity by ~70%. IMAX (≈35-40% of revenue) holds firm. A “natural” Day 7 without competition might be ~₹1.5 Cr; after screen reallocation, conventional drops to ~₹0.3 Cr, IMAX stays ~₹0.6 Cr, totalling ~₹0.9 Cr. Christmas-eve evening shows add a slight lift. Wide uncertainty from …
+   | 2. (median 1.21 ₹ cr (80% between 0.45 and 2.4)) The film opens 18 Dec (Day 1) with strong pre-sales (~₹9.6 cr gross for 16–20 Dec), but faces Avengers: Doomsday from 17 Dec and loses most conventional multiplex screens on 24 Dec when King (SRK, 5 languages) opens wide. Dune retains its exclusive ~3-week IMAX window (~22 screens) plus some premium large formats. Dune: Part Two collected ₹1.15 cr net on its Day 7 (Thursday) with a full screen count; Part Three’s Day 7 will be almost entirely premium-format driven. Christmas Eve evening may lift occupancy, but it’s a working Thursday. IMAX capacity (~22 screens × 350 seats × 5 shows × ₹500 ≈ ₹1.9 cr theoretical max) with 40–60% fill suggests ₹0.8–1.1 cr from IMAX alone; adding other premium …
+   | 3. (median 1.05 ₹ cr (80% between 0.25 and 3)) The film opens Friday 18 Dec; 24 Dec is Day 7 (Thursday, Christmas Eve, King’s opening day). Dune: Part Two did ₹1.15 cr net on its Day 7 Thursday. Part Three’s pre-sales are roughly 2× Part Two’s, and IMAX/premium formats dominate, but King’s arrival will strip most conventional multiplex screens, leaving mainly IMAX (exclusive 3‑week window). Christmas Eve evening shows may provide a modest lift. Given the screen loss, a drop below Part Two’s Day 7 is plausible; a strong IMAX hold could match or slightly exceed it. High uncertainty 9 days out.
+   | 4. (median 1.06 ₹ cr (80% between 0.4 and 2.2)) The film opens Friday 18 Dec; 24 Dec is Day 7 (Christmas Eve, King’s opening day). Dune: Part Two did ₹1.15 cr net on its Day 7 Thursday. Part Three’s pre-sales are far stronger (₹9.6 cr gross advance for 16–20 Dec vs Part Two’s ₹0.84 cr total previews), implying a Day 1 around ₹5.5–7 cr. However, King (SRK, 5 languages) opens 24 Dec and will absorb most conventional multiplex shows; Dune retains only its exclusive IMAX window (~150–200 screens). IMAX typically contributes 30–40% of Dune’s revenue. If Part Three’s Day 1 IMAX share is ~₹2 cr, a Day 7 IMAX hold of ₹0.6–0.9 cr is plausible, with conventional shows crushed to ₹0.1–0.3 cr. Christmas Eve is a working Thursday, dampening evening …
+   | 5. (median 1.15 ₹ cr (80% between 0.5 and 2.2)) The film opens Friday 18 Dec with paid previews Wed 16–Thu 17 Dec. Day 7 (Thu 24 Dec) is Christmas Eve, a working day, and the opening day of Shah Rukh Khan’s *King*, which will seize most conventional multiplex screens; *Dune 3* keeps its exclusive IMAX windows. *Dune 2* did ₹1.15 cr net on its Day 7 (Thursday) with no major competition. *Dune 3*’s pre-sales are far stronger (₹9.6 cr gross advance for 16–20 Dec, previews tracking >2× *Dune 2*’s total preview haul), implying a much higher opening, but the *King* screen grab on Day 7 will slash conventional show counts. IMAX retention provides a floor, yet IMAX capacity is limited. Holiday-eve footfall may give a modest lift. Net likely …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Avengers: Doomsday](https://en.wikipedia.org/w/index.php?oldid=1391541915) (wikipedia, revision of 2026-12-14)
+   | - [S2] [Dunki (film)](https://en.wikipedia.org/w/index.php?oldid=1389391408) (wikipedia, revision of 2026-12-03)
+   | - [S3] [The Odyssey (2026 film)](https://en.wikipedia.org/w/index.php?oldid=1391529632) (wikipedia, revision of 2026-12-14)
+   | - [S4] [The Greatest of All Time](https://en.wikipedia.org/w/index.php?oldid=1388082572) (wikipedia, revision of 2026-11-26)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_594cda3292ad451fb188", "skipped": 1, "timestamp": "2026-12-15T01:18:23.056630Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47098/ already in the shadow ledger
+ledger: run.sqlite (run run_594cda3292ad451fb188)
