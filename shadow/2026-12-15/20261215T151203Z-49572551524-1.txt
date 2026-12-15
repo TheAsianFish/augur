@@ -55,3 +55,12 @@ estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $
 coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 1 failed; estimated cost $0.0000
   failed: https://www.metaculus.com/questions/47118/ only 1 of 5 forecasters answered (need 3): member 2: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later
 ledger: run.sqlite (run run_1055dfe4bf064393af06)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47117, "question_id": 47368, "question_type": "numeric", "timestamp": "2026-12-15T15:15:54.485783Z"}
+shadow template on 1 question(s)
+post 47117 (numeric): template CDF of 201 points; p10=25.05, p20=45.21, p40=75.57, p60=106.2, p80=153.7, p90=211.6
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
