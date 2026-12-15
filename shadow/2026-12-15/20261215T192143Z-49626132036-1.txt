@@ -1,0 +1,42 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T19:21:47.574340Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_ccf43434ef8a40a6a57a", "source": "metaculus:minibench", "timestamp": "2026-12-15T19:21:47.893359Z"}
+shadow tick: 105 question(s) already held in shadow.sqlite
+run run_ccf43434ef8a40a6a57a (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 935, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_ccf43434ef8a40a6a57a", "timestamp": "2026-12-15T19:21:49.121720Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        935 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Yemen's internationally recognised government military claim 60 or more air strikes against Houthi targets in a single statement on 24 or 25 December 2026?
+   https://www.metaculus.com/questions/47119/ (binary)
+   sources: 3 admitted, 0 rejected; members: 38% | 60% | 30% | 45% | 30%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47370, "source": "api", "probability_yes": 0.38, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 5 independent forecasts (38%, 60%, 30%, 45%, 30%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 19:21 UTC):
+   | 
+   | The sources provide background on the Yemeni civil war and 2026 escalation but do not contain specific recent government statements on air‑strike counts or scheduled announcements for 24–25 December 2026. S1 describes the September 2026 Houthi offensive and the PLC’s “Operation Dawn of Yemen” counter‑offensive, noting the conflict’s intensification amid the 2026 Iran war [S1]. S2 outlines the Saudi‑led coalition’s intervention since 2015, including air operations, but does not detail current Yemeni government claim practices [S2]. S3 lists 2026 events through July, including Houthi entry into the Iran war in March and prisoner exchanges in May, but has no entries for December [S3]. None of the sources report the near‑daily “Operation Dawn of Yemen” statements cited in the question background (e.g., 24–51 air strikes per day in early December) or any planned statements for the resolution window. Therefore, the available sources offer no direct evidence bearing on whether a claim of ≥60 air strikes in a single statement will be issued on 24–25 December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (38%) (a) Time left: The resolution window (00:00 UTC 24 Dec – 00:00 UTC 26 Dec) opens in ~9 days and spans two calendar days. (b) Status quo: The PLC’s “Operation Dawn of Yemen” statements have reported daily air‑strike counts of 24 (9 Dec), 25 (10 Dec) and 51 (11 Dec), with a separate Sanaa‑specific claim of 133 air strikes in 24 hours on 9‑10 Dec. Statements are issued near‑daily. (c) Base rate: In the only three daily totals available, one (51) approaches the 60 threshold; a larger area‑specific figure has already exceeded it once. If the current escalation persists, the chance of a ≥60 claim on any given day is roughly 30‑40 %. (d) Research: No new sources cover the resolution window; the …
+   | 2. (60%) (a) Time left: The resolution window is 24–25 December 2026, about 9–10 days from now (15 Dec). The forecast is due in 3 hours, but the event occurs later. (b) Status quo: The Yemeni government has issued near‑daily “Operation Dawn of Yemen” statements with rising air‑strike counts: 24 (9 Dec), 25 (10 Dec), 51 (11 Dec). A separate statement claimed 133 air strikes in Sanaa over 24 hours on 9–10 Dec. If the current tempo continues, daily air‑strike claims could exceed 60 by late December. (c) Base rate: In comparable intense air campaigns (e.g., Saudi‑led coalition in Yemen 2015–2022), daily strike counts often ranged from dozens to over 100. Government claims of 60+ air strikes in a single …
+   | 3. (30%) (a) The resolution window (24–25 Dec) opens in 9 days; the government issues near‑daily “Operation Dawn of Yemen” statements, so roughly two statements will fall in the window. (b) Status quo: recent statements show overall air‑strike claims of 24 (9 Dec), 25 (10 Dec), 51 (11 Dec), with a one‑off Sanaa‑specific claim of 133 on 9–10 Dec. The trend is upward but volatile. (c) Base rate: in the 5‑day flare‑up (7–11 Dec) there were ~6 statements; one (the 133 claim) met the ≥60 threshold → ~17 % per statement. Over two statements, naïve probability ≈ 31 %. (d) Research adds no direct evidence for the window. The escalation triggered by the 9 Dec Riyadh attack may sustain high tempo, but …
+   | 4. (45%) (a) The resolution window (24–25 Dec 2026) opens in 9 days and lasts 48 hours. The question closes for forecasting in 3 hours, but the event itself is 9–10 days away. (b) Status quo: the Yemeni government’s “Operation Dawn of Yemen” statements show a sharp upward trend in claimed air strikes — 24 (9 Dec), 25 (10 Dec), 51 (11 Dec) — plus a separate Sanaa‑specific claim of 133 air strikes in 24 hours (9–10 Dec). Statements are issued near‑daily. (c) Base rate: in the last 3 days of available data, the Yemen‑wide air‑strike figure more than doubled; a single‑area tally already exceeded 60. In comparable high‑tempo coalition air campaigns, daily strike counts of 60–150 are not uncommon during …
+   | 5. (30%) (a) The resolution window (24–25 Dec) opens in 8–9 days and lasts 48 hours. (b) Status quo: the government issues near‑daily “Operation Dawn of Yemen” statements. Recent air‑strike components in those statements were 24 (9 Dec), 25 (10 Dec), 51 (11 Dec) – a rising but still sub‑60 trend. A separate Sanaa‑specific claim reached 133 on 9‑10 Dec, but that was not part of the daily tally. (c) Base rate: in the last 5 days of available data, 0 of 3 daily statements reported ≥60 air strikes. (d) Research adds no new information about planned statements or a ceasefire; the conflict could escalate, plateau, or de‑escalate in the next week. (e) Yes scenario: the upward trajectory continues and the …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Yemen offensives](https://en.wikipedia.org/w/index.php?oldid=1391714720) (wikipedia, revision of 2026-12-15)
+   | - [S2] [Saudi-led intervention in the Yemeni civil war](https://en.wikipedia.org/w/index.php?oldid=1391664000) (wikipedia, revision of 2026-12-15)
+   | - [S3] [2026 in Yemen](https://en.wikipedia.org/w/index.php?oldid=1391525092) (wikipedia, revision of 2026-12-14)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_ccf43434ef8a40a6a57a", "skipped": 0, "timestamp": "2026-12-15T19:25:03.086332Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_ccf43434ef8a40a6a57a)
