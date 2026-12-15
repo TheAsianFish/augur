@@ -1,0 +1,43 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T08:09:13.505145Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_686fe6b64b85418db66d", "source": "metaculus:minibench", "timestamp": "2026-12-15T08:09:13.775773Z"}
+shadow tick: 96 question(s) already held in shadow.sqlite
+run run_686fe6b64b85418db66d (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47359, "reason": "already in the shadow ledger", "run_id": "run_686fe6b64b85418db66d", "timestamp": "2026-12-15T08:09:15.012471Z"}
+{"event": "probe: route answered", "latency_ms": 1230, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_686fe6b64b85418db66d", "timestamp": "2026-12-15T08:09:16.243634Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1230 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"error": "no 'Percentile NN: value' line for 10, 20, 40, 60, 80, 90; the draw is dropped", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47360, "run_id": "run_686fe6b64b85418db66d", "timestamp": "2026-12-15T08:11:40.731780Z"}
+
+== What will the Paraná River level at the Santa Fe port be on 25 December 2026?
+   https://www.metaculus.com/questions/47109/ (discrete)
+   sources: 2 admitted, 0 rejected; members: median 5.43 m (80% between 4.9 and 6) | median 5.43 m (80% between 4.85 and 5.95) | median 5.33 m (80% between 4.8 and 5.85) | median 5.5 m (80% between 4.9 and 6.1)
+   combined: median 5.42 m (80% between 4.83 and 5.98)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47360, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0854420713, 0.0891817885, 0.0930486073, 0.0970490442, 0.1011899501, 0.1054785269, 0.1099145576, 0.1144580832, 0.1191065628, 0.1238653774, 0.1287401842, 0.133926938, 0.1393349512, 0.1447429644, 0.1501509776, 0.1555589908, 0.160967004, 0.1663750172, 0.1717830305, 0.1771910437, 0. …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 5.42 m (80% between 4.83 and 5.98)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 08:09 UTC):
+   | 
+   | The two provided sources are unrelated to the Paraná River level at Santa Fe. [S1] is a Wikipedia list of global megalopolises; [S2] describes the Amazon basin. Neither contains hydrological data, forecasts, or institutional reports for the Paraná River, the Santa Fe gauge, or the Instituto Nacional del Agua. Consequently, the sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 5.43 m (80% between 4.9 and 6)) The Paraná River at Santa Fe is in a volatile flood phase. After peaking at 5.88 m in mid‑November, the level fell to 5.21 m by 11 December. Two credible forecasts now diverge: INA’s official 14‑day projection (issued 10‑11 Dec) sees a renewed rise to 5.63 m by 23 Dec (range 5.10‑5.90 m), driven by the Paraguay River pulse and high Yacyretá releases. The independent RioAlert model is far less bullish, with a central estimate of 5.21 m for 25 Dec (range 4.65‑5.77 m). The 40 cm spread reflects genuine uncertainty about rainfall in the upper basins and reservoir operations over the next ten days. A low scenario (dry weather, reduced discharges) could see the river slip back toward 4.9 m; a …
+   | 2. (median 5.43 m (80% between 4.85 and 5.95)) The Paraná River at Santa Fe is in a transition phase after a November peak (5.88 m). As of 11 December the level was 5.21 m and falling. Two credible forecasts diverge sharply for late December: INA’s official 14‑day projection (issued 10‑11 Dec) shows a renewed rise to 5.63 m by 23 Dec (range 5.10–5.90 m), citing a Paraguay River pulse and higher Yacyretá releases. The independent RioAlert model expects the level to remain near 5.21 m on 25 Dec (range 4.65–5.77 m). The 40 cm spread reflects genuine uncertainty about rainfall in the Paraná/Paraguay basins and reservoir operations over the next 10 days. If current falling trends persist and rains are scarce, the level could dip toward 4.8 m …
+   | 3. (median 5.33 m (80% between 4.8 and 5.85)) The Paraná River at Santa Fe is in a genuine forecast divergence: INA's official projection (5.63 m on 23 Dec, rising) clashes with the independent RioAlert model (~5.21 m on 25 Dec, flat). Ten days out, rainfall over the Paraguay/Paraná basins and Yacyretá discharge decisions dominate the uncertainty. Upstream gauges (Corrientes 6.07 m, Barranqueras 5.97 m) show a large pulse en route, but travel-time and attenuation are uncertain. The 40 cm spread between credible sources, plus potential for extreme rain or sudden reservoir operations, warrants wide intervals.
+   | 5. (median 5.5 m (80% between 4.9 and 6.1)) The Paraná River at Santa Fe is in a volatile flood phase. INA’s 14‑day projection (10–11 Dec) shows a rising trend: 5.34 m on 16 Dec (range 5.00–5.60) and 5.63 m on 23 Dec (range 5.10–5.90), with a chance of nearing the 5.70 m evacuation level. The independent RioAlert model is far less bullish, giving a central estimate of ~5.21 m for 25 Dec (range 4.65–5.77). The ~40 cm divergence reflects genuine uncertainty about rainfall in the Paraná/Paraguay basins and Yacyretá releases over the next 10 days. Current level (11 Dec) was 5.21 m, below alert. If the INA trend continues, 25 Dec could reach ~5.70 m; if RioAlert is correct, it could stay near 5.2 m or fall further. Extreme wet/dry …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [List of megalopolises](https://en.wikipedia.org/w/index.php?oldid=1391386896) (wikipedia, revision of 2026-12-14)
+   | - [S2] [Amazon basin](https://en.wikipedia.org/w/index.php?oldid=1390047468) (wikipedia, revision of 2026-12-07)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_686fe6b64b85418db66d", "skipped": 1, "timestamp": "2026-12-15T08:11:47.800308Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47108/ already in the shadow ledger
+ledger: run.sqlite (run run_686fe6b64b85418db66d)
