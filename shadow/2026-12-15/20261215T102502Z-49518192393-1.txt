@@ -65,3 +65,7 @@ Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
 shadow template on 1 question(s)
 post 47111 (numeric): template CDF of 201 points; p10=31.02, p20=35.94, p40=41.01, p60=47.03, p80=53.09, p90=58.04
 ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47111: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
