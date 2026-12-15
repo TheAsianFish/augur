@@ -1,0 +1,54 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T04:19:30.387802Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_34e80bf31e004f46bb4f", "source": "metaculus:minibench", "timestamp": "2026-12-15T04:19:30.536160Z"}
+shadow tick: 92 question(s) already held in shadow.sqlite
+run run_34e80bf31e004f46bb4f (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47351, "reason": "already in the shadow ledger", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:35.824560Z"}
+{"event": "question skipped", "level": "info", "question_id": 47352, "reason": "already in the shadow ledger", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:35.824709Z"}
+{"event": "question skipped", "level": "info", "question_id": 47353, "reason": "already in the shadow ledger", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:35.824750Z"}
+{"event": "question skipped", "level": "info", "question_id": 47354, "reason": "already in the shadow ledger", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:35.824781Z"}
+{"event": "question skipped", "level": "info", "question_id": 47355, "reason": "already in the shadow ledger", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:35.824807Z"}
+{"event": "probe: route answered", "latency_ms": 1382, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_34e80bf31e004f46bb4f", "timestamp": "2026-12-15T04:19:37.207103Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1382 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will at least one person be reported killed or injured in Saudi Arabia by a Houthi aerial attack on 24–25 December 2026?
+   https://www.metaculus.com/questions/47105/ (binary)
+   sources: 5 admitted, 0 rejected; members: 58% | 60% | 42% | 58% | 60%
+   combined: 58%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47356, "source": "api", "probability_yes": 0.58, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 58%**, the median of 5 independent forecasts (58%, 60%, 42%, 58%, 60%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 04:19 UTC):
+   | 
+   | The provided sources offer only general background on the Houthi–Saudi conflict and related regional dynamics, with no specific information on Houthi attack patterns in Saudi Arabia during December 2026 or scheduled events for 24–25 December 2026. [S5] describes the Houthi–Saudi conflict as an ongoing armed conflict since 2015 but the excerpt covers only early history (2015) and does not mention recent December 2026 incidents. [S2] provides organizational background on the Houthis and notes their history of missile and drone attacks against Saudi Arabia, but is not current to December 2026. [S1] discusses a 2026 Iran war involving Saudi Arabia skirmishing with Iranian allies, but does not address Houthi attacks on Saudi territory. [S3] and [S4] concern the Red Sea shipping crisis and a 2025 U.S.–Houthi ceasefire, respectively, and do not cover Houthi strikes on Saudi soil in late 2026. None of the sources report base rates for December 2026, casualty figures for that month, or any planned military operations, ceasefire talks, or holidays that would affect attack likelihood on 24–25 December 2026. The sources therefore say little that is directly relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (58%) (a) Time left: The forecast is made on 15 Dec 2026; the target window is 24–25 Dec (9–10 days away). Resolution deadline is 26 Dec 23:59 UTC, giving ample time for casualty reports to emerge. (b) Status quo: Houthi aerial attacks on Saudi Arabia have been near-continuous since the July 2026 ceasefire collapse. In the first 10 days of December, injury-producing strikes occurred on ~3 of 10 days (30% daily rate), with no fatalities yet this month but a deadly October cluster (23 killed). Attacks have recently intensified (e.g., 68 Houthi operations in 24 hours on 8–9 Dec). (c) Base rate: Recent December data imply ~30% chance of at least one injury per day. For two independent days, base …
+   | 2. (60%) (a) The event window (24–25 Dec) is 9–10 days away; the forecast question closes in 3 hours, but resolution occurs after 26 Dec. (b) Status quo: Houthi aerial attacks on Saudi territory have been near‑continuous since July 2026. In the first 10 days of December, injury‑producing strikes were reported on 3 days (3, 8, 9 Dec), a rate of roughly 30–40 % per day. Fatalities have occurred in clusters (e.g., October), but December has seen only injuries so far. (c) Base rate: Using the observed ~0.35 daily injury probability, the chance of at least one casualty day in a two‑day window is 1 − (1 − 0.35)² ≈ 58 %. (d) Research provides no specific December 2026 patterns or scheduled events for 24–25 …
+   | 3. (42%) (a) The question closes in 3 hours, but the resolution window is 24–25 December (9–10 days away), with a final deadline of 26 December 23:59 UTC. (b) Status quo: Houthi aerial attacks on Saudi Arabia have been near-continuous since July 2026. In the first 10 days of December, injury-producing strikes were reported on 3 days (3, 8, 9 Dec), with 13 injured on 9 Dec alone. No December fatalities yet, but the October airport campaign killed 23. The exchange is intensifying, with heavy strikes reported 8–9 Dec. (c) Base rate: ~30% of early December days saw injury reports. Over a 2-day window, a naive binomial gives ~51% chance of ≥1 injury day. However, the sample is tiny and the conflict is …
+   | 4. (58%) (a) The event window (24–25 Dec) is 9–10 days away; the forecast question closes in ~3 hours, but resolution occurs 26 Dec. (b) Status quo: Houthi aerial attacks on Saudi Arabia have been near‑continuous since July 2026. In the first 10 days of December, injury‑producing strikes were reported on 3 days (3, 8, 9 Dec) – a 30 % daily rate. No December fatalities yet, but October saw a deadly cluster (23 killed). Recent exchange has intensified (133 Saudi strikes on Sanaa in 24 h around 8–9 Dec). (c) Base rate: Assuming independence, two‑day probability of ≥1 casualty day ≈ 1 – (0.7)² = 51 %. Clustering could raise this. (d) Research provides no specific data for 24–25 Dec. The Houthi ceasefire …
+   | 5. (60%) (a) The question asks about 24–25 December 2026 (Saudi time, UTC+3), which is 9–10 days from now. The forecast must be submitted within ~3 hours, but the resolution deadline is 26 December 23:59 UTC. (b) Status quo: Houthi aerial attacks on Saudi Arabia have been near-continuous since the July 2026 ceasefire collapse. In the first 11 days of December, injury-producing strikes were reported on 3 days (3, 8, 9 Dec) — a ~27% daily rate. No December fatalities yet, but October saw a deadly cluster (23 killed). Recent days show sharp escalation: ~133 Saudi strikes on Sanaa and ~68 Houthi attacks in 24-hour periods. (c) Base rate: From the observed December pattern, the chance of at least one …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391570828) (wikipedia, revision of 2026-12-15)
+   | - [S2] [Houthis](https://en.wikipedia.org/w/index.php?oldid=1390764676) (wikipedia, revision of 2026-12-10)
+   | - [S3] [Red Sea crisis](https://en.wikipedia.org/w/index.php?oldid=1388057714) (wikipedia, revision of 2026-11-26)
+   | - [S4] [2025 United States–Houthi ceasefire](https://en.wikipedia.org/w/index.php?oldid=1384301243) (wikipedia, revision of 2026-11-07)
+   | - [S5] [Houthi–Saudi conflict](https://en.wikipedia.org/w/index.php?oldid=1391581799) (wikipedia, revision of 2026-12-15)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_34e80bf31e004f46bb4f", "skipped": 5, "timestamp": "2026-12-15T04:21:57.729867Z"}
+coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 5 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47100/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47101/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47102/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47103/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47104/ already in the shadow ledger
+ledger: run.sqlite (run run_34e80bf31e004f46bb4f)
