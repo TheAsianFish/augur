@@ -1,0 +1,65 @@
+{
+ "cost_usd": 0.0,
+ "failed": 1,
+ "forecast": 1,
+ "listed": 4,
+ "missed": 1,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 114.3,
+   "post_id": 47111,
+   "question_id": 47362,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 26.1,
+   "post_id": 47110,
+   "question_id": 47361,
+   "reason": "only 2 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 4: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 407.6,
+   "status": "failed",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 103.8,
+   "post_id": 47112,
+   "question_id": 47363,
+   "reason": "",
+   "seconds": 396.2,
+   "status": "forecast",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 128.4,
+   "post_id": 47113,
+   "question_id": 47364,
+   "reason": "too little time left (0.5 min before its deadline, under the 4 a forecast needs)",
+   "seconds": null,
+   "status": "missed",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 1
+  },
+  "missed": {
+   "too little time left": 1
+  },
+  "skipped": {
+   "already in the shadow ledger": 1
+  }
+ },
+ "run_id": "run_a7d8692f0d674c4db0d8",
+ "skipped": 1,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
