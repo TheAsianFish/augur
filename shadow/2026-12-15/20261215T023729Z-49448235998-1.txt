@@ -1,0 +1,53 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T02:37:32.718166Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_3b4892d75cc847ccb290", "source": "metaculus:minibench", "timestamp": "2026-12-15T02:37:33.028993Z"}
+shadow tick: 90 question(s) already held in shadow.sqlite
+run run_3b4892d75cc847ccb290 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47349, "reason": "already in the shadow ledger", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:38.617772Z"}
+{"event": "question skipped", "level": "info", "question_id": 47350, "reason": "already in the shadow ledger", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:38.617911Z"}
+{"event": "question skipped", "level": "info", "question_id": 47351, "reason": "already in the shadow ledger", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:38.617958Z"}
+{"event": "question skipped", "level": "info", "question_id": 47352, "reason": "already in the shadow ledger", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:38.618001Z"}
+{"event": "question skipped", "level": "info", "question_id": 47353, "reason": "already in the shadow ledger", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:38.618041Z"}
+{"event": "probe: route answered", "latency_ms": 812, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_3b4892d75cc847ccb290", "timestamp": "2026-12-15T02:37:39.431027Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        812 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will at least 1 inch of snow be on the ground at Missoula Montana Airport on the morning of December 25, 2026?
+   https://www.metaculus.com/questions/47103/ (binary)
+   sources: 4 admitted, 0 rejected; members: 45% | 35% | 42% | 35% | 38%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47354, "source": "api", "probability_yes": 0.38, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 5 independent forecasts (45%, 35%, 42%, 35%, 38%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 02:37 UTC):
+   | 
+   | The four provided sources are Wikipedia articles about a December 2025 storm complex [S1], the city of Missoula [S2], the Inland Northwest region [S3], and December 2025 Pacific Northwest floods [S4]. None contain current weather observations, forecasts, or climatological data for Missoula in December 2026, nor do they reference the NWS CF6 or CLI reports for KMSO that would determine the resolution. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (45%) The question closes in 3 hours but asks about December 25—10 days out. Climatology gives a 56–63% base rate for ≥1″ on Christmas morning at KMSO. However, December 2026 has been exceptionally mild and dry: through December 10 the month averaged 8°F above normal with only 0.6″ of snowfall. A cold front delivered ~3″ of valley snow December 11–14, but a second system December 13–15 is raising snow levels to 4,000–5,000 ft, likely turning precipitation to rain or a wintry mix and melting much of the recent accumulation. Mountain snowpack is only 65% of median and seasonal outlooks project 25% below-normal snowfall. Ten days is ample time for any remaining snow to melt at 3,200 ft if the mild …
+   | 2. (35%) (a) Time left: The Christmas morning observation (12Z Dec 25) is 10 days away; the forecast window closes in 3 hours. (b) Status quo: As of Dec 11, Missoula had only 0.6″ of snowfall all month, temperatures 8°F above normal, and any snow from the Dec 11–14 system faces a Dec 13–15 wintry mix with rising snow levels that will likely erode the pack. (c) Base rate: NOAA 1991–2020 normals give ~56% chance of ≥1″ on Christmas; the last 30 years show 63%, but the last three years (2023–2025) all failed. (d) Research: The mild, dry pattern and below‑normal seasonal outlook (25% less snow) argue for a downward adjustment from climatology. Short‑range models for Dec 24–25 are still unreliable, but …
+   | 3. (42%) The question resolves in ~10 days (Dec 25), but the forecast window closes in ~3 hours. The key uncertainty is the weather pattern Dec 15–25, which is beyond reliable model skill. **Base rate:** NOAA 1991–2020 climatology gives ~56% chance of ≥1″ snow on ground Christmas morning at KMSO; the last 30 years show 63% (19/30), but the last three years (2023–2025) all failed. **Status quo (Dec 11):** December has been exceptionally mild (+8°F) and dry (0.6″ snowfall month-to-date). A cold front Dec 11–14 was forecast to bring ~3″ valley snow, but a second system Dec 13–15 raises snow levels to 4,000–5,000 ft, likely changing snow to rain/mix and melting any cover. Mountain snowpack is 65% of …
+   | 4. (35%) The climatological chance of a white Christmas in Missoula is about 56–63%, but December 2026 has been exceptionally warm and dry through the 10th (only 0.6″ snow, 8°F above normal). A cold front around Dec 10–11 brought a few inches of valley snow, but a second system Dec 13–15 likely raised snow levels to 4,000–5,000 ft, turning valley precipitation to rain or a wintry mix and melting much of the earlier accumulation. Mountain snowpack is only 65% of median, and the seasonal outlook projects ~25% below‑normal snowfall. With 10 days until Christmas, the survival of any existing snow depends on a cold pattern and/or a new storm—both uncertain. Model guidance beyond a week is low‑skill, and …
+   | 5. (38%) (a) The question closes in 3 hours, but the outcome depends on weather over the next 10 days until Christmas morning. (b) Status quo: December 2026 has been exceptionally mild and dry through Dec 10 (34°F avg, +8°F; only 0.6″ snow). A cold front Dec 11–14 was forecast to bring ~3″ valley snow, but a second system Dec 13–15 brings warming, rising snow levels (4,000–5,000 ft), and rain/wintry mix likely melting any new snow. Mountain snowpack is 65% of median; seasonal outlook projects 25% below normal snowfall. (c) Base rate: 1991–2020 normals ~56%; last 30 years 63% (19/30). However, the last three years (2023–2025) all failed — a recent dry streak. (d) Research provided is irrelevant (2025 …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [December 17–20, 2025 North American storm complex](https://en.wikipedia.org/w/index.php?oldid=1391228312) (wikipedia, revision of 2026-12-13)
+   | - [S2] [Missoula, Montana](https://en.wikipedia.org/w/index.php?oldid=1391556979) (wikipedia, revision of 2026-12-15)
+   | - [S3] [Inland Northwest](https://en.wikipedia.org/w/index.php?oldid=1388669732) (wikipedia, revision of 2026-11-29)
+   | - [S4] [2025 Pacific Northwest floods](https://en.wikipedia.org/w/index.php?oldid=1387210855) (wikipedia, revision of 2026-11-23)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_3b4892d75cc847ccb290", "skipped": 5, "timestamp": "2026-12-15T02:39:32.958465Z"}
+coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 5 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47098/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47099/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47100/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47101/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47102/ already in the shadow ledger
+ledger: run.sqlite (run run_3b4892d75cc847ccb290)
