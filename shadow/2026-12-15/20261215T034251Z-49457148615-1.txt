@@ -1,0 +1,53 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T03:42:55.472041Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_6f51438cd688427ca0f3", "source": "metaculus:minibench", "timestamp": "2026-12-15T03:42:55.897098Z"}
+shadow tick: 91 question(s) already held in shadow.sqlite
+run run_6f51438cd688427ca0f3 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47350, "reason": "already in the shadow ledger", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:01.188291Z"}
+{"event": "question skipped", "level": "info", "question_id": 47351, "reason": "already in the shadow ledger", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:01.188448Z"}
+{"event": "question skipped", "level": "info", "question_id": 47352, "reason": "already in the shadow ledger", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:01.188512Z"}
+{"event": "question skipped", "level": "info", "question_id": 47353, "reason": "already in the shadow ledger", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:01.188546Z"}
+{"event": "question skipped", "level": "info", "question_id": 47354, "reason": "already in the shadow ledger", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:01.188573Z"}
+{"event": "probe: route answered", "latency_ms": 1583, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_6f51438cd688427ca0f3", "timestamp": "2026-12-15T03:43:02.771976Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1583 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will measurable rain (≥1.0 mm) be recorded at Tocumen International Airport on 24 December 2026?
+   https://www.metaculus.com/questions/47104/ (binary)
+   sources: 4 admitted, 0 rejected; members: 38% | 48% | 35% | 45% | 35%
+   combined: 38%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47355, "source": "api", "probability_yes": 0.38, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 38%**, the median of 5 independent forecasts (38%, 48%, 35%, 45%, 35%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 03:43 UTC):
+   | 
+   | The provided sources contain little information directly relevant to rainfall at Tocumen International Airport on 24 December 2026. Sources [S1] and [S3] describe San Francisco International Airport and Denver International Airport respectively, which are unrelated to Panama. Source [S4] provides only general background on the El Niño–Southern Oscillation phenomenon. Source [S2] confirms that a "very strong El Niño" (classified as a "Super El Niño") is ongoing as of December 2026, having been declared by the WMO on 2 June 2026. It states this event is "the strongest El Niño on record," expected to peak in December 2026 or January 2027 and likely continue past March 2027 [S2]. However, the source does not discuss regional impacts on Panama, the Pacific slope of the Isthmus, or Tocumen Airport specifically. No source provides: historical December rainfall climatology for Tocumen; IMHPA daily data or forecasts; the LXXXII Central America Climate Forum outlook; December 2026 accumulated rainfall to date; or any short-range model guidance for 24 December 2026. The resolution criteria referencing IMHPA's "Datos Diarios" table and the Aeronáutica Civil fallback are also unaddressed in the sources.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (38%) (a) The question closes in 3 hours, but the target day (24 Dec) is 9 days out. (b) Status quo: December is the transition from rainy to dry season on the Pacific slope; climatology gives measurable rain (~1 mm) on roughly half of December days at Tocumen. (c) Base rate: ~50% from historical December daily frequency. (d) Adjustments: A “very strong” El Niño favors drier conditions on the Pacific slope, and the LXXXII Climate Forum places the probable end of the rainy season for the Metro/Oeste region at 15–25 Dec — squarely around the target date. However, IMHPA notes December accumulations should be near normal on the Pacific slope, the projected end date has been shifting later, and the …
+   | 2. (48%) The question resolves in 9 days (24 Dec). Today is 15 Dec, and the rainy season’s projected end window is 15–25 Dec per the latest climate forum, with the dry season possibly starting a week early due to the strong El Niño. December climatology at Tocumen gives measurable rain on ~50% of days. Recent data (56 mm in 1–10 Dec, heavy rain on 10 Dec, advisory through 12 Dec) show the wet pattern persisting, but the transition is imminent. Tropical convection is patchy, so even a favorable pattern may miss the gauge. **Yes scenario:** The rainy season lingers to the late end of the forecast window; a convective system passes over Tocumen on 24 Dec, yielding ≥1 mm. **No scenario:** The dry season …
+   | 3. (35%) (a) Nine days remain until 24 December 2026; the question closes in three hours but resolution occurs after the target date. (b) Status quo: Panama’s Pacific slope is in the rainy‑season‑to‑dry‑season transition. The LXXXII Central America Climate Forum (23–25 Nov) gives 15–25 Dec as the probable end of the rainy season for the Tocumen area, and IMHPA notes the dry season may start up to a week early. (c) Base rate: December climatology at Tocumen shows measurable rain on ~50 % of days, but by 24 Dec the historical frequency drops to roughly 30–35 % as the dry season typically establishes. (d) Research: A “very strong” El Niño persists, but IMHPA expects near‑normal December totals on the …
+   | 4. (45%) (a) Time left: 9 days until 24 Dec 2026; the question closes in 3 hours, so no new model data will arrive. (b) Status quo: December is the transition from rainy to dry season. Tocumen averages measurable rain on ~½ of December days, but frequency drops late in the month. The latest climate forum (LXXXII) puts the probable end of the rainy season at 15–25 Dec, squarely around the target date. (c) Base rate: Historical December rain-day frequency ≈ 50 %; for 24 Dec specifically, a reasonable climatological prior is 40–45 %. (d) Research adjustments: • 2026 is a “very strong” El Niño, but IMHPA states the dry season will start at “usual” dates, possibly a week early on the Pacific slope. • …
+   | 5. (35%) (a) The event day (24 Dec) is 9 days away; the market closes in 3 hours. (b) Status quo: Panama is in its rainy‑to‑dry transition. Tocumen saw 56 mm in the first 10 days of December (wet), but the LXXXII Climate Forum (23–25 Nov) places the probable end of the rainy season for the airport’s region at 15–25 Dec. IMHPA notes the dry season starts at “usual” dates, possibly a week early on the Pacific slope. (c) Base rate: December averages measurable rain on ~50 % of days, but frequency declines sharply in the last week. A late‑December day likely has a 30–35 % climatological chance. (d) Research: The 2026 “very strong” El Niño is expected to give normal December totals on the Pacific slope, …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [San Francisco International Airport](https://en.wikipedia.org/w/index.php?oldid=1391586193) (wikipedia, revision of 2026-12-15)
+   | - [S2] [2026–2027 El Niño event](https://en.wikipedia.org/w/index.php?oldid=1391430748) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Denver International Airport](https://en.wikipedia.org/w/index.php?oldid=1391264772) (wikipedia, revision of 2026-12-13)
+   | - [S4] [El Niño–Southern Oscillation](https://en.wikipedia.org/w/index.php?oldid=1391198868) (wikipedia, revision of 2026-12-12)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_6f51438cd688427ca0f3", "skipped": 5, "timestamp": "2026-12-15T03:45:41.643523Z"}
+coverage: 6 listed; 1 forecast in time (0 submitted), 0 missed, 5 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47099/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47100/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47101/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47102/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47103/ already in the shadow ledger
+ledger: run.sqlite (run run_6f51438cd688427ca0f3)
