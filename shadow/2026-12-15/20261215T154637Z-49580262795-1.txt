@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T15:46:41.660879Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_d5855ac4f58f49fb8f93", "source": "metaculus:minibench", "timestamp": "2026-12-15T15:46:42.001258Z"}
+shadow tick: 104 question(s) already held in shadow.sqlite
+run run_d5855ac4f58f49fb8f93 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47368, "reason": "already in the shadow ledger", "run_id": "run_d5855ac4f58f49fb8f93", "timestamp": "2026-12-15T15:46:43.281141Z"}
+{"event": "probe: route answered", "latency_ms": 1268, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_d5855ac4f58f49fb8f93", "timestamp": "2026-12-15T15:46:44.549996Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1268 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the last JINSA Iran War Update published on or before 25 December 2026 report at least 800 Iranian missiles and drones launched since 7 July 2026?
+   https://www.metaculus.com/questions/47118/ (binary)
+   sources: 5 admitted, 0 rejected; members: 70% | 70% | 55% | 45% | 55%
+   combined: 55%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47369, "source": "api", "probability_yes": 0.55, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 55%**, the median of 5 independent forecasts (70%, 70%, 55%, 45%, 55%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 15:46 UTC):
+   | 
+   | The provided sources do not contain the JINSA “Iran War Update” data needed to assess the cumulative missile and drone count. [S1] discusses U.S.–Israel military aid history. [S2] details Iranian strikes on Kuwait in February–March 2026. [S3] and [S5] give an overview and timeline of the 2026 Iran war through mid‑2026, ending with the 8 July ceasefire collapse. [S4] is a biography of Dick Cheney. None of the sources report JINSA’s published figures, the most recent of which (per the question background) was “At least 749” as of 11 December 2026. Therefore, the sources say little that is relevant to the resolution of this question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (70%) (a) Time left: ~10 days until the last JINSA update on/before 25 Dec (likely published 23–24 Dec, covering data through ~22 Dec). (b) Status quo: 749 as of 11 Dec; recent pace ~3.5–5/day (4.4/day 2–11 Dec, but only 1.5/day in the last 2‑day window). At 4/day for 11 days → +44 → 793; at 4.4/day → +48 → 797. Both fall just short of 800, but upward revisions are common. (c) Base rate: Every update window in the past month has shown an increase; only one 2‑day window added ≤3. (d) Research movers: Diplomacy stalled but live; Trump “not looking” for a deal yet also seeing “no need for military action.” Israeli cabinet preparing possible strike on Iran—escalation would spike launches; a ceasefire …
+   | 2. (70%) (a) Time left: ~10 days until 25 Dec; the last JINSA update will likely be published 23–25 Dec, covering launches through ~22–24 Dec. (b) Status quo: as of 11 Dec the count was 749; recent pace ~4.4/day (2–11 Dec). At that rate, 12–14 more days add ~53–62 launches, reaching 802–811. (c) Base rate: over the prior 39 days (2 Nov–11 Dec) the average was ~3.6/day; the recent acceleration makes 4.4/day a better short‑term anchor. (d) Research: diplomacy stalled (Iran’s ceasefire draft unanswered, Trump “not looking” for a deal). Israeli PM Eisenkot’s cabinet is preparing possible strikes on Iran – an escalation would sharply boost launches; a ceasefire would cut them. Lumpy daily counts (e.g., …
+   | 3. (55%) The question resolves in ~2 hours, but the relevant JINSA update will be the last one published on or before 25 Dec. As of 11 Dec the count was 749. Over the prior three weeks the pace averaged ~4.4 launches/day, implying ~50‑55 more by ~23 Dec (when the final pre‑25 Dec update would likely cut off), which would just cross 800. However, the most recent two‑day window added only 3 (1.5/day), suggesting a slowdown. Diplomacy is stalled but live; a ceasefire would cut launches sharply, while an Israeli escalation would spike them. The status quo of low‑intensity exchange favors a modest continuation, but the recent deceleration and ceasefire risk weigh against reaching 800.
+   | 4. (45%) (a) Time left: ~10 days until 25 Dec; the last JINSA update before that deadline will likely cover a period ending 23–24 Dec, giving roughly 12–13 days of additional launches from the 11 Dec reading (749). (b) Status quo: low‑intensity, multi‑front conflict with a recent launch rate of ~4.4/day (2–11 Dec), though the last two‑day window added only 3 (1.5/day). Diplomacy is stalled but alive; Israeli escalation risk exists but Trump has downplayed immediate military action. (c) Base rate: over the prior 6 weeks the cumulative count has risen in every update window, averaging ~3.5–5 launches/day. At 4.4/day for 12 days → +53 (≈802); at 3/day → +36 (≈785); at 5/day → +60 (≈809). (d) Research: …
+   | 5. (55%) (a) The question resolves when the last JINSA Iran War Update published on or before 25 Dec 2026 appears – likely within the next 10 days. (b) Status quo: the US–Iran exchange continues at the recent ~4.4 launches/day (7‑day average). Over ~11‑12 days to the final update’s cutoff, that adds ~48‑53, lifting the 749 count to 797‑802 – a narrow margin. (c) Base rate: every update window in the past month has shown an increase; three‑week average is 3.6/day, two‑week average 5.2/day. Comparable prolonged missile exchanges (e.g., Yemen, Iran‑Iraq) show daily rates persisting for weeks but with high variability. (d) Research: diplomacy is stalled (Iran’s ceasefire draft unanswered, Trump “not …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Israel–United States military relations](https://en.wikipedia.org/w/index.php?oldid=1389706550) (wikipedia, revision of 2026-12-05)
+   | - [S2] [Kuwait in the 2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391474237) (wikipedia, revision of 2026-12-14)
+   | - [S3] [2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391691713) (wikipedia, revision of 2026-12-15)
+   | - [S4] [Dick Cheney](https://en.wikipedia.org/w/index.php?oldid=1389876055) (wikipedia, revision of 2026-12-06)
+   | - [S5] [Timeline of the 2026 Iran war](https://en.wikipedia.org/w/index.php?oldid=1391617016) (wikipedia, revision of 2026-12-15)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_d5855ac4f58f49fb8f93", "skipped": 1, "timestamp": "2026-12-15T15:48:01.450016Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47117/ already in the shadow ledger
+ledger: run.sqlite (run run_d5855ac4f58f49fb8f93)
