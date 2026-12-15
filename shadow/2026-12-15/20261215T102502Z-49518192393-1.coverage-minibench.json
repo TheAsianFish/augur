@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.0,
+ "failed": 2,
+ "forecast": 1,
+ "listed": 4,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 29.4,
+   "post_id": 47109,
+   "question_id": 47360,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 74.0,
+   "post_id": 47110,
+   "question_id": 47361,
+   "reason": "only 2 of 5 forecasters answered (need 3): member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 355.8,
+   "status": "failed",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": 151.9,
+   "post_id": 47111,
+   "question_id": 47362,
+   "reason": "",
+   "seconds": 199.7,
+   "status": "forecast",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 150.7,
+   "post_id": 47112,
+   "question_id": 47363,
+   "reason": "only 2 of 5 forecasters answered (need 3): 3 of 5 draws stopped at the question's deadline",
+   "seconds": 250.2,
+   "status": "failed",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 2
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 1
+  }
+ },
+ "run_id": "run_b25b2f2488ac40a98529",
+ "skipped": 1,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
