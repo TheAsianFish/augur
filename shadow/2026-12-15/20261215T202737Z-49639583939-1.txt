@@ -1,0 +1,46 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T20:27:41.012691Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_2321b8f654fa4b548ee8", "source": "metaculus:minibench", "timestamp": "2026-12-15T20:27:41.290132Z"}
+shadow tick: 106 question(s) already held in shadow.sqlite
+run run_2321b8f654fa4b548ee8 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47370, "reason": "already in the shadow ledger", "run_id": "run_2321b8f654fa4b548ee8", "timestamp": "2026-12-15T20:27:42.460413Z"}
+{"event": "probe: route answered", "latency_ms": 1496, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_2321b8f654fa4b548ee8", "timestamp": "2026-12-15T20:27:43.957469Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1496 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will any of the five major Prairie airports record at least 2 cm of snowfall on December 25, 2026?
+   https://www.metaculus.com/questions/47120/ (binary)
+   sources: 5 admitted, 0 rejected; members: 10% | 18% | 20% | 20% | 22%
+   combined: 20%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47371, "source": "api", "probability_yes": 0.2, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 20%**, the median of 5 independent forecasts (10%, 18%, 20%, 20%, 22%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 20:27 UTC):
+   | 
+   | The provided sources offer only general climatological context, not a specific forecast for December 25, 2026 at the five Prairie airports. Source S1 describes the 2025–26 North American winter as featuring “record warmth and lack of wintry precipitation” across the western half of the continent, with “persistent ridging of high pressure, above‑average temperatures and unfavorable storm tracks” leading to “one of the worst snowpack seasons” in the Rocky Mountains region [S1]. This pattern suggests a reduced likelihood of significant snowfall events on the Prairies during the season. Source S5 notes that Pineapple Express events bring warm, moist air to the Pacific coast and often produce Chinook winds over the inland prairies, which tend to melt snow rather than add to it [S5]. Neither source provides a weather forecast for December 25, 2026, nor any observation data for the five ECCC stations (Calgary, Edmonton, Saskatoon, Regina, Winnipeg) on that date. The background information supplied with the question indicates that as of December 11 the Prairies had been unusually mild and dry, with a storm expected around December 11‑13, but that storm’s impact on Christmas Day is not addressed in the sources. In summary, the sources say little that directly bears on whether any of the five airports will record ≥2 cm of new snowfall on December 25, 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (10%) (a) Time left: The event date (25 Dec 2026) is 10 days away; the question closes in 3 hours (15 Dec 23:03 UTC), locking in the forecast before any skillful 10-day model guidance is available. (b) Status quo: As of 11 Dec the Prairies were “unusually mild and dry” with only trace snow cover; a mid-Dec storm has passed. The seasonal pattern per S1 shows “persistent ridging… above-average temperatures and unfavorable storm tracks” producing “one of the worst snowpack seasons.” (c) Base rate: Climatology gives ~2–3.6 days per December with ≥2 cm snow at each airport. For a random December day, the chance at least one of the five stations records ≥2 cm is roughly 15–20% (stations are correlated, …
+   | 2. (18%) (a) Time left: The question closes in 3 hours (2026-12-15 23:03 UTC), but the target day (2026-12-25) is 10 days away. No observational data for that day exists yet. (b) Status quo: A persistent ridge has dominated the 2025‑26 winter, producing record warmth and dry conditions across the Prairies. As of 11 Dec, snowpack was far below normal and temperatures were anomalously high. (c) Base rate: Climatologically, a given Prairie airport sees ≥2 cm snow on ~8‑12% of December days. With five independent stations, the unconditional probability that at least one records ≥2 cm on a random December day is roughly 35‑40%. (d) Research adjustment: Sources S1 and S5 describe a season‑long pattern of …
+   | 3. (20%) **Step-by-step reasoning** 1. **Time left**: 10 days until 25 December 2026; the forecast window is short enough that the current large-scale pattern (persistent ridging, unusual warmth and dryness) still carries weight, but a pattern change is possible. 2. **Status quo**: As of 11 December the Prairies were exceptionally mild and dry (e.g., Calgary 11.5 °C on 10 Dec, snow depths far below normal). The 2025‑26 winter is described as having “record warmth and lack of wintry precipitation” with “persistent ridging” and “unfavorable storm tracks” [S1]. This pattern suppresses snowfall. 3. **Base rate (climatology)**: - Average December days with ≥2 cm snowfall per station: ~2–4 days (derived …
+   | 4. (20%) (a) Time left: The forecast target is 10 days away (Dec 25), but the prediction market closes in 3 hours. (b) Status quo: As of Dec 11 the Prairies have been unusually mild and dry with persistent ridging; snowpack is well below normal. (c) Base rate: Climatology gives ~7–12% chance per airport of ≥2 cm snowfall on a random December day. For five airports, the unconditional probability that at least one records ≥2 cm is roughly 35–40%. (d) Research adjustment: Sources describe a “record warmth” winter with persistent high pressure and unfavorable storm tracks, which strongly suppresses snowfall. This pattern is expected to continue, cutting the climatological chance roughly in half. (e) …
+   | 5. (22%) (a) Time left: The question closes in 3 hours, but the target day (25 Dec 2026) is 10 days away; resolution will come from ECCC data published ~26 Dec. (b) Status quo: As of 11 Dec the Prairies have been unusually mild and dry with below‑normal snowpack; no forecast yet exists for Christmas Day. (c) Base rate: Climatology shows ~2–3.6 days per December with ≥2 cm snowfall at each airport (≈7–12 % per day per station). For five correlated stations, the chance that at least one records ≥2 cm on a random December day is roughly 30–40 %. (d) Research adjustment: Sources S1 and S5 describe a 2025‑26 winter dominated by persistent ridging, record warmth, and Chinook‑type melting—patterns that …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2025–26 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391345223) (wikipedia, revision of 2026-12-13)
+   | - [S2] [Saskatoon](https://en.wikipedia.org/w/index.php?oldid=1391484502) (wikipedia, revision of 2026-12-14)
+   | - [S3] [Cold wave](https://en.wikipedia.org/w/index.php?oldid=1390642700) (wikipedia, revision of 2026-12-10)
+   | - [S4] [Saskatchewan Roughriders](https://en.wikipedia.org/w/index.php?oldid=1388639372) (wikipedia, revision of 2026-11-29)
+   | - [S5] [Pineapple Express](https://en.wikipedia.org/w/index.php?oldid=1383436284) (wikipedia, revision of 2026-11-02)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_2321b8f654fa4b548ee8", "skipped": 1, "timestamp": "2026-12-15T20:30:48.595077Z"}
+coverage: 2 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47119/ already in the shadow ledger
+ledger: run.sqlite (run run_2321b8f654fa4b548ee8)
