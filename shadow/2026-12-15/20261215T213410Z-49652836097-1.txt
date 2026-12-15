@@ -1,0 +1,51 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T21:34:14.733505Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_c80d143bf16049ca8014", "source": "metaculus:minibench", "timestamp": "2026-12-15T21:34:15.100262Z"}
+shadow tick: 107 question(s) already held in shadow.sqlite
+run run_c80d143bf16049ca8014 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47370, "reason": "already in the shadow ledger", "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:34:17.388137Z"}
+{"event": "question skipped", "level": "info", "question_id": 47371, "reason": "already in the shadow ledger", "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:34:17.388309Z"}
+{"event": "probe: route answered", "latency_ms": 1095, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:34:18.484234Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1095 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 0, "outcome": "exhausted", "question_id": 47372, "reason": "empty", "role": "forecaster", "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:36:25.641526Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 0, "question_id": 47372, "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:36:25.642451Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47372, "reason": "empty", "role": "forecaster", "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:37:26.381635Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47372, "run_id": "run_c80d143bf16049ca8014", "timestamp": "2026-12-15T21:37:26.382309Z"}
+
+== How many distinct organizations will be represented among the top 5 models in OpenRouter's daily token rankings for December 25, 2026?
+   https://www.metaculus.com/questions/47121/ (discrete)
+   sources: 6 admitted, 0 rejected; members: median 4 orgs (80% between 3 and 5) | median 4 orgs (80% between 3 and 5) | median 4 orgs (80% between 3 and 5)
+   combined: median 4 orgs (80% between 3 and 5)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47372, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0165349129, 0.0526980254, 0.2, 0.75, 1.0]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 4 orgs (80% between 3 and 5)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 21:34 UTC):
+   | 
+   | The numbered sources provided (S1–S6) are Wikipedia articles about ChatGPT, Seychelles, OpenRouter, DeepSeek, Stanford University, and a list of large language models. None of these sources contain data on OpenRouter’s daily token rankings for December 25, 2026, or any recent daily top‑5 leaderboard. The sources describe the platforms and models in general terms but do not report the specific rankings, token shares, or author slugs needed to determine how many distinct organizations will appear in the top 5 on that date. Therefore, the sources say little that is relevant to resolving the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 2. (median 4 orgs (80% between 3 and 5)) The question resolves in 10 days (Dec 25 data published ~Dec 26), but the forecast must be submitted in 3 hours. Current Dec 10 data shows 4 distinct orgs in the daily top 5 (DeepSeek×2, Meta, Anthropic, Z.ai), with DeepSeek's second variant at 5.13% barely ahead of 5th place at 4.94%. DeepSeek's share is declining (−37% WoW), while Meta's new free model surged to #2 in two days. OpenAI/Google have large aggregate share but fragmented across models. Over 10 days, the thin margin could break either way: DeepSeek's second variant may drop out (→5 orgs), or another org could place two models (→3 orgs). Holiday traffic may add volatility. Most likely the current 4-org pattern persists, but the …
+   | 3. (median 4 orgs (80% between 3 and 5)) The target date (2026-12-25) is 10 days away, but the forecast must be submitted within 3 hours. Current daily top‑5 (2026-12-10) shows four organizations: DeepSeek (two variants), Meta, Anthropic, Z.ai. DeepSeek’s second variant leads the 5th spot by only 0.19 pp (5.13% vs 4.94%), and DeepSeek’s overall traffic fell ~37% week‑over‑week. Meta’s new free model is rising rapidly (+6.2 pp WoW). OpenAI and Google have large aggregate shares but no single model in the daily top‑5; the weekly board already includes OpenAI’s GPT‑6 Luna at #5. If trends hold, DeepSeek likely retains two spots → 4 orgs (most probable). A modest continued decline could push DeepSeek’s second variant out, letting …
+   | 4. (median 4 orgs (80% between 3 and 5)) The target date (2026-12-25) is 10 days away. Current data (2026-12-10) shows 4 distinct orgs in the daily top 5: DeepSeek (two variants), Meta, Anthropic, Z.ai. The margin is razor-thin—DeepSeek’s #2 variant holds 5.13% vs. 4.94% for #5. DeepSeek’s share is declining (~37% WoW on 7-day board) but still ~31% daily. Meta’s free Muse Ember surged to #2 in two days. OpenAI/Google have large aggregate share but no single model in the top 5. In 10 days, the most likely outcome is persistence of the current 4-org structure. A slip of DeepSeek’s second variant would yield 5 orgs; a second model from Meta/Anthropic/Z.ai breaking in would yield 3 orgs. Major restructuring to 2 or 1 org is …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [ChatGPT](https://en.wikipedia.org/w/index.php?oldid=1391588361) (wikipedia, revision of 2026-12-15)
+   | - [S2] [Seychelles](https://en.wikipedia.org/w/index.php?oldid=1390980524) (wikipedia, revision of 2026-12-11)
+   | - [S3] [OpenRouter](https://en.wikipedia.org/w/index.php?oldid=1391023659) (wikipedia, revision of 2026-12-11)
+   | - [S4] [DeepSeek (AI)](https://en.wikipedia.org/w/index.php?oldid=1391673579) (wikipedia, revision of 2026-12-15)
+   | - [S5] [Stanford University](https://en.wikipedia.org/w/index.php?oldid=1391555702) (wikipedia, revision of 2026-12-15)
+   | - [S6] [List of large language models](https://en.wikipedia.org/w/index.php?oldid=1391697645) (wikipedia, revision of 2026-12-15)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_c80d143bf16049ca8014", "skipped": 2, "timestamp": "2026-12-15T21:37:26.388616Z"}
+coverage: 3 listed; 1 forecast in time (0 submitted), 0 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47119/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47120/ already in the shadow ledger
+ledger: run.sqlite (run run_c80d143bf16049ca8014)
