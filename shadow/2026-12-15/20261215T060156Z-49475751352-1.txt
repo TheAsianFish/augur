@@ -1,0 +1,50 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T06:01:58.910366Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_ae39baf0afac48189440", "source": "metaculus:minibench", "timestamp": "2026-12-15T06:01:59.044467Z"}
+shadow tick: 95 question(s) already held in shadow.sqlite
+run run_ae39baf0afac48189440 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47355, "reason": "already in the shadow ledger", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:02:03.189065Z"}
+{"event": "question skipped", "level": "info", "question_id": 47356, "reason": "already in the shadow ledger", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:02:03.189217Z"}
+{"event": "question skipped", "level": "info", "question_id": 47357, "reason": "already in the shadow ledger", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:02:03.189282Z"}
+{"event": "question skipped", "level": "info", "question_id": 47358, "reason": "already in the shadow ledger", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:02:03.189326Z"}
+{"event": "probe: route answered", "latency_ms": 1061, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:02:04.250613Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1061 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 3, "outcome": "exhausted", "question_id": 47359, "reason": "empty", "role": "forecaster", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:03:48.547413Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 3, "question_id": 47359, "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:03:48.548071Z"}
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 4, "outcome": "exhausted", "question_id": 47359, "reason": "empty", "role": "forecaster", "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:04:44.747813Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 4, "question_id": 47359, "run_id": "run_ae39baf0afac48189440", "timestamp": "2026-12-15T06:04:44.748297Z"}
+
+== How many Sheveluch volcanic ash advisories will Tokyo VAAC itself issue between 00:00 UTC on 24 December and 23:59 UTC on 25 December 2026?
+   https://www.metaculus.com/questions/47108/ (discrete)
+   sources: 1 admitted, 0 rejected; members: median 2 advisories (80% between 0 and 6) | median 3 advisories (80% between 0 and 7) | median 3 advisories (80% between 0 and 10.0)
+   combined: median 2 advisories (80% between 0 and 8)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47359, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.1987567331, 0.3645304899, 0.5303042468, 0.6464283606, 0.7322596866, 0.7960439689, 0.8506325716, 0.8932812435, 0.9209630811, 0.9422560048, 0.9592355767, 0.9711903359, 0.9794522487, 0.9852249337, 0.9893091207, 0.992196663, 0.9941813465, 0.9955971477, 0.9967061049, 0.99759519 …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 2 advisories (80% between 0 and 8)**, the average of the CDFs of 3 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 2 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 06:02 UTC):
+   | 
+   | The provided source [S1] concerns Klyuchevskaya Sopka, a different Kamchatka volcano, and contains only historical eruption information up to 2013. It does not mention Sheveluch, Tokyo VAAC, volcanic ash advisories, or any events in December 2026. The sources therefore say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 2 advisories (80% between 0 and 6)) The forecast period (24–25 Dec) is 9 days away. The last Tokyo-originated advisory (2026/407, 10 Dec 16:46Z) explicitly stated “NXT ADVISORY: NO FURTHER ADVISORIES” and handed responsibility to Anchorage. Since then only Anchorage-relayed entries have appeared (through 11 Dec), suggesting the current eruptive pause may persist. However, KVERT maintains ORANGE with explosions up to 12 km possible “at any time.” Recent active days produced 2–3 Tokyo advisories; quiet days produced 0. Two-day totals: 0 if pause continues, 2–3 if one active day, 4–6 if both days active. Weighting toward the recent lull but acknowledging persistent unrest.
+   | 2. (median 3 advisories (80% between 0 and 7)) The forecast period (24–25 Dec 2026) is 9–10 days out. Sheveluch has been in sustained explosive-extrusive eruption with KVERT’s ORANGE code (ash to 12 km possible “at any time”). Recent pattern: ~2–3 Tokyo-originated advisories on active days, zero on quiet days; ~5 of 8 early-December days were active. Over two days, a baseline expectation is 2–4 advisories, but volcanic activity is highly unpredictable at this range. Low scenario: eruption pauses or ash drifts only into Anchorage FIR → 0–1 advisories. High scenario: a sequence of discrete explosions each generating a new advisory → 6–8 over two days.
+   | 3. (median 3 advisories (80% between 0 and 10.0)) The volcano has been in sustained eruption with ORANGE aviation code, but Tokyo-originated advisories have been intermittent: 2–3 per active day in early December, with several zero-advisory days when ash drifted to Anchorage’s area. The 24–25 December window is 9 days away; activity could wax, wane, or shift to Anchorage responsibility. A quiet spell could yield 0–1 advisories; continued moderate activity suggests 2–4 per day (4–8 total); a vigorous phase could push daily counts higher. Wide intervals reflect the large uncertainty.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Klyuchevskaya Sopka](https://en.wikipedia.org/w/index.php?oldid=1385109406) (wikipedia, revision of 2026-11-11)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_ae39baf0afac48189440", "skipped": 4, "timestamp": "2026-12-15T06:04:44.752886Z"}
+coverage: 5 listed; 1 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47104/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47105/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47106/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47107/ already in the shadow ledger
+ledger: run.sqlite (run run_ae39baf0afac48189440)
