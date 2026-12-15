@@ -1,0 +1,102 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T12:35:24.351474Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_92370fc954e7439c8cdc", "source": "metaculus:minibench", "timestamp": "2026-12-15T12:35:24.575315Z"}
+shadow tick: 99 question(s) already held in shadow.sqlite
+run run_92370fc954e7439c8cdc (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47362, "reason": "already in the shadow ledger", "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:35:29.692280Z"}
+{"event": "question skipped", "level": "info", "question_id": 47363, "reason": "already in the shadow ledger", "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:35:29.692420Z"}
+{"event": "probe: route answered", "latency_ms": 6960, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:35:36.653484Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       6960 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47364, "reason": "empty", "role": "forecaster", "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:39:15.653153Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47364, "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:39:15.653745Z"}
+
+== How many points will LeBron James score in the 76ers at Lakers game on December 25, 2026?
+   https://www.metaculus.com/questions/47113/ (discrete)
+   sources: 2 admitted, 0 rejected; members: median 18.0 points (80% between 8 and 28.0) | median 18.0 points (80% between 8 and 32.0) | median 18.0 points (80% between 6 and 31.0) | median 18.0 points (80% between 8 and 31.0)
+   combined: median 18.0 points (80% between 8 and 30.0)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47364, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0, 0.0160408632, 0.0208258665, 0.027060524, 0.0351924131, 0.0458104136, 0.0596904492, 0.0776527304, 0.0996618883, 0.1260416667, 0.153125, 0.18125, 0.21125, 0.2483333333, 0.2916666667, 0.335, 0.3783333333, 0.425, 0.475, 0.525, 0.575, 0.61875, 0.65625, 0.69375, 0.73125, 0.765625, …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 18.0 points (80% between 8 and 30.0)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 12:35 UTC):
+   | 
+   | The provided sources (S1 and S2) are Wikipedia articles about the 2015–16 Cleveland Cavaliers season and the 2011–12 Miami Heat season. They contain no information about the 2026–27 NBA season, the Philadelphia 76ers vs. Los Angeles Lakers game scheduled for December 25, 2026, or LeBron James’s current statistics, health, or recent game logs. The sources are entirely historical and irrelevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 18.0 points (80% between 8 and 28.0)) (a) The game is in 10 days (Dec 25); the question closes in 1 hour but resolves after the game. (b) LeBron’s recent 8-game scoring average is ~20.9 PPG (range 12–28), with 32.8 MPG and 60.5% TS. He’s healthy since Dec 2, no back-to-back, and the emotional return to LA vs. his son could lift effort. Philadelphia’s offense runs through Maxey (24.7) and Embiid (19.9), capping LeBron’s usage. (c) No public betting line or expert projection yet; his season average (18.1) and Christmas career norm (26.3 in 20 games, but “close to career norm”) suggest a mean near 19–20. (d) Low scenario: back flare-up or blowout limits him to <15 min → 0–6 pts. High scenario: vintage Christmas performance + …
+   | 2. (median 18.0 points (80% between 8 and 32.0)) The game is 10 days away (Dec 25). LeBron (41, turning 42 Dec 30) has played 18 of 24 games, averaging 18.1 PPG in 32.8 MPG with 51.5% FG. He’s been available since Dec 2 after four back-related DNPs. Recent scoring: 28, 12, 20, 21, 25 (last five played). The 76ers (18-6) host Houston Dec 23 then fly to LA—no back-to-back. Christmas Day career average is 26.3 PPG over 20 games, but the background notes this is “close to his career norm rather than spectacular.” Maxey (24.7) and Embiid (19.9) lead scoring; LeBron runs the offense. Emotional return to LA and first matchup vs. son Bronny could elevate focus, but minutes remain managed. Baseline expectation: 18–22 points. Low tail: …
+   | 4. (median 18.0 points (80% between 6 and 31.0)) (a) The game is 10 days away (Dec 25), but the forecast closes in 1 hour. LeBron (41, turning 42 Dec 30) has played 3 straight games since Dec 2 back issue, averaging 20.0 PPG in that span (20, 28, 12). Season average: 18.1 PPG in 32.8 MPG. (b) Current trend suggests ~18–20 points if he plays; 5–10% chance of DNP (0 points) given recent injury management. (c) No public expert/market lines yet; historical Christmas avg (26.3 PPG) is inflated by prime years and small sample. (d) Low: back flares → DNP or <10 min (0–5 pts). High: emotional return vs. son + Lakers weak perimeter D → vintage 30+ point game.
+   | 5. (median 18.0 points (80% between 8 and 31.0)) (a) The game is 10 days away (Dec 25). The question closes in 1 hour, but the forecast concerns the game outcome. (b) Current trend: 18.1 PPG season average, recent 4-game average 20.3 PPG with high variance (12–28). Managed minutes (32.8 MPG), third scoring option behind Maxey/Embiid. (c) No market/expert consensus provided; historical Christmas average 26.3 PPG but as primary option in prime. (d) Low: aggravation of back/sciatica leads to DNP (0 pts) or limited minutes (<10 pts). High: emotional return to LA vs. son Bronny spurs vintage performance (35+ pts).
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2015–16 Cleveland Cavaliers season](https://en.wikipedia.org/w/index.php?oldid=1389050720) (wikipedia, revision of 2026-12-01)
+   | - [S2] [2011–12 Miami Heat season](https://en.wikipedia.org/w/index.php?oldid=1365136857) (wikipedia, revision of 2026-07-20)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will the 850 hPa temperature at Pratica di Mare (central Italy) be below 0 °C at 12:00 UTC on 25 December 2026?
+   https://www.metaculus.com/questions/47114/ (binary)
+   sources: 1 admitted, 0 rejected; members: 25% | 32% | 30% | 25% | 32%
+   combined: 30%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47365, "source": "api", "probability_yes": 0.3, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 30%**, the median of 5 independent forecasts (25%, 32%, 30%, 25%, 32%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 12:39 UTC):
+   | 
+   | The only numbered source provided is [S1], a Wikipedia article about Hamburg, Germany. This source contains no information about Pratica di Mare, Italian radiosonde data, 850 hPa temperatures, or weather forecasts for central Italy in December 2026. The sources say little that is relevant to the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (25%) (a) Time left: 10 days until the target observation (25 Dec 12 UTC). The forecast window is at the edge of medium-range skill. (b) Status quo: As of 11 Dec, the 850 hPa temperature has not turned notably cold; recent Apennine minima reflect radiative cooling, not a deep cold pool. (c) Base rate: Late-December 850 hPa temperatures at Pratica di Mare most commonly fall in the 0 to +5 °C range; genuine cold outbreaks (< 0 °C) occur roughly 25–30 % of years. (d) Research adjustment: Models are sharply split. The dominant guidance (ECMWF, consensus) favors a strong subtropical ridge with high freezing levels—mild outcome. A minority of GFS runs show an Arctic outbreak, but these are outliers. …
+   | 2. (32%) (a) Time left: 10 days until the target sounding (25 Dec 12 UTC). The question closes in 2 hours, but the event is 10 days out. (b) Status quo: As of mid-December, the 850 hPa temperature over central Italy has not turned notably cold; recent low temperatures in Apennine basins are attributed to radiative cooling, not a deep cold pool aloft. The dominant scenario a week ago favored a strong subtropical ridge with a high freezing level. (c) Base rate: Late-December 850 hPa temperatures at Pratica di Mare typically range from −8 °C (cold outbreaks) to +10 °C (subtropical ridges), with 0 to +5 °C most common. Historically, the chance of a sub-zero 850 hPa value on 25 Dec is roughly 30–35%. (d) …
+   | 3. (30%) (a) Time left: 10 days until 25 Dec 2026 12:00 UTC; question closes in 2 hours but the event is 10 days out. (b) Status quo: 850 hPa temperature at Pratica di Mare is not yet notably cold; recent extreme lows were radiative, not deep cold pools. The dominant medium-range scenario is a strong subtropical ridge with high freezing level and no cold outbreak. (c) Base rate: Late-December 850 hPa temps at this station typically range -8 °C to +10 °C, with 0–5 °C most common. Genuine cold outbreaks (below 0 °C) occur but are less frequent than mild/warm regimes; rough climatological probability ~30-35 %. (d) Research adjustment: Models disagree sharply—GFS shows Arctic air, ECMWF and consensus …
+   | 4. (25%) (a) The target sounding is 10 days away (25 Dec 12 UTC); the question closes in 2 hours, but the weather outcome is still in the medium range. (b) Status quo: as of 11 Dec the airmass over central Italy is not deeply cold at 850 hPa; recent lows are radiative, not advective. (c) Base rate: late-Dec 850 hPa temps at Pratica di Mare run −8 °C to +10 °C; 0 to +5 °C is the modal band. Genuine cold outbreaks (≤0 °C) occur roughly 20–30 % of years. (d) Model guidance: GFS hints at an Arctic plunge, but the dominant scenario (ECMWF/consensus) favors a strong subtropical ridge with high freezing levels and no sustained cold pool. Ten-day skill for such pattern flips is low; the consensus mild …
+   | 5. (32%) The target date is 10 days away; medium-range model skill for a specific 850 hPa temperature threshold is low. Climatology for late December at Pratica di Mare shows 850 hPa temperatures typically between −8 °C and +10 °C, with 0 °C to +5 °C most frequent – a rough base rate of ~35 % for sub‑zero values. Current guidance is split: GFS hints at an Arctic outbreak, but the dominant scenario is a subtropical ridge with mild air, and ECMWF favors maritime subpolar air with large swings. Recent soundings show no deep cold pool aloft, and the one local winter‑turn forecast suggests any cold may ease by 25 December. Weighting the status‑quo mild ridge and the high uncertainty, I nudge the base …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Hamburg](https://en.wikipedia.org/w/index.php?oldid=1391628763) (wikipedia, revision of 2026-12-15)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"event": "model switch", "from_route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "level": "warning", "member": 2, "outcome": "exhausted", "question_id": 47366, "reason": "empty", "role": "forecaster", "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:46:23.475009Z", "to_route": null}
+{"error": "no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later", "event": "forecaster failed", "level": "warning", "member": 2, "question_id": 47366, "run_id": "run_92370fc954e7439c8cdc", "timestamp": "2026-12-15T12:46:23.475612Z"}
+
+== How many cumulative laboratory-confirmed Nipah cases will Telangana have reported as of December 26, 2026?
+   https://www.metaculus.com/questions/47115/ (discrete)
+   sources: 3 admitted, 0 rejected; members: median 6 cases (80% between 6 and 8) | median 6 cases (80% between 6 and 8) | median 6 cases (80% between 6 and 8) | median 8 cases (80% between 6 and 12.0)
+   combined: median 6 cases (80% between 6 and 9)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47366, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0367879441, 0.6, 0.7625, 0.8670102005, 0.920765238, 0.9500936251, 0.9664851963, 0.9796968056]}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 6 cases (80% between 6 and 9)**, the average of the CDFs of 4 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free; 1 of 5 draws failed.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 12:41 UTC):
+   | 
+   | The provided sources contain little information relevant to the Telangana Nipah outbreak in December 2026. [S1] is a general Wikipedia article on Nipah virus virology and geographic distribution, with no mention of the 2026 Telangana outbreak. [S2] covers polio eradication and is entirely unrelated. [S3] lists 2026 events in India but only notes a Nipah outbreak in West Bengal in January 2026 (“An outbreak of Nipah virus is reported in West Bengal, with at least two cases recorded in Barasat” [S3]); it does not mention any Telangana outbreak in December 2026. The background supplied in the prompt states that as of 11 December 2026 Telangana had six laboratory-confirmed cases (five deaths, one patient under treatment) with no new confirmed cases since 9 December, but this information does not appear in any of the numbered sources. No source provides data on case counts after 11 December or a bulletin for 26 December 2026.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 6 cases (80% between 6 and 8)) The outbreak appears contained: no new confirmed cases since 9 December (6 days ago), active surveillance of ~700 contacts, toddy‑tapping ban in force, and a national team judged control measures satisfactory. The incubation period is typically 4–14 days (max 45), so the next 11 days cover most of the typical window. The single critical patient does not increase the case count. Historical Indian Nipah outbreaks have been small (often <20 cases). The main risk is undetected secondary transmission among contacts or continued bat exposure, but containment efforts reduce this probability.
+   | 2. (median 6 cases (80% between 6 and 8)) The question resolves in 11 days (Dec 26). As of Dec 11, there were 6 confirmed cases with no new cases since Dec 9. The incubation period is typically 4–14 days (max 45 days), so by Dec 26 it will be 17 days since the last known case—most incubation windows will have closed. Containment measures (toddy ban, contact tracing of ~700 people, hospital isolation) are active and deemed satisfactory by the national response team. The single surviving patient remains critical but is isolated. Historical Indian Nipah outbreaks (Kerala, West Bengal) have been small (typically <10 cases) with effective containment. The main risk is a missed contact or delayed presentation, but probability declines …
+   | 4. (median 6 cases (80% between 6 and 8)) The outbreak appears contained: no new confirmed cases since 9 December (6 days ago as of 11 Dec), active contact tracing of ~700 people, toddy-ban reducing exposure, and NJORT assessment that control measures are satisfactory. The 17-day window to 26 December covers the typical 4–14 day incubation period, though the maximum 45-day tail leaves a small residual risk. With 6 cases already confirmed and 125 negatives, the base rate of new positives from existing contacts is low. Most likely the cumulative total remains at 6; a few additional cases from incubating contacts would push it to 7–8; a larger undetected cluster is very unlikely given surveillance intensity.
+   | 5. (median 8 cases (80% between 6 and 12.0)) The outbreak appears contained with no new confirmed cases since 9 December (6 days ago as of 15 December). However, the 700 contacts under surveillance and Nipah's incubation period (up to 45 days, typically 4–14) mean secondary cases could still emerge before 26 December. Previous Indian outbreaks (Kerala, West Bengal) have been small (typically <20 cases). The NJORT assessment and active containment (toddy ban, isolation, surveillance) reduce risk, but the single critical patient and ongoing contact tracing leave a tail of uncertainty.
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Nipah virus](https://en.wikipedia.org/w/index.php?oldid=1391317325) (wikipedia, revision of 2026-12-13)
+   | - [S2] [Polio eradication](https://en.wikipedia.org/w/index.php?oldid=1391328372) (wikipedia, revision of 2026-12-13)
+   | - [S3] [2026 in India](https://en.wikipedia.org/w/index.php?oldid=1391638421) (wikipedia, revision of 2026-12-15)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 3, "level": "info", "missed": 1, "run_id": "run_92370fc954e7439c8cdc", "skipped": 2, "timestamp": "2026-12-15T12:46:23.482226Z"}
+coverage: 6 listed; 3 forecast in time (0 submitted), 1 missed, 2 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47111/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47112/ already in the shadow ledger
+  missed: https://www.metaculus.com/questions/47116/ too little time left (3.0 min before its deadline, under the 4 a forecast needs)
+ledger: run.sqlite (run run_92370fc954e7439c8cdc)
