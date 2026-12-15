@@ -89,3 +89,6 @@ shadow template on 2 question(s)
 post 47122 (binary): template 8.0%
 post 47123 (binary): template 88.0%
 ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 0 question(s) of run.sqlite
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 0 skipped, 0 failed; no model call
