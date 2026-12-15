@@ -119,3 +119,7 @@ post 47100 (binary): template 65.0%
 post 47101 (binary): template 70.0%
 post 47102 (numeric): template CDF of 201 points; p10=1.36e+04, p20=1.375e+04, p40=1.395e+04, p60=1.415e+04, p80=1.436e+04, p90=1.466e+04
 ledger: run.sqlite: 3 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47102: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
