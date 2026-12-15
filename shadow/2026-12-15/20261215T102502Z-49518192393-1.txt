@@ -56,3 +56,12 @@ coverage: 4 listed; 1 forecast in time (0 submitted), 0 missed, 1 skipped, 2 fai
   failed: https://www.metaculus.com/questions/47110/ only 2 of 5 forecasters answered (need 3): member 3: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'length'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later
   failed: https://www.metaculus.com/questions/47112/ only 2 of 5 forecasters answered (need 3): 3 of 5 draws stopped at the question's deadline
 ledger: run.sqlite (run run_b25b2f2488ac40a98529)
+== augur baseline --ledger run.sqlite --shadow-ledger shadow.sqlite
+Warning: Model openrouter/anthropic/claude-haiku-5.5 does not support cost tracking.
+Warning: Model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free does not support cost tracking.
+Warning: Model openrouter/anthropic/claude-opus-5.5 does not support cost tracking.
+Warning: Model openrouter/perplexity/sonar-pro does not support cost tracking.
+{"event": "baseline_recorded", "level": "info", "post_id": 47111, "question_id": 47362, "question_type": "numeric", "timestamp": "2026-12-15T10:41:18.130940Z"}
+shadow template on 1 question(s)
+post 47111 (numeric): template CDF of 201 points; p10=31.02, p20=35.94, p40=41.01, p60=47.03, p80=53.09, p90=58.04
+ledger: run.sqlite: 1 recorded, 0 skipped, 0 failed
