@@ -85,3 +85,7 @@ shadow template on 2 question(s)
 post 47106 (numeric): template CDF of 201 points; p10=3.293e+04, p20=3.89e+04, p40=4.5e+04, p60=4.913e+04, p80=5.822e+04, p90=6.52e+04
 post 47107 (binary): template 30.0%
 ledger: run.sqlite: 2 recorded, 0 skipped, 0 failed
+== augur anchor --live --ledger run.sqlite --shadow-ledger shadow.sqlite
+anchor (registry 4f4f82fdb4b9) on 1 question(s) of run.sqlite
+post 47106: not reached by the registry; no row
+ledger: run.sqlite: 0 anchor row(s) written, 0 abstained, 1 skipped, 0 failed; no model call
