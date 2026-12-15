@@ -1,0 +1,76 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T04:54:00.926853Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_4258d8edc0cf4176b053", "source": "metaculus:minibench", "timestamp": "2026-12-15T04:54:01.165083Z"}
+shadow tick: 93 question(s) already held in shadow.sqlite
+run run_4258d8edc0cf4176b053 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47354, "reason": "already in the shadow ledger", "run_id": "run_4258d8edc0cf4176b053", "timestamp": "2026-12-15T04:54:05.345747Z"}
+{"event": "question skipped", "level": "info", "question_id": 47355, "reason": "already in the shadow ledger", "run_id": "run_4258d8edc0cf4176b053", "timestamp": "2026-12-15T04:54:05.345871Z"}
+{"event": "question skipped", "level": "info", "question_id": 47356, "reason": "already in the shadow ledger", "run_id": "run_4258d8edc0cf4176b053", "timestamp": "2026-12-15T04:54:05.345909Z"}
+{"event": "probe: route answered", "latency_ms": 745, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_4258d8edc0cf4176b053", "timestamp": "2026-12-15T04:54:06.091380Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        745 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 2 (caps $0.50 a question, $0.00 a run)
+
+== What will the Deribit BTC_USD index settlement price be at the 25DEC26 expiry (08:00 UTC on 25 December 2026)?
+   https://www.metaculus.com/questions/47106/ (numeric)
+   sources: 2 admitted, 0 rejected; members: median 46,500 $ (80% between 38,000 and 59,000) | median 44,500 $ (80% between 30,000 and 64,000) | median 44,000 $ (80% between 25,000 and 66,000) | median 46,500 $ (80% between 30,000 and 64,000) | median 46,500 $ (80% between 32,000 and 63,000)
+   combined: median 45,848 $ (80% between 30,803 and 63,053)
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47357, "source": "api", "probability_yes": null, "probability_yes_per_category": null, "continuous_cdf": [0.0900060095, 0.0924589788, 0.0949350168, 0.0974351369, 0.0999604027, 0.102511931, 0.1050908947, 0.1076985258, 0.1103361191, 0.1130050355, 0.1157067057, 0.1188599702, 0.1220260986, 0.1252059778, 0.1284005556, 0.1316108454, 0.1348379304, 0.1380829683, 0.141347197, 0.1446319393, 0. …
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: median 45,848 $ (80% between 30,803 and 63,053)**, the average of the CDFs of 5 independent forecasts by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 04:54 UTC):
+   | 
+   | The provided sources [S1] and [S2] are general reference articles on the Bitcoin protocol and public-key cryptography, respectively. They contain no information specific to Deribit’s BTC_USD index, the 25DEC26 expiry, current market prices, open interest, max-pain levels, recent delivery prices, funding rates, ETF flows, or the quantum-computing narrative mentioned in the question background. [S1] describes Bitcoin’s consensus rules, blockchain, and mining; [S2] outlines public-key cryptography and notes a 2 December 2026 NSA statement urging migration to quantum-resistant algorithms. Neither source addresses the scheduled 08:00 UTC settlement on 25 December 2026 or any data bearing on that settlement price. Consequently, the sources say little that is relevant to forecasting the Deribit delivery price for the 25DEC26 expiry.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (median 46,500 $ (80% between 38,000 and 59,000)) (a) Ten days remain until the 08:00 UTC 25 Dec 2026 Deribit BTC_USD settlement. (b) If the current downtrend and extreme-fear regime persist, spot could retest the early-December low near $40.9k or break lower; if mean-reversion or quarter-end window-dressing kicks in, a bounce toward the mid-$50s is plausible. (c) Deribit’s own DVOL and the options surface imply elevated uncertainty: the 25DEC26 straddle mid is ~$7.5k (≈16% of spot), and max-pain at $64k is far above current levels, suggesting no strong pin magnet. (d) Low scenario: quantum-panic reignites, ETF outflows accelerate, and a cascade of long liquidations drives spot to the mid-$30s. High scenario: the quantum narrative is …
+   | 2. (median 44,500 $ (80% between 30,000 and 64,000)) The settlement is 10 days away. Spot is ~$47,100 (11 Dec), with recent delivery prices $43.9k–$48.5k. Implied volatility is elevated (DVOL likely >80%), and the quantum/Fed narrative creates fat tails. Max pain at $64k is a theoretical magnet but far above spot; large put clusters at $35k–$45k and call cluster at $80k suggest a wide range. With 60% of puts already ITM, downside gamma could accelerate a drop below $40k if fear escalates. Upside requires the quantum scare to fade and short covering into expiry. A lognormal model with 25% 10‑day vol and negative skew puts the median near $45k. The 10th percentile captures a cascade below the $35k put wall; the 90th reflects a relief rally …
+   | 3. (median 44,000 $ (80% between 25,000 and 66,000)) **Step-by-step reasoning** (a) **Time left**: 10 days until the 25 DEC 2026 08:00 UTC expiry. (b) **Current trend continuation**: Bitcoin has fallen ~20% in December, printing a low near $40.9k on 5 Dec and recently trading ~$47k. With extreme fear (F&G = 5), hawkish Fed guidance, and heavy put open interest (60% already ITM), a further grind lower or sideways drift around $45k–$48k is plausible. (c) **Market/expert expectations**: Options analytics show “max pain” near $64k, but that reflects heavy call writing at $80k and put clusters at $35k–$45k, not a directional forecast. Implied volatility (DVOL) remains elevated, pricing wide uncertainty. Futures likely trade at a modest discount to …
+   | 4. (median 46,500 $ (80% between 30,000 and 64,000)) (from the model's reasoning trace) We need to forecast the Deribit BTC_USD index settlement price at 08:00 UTC on 25 December 2026. Today is 2026-12-15 04:54 UTC, question closes in 3 hours (07:25 UTC). The expiry is 10 days away (25 Dec). We have recent delivery prices: 11 Dec $46,464.58, 10 Dec $48,490.89, 6 Dec $43,860.82. On 11 Dec index ~$47,100. Bitcoin has been volatile, down ~20% in December. There's a large options expiry with max pain near $64,000 (but that's a third above spot). Put clusters at $45k and $35k, call cluster at $80k. 60% of put OI already ITM. Market sentiment extreme fear. Quantum fears caused sell-off. Fed hawkish. Year-end liquidity. We need to produce …
+   | 5. (median 46,500 $ (80% between 32,000 and 63,000)) (a) Ten days until the 25 Dec 2026 08:00 UTC expiry; the question closes in three hours but settlement is still ten days out. (b) Current trend is sharply lower: BTC fell from ~$59.5k to ~$47.1k this month (Dec low $40.9k), driven by quantum-computing fears, Fed hawkishness, and $2bn+ long liquidations. Recent Deribit delivery prices cluster $43.9k–$48.5k. Momentum and sentiment (Fear & Greed = 5) favor further downside or choppy consolidation. (c) Options market signals are mixed: max-pain at ~$64k (far above spot) suggests a theoretical magnet, but 60% of put OI is already ITM with large clusters at $45k/$35k, and the biggest call wall sits at $80k. DVOL and skew likely reflect elevated …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Bitcoin protocol](https://en.wikipedia.org/w/index.php?oldid=1391307409) (wikipedia, revision of 2026-12-13)
+   | - [S2] [Public-key cryptography](https://en.wikipedia.org/w/index.php?oldid=1390965601) (wikipedia, revision of 2026-12-11)
+   stat arm (abstains): the series rule does not reach this title; blend: Augur unchanged (the series rule does not reach this title)
+
+== Will Binghamton, NY, report at least 1 inch of snow on the ground on December 25, 2026?
+   https://www.metaculus.com/questions/47107/ (binary)
+   sources: 4 admitted, 0 rejected; members: 30% | 35% | 35% | 30% | 35%
+   combined: 35%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47358, "source": "api", "probability_yes": 0.35, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 35%**, the median of 5 independent forecasts (30%, 35%, 35%, 30%, 35%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 04:55 UTC):
+   | 
+   | The provided sources contain no current snow-depth observations for Binghamton, NY, nor any specific forecast for December 25, 2026. [S1] gives only general geographic and historical information about the city. [S2] notes that NOAA’s October 15, 2026 Winter Outlook favored above-average temperatures and below-average precipitation across the northern tier (including the Great Lakes region) due to a “super” El Niño, but it does not address Christmas-week conditions. [S3] and [S4] describe past winters (2022 and 2025–26) and are not relevant to the 2026–27 season. In short, the sources say little that bears directly on the question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (30%) (a) Time left: 10 days until Christmas morning (the CLI observation time ~7 a.m. EST Dec 25). The forecast window closes today, so this is a 10‑day outlook. (b) Status quo: As of Dec 11, snow depth 0″, season‑to‑date snowfall 2.6″ (≈27% of normal), December 8.8 °F above normal (5th warmest on record), and no snow on the ground within 35 mi. The strong El Niño pattern favors continued warmth and below‑normal precipitation. (c) Base rate: 1951‑2023 climatology gives 67% of Binghamton Christmases with ≥1″ snow depth. (d) Research adjustment: The current warm/snowless anomaly and the seasonal outlook (above‑avg temps, below‑avg precip for the Great Lakes) both argue strongly against the …
+   | 2. (35%) (a) Time left: The question closes in 3 hours (2026-12-15 07:28 UTC), but the event resolves on Christmas morning 2026 — 10 days from now. (b) Status quo: As of Dec 11, Binghamton has 0″ snow depth, season-to-date snowfall 2.6″ (normal ~9.8″), December temperatures +8.8°F above normal (5th warmest on record), and no snow on the ground anywhere within 35 miles. (c) Base rate: 1951–2023 climatology gives a 67% chance of ≥1″ snow depth on Christmas. (d) Research: The strong El Niño winter outlook favors above-normal temperatures and below-normal precipitation for the Great Lakes region. No current forecast guidance for Christmas week is available in the sources. (e) Scenarios: **Yes** – a …
+   | 3. (35%) (a) Time left: The forecast target is December 25, 2026 — 10 days away. The question closes today (Dec 15), so no short-range model guidance for Christmas week is available yet. (b) Status quo: As of Dec 11, snow depth is 0 inches, season-to-date snowfall is only 2.6″ (vs. ~9.8″ normal), December temperatures are running +8.8°F above normal, and no station within 35 miles has snow on the ground. The pattern is exceptionally warm and snowless. (c) Base rate: Binghamton’s 1951–2023 climatology shows a 67% chance of ≥1″ snow depth on Christmas morning. (d) Research adjustment: The strong El Niño winter outlook favors above-normal temperatures and below-normal precipitation for the Great Lakes …
+   | 4. (30%) The question resolves in 10 days (Dec 25). Current status (Dec 11): snow depth 0 in, December running +8.8 °F above normal, trace snowfall, and no snow on ground within 35 mi. The seasonal outlook (El Niño) favors above‑average temperatures and below‑average precipitation. Binghamton’s long‑term Christmas white‑Christmas rate is 67%, but that base rate assumes typical early‑December conditions. An exceptionally warm, snowless start to December sharply reduces the odds of accumulating ≥1 in by Christmas morning; a significant storm would be needed in the next 10 days. Analogous warm early Decembers in strong El Niño years historically yield white‑Christmas probabilities well below the …
+   | 5. (35%) The question resolves in 10 days (Dec 25), but the forecast window closes today (Dec 15). Binghamton’s climatological probability of ≥1″ snow depth on Christmas is 67% (1951–2023). However, the current pattern is strongly unfavorable: as of Dec 11, snow depth is 0, season-to-date snowfall is only 2.6″ (vs. 9.8″ normal), December temperatures are +8.8°F above normal (5th warmest start), and no snow cover exists within 35 miles. The Oct 2026 El Niño winter outlook favors above-normal temperatures and below-normal precipitation for the region. Ten days allow time for a pattern change or a synoptic/lake-enhanced snowstorm, but the persistent warmth and lack of antecedent snowpack make a cold, …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Binghamton, New York](https://en.wikipedia.org/w/index.php?oldid=1391470576) (wikipedia, revision of 2026-12-14)
+   | - [S2] [2026–27 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391562063) (wikipedia, revision of 2026-12-15)
+   | - [S3] [December 2022 North American blizzard](https://en.wikipedia.org/w/index.php?oldid=1391226269) (wikipedia, revision of 2026-12-13)
+   | - [S4] [2025–26 North American winter](https://en.wikipedia.org/w/index.php?oldid=1391345223) (wikipedia, revision of 2026-12-13)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 2, "level": "info", "missed": 0, "run_id": "run_4258d8edc0cf4176b053", "skipped": 3, "timestamp": "2026-12-15T04:57:14.160758Z"}
+coverage: 5 listed; 2 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47103/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47104/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47105/ already in the shadow ledger
+ledger: run.sqlite (run run_4258d8edc0cf4176b053)
