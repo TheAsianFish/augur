@@ -1,0 +1,61 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 1,
+ "listed": 4,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 4.3,
+   "post_id": 47113,
+   "question_id": 47364,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 48.0,
+   "post_id": 47114,
+   "question_id": 47365,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 57.3,
+   "post_id": 47115,
+   "question_id": 47366,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 55.6,
+   "post_id": 47116,
+   "question_id": 47367,
+   "reason": "",
+   "seconds": 348.6,
+   "status": "forecast",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 3
+  }
+ },
+ "run_id": "run_ad036cab4ac04cae9dcc",
+ "skipped": 3,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}

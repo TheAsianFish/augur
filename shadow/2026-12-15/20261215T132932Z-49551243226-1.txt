@@ -1,0 +1,50 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-15T13:29:35.400366Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_ad036cab4ac04cae9dcc", "source": "metaculus:minibench", "timestamp": "2026-12-15T13:29:35.647441Z"}
+shadow tick: 102 question(s) already held in shadow.sqlite
+run run_ad036cab4ac04cae9dcc (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "question skipped", "level": "info", "question_id": 47364, "reason": "already in the shadow ledger", "run_id": "run_ad036cab4ac04cae9dcc", "timestamp": "2026-12-15T13:29:38.890922Z"}
+{"event": "question skipped", "level": "info", "question_id": 47365, "reason": "already in the shadow ledger", "run_id": "run_ad036cab4ac04cae9dcc", "timestamp": "2026-12-15T13:29:38.891076Z"}
+{"event": "question skipped", "level": "info", "question_id": 47366, "reason": "already in the shadow ledger", "run_id": "run_ad036cab4ac04cae9dcc", "timestamp": "2026-12-15T13:29:38.891122Z"}
+{"event": "probe: route answered", "latency_ms": 1910, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_ad036cab4ac04cae9dcc", "timestamp": "2026-12-15T13:29:40.801625Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       1910 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will the Denver Broncos beat the Buffalo Bills in their Week 16 game on December 25, 2026?
+   https://www.metaculus.com/questions/47116/ (binary)
+   sources: 5 admitted, 0 rejected; members: 52% | 49% | 52% | 52% | 49%
+   combined: 52%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47367, "source": "api", "probability_yes": 0.52, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 52%**, the median of 5 independent forecasts (52%, 49%, 52%, 52%, 49%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-15 13:29 UTC):
+   | 
+   | Based on the provided sources, the following facts bear on the Week 16 matchup: **Current records (through Week 14):** The Buffalo Bills are 11–2 following a Week 14 win over the Green Bay Packers [S1]. The Denver Broncos’ current record is not stated in the sources; the Broncos’ page notes only a Week 12 loss to the Pittsburgh Steelers [S2]. **Coaching and roster context:** The Bills are in their first season under head coach Joe Brady, who was promoted after Sean McDermott was fired following the 2025‑26 Divisional Round loss to Denver [S1]. The Broncos are in their fourth year under Sean Payton; defensive line coach Jamar Cain died on November 30 [S2]. Denver’s outside linebacker Jonathon Cooper was cleared from the commissioner’s exempt list on October 16, and running back J. K. Dobbins served a one‑game suspension for Week 12 [S2]. **Recent head‑to‑head:** The Broncos defeated the Bills 33–30 in overtime in the 2025‑26 AFC Divisional Round at Empower Field [S1]. **Upcoming schedule before Week 16:** The Bills host the Chicago Bears on Saturday, December 19 (Week 15) [S1 schedule]. The Broncos play at the Las Vegas Raiders on December 20 (Week 15) [S2 schedule]. Both teams then meet on Christmas Day, December 25, at Empower Field (kickoff 4:30 p.m. ET) [S1, S2]. **Gaps in the sources:** The sources do not provide the Broncos’ current win‑loss record, detailed offensive/defensive statistics, injury reports for Week 15‑16, betting lines, or playoff‑seeding implications. No base‑rate data on similar matchups are included.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (52%) (a) Time left: Game is 10 days away (Dec 25), but forecast locks in 1 hour. (b) Status quo: Bills 11-2 (best record AFC), Broncos ~9-4 (tied AFC West lead). Both play Week 15 (Bills vs CHI Sat, Broncos @ LV Sat) then meet Christmas Day. Denver 6-0 at home; Buffalo 5-1 on road. (c) Base rate: Home favorites of ~1 point win ~52%; coin-flip divisional rematches split ~50/50. (d) Research movers: Denver’s pass rush (36 sacks, 4th) vs Allen’s 12 INTs/8 TO in 6 games; Broncos control #1 seed destiny with head-to-head tiebreaker; Payton vs rookie HC Brady; Denver won last meeting at same venue in OT. Offsetting: Buffalo’s elite offense (29.2 PPG, 3rd) vs Denver’s 28th-ranked yardage D; Bills’ road …
+   | 2. (49%) (a) Time left: The game is 10 days away (Dec 25), but the forecast is due now; no material news is expected in the next hour. (b) Status quo: Buffalo is 11‑2 (after a Week 14 win over Green Bay) with a top‑3 offense but 8 turnovers in 6 games; Denver is likely 10‑3 (6‑0 at home, 7‑1 in last 8) with the NFL’s 4th‑ranked sack total and a +3 turnover margin. The Broncos beat the Bills in the playoffs at this stadium last January. (c) Base rate: Home teams win ~57% historically, but the market makes Buffalo a 1‑point road favorite, implying ~51% Bills / 49% Broncos. When a road team is favored by ≤1 point, home teams win roughly 45‑48% of the time. (d) Research movers: Denver’s defense (36 …
+   | 3. (52%) (a) The game is 10 days away (Dec 25); the forecast locks in 1 hour. (b) Status quo: Denver 6–0 at home, +3 TO differential, 36 sacks; Buffalo 11–2, 5–1 on road, but Allen has 8 TOs in 6 games. Market: Bills –1/–1.5 (≈51/49). (c) Base rate: NFL home teams win ~57%; playoff rematches in regular season are ~50/50 small sample. (d) Research moves me toward Denver: 6–0 home, won last meeting at same stadium in OT, pass rush vs. turnover-prone QB, both teams playing for #1 seed. Bills’ road record and overall efficiency pull back. (e) Yes: Altitude + pass rush forces 2+ Allen TOs, Broncos control clock, win 27–24. No: Allen protects ball, Diggs/Stefon dominate, Bills win 31–20. Weighting status …
+   | 4. (52%) (a) Time left: Game is December 25 (10 days away); question closes in 1 hour. (b) Status quo: Bills 11-2 (5-1 road), elite offense but Allen turnover-prone; Broncos 9-3 (6-0 home), elite defense/sacks, beat Bills 33-30 OT at same venue in last year’s playoffs. Both play Week 15 first (Bills vs CHI, DEN at LV). Market: Bills -1/-1.5, essentially a coin flip. (c) Base rate: NFL home teams win ~57%; playoff rematches in regular season are rare but home team won last meeting here. (d) Research movers: Denver’s 6-0 home mark + altitude + Payton’s preparation + defensive takeaway ability (forced 5 in playoff win) offset Buffalo’s superior offense. Bills’ new HC Brady, Allen’s 8 turnovers in 6 …
+   | 5. (49%) (a) The game is 10 days away (Dec 25), but the forecast locks in 1 hour. (b) Status quo: Vegas and efficient markets price this as a near coin-flip (Buffalo −1/−1.5, moneyline ≈ 51% Bills / 49% Broncos). (c) Base rate: Since 2002, home teams in regular-season games with a spread of −1.5 to +1.5 win ≈ 50.5% of the time; divisional-round rematches the next season show no persistent edge. (d) Research adjusts slightly toward Denver: 6–0 at home, +3 turnover differential, 4th in sacks, and a playoff OT win at this stadium 11 months ago. Buffalo’s offense is elite but Allen has 8 turnovers in 6 games; Denver’s defense matches up well. Bills have one extra rest day (Sat vs Sun), but both face …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026 Buffalo Bills season](https://en.wikipedia.org/w/index.php?oldid=1391664957) (wikipedia, revision of 2026-12-15)
+   | - [S2] [2026 Denver Broncos season](https://en.wikipedia.org/w/index.php?oldid=1391605442) (wikipedia, revision of 2026-12-15)
+   | - [S3] [Madden NFL](https://en.wikipedia.org/w/index.php?oldid=1390108294) (wikipedia, revision of 2026-12-07)
+   | - [S4] [2026 NFL season](https://en.wikipedia.org/w/index.php?oldid=1391600573) (wikipedia, revision of 2026-12-15)
+   | - [S5] [Kirk Cousins](https://en.wikipedia.org/w/index.php?oldid=1391147561) (wikipedia, revision of 2026-12-12)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_ad036cab4ac04cae9dcc", "skipped": 3, "timestamp": "2026-12-15T13:35:29.429172Z"}
+coverage: 4 listed; 1 forecast in time (0 submitted), 0 missed, 3 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47113/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47114/ already in the shadow ledger
+  skipped: https://www.metaculus.com/questions/47115/ already in the shadow ledger
+ledger: run.sqlite (run run_ad036cab4ac04cae9dcc)
