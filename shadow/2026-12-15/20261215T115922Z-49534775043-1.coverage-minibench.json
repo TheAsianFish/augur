@@ -1,0 +1,83 @@
+{
+ "cost_usd": 0.0,
+ "failed": 4,
+ "forecast": 0,
+ "listed": 6,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 66.8,
+   "post_id": 47111,
+   "question_id": 47362,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 69.8,
+   "post_id": 47112,
+   "question_id": 47363,
+   "reason": "already in the shadow ledger",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 89.4,
+   "post_id": 47113,
+   "question_id": 47364,
+   "reason": "only 1 of 5 forecasters answered (need 3): member 1: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 0: no model in the forecast chain could answer: nvidia/nemotron-3-ultra-550b-a55b:free on openrouter returned no text (finish_reason 'error'); a reasoning model may need more max_tokens; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 296.4,
+   "status": "failed",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 133.1,
+   "post_id": 47114,
+   "question_id": 47365,
+   "reason": "only 0 of 5 forecasters answered (need 3): member 0: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 1.3,
+   "status": "failed",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 142.4,
+   "post_id": 47115,
+   "question_id": 47366,
+   "reason": "only 0 of 5 forecasters answered (need 3): member 0: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 0.9,
+   "status": "failed",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 146.5,
+   "post_id": 47116,
+   "question_id": 47367,
+   "reason": "only 0 of 5 forecasters answered (need 3): member 0: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 1: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later; member 2: no model in the forecast chain could answer: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: unavailable: openrouter (openrouter.ai) kept failing for nvidia/nemotron-3-ultra-550b-a55b:free (HTTP 502); retry later; add models to AUGUR_FORECAST_MODELS or retry later",
+   "seconds": 5.1,
+   "status": "failed",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {
+   "only N of N forecasters answered": 4
+  },
+  "missed": {},
+  "skipped": {
+   "already in the shadow ledger": 2
+  }
+ },
+ "run_id": "run_383cdf2c998942b3b62c",
+ "skipped": 2,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
