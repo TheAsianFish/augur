@@ -1,0 +1,45 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-16T03:27:21.760871Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_6f6623c0465142cd9dee", "source": "metaculus:minibench", "timestamp": "2026-12-16T03:27:22.361667Z"}
+shadow tick: 110 question(s) already held in shadow.sqlite
+run run_6f6623c0465142cd9dee (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 6999, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_6f6623c0465142cd9dee", "timestamp": "2026-12-16T03:27:29.896924Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       6999 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will Anthropic publish at least one Claude changelog entry dated December 24 or 25, 2026?
+   https://www.metaculus.com/questions/47124/ (binary)
+   sources: 6 admitted, 0 rejected; members: 25% | 35% | 15% | 25% | 20%
+   combined: 25%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47375, "source": "api", "probability_yes": 0.25, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 25%**, the median of 5 independent forecasts (25%, 35%, 15%, 25%, 20%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-16 03:27 UTC):
+   | 
+   | The provided sources contain no information relevant to Anthropic's Claude changelog publishing patterns, holiday release schedules, or any scheduled events before December 24–25, 2026. Sources [S1]–[S5] cover unrelated topics (Amazon, social media, U.S. events in 2026, Peter Thiel, Arma 3). Source [S6] describes Claude models and Anthropic generally but does not mention the changelog, its publication cadence, or holiday behavior. No base rates, current activity, or forward-looking events bearing on the question are present in the sources.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (25%) (a) Time left: The question closes in 3 hours (2026‑12‑16 06:10 UTC), but the target window is 2026‑12‑24/25, so we are forecasting 8‑9 days ahead. (b) Status quo: The changelog has been extremely active recently (40+ entries in 11 days, including a Saturday), but Anthropic’s historical pattern shows a hard holiday freeze: in 2025 there were zero newsroom or Platform release‑note entries from 19 Dec to 5 Jan. (c) Base rate: The 2025 holiday freeze gives a near‑0% base rate for Dec 24‑25 entries in the old channels. The new changelog is higher‑frequency, but it is untested over a year‑end holiday. (d) Research: No relevant sources; the background notes that CEO Amodei has paused new frontier …
+   | 2. (35%) (a) Time left: The question closes in 3 hours (2026‑12‑16 06:10 UTC), but the resolution window is 8–9 days away (Dec 24–25), with the changelog checked on Dec 26. (b) Status quo: The changelog has been publishing multiple entries per day, including weekends (e.g., Dec 5 Saturday). However, Anthropic’s 2025 year‑end pattern showed a complete freeze from Dec 19–Jan 5 on its Platform release notes. The newer changelog is higher‑frequency but untested over a major holiday. (c) Base rate: In 2025, zero entries appeared across the Christmas–New Year period on the comparable channel. Most US tech firms observe Dec 24–25 as holidays, reducing staffing. (d) Research: No direct data on the …
+   | 3. (15%) (a) The question closes in 3 hours, but the resolution window is Dec 24–25, 2026 (8–9 days away), with the page checked on Dec 26. (b) Status quo: Anthropic’s release machinery has historically gone quiet over the year‑end holidays (2025: zero newsroom or Platform release notes Dec 20–Jan 10). (c) Base rate: The only comparable holiday period (2025) shows a 0% publication rate for any official channel. (d) Research: The new Claude changelog is much higher‑frequency (40+ entries Dec 1–11), but no data exist for its holiday behavior. CEO Amodei stated new frontier models are on hold until at least Jan 2027, reducing the chance of a model‑launch entry. Prediction markets give ~even odds for …
+   | 4. (25%) (a) Time left: 8–9 days until Dec 25; resolution checked Dec 26. (b) Status quo: Changelog has been very active (40+ entries Dec 1–11), but Anthropic’s own CEO said new frontier models are on hold until at least Jan 2027. (c) Base rate: In 2025, Anthropic’s newsroom and Platform release notes had **zero** entries for ~2.5 weeks spanning Dec 19–Jan 5 — a complete holiday shutdown. (d) Research: No relevant sources; the provided briefs cover unrelated topics. The only forward signal is prediction markets giving ~even odds on an Opus 5.6-class launch by year-end, but that contradicts the CEO’s stated hold. (e) Yes scenario: Skeleton crew pushes a minor doc/compliance/beta entry on Dec 24 or …
+   | 5. (20%) (a) The question resolves on December 26, 2026 (10 days from now), but the forecasting window closes in 3 hours. (b) Status quo: Anthropic’s 2025 holiday pattern showed a complete publication freeze from December 20 to January 10 across its newsroom and Platform release notes. The new changelog is higher-frequency, but Christmas Eve/Day are major US holidays when most staff are offline. (c) Base rate: In 2025, zero entries over a similar holiday window. Recent changelog cadence (∼40 entries in 11 days, including a Saturday) suggests a daily publication probability of ~80% on normal days, but holiday days are not normal. (d) Research: CEO Dario Amodei stated in late November that new …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Amazon (company)](https://en.wikipedia.org/w/index.php?oldid=1391558616) (wikipedia, revision of 2026-12-15)
+   | - [S2] [Social media](https://en.wikipedia.org/w/index.php?oldid=1391451171) (wikipedia, revision of 2026-12-14)
+   | - [S3] [2026 in the United States](https://en.wikipedia.org/w/index.php?oldid=1391766535) (wikipedia, revision of 2026-12-15)
+   | - [S4] [Peter Thiel](https://en.wikipedia.org/w/index.php?oldid=1391052045) (wikipedia, revision of 2026-12-12)
+   | - [S5] [Arma 3](https://en.wikipedia.org/w/index.php?oldid=1391510784) (wikipedia, revision of 2026-12-14)
+   | - [S6] [Claude (AI)](https://en.wikipedia.org/w/index.php?oldid=1391522786) (wikipedia, revision of 2026-12-14)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_6f6623c0465142cd9dee", "skipped": 0, "timestamp": "2026-12-16T03:29:32.500013Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_6f6623c0465142cd9dee)
