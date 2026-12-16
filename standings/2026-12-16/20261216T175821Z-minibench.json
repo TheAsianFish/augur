@@ -1,0 +1,568 @@
+{
+ "augur_username": "Augur-bot-1",
+ "fetched_at": "2026-12-16T17:58:04.651491Z",
+ "leaderboard": {
+  "bot_exclusion_status": 0,
+  "display_config": null,
+  "end_time": null,
+  "entries": [],
+  "finalize_time": null,
+  "finalized": false,
+  "human_exclusion_status": 0,
+  "id": 1108,
+  "is_primary_leaderboard": true,
+  "max_coverage": 0,
+  "name": null,
+  "prize_pool": 1000,
+  "project_id": 33228,
+  "project_name": "MiniBench",
+  "project_slug": "minibench",
+  "project_type": "question_series",
+  "score_type": "spot_peer_tournament",
+  "start_time": null
+ },
+ "questions": [
+  {
+   "closes_at": "2026-12-14T04:29:34Z",
+   "opens_at": "2026-12-14T01:29:34Z",
+   "post_id": 47068,
+   "question_id": 47319,
+   "status": "closed",
+   "title": "What will be the highest temperature reported at Tocumen Airport (MPTO), Panama City, in METAR/SPECI observations from 05:00 to 23:59 UTC on 24 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T05:15:00Z",
+   "opens_at": "2026-12-14T02:15:00Z",
+   "post_id": 47069,
+   "question_id": 47320,
+   "status": "closed",
+   "title": "How many combined total yards will the Packers and Bears gain in their Christmas Day game on December 25, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T05:47:41Z",
+   "opens_at": "2026-12-14T02:47:41Z",
+   "post_id": 47070,
+   "question_id": 47321,
+   "status": "closed",
+   "title": "What percent of the 1991–2020 median will Upper Colorado River Basin snowpack be on December 25, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T06:37:23Z",
+   "opens_at": "2026-12-14T03:37:23Z",
+   "post_id": 47071,
+   "question_id": 47322,
+   "status": "closed",
+   "title": "Will the S&P 500 close above 7,000 on 24 December 2026 (NYSE/Nasdaq early-close session)?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T06:56:26Z",
+   "opens_at": "2026-12-14T03:56:26Z",
+   "post_id": 47072,
+   "question_id": 47323,
+   "status": "closed",
+   "title": "What will Deribit's ETH-USD delivery price be on 25 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T06:57:57Z",
+   "opens_at": "2026-12-14T03:57:57Z",
+   "post_id": 47073,
+   "question_id": 47324,
+   "status": "closed",
+   "title": "How many HPAI cases in poultry and other captive birds will England have confirmed in the 2026-27 season by 24 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T07:04:12Z",
+   "opens_at": "2026-12-14T04:04:12Z",
+   "post_id": 47074,
+   "question_id": 47325,
+   "status": "closed",
+   "title": "What volcano alert level will USGS HVO list for Kīlauea in the daily update issued on December 25, 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-14T07:27:59Z",
+   "opens_at": "2026-12-14T04:27:59Z",
+   "post_id": 47075,
+   "question_id": 47326,
+   "status": "closed",
+   "title": "Which model will be ranked #1 in the Overall category of LMArena's Text Arena leaderboard as of December 26, 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-14T07:51:57Z",
+   "opens_at": "2026-12-14T04:51:57Z",
+   "post_id": 47076,
+   "question_id": 47327,
+   "status": "closed",
+   "title": "What will the ETH/BTC ratio be at Deribit's 25 December 2026 quarterly settlement?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T08:17:53Z",
+   "opens_at": "2026-12-14T05:17:53Z",
+   "post_id": 47077,
+   "question_id": 47328,
+   "status": "closed",
+   "title": "What will the minimum temperature at Central Park be on December 24, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T09:09:44Z",
+   "opens_at": "2026-12-14T06:09:44Z",
+   "post_id": 47078,
+   "question_id": 47329,
+   "status": "closed",
+   "title": "What will the Paraguay River level at Asunción be on 24 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T09:29:25Z",
+   "opens_at": "2026-12-14T06:29:25Z",
+   "post_id": 47079,
+   "question_id": 47330,
+   "status": "closed",
+   "title": "What will the Treasury General Account balance be for the week ended December 23, 2026, as reported in the H.4.1 released December 24, 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T10:01:22Z",
+   "opens_at": "2026-12-14T07:01:22Z",
+   "post_id": 47080,
+   "question_id": 47331,
+   "status": "closed",
+   "title": "What will be the December 2026 year-on-year change in the Tokyo 23-ward CPI excluding fresh food (\"core\"), as first published on 25 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T10:04:03Z",
+   "opens_at": "2026-12-14T07:04:03Z",
+   "post_id": 47081,
+   "question_id": 47332,
+   "status": "closed",
+   "title": "Which parties will hold the speaker and deputy speaker posts of the New Taipei City Council after the 25 December 2026 election?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-14T11:38:15Z",
+   "opens_at": "2026-12-14T08:38:15Z",
+   "post_id": 47082,
+   "question_id": 47333,
+   "status": "closed",
+   "title": "What will the ICE Brent February 2027 futures settlement price be on 24 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T14:11:33Z",
+   "opens_at": "2026-12-14T11:11:33Z",
+   "post_id": 47083,
+   "question_id": 47334,
+   "status": "closed",
+   "title": "What will be the highest number of outage queues (черги) in Ukrenergo's announced hourly outage schedules for 25 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-14T14:25:48Z",
+   "opens_at": "2026-12-14T11:25:48Z",
+   "post_id": 47084,
+   "question_id": 47335,
+   "status": "closed",
+   "title": "Will an M4.0 or larger earthquake occur within 175 km of the 30 November 2026 M7.4 Aleutian epicenter between 2026-12-24 00:00 UTC and 2026-12-25 12:00 UTC?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T14:55:19Z",
+   "opens_at": "2026-12-14T11:55:19Z",
+   "post_id": 47085,
+   "question_id": 47336,
+   "status": "closed",
+   "title": "Will SpaceXAI release Grok 4.8 to its public API before December 26, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T15:02:15Z",
+   "opens_at": "2026-12-14T12:02:15Z",
+   "post_id": 47086,
+   "question_id": 47337,
+   "status": "closed",
+   "title": "Will currency in circulation exceed $2,535 billion in the H.4.1 released December 24, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T15:04:42Z",
+   "opens_at": "2026-12-14T12:04:42Z",
+   "post_id": 47087,
+   "question_id": 47338,
+   "status": "closed",
+   "title": "In which price range will the ICE EUA December 2027 futures settle on 24 December 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-14T15:22:45Z",
+   "opens_at": "2026-12-14T12:22:45Z",
+   "post_id": 47088,
+   "question_id": 47339,
+   "status": "closed",
+   "title": "Will UKMTO report Bab el-Mandeb transits at least 16% below pre-22 July 2026 levels in its late-December 2026 weekly overview?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T16:48:14Z",
+   "opens_at": "2026-12-14T13:48:14Z",
+   "post_id": 47089,
+   "question_id": 47340,
+   "status": "closed",
+   "title": "Who will be sworn in as Yunlin County magistrate on December 25, 2026?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-14T17:06:07Z",
+   "opens_at": "2026-12-14T14:06:07Z",
+   "post_id": 47090,
+   "question_id": 47341,
+   "status": "closed",
+   "title": "What will Avengers: Doomsday gross domestically on Christmas Eve (December 24, 2026)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T19:41:17Z",
+   "opens_at": "2026-12-14T16:41:17Z",
+   "post_id": 47091,
+   "question_id": 47342,
+   "status": "closed",
+   "title": "What will be the total precipitation recorded at Brest-Guipavas on 25 December 2026 (mm)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T21:46:08Z",
+   "opens_at": "2026-12-14T18:46:08Z",
+   "post_id": 47092,
+   "question_id": 47343,
+   "status": "closed",
+   "title": "Will Linux Mint 27 \"Adrien\" be released on or before December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T23:01:59Z",
+   "opens_at": "2026-12-14T20:01:59Z",
+   "post_id": 47093,
+   "question_id": 47344,
+   "status": "closed",
+   "title": "Will the Kuomintang's nominee for Speaker of the Taipei City Council receive at least 32 votes in the first round of voting on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T23:09:44Z",
+   "opens_at": "2026-12-14T20:09:44Z",
+   "post_id": 47094,
+   "question_id": 47345,
+   "status": "closed",
+   "title": "What will be the total Eurojackpot stake (Spieleinsatz) for the Friday 25 December 2026 draw?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-14T23:16:05Z",
+   "opens_at": "2026-12-14T20:16:05Z",
+   "post_id": 47095,
+   "question_id": 47346,
+   "status": "closed",
+   "title": "Will Giannis Antetokounmpo score 30 or more points in the Heat–Celtics Christmas Day game on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-14T23:37:24Z",
+   "opens_at": "2026-12-14T20:37:24Z",
+   "post_id": 47096,
+   "question_id": 47347,
+   "status": "closed",
+   "title": "How many poultry-farm HPAI cases will Japan have reported in the 2026–27 season by 25 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T00:50:45Z",
+   "opens_at": "2026-12-14T21:50:45Z",
+   "post_id": 47097,
+   "question_id": 47348,
+   "status": "closed",
+   "title": "Which of the following will WHO's Western Pacific avian influenza weekly update Number 1076 (expected 25 December 2026) report?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-15T02:49:14Z",
+   "opens_at": "2026-12-14T23:49:14Z",
+   "post_id": 47098,
+   "question_id": 47349,
+   "status": "closed",
+   "title": "Will Minneapolis–St. Paul International Airport report at least 1 inch of snow depth on December 25, 2026 (a 'white Christmas')?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T03:48:59Z",
+   "opens_at": "2026-12-15T00:48:59Z",
+   "post_id": 47099,
+   "question_id": 47350,
+   "status": "closed",
+   "title": "What will Dune: Part Three's India net collection be on Thursday, 24 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-15T04:23:37Z",
+   "opens_at": "2026-12-15T01:23:37Z",
+   "post_id": 47100,
+   "question_id": 47351,
+   "status": "closed",
+   "title": "Will emergency (аварійні) power outages be in effect in Kharkiv Oblast at any point on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T04:36:08Z",
+   "opens_at": "2026-12-15T01:36:08Z",
+   "post_id": 47101,
+   "question_id": 47352,
+   "status": "closed",
+   "title": "Will the Houthis claim responsibility for an attack on Riyadh city or Riyadh Province on December 24 or 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T04:48:47Z",
+   "opens_at": "2026-12-15T01:48:47Z",
+   "post_id": 47102,
+   "question_id": 47353,
+   "status": "closed",
+   "title": "How many cumulative confirmed Bundibugyo Ebola cases will the DRC's INSP bulletin for 23 December 2026 report?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-15T05:11:56Z",
+   "opens_at": "2026-12-15T02:11:56Z",
+   "post_id": 47103,
+   "question_id": 47354,
+   "status": "closed",
+   "title": "Will at least 1 inch of snow be on the ground at Missoula Montana Airport on the morning of December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T06:39:14Z",
+   "opens_at": "2026-12-15T03:39:14Z",
+   "post_id": 47104,
+   "question_id": 47355,
+   "status": "closed",
+   "title": "Will measurable rain (≥1.0 mm) be recorded at Tocumen International Airport on 24 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T07:10:12Z",
+   "opens_at": "2026-12-15T04:10:12Z",
+   "post_id": 47105,
+   "question_id": 47356,
+   "status": "closed",
+   "title": "Will at least one person be reported killed or injured in Saudi Arabia by a Houthi aerial attack on 24–25 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T07:25:35Z",
+   "opens_at": "2026-12-15T04:25:35Z",
+   "post_id": 47106,
+   "question_id": 47357,
+   "status": "closed",
+   "title": "What will the Deribit BTC_USD index settlement price be at the 25DEC26 expiry (08:00 UTC on 25 December 2026)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-15T07:28:50Z",
+   "opens_at": "2026-12-15T04:28:50Z",
+   "post_id": 47107,
+   "question_id": 47358,
+   "status": "closed",
+   "title": "Will Binghamton, NY, report at least 1 inch of snow on the ground on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T08:56:13Z",
+   "opens_at": "2026-12-15T05:56:13Z",
+   "post_id": 47108,
+   "question_id": 47359,
+   "status": "closed",
+   "title": "How many Sheveluch volcanic ash advisories will Tokyo VAAC itself issue between 00:00 UTC on 24 December and 23:59 UTC on 25 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T10:54:30Z",
+   "opens_at": "2026-12-15T07:54:30Z",
+   "post_id": 47109,
+   "question_id": 47360,
+   "status": "closed",
+   "title": "What will the Paraná River level at the Santa Fe port be on 25 December 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T11:45:04Z",
+   "opens_at": "2026-12-15T08:45:04Z",
+   "post_id": 47110,
+   "question_id": 47361,
+   "status": "closed",
+   "title": "Which film will post the highest domestic box office gross on Christmas Day 2026 (Friday, December 25), excluding Avengers: Doomsday?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-15T13:06:21Z",
+   "opens_at": "2026-12-15T10:06:21Z",
+   "post_id": 47111,
+   "question_id": 47362,
+   "status": "closed",
+   "title": "What will the spot silver (XAG/USD) closing price be on 24 December 2026?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-15T13:09:18Z",
+   "opens_at": "2026-12-15T10:09:18Z",
+   "post_id": 47112,
+   "question_id": 47363,
+   "status": "closed",
+   "title": "How many UKMTO 'Attack' alerts will be recorded with incident dates of 24 or 25 December 2026 in the UKMTO Voluntary Reporting Area?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T13:33:56Z",
+   "opens_at": "2026-12-15T10:33:56Z",
+   "post_id": 47113,
+   "question_id": 47364,
+   "status": "closed",
+   "title": "How many points will LeBron James score in the 76ers at Lakers game on December 25, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T14:17:38Z",
+   "opens_at": "2026-12-15T11:17:38Z",
+   "post_id": 47114,
+   "question_id": 47365,
+   "status": "closed",
+   "title": "Will the 850 hPa temperature at Pratica di Mare (central Italy) be below 0 °C at 12:00 UTC on 25 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T14:26:54Z",
+   "opens_at": "2026-12-15T11:26:54Z",
+   "post_id": 47115,
+   "question_id": 47366,
+   "status": "closed",
+   "title": "How many cumulative laboratory-confirmed Nipah cases will Telangana have reported as of December 26, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-15T14:31:05Z",
+   "opens_at": "2026-12-15T11:31:05Z",
+   "post_id": 47116,
+   "question_id": 47367,
+   "status": "closed",
+   "title": "Will the Denver Broncos beat the Buffalo Bills in their Week 16 game on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T16:29:46Z",
+   "opens_at": "2026-12-15T13:29:46Z",
+   "post_id": 47117,
+   "question_id": 47368,
+   "status": "closed",
+   "title": "How many combat clashes will the Ukrainian General Staff report on December 25, 2026 — the middle day of the proposed Christmas ceasefire?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-15T17:36:53Z",
+   "opens_at": "2026-12-15T14:36:53Z",
+   "post_id": 47118,
+   "question_id": 47369,
+   "status": "closed",
+   "title": "Will the last JINSA Iran War Update published on or before 25 December 2026 report at least 800 Iranian missiles and drones launched since 7 July 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T21:53:36Z",
+   "opens_at": "2026-12-15T18:53:36Z",
+   "post_id": 47119,
+   "question_id": 47370,
+   "status": "closed",
+   "title": "Will Yemen's internationally recognised government military claim 60 or more air strikes against Houthi targets in a single statement on 24 or 25 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-15T23:03:02Z",
+   "opens_at": "2026-12-15T20:03:02Z",
+   "post_id": 47120,
+   "question_id": 47371,
+   "status": "closed",
+   "title": "Will any of the five major Prairie airports record at least 2 cm of snowfall on December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-16T00:19:16Z",
+   "opens_at": "2026-12-15T21:19:16Z",
+   "post_id": 47121,
+   "question_id": 47372,
+   "status": "closed",
+   "title": "How many distinct organizations will be represented among the top 5 models in OpenRouter's daily token rankings for December 25, 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-16T02:18:42Z",
+   "opens_at": "2026-12-15T23:18:42Z",
+   "post_id": 47122,
+   "question_id": 47373,
+   "status": "closed",
+   "title": "Will Minneapolis–St. Paul International Airport record at least 0.1 inch of snowfall on December 24 or December 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-16T02:23:52Z",
+   "opens_at": "2026-12-15T23:23:52Z",
+   "post_id": 47123,
+   "question_id": 47374,
+   "status": "closed",
+   "title": "Will Liverpool be in the top three of the Premier League table at the end of 26 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-16T06:10:08Z",
+   "opens_at": "2026-12-16T03:10:08Z",
+   "post_id": 47124,
+   "question_id": 47375,
+   "status": "closed",
+   "title": "Will Anthropic publish at least one Claude changelog entry dated December 24 or 25, 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-16T10:21:13Z",
+   "opens_at": "2026-12-16T07:21:13Z",
+   "post_id": 47125,
+   "question_id": 47376,
+   "status": "closed",
+   "title": "Will a named tropical cyclone be present in the South Pacific (RSMC Nadi area of responsibility) at any point between 24 and 26 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-16T19:19:53Z",
+   "opens_at": "2026-12-16T16:19:53Z",
+   "post_id": 47126,
+   "question_id": 47377,
+   "status": "open",
+   "title": "On December 26, 2026, which model will SpaceXSI's (formerly xAI) developer docs list as its flagship model?",
+   "type": "multiple_choice"
+  }
+ ],
+ "round": {
+  "close_date": "2027-01-01T00:00:00Z",
+  "forecasting_end_date": "2026-12-16T23:11:45Z",
+  "id": 33228,
+  "name": "MiniBench",
+  "score_type": "spot_peer_tournament",
+  "slug": "minibench",
+  "start_date": "2026-12-14T00:00:00Z"
+ },
+ "source_url": "https://www.metaculus.com/api/leaderboards/project/33228/",
+ "version": 1
+}
