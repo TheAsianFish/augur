@@ -1,0 +1,44 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-16T07:34:16.579524Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_c7f93dbb3a364dc09810", "source": "metaculus:minibench", "timestamp": "2026-12-16T07:34:16.702267Z"}
+shadow tick: 111 question(s) already held in shadow.sqlite
+run run_c7f93dbb3a364dc09810 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 5430, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_c7f93dbb3a364dc09810", "timestamp": "2026-12-16T07:34:22.982424Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered       5430 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will a named tropical cyclone be present in the South Pacific (RSMC Nadi area of responsibility) at any point between 24 and 26 December 2026?
+   https://www.metaculus.com/questions/47125/ (binary)
+   sources: 5 admitted, 0 rejected; members: 70% | 58% | 48% | 48% | 60%
+   combined: 58%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47376, "source": "api", "probability_yes": 0.58, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 58%**, the median of 5 independent forecasts (70%, 58%, 48%, 48%, 60%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-16 07:34 UTC):
+   | 
+   | Based on the numbered sources, the 2026–27 South Pacific cyclone season is ongoing and has already produced two named tropical cyclones: Tropical Cyclone Wati (named 16 October 2026) and Severe Tropical Cyclone Xavier (Category 5, mid-November 2026) [S1]. The season officially runs from 1 November 2026 to 30 April 2027, with the Fiji Meteorological Service (RSMC Nadi) as the naming authority for the region south of the Equator between 160°E and 120°W [S1]. The next unused names on the rotating list are Yani, Zita, Arthur, Becky, Chip, and Denia [S1]. Seasonal outlooks are bullish: the FMS predicts 11–15 tropical cyclones and 6–8 severe tropical cyclones for the basin, with most activity expected east of the International Date Line [S1]. The 2015–16 season, a strong El Niño analogue, produced 8 tropical cyclones and 5 severe tropical cyclones [S2]. By contrast, the 2023–24 season was below average [S4]. The Wikipedia season page (dated 16 December 2026) records 3 disturbances, 3 depressions, 2 tropical cyclones, and 1 severe tropical cyclone to date [S1]. However, none of the numbered sources provide the real-time status of any system as of 16 December 2026, nor do they contain RSMC Nadi advisories or the 5-day outlook covering the 24–26 December window. The resolution will depend on whether a named cyclone (Category 1 or above on the Australian scale) exists within the RSMC Nadi area of responsibility during 24–26 December 2026, per the season record and RSMC Nadi advisories.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (70%) (a) The question window is 24–26 December 2026, 8–10 days from now. Resolution will be known after 26 December. (b) Status quo (11 Dec): no named cyclone active. Tropical Depression 03F has HIGH probability to become Tropical Cyclone Yani by 12–13 Dec; the 5‑day outlook shows no other systems through 16 Dec. (c) Base rate: In a typical season a named cyclone exists on 20–30% of December days; a 3‑day window yields ~50–65% chance. This season is already above normal (2 named cyclones by mid‑Dec, strong El Niño, FMS outlook 11–15 cyclones). Even the record‑quiet 2025–26 season produced two December cyclones. (d) Research: Strong El Niño shifts activity eastward, supporting development near …
+   | 2. (58%) a) Time left: The 24–26 Dec window is 8–10 days out; the question closes in 3 hours (10:21 UTC 16 Dec), so no new observational updates will arrive before locking in. b) Status quo: As of 11 Dec, TD03F had HIGH probability to become Tropical Cyclone Yani within 6–12 h; by 16 Dec Yani has almost certainly been named and is an active TC. The 5-day outlook (11 Dec) showed VERY LOW risk for any other system through 16 Dec. No named cyclone is guaranteed to persist to 24–26 Dec. c) Base rate: In a typical December, a named TC is present on ~25 % of days; a 3-day window thus has ~45–55 % climatological chance. This season is hyperactive (2 TCs by mid-Dec vs. ~1 normal; FMS outlook 11–15 total), …
+   | 3. (48%) The window is 8–10 days out. TD03F is very likely to become TC Yani around 12–13 Dec (RSMC Nadi: HIGH potential in 6–12 h, 50 kt by 24 h). If Yani forms, its lifetime becomes the key: Xavier lasted ~4 weeks; Wati ~5 days. A typical December TC in this basin persists several days to a week+. With a 12-day gap to 24 Dec, Yani has a reasonable chance of still being active, especially in a strong El Niño that favors longevity and eastward tracks. However, the MJO is in phase 2 (Indian Ocean) with amplitude ~1.7, forecast to weaken but still suppressing Pacific convection through the window — a headwind for both maintenance and new genesis. Seasonal outlooks are bullish (11–15 TCs), and December …
+   | 4. (48%) (a) Time left: The resolution window (24–26 Dec) is 8–10 days away; forecasting closes in 3 hours. (b) Status quo: As of 11 Dec, no named cyclone was active. Tropical Depression 03F (near Tokelau) had HIGH probability of becoming TC Yani within 12–24 h, with forecasts of 50–60 kt in 24–48 h. The 5-day outlook (from 11 Dec) showed VERY LOW development chance for any other system through 16 Dec. (c) Base rate: In a typical December, a named cyclone is present on ~20–30% of days; a 3-day window thus has ~35–50% climatological chance. Even the record-quiet 2025–26 season produced two December cyclones. (d) Research adjustments: The 2026–27 season is already unusually active (2 named cyclones by …
+   | 5. (60%) (a) The 24–26 December window opens in 8 days and closes in 10 days; the forecast is made 3 hours before the question closes. (b) Status quo: no named cyclone active as of 11 Dec. Tropical Depression 03F is rated HIGH for development into TC Yani within 6–12 hours (likely 12–13 Dec), but would be 11–12 days old by 24 Dec—beyond the typical 5–7 day TC lifetime. No other systems are forecast through 16 Dec. (c) Base rate: climatologically ~25% of December days host a named TC; a 3-day window yields ~50–60% chance in a normal season. This season is exceptionally active (2 TCs by mid-Dec vs. ~1 average) and strong El Niño analogues (2015–16) support above-normal counts (FMS outlook 11–15 TCs). …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [2026–27 South Pacific cyclone season](https://en.wikipedia.org/w/index.php?oldid=1391806938) (wikipedia, revision of 2026-12-16)
+   | - [S2] [2015–16 South Pacific cyclone season](https://en.wikipedia.org/w/index.php?oldid=1391344505) (wikipedia, revision of 2026-12-13)
+   | - [S3] [2024–25 Australian region cyclone season](https://en.wikipedia.org/w/index.php?oldid=1391345113) (wikipedia, revision of 2026-12-13)
+   | - [S4] [2023–24 South Pacific cyclone season](https://en.wikipedia.org/w/index.php?oldid=1391345132) (wikipedia, revision of 2026-12-13)
+   | - [S5] [2023–24 South-West Indian Ocean cyclone season](https://en.wikipedia.org/w/index.php?oldid=1391345150) (wikipedia, revision of 2026-12-13)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_c7f93dbb3a364dc09810", "skipped": 0, "timestamp": "2026-12-16T07:37:48.062133Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_c7f93dbb3a364dc09810)
