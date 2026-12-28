@@ -1,0 +1,114 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 0,
+ "listed": 9,
+ "missed": 1,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": -0.1,
+   "post_id": 47352,
+   "question_id": 47597,
+   "reason": "closed before this run reached it",
+   "seconds": null,
+   "status": "missed",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": 49.4,
+   "post_id": 47357,
+   "question_id": 47602,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 53.6,
+   "post_id": 47358,
+   "question_id": 47603,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 86.9,
+   "post_id": 47359,
+   "question_id": 47604,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": 157.6,
+   "post_id": 47360,
+   "question_id": 47605,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47353,
+   "question_id": 47598,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47354,
+   "question_id": 47599,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47355,
+   "question_id": 47600,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47356,
+   "question_id": 47601,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {
+   "closed before this run reached it": 1
+  },
+  "skipped": {
+   "no forecasting model answered the probe": 4,
+   "over the cap of N questions per run": 4
+  }
+ },
+ "run_id": "run_5dcffd9a176144d2a53e",
+ "skipped": 8,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
