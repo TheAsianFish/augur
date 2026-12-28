@@ -1,0 +1,82 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 0,
+ "listed": 6,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": 143.2,
+   "post_id": 47367,
+   "question_id": 47612,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  },
+  {
+   "minutes_left": 167.0,
+   "post_id": 47368,
+   "question_id": 47613,
+   "reason": "over the cap of 4 questions per run",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47363,
+   "question_id": 47608,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47364,
+   "question_id": 47609,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47365,
+   "question_id": 47610,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47366,
+   "question_id": 47611,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "numeric"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "no forecasting model answered the probe": 4,
+   "over the cap of N questions per run": 2
+  }
+ },
+ "run_id": "run_3a5b8a80438f4acabe5c",
+ "skipped": 6,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
