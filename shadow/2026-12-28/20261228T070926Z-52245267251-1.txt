@@ -1,0 +1,36 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-28T07:09:29.660619Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_8215a0d77a3f49959c56", "source": "metaculus:minibench", "timestamp": "2026-12-28T07:09:29.911027Z"}
+shadow tick: 114 question(s) already held in shadow.sqlite
+run run_8215a0d77a3f49959c56 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"attempt": 1, "event": "metaculus.retry", "level": "warning", "method": "GET", "path": "/posts/47355/", "retry_after": 10.0, "run_id": "run_8215a0d77a3f49959c56", "status_code": 429, "timestamp": "2026-12-28T07:09:37.937078Z"}
+{"event": "question skipped", "level": "info", "question_id": 47596, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096658Z"}
+{"event": "question skipped", "level": "info", "question_id": 47597, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096785Z"}
+{"event": "question skipped", "level": "info", "question_id": 47598, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096836Z"}
+{"event": "question skipped", "level": "info", "question_id": 47599, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096877Z"}
+{"event": "question skipped", "level": "info", "question_id": 47600, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096914Z"}
+{"event": "question skipped", "level": "info", "question_id": 47601, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096948Z"}
+{"event": "question skipped", "level": "info", "question_id": 47602, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.096982Z"}
+{"event": "question skipped", "level": "info", "question_id": 47603, "reason": "over the cap of 4 questions per run", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.097015Z"}
+{"event": "probe: route did not answer", "level": "warning", "outcome": "unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.222131Z"}
+{"event": "route disabled for this run", "level": "warning", "reason": "probe: unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_8215a0d77a3f49959c56", "timestamp": "2026-12-28T07:09:50.223317Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free unavailable     124 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_8215a0d77a3f49959c56", "skipped": 12, "timestamp": "2026-12-28T07:09:50.227334Z"}
+coverage: 12 listed; 0 forecast in time (0 submitted), 0 missed, 12 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47351/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47352/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47353/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47354/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47355/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47356/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47357/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47358/ over the cap of 4 questions per run
+  skipped: https://www.metaculus.com/questions/47347/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47348/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47349/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47350/ no forecasting model answered the probe
+ledger: run.sqlite (run run_8215a0d77a3f49959c56)
