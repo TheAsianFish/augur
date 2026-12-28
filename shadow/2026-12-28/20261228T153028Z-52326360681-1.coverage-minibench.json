@@ -1,0 +1,61 @@
+{
+ "cost_usd": 0.0,
+ "failed": 0,
+ "forecast": 0,
+ "listed": 4,
+ "missed": 0,
+ "mode": "dry_run",
+ "questions": [
+  {
+   "minutes_left": null,
+   "post_id": 47370,
+   "question_id": 47615,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47371,
+   "question_id": 47616,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "multiple_choice"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47372,
+   "question_id": 47617,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "discrete"
+  },
+  {
+   "minutes_left": null,
+   "post_id": 47373,
+   "question_id": 47618,
+   "reason": "no forecasting model answered the probe",
+   "seconds": null,
+   "status": "skipped",
+   "submitted": false,
+   "type": "binary"
+  }
+ ],
+ "reasons": {
+  "failed": {},
+  "missed": {},
+  "skipped": {
+   "no forecasting model answered the probe": 4
+  }
+ },
+ "run_id": "run_1af976a2ba194509a6b8",
+ "skipped": 4,
+ "source": "metaculus:minibench",
+ "submitted": 0
+}
