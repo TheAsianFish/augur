@@ -1,0 +1,343 @@
+{
+ "augur_username": "Augur-bot-1",
+ "fetched_at": "2026-12-28T17:50:09.856914Z",
+ "leaderboard": {
+  "bot_exclusion_status": 0,
+  "display_config": null,
+  "end_time": null,
+  "entries": [],
+  "finalize_time": null,
+  "finalized": false,
+  "human_exclusion_status": 0,
+  "id": 1117,
+  "is_primary_leaderboard": true,
+  "max_coverage": 0,
+  "name": null,
+  "prize_pool": 1000,
+  "project_id": 33234,
+  "project_name": "MiniBench",
+  "project_slug": "minibench",
+  "project_type": "question_series",
+  "score_type": "spot_peer_tournament",
+  "start_time": null
+ },
+ "questions": [
+  {
+   "closes_at": "2026-12-28T03:27:10Z",
+   "opens_at": "2026-12-28T00:27:10Z",
+   "post_id": 47342,
+   "question_id": 47587,
+   "status": "closed",
+   "title": "What will the high discount rate be at the January 7, 2027 4-week Treasury bill auction?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T04:55:45Z",
+   "opens_at": "2026-12-28T01:55:45Z",
+   "post_id": 47343,
+   "question_id": 47588,
+   "status": "closed",
+   "title": "Will NASA hold the Artemis III short-stack tanking test news conference on January 7, 2027, as scheduled?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T05:03:09Z",
+   "opens_at": "2026-12-28T02:03:09Z",
+   "post_id": 47344,
+   "question_id": 47589,
+   "status": "closed",
+   "title": "What will Eurostat's first estimate of euro area annual industrial producer price inflation (domestic market, total industry) for November 2026 be?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T05:03:46Z",
+   "opens_at": "2026-12-28T02:03:46Z",
+   "post_id": 47345,
+   "question_id": 47590,
+   "status": "closed",
+   "title": "What will be the advance seasonally adjusted initial unemployment claims figure for the week ending January 2, 2027?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T05:37:32Z",
+   "opens_at": "2026-12-28T02:37:32Z",
+   "post_id": 47346,
+   "question_id": 47591,
+   "status": "closed",
+   "title": "What term of imprisonment will Bay County Circuit Judge Shonna Young Gay impose on Charles Edd Caulk Jr. on January 8, 2027?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-28T07:12:25Z",
+   "opens_at": "2026-12-28T04:12:25Z",
+   "post_id": 47347,
+   "question_id": 47592,
+   "status": "closed",
+   "title": "Wolves v Everton, FA Cup third round (8 January 2027): what will the result be at the end of 90 minutes?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-28T07:36:58Z",
+   "opens_at": "2026-12-28T04:36:58Z",
+   "post_id": 47348,
+   "question_id": 47593,
+   "status": "closed",
+   "title": "What will Destatis report as the revised October 2026 real retail turnover month-on-month change in its 7 January 2027 release?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T08:14:27Z",
+   "opens_at": "2026-12-28T05:14:27Z",
+   "post_id": 47349,
+   "question_id": 47594,
+   "status": "closed",
+   "title": "Will Germany's November 2026 real retail turnover be higher than in October 2026 (month-on-month, calendar and seasonally adjusted)?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T08:23:18Z",
+   "opens_at": "2026-12-28T05:23:18Z",
+   "post_id": 47350,
+   "question_id": 47595,
+   "status": "closed",
+   "title": "What will Japan's November 2026 preliminary real wage growth be, year-on-year?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T08:33:37Z",
+   "opens_at": "2026-12-28T05:33:37Z",
+   "post_id": 47351,
+   "question_id": 47596,
+   "status": "closed",
+   "title": "In November 2026, will Estonia's unemployment rate be higher than France's?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T08:43:48Z",
+   "opens_at": "2026-12-28T05:43:48Z",
+   "post_id": 47352,
+   "question_id": 47597,
+   "status": "closed",
+   "title": "What percentage of the UK population aged 16 and over will the ONS estimate identified as lesbian, gay or bisexual in 2025?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T09:08:22Z",
+   "opens_at": "2026-12-28T06:08:22Z",
+   "post_id": 47353,
+   "question_id": 47598,
+   "status": "closed",
+   "title": "What will the December 2026 change in total US nonfarm payrolls be, as first reported by the BLS (scheduled for January 8, 2027)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T09:10:53Z",
+   "opens_at": "2026-12-28T06:10:53Z",
+   "post_id": 47354,
+   "question_id": 47599,
+   "status": "closed",
+   "title": "What quarterly cash dividend per share will TD SYNNEX declare in its January 2027 Q4 FY2026 results announcement?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T09:13:08Z",
+   "opens_at": "2026-12-28T06:13:08Z",
+   "post_id": 47355,
+   "question_id": 47600,
+   "status": "closed",
+   "title": "How many sixes will be hit across the two BBL|16 matches on 7–8 January 2027 (Stars v Sixers at the MCG, Heat v Scorchers at the Gabba)?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T09:15:13Z",
+   "opens_at": "2026-12-28T06:15:13Z",
+   "post_id": 47356,
+   "question_id": 47601,
+   "status": "closed",
+   "title": "What will be the year-on-year real change in Japan's household consumption expenditure (two-or-more-person households) in November 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T09:33:18Z",
+   "opens_at": "2026-12-28T06:33:18Z",
+   "post_id": 47357,
+   "question_id": 47602,
+   "status": "closed",
+   "title": "Will total UK retail footfall in December 2026 fall by at least 4.0% year-on-year?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T09:37:29Z",
+   "opens_at": "2026-12-28T06:37:29Z",
+   "post_id": 47358,
+   "question_id": 47603,
+   "status": "closed",
+   "title": "What HPC Hosting revenue will Applied Digital report for fiscal Q2 2027?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T10:10:46Z",
+   "opens_at": "2026-12-28T07:10:46Z",
+   "post_id": 47359,
+   "question_id": 47604,
+   "status": "closed",
+   "title": "How many job cuts will Challenger report for December 2026 (in thousands)?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T11:21:30Z",
+   "opens_at": "2026-12-28T08:21:30Z",
+   "post_id": 47360,
+   "question_id": 47605,
+   "status": "closed",
+   "title": "What will be the percent change in Applied Digital's (APLD) closing stock price from January 7, 2027 to January 8, 2027?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T11:48:21Z",
+   "opens_at": "2026-12-28T08:48:21Z",
+   "post_id": 47361,
+   "question_id": 47606,
+   "status": "closed",
+   "title": "Will Finnish authorities announce before 8 January 2027 that a territorial violation occurred off Porvoo on 25 December 2026?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T11:51:40Z",
+   "opens_at": "2026-12-28T08:51:40Z",
+   "post_id": 47362,
+   "question_id": 47607,
+   "status": "closed",
+   "title": "How many cumulative influenza-associated pediatric deaths will CDC report for the 2026-27 season in its Week 52 FluView report (data week ending January 2, 2027)?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T11:58:39Z",
+   "opens_at": "2026-12-28T08:58:39Z",
+   "post_id": 47363,
+   "question_id": 47608,
+   "status": "closed",
+   "title": "What will Mohamed Sabry Soliman say on his own behalf at his January 7, 2027 federal sentencing hearing?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-28T12:36:38Z",
+   "opens_at": "2026-12-28T09:36:38Z",
+   "post_id": 47364,
+   "question_id": 47609,
+   "status": "closed",
+   "title": "What will the euro area youth (under-25) seasonally adjusted unemployment rate be in November 2026?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T13:47:13Z",
+   "opens_at": "2026-12-28T10:47:13Z",
+   "post_id": 47365,
+   "question_id": 47610,
+   "status": "closed",
+   "title": "What will NVIDIA's (NVDA) closing share price be on January 8, 2027?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T14:00:45Z",
+   "opens_at": "2026-12-28T11:00:45Z",
+   "post_id": 47366,
+   "question_id": 47611,
+   "status": "closed",
+   "title": "What will India's maximum all-India power demand met be on 7 January 2027, in GW?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T14:15:29Z",
+   "opens_at": "2026-12-28T11:15:29Z",
+   "post_id": 47367,
+   "question_id": 47612,
+   "status": "closed",
+   "title": "Will Los Bronces be under an SMA total-stoppage order authorised by Chile's Second Environmental Tribunal on 8 January 2027?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T14:39:21Z",
+   "opens_at": "2026-12-28T11:39:21Z",
+   "post_id": 47368,
+   "question_id": 47613,
+   "status": "closed",
+   "title": "Which HHS region will report the highest influenza hospital admission rate in the first FluView weekly report published on or after January 7, 2027?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-28T14:52:44Z",
+   "opens_at": "2026-12-28T11:52:44Z",
+   "post_id": 47369,
+   "question_id": 47614,
+   "status": "closed",
+   "title": "What will TSMC's consolidated net revenue for December 2026 be, in NT$ billions?",
+   "type": "numeric"
+  },
+  {
+   "closes_at": "2026-12-28T15:31:55Z",
+   "opens_at": "2026-12-28T12:31:55Z",
+   "post_id": 47370,
+   "question_id": 47615,
+   "status": "closed",
+   "title": "How many South Tyrol avalanche micro-regions will be rated danger level 3 or higher for 9 January 2027?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T16:20:44Z",
+   "opens_at": "2026-12-28T13:20:44Z",
+   "post_id": 47371,
+   "question_id": 47616,
+   "status": "closed",
+   "title": "What will be the status of Ariane 6 flight VA272 (Metop-SGB1) as of 23:59 UTC on 8 January 2027?",
+   "type": "multiple_choice"
+  },
+  {
+   "closes_at": "2026-12-28T16:52:12Z",
+   "opens_at": "2026-12-28T13:52:12Z",
+   "post_id": 47372,
+   "question_id": 47617,
+   "status": "closed",
+   "title": "What will national clinical-laboratory influenza test positivity be for the week ending January 2, 2027 (CDC FluView Week 52)?",
+   "type": "discrete"
+  },
+  {
+   "closes_at": "2026-12-28T17:59:47Z",
+   "opens_at": "2026-12-28T14:59:47Z",
+   "post_id": 47373,
+   "question_id": 47618,
+   "status": "open",
+   "title": "Will Judge John L. Kane sentence Mohamed Sabry Soliman to life in prison plus 50 years?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T18:34:14Z",
+   "opens_at": "2026-12-28T15:34:14Z",
+   "post_id": 47374,
+   "question_id": 47619,
+   "status": "open",
+   "title": "Will TD SYNNEX's fiscal Q4 2026 GAAP gross margin be below 6.50%?",
+   "type": "binary"
+  },
+  {
+   "closes_at": "2026-12-28T20:48:35Z",
+   "opens_at": "2026-12-28T17:48:35Z",
+   "post_id": 47375,
+   "question_id": 47620,
+   "status": "open",
+   "title": "How many separate Saudi-led coalition interception announcements will Saudi Arabia's SPA publish dated 7 or 8 January 2027?",
+   "type": "discrete"
+  }
+ ],
+ "round": {
+  "close_date": "2027-01-15T00:00:00Z",
+  "forecasting_end_date": "2026-12-29T20:20:53Z",
+  "id": 33234,
+  "name": "MiniBench",
+  "score_type": "spot_peer_tournament",
+  "slug": "minibench",
+  "start_date": "2026-12-28T00:00:00Z"
+ },
+ "source_url": "https://www.metaculus.com/api/leaderboards/project/33234/",
+ "version": 1
+}
