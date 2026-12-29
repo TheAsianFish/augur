@@ -1,0 +1,44 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-29T19:38:13.177027Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_2a79e4b4e3f8439ebbce", "source": "metaculus:minibench", "timestamp": "2026-12-29T19:38:13.395417Z"}
+shadow tick: 114 question(s) already held in shadow.sqlite
+run run_2a79e4b4e3f8439ebbce (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route answered", "latency_ms": 668, "level": "info", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_2a79e4b4e3f8439ebbce", "timestamp": "2026-12-29T19:38:14.483595Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free answered        668 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+
+== Will JMA record at least one counted eruption at Sakurajima's Minamidake crater between 7 and 9 January 2027?
+   https://www.metaculus.com/questions/47401/ (binary)
+   sources: 5 admitted, 0 rejected; members: 10% | 15% | 10% | 8% | 15%
+   combined: 10%
+   would POST /api/questions/forecast/ (dry run, not sent):
+   [{"question": 47646, "source": "api", "probability_yes": 0.1, "probability_yes_per_category": null, "continuous_cdf": null}]
+   would POST /api/comments/create/ as a private comment (dry run):
+   | **Forecast: 10%**, the median of 5 independent forecasts (10%, 15%, 10%, 8%, 15%) by nvidia/nemotron-3-ultra-550b-a55b:free.
+   | 
+   | **Research** (only sources dated at or before 2026-12-29 19:38 UTC):
+   | 
+   | The provided sources offer minimal direct evidence bearing on the question. [S1] confirms Sakurajima is an active stratovolcano with recent activity centered on Minami-dake (the southern peak containing Minamidake crater), but its latest update is 2026-12-21 and contains no forward-looking data for January 2027. [S2]–[S5] discuss Japan’s general volcanic setting, eruption forecasting principles, and 2026 national events, but none address Sakurajima’s current monitoring status, short-term eruption probability, or scheduled JMA reports for the 7–9 January 2027 window. No source provides base rates for three-day eruption windows at Minamidake, nor any scheduled observational milestones before the resolution date. In short, the sources say little that is relevant to the specific question.
+   | 
+   | **Each forecaster's reasoning**
+   | 
+   | 1. (10%) (a) Time left: The 7–9 January 2027 window is 9–11 days away; the question closes in 1 hour but resolves on future JMA reports. (b) Status quo: Sakurajima has had only one counted eruption since 1 December (on 1 Dec itself). The 25 Dec JMA report notes “very small eruptions occasionally” at Minamidake, but no glow, no tremor, very low volcanic earthquakes (6–19/day), SO₂ flux halved to 1,200 t/day, and inflation stalled since September. The current quiet phase resembles March 2026 (zero counted eruptions all month). (c) Base rate: In the current quiet regime (≈0.05 counted eruptions/day since 1 Dec), a 3‑day Poisson probability is ~14%. In the March‑like regime (≈0/day) it is near 0%. The …
+   | 2. (15%) The question asks whether JMA will record a counted eruption (explosion or plume ≥中量) at Minamidake during 7–9 January 2027. Today is 29 December 2026; the window is 9–11 days away. **Time left / status quo:** The volcano has been in a sharp decline since the autumn peak (Sep–Oct ~3 counted eruptions/day). December has seen only one counted eruption (1 Dec), and the 25 December JMA report describes “very small eruptions occasionally” with no glow, no tremor, low seismicity (6–19 volcanic earthquakes/day), SO₂ flux halved to 1,200 t/day, and inflation stalled since September. This quiet regime resembles March 2026 (zero counted eruptions all month). **Base rate:** In the two recent quiet …
+   | 3. (10%) (a) The resolution window (7–9 Jan 2027) is 9–11 days away; the forecast is made now for that future period. (b) Status quo: as of 25 Dec, JMA reports only “very small eruptions occasionally” at Minamidake, no glow, no tremor, single-digit daily volcanic earthquakes, SO₂ flux halved to 1,200 t/day, and inflation stalled since September. December has had just one counted eruption (1 Dec), and March 2026 similarly had zero. (c) Base rate: in the two recent quiet months (March, December to date) the daily counted-eruption rate is ~0.03; in the active autumn phase it was ~3/day. The system is currently in a quiet regime. (d) Research adds no short-term predictive signal; monitoring trends …
+   | 4. (8%) (a) Time left: The resolution window (7–9 Jan 2027) is ~9 days away; the question closes in 1 hour. (b) Status quo: Sakurajima is in a pronounced quiet phase—only 1 counted eruption in the last 28 days (1 Dec), none since. JMA’s 25 Dec report notes “very small eruptions occasionally” but no glow, no tremor, low volcanic earthquakes (6–19/day), SO₂ flux halved to 1,200 t/day, and inflation stalled since September. (c) Base rate: In the two recent quiet months (Mar 2026: 0 eruptions in 31 days; Dec 2026 to date: 1 in 26 days), the daily rate of counted eruptions is ~0.02–0.04. For a 3-day window, Poisson probability of ≥1 event is roughly 6–11%. (d) Research: No forward-looking monitoring …
+   | 5. (15%) (a) Time left: The 7–9 Jan 2027 window opens in 9 days and closes in 11 days. The question itself closes in 1 hour, but resolution depends on JMA reports issued during that future 3-day window. (b) Status quo: Since the 1 Dec explosion, Minamidake has produced zero counted eruptions in 25 days. The 25 Dec JMA bulletin notes “very small eruptions occasionally” but no glow, no tremor, only 6–19 volcanic earthquakes/day, SO₂ flux halved to 1,200 t/day, and GNSS inflation stalled since September. This mirrors the March 2026 quiet month (0 eruptions). (c) Base rate: In the Sep–Oct peak, ~3 counted eruptions/day; in the current quiet phase, ~0.04/day (1 in 25 days). March 2026 also had 0 in 31 …
+   | 
+   | **Sources**
+   | 
+   | - [S1] [Sakurajima](https://en.wikipedia.org/w/index.php?oldid=1392629738) (wikipedia, revision of 2026-12-21)
+   | - [S2] [Natural disasters in Japan](https://en.wikipedia.org/w/index.php?oldid=1387789863) (wikipedia, revision of 2026-11-25)
+   | - [S3] [Prediction of volcanic activity](https://en.wikipedia.org/w/index.php?oldid=1381043673) (wikipedia, revision of 2026-10-19)
+   | - [S4] [2026 in Japan](https://en.wikipedia.org/w/index.php?oldid=1393855479) (wikipedia, revision of 2026-12-29)
+   | - [S5] [Geography of Japan](https://en.wikipedia.org/w/index.php?oldid=1391614800) (wikipedia, revision of 2026-12-15)
+   stat arm (base-rate): metaculus base rate, 51 of 255 resolved yes; blend: Augur unchanged (the arm has only a base-rate)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 1, "level": "info", "missed": 0, "run_id": "run_2a79e4b4e3f8439ebbce", "skipped": 0, "timestamp": "2026-12-29T19:38:50.410759Z"}
+coverage: 1 listed; 1 forecast in time (0 submitted), 0 missed, 0 skipped, 0 failed; estimated cost $0.0000
+ledger: run.sqlite (run run_2a79e4b4e3f8439ebbce)
