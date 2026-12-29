@@ -1,0 +1,19 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-29T13:23:26.432148Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_77ed54393f0642cbbdd6", "source": "metaculus:minibench", "timestamp": "2026-12-29T13:23:26.811744Z"}
+shadow tick: 114 question(s) already held in shadow.sqlite
+run run_77ed54393f0642cbbdd6 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route did not answer", "level": "warning", "outcome": "unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_77ed54393f0642cbbdd6", "timestamp": "2026-12-29T13:23:30.371205Z"}
+{"event": "route disabled for this run", "level": "warning", "reason": "probe: unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_77ed54393f0642cbbdd6", "timestamp": "2026-12-29T13:23:30.372237Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free unavailable     272 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 4 (caps $0.50 a question, $0.00 a run)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_77ed54393f0642cbbdd6", "skipped": 4, "timestamp": "2026-12-29T13:23:30.374311Z"}
+coverage: 4 listed; 0 forecast in time (0 submitted), 0 missed, 4 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47395/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47396/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47397/ no forecasting model answered the probe
+  skipped: https://www.metaculus.com/questions/47398/ no forecasting model answered the probe
+ledger: run.sqlite (run run_77ed54393f0642cbbdd6)
