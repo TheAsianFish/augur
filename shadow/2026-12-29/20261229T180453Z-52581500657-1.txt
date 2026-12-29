@@ -1,0 +1,16 @@
+== augur forecast --tournament minibench --shadow-ledger shadow.sqlite
+{"event": "asknews skipped", "level": "info", "reason": "no ASKNEWS_CLIENT_ID/ASKNEWS_CLIENT_SECRET", "timestamp": "2026-12-29T18:04:56.709420Z"}
+{"event": "run started", "level": "info", "mode": "dry_run", "run_id": "run_b6fd1b83b8b448ed8ca7", "source": "metaculus:minibench", "timestamp": "2026-12-29T18:04:56.950886Z"}
+shadow tick: 114 question(s) already held in shadow.sqlite
+run run_b6fd1b83b8b448ed8ca7 (dry_run) on metaculus:minibench
+models: forecast: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free; research: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+fleet: one research pass; 5 forecasters (5 base); 1 question at a time
+{"event": "probe: route did not answer", "level": "warning", "outcome": "unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_b6fd1b83b8b448ed8ca7", "timestamp": "2026-12-29T18:04:57.386723Z"}
+{"event": "route disabled for this run", "level": "warning", "reason": "probe: unavailable", "route": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free", "run_id": "run_b6fd1b83b8b448ed8ca7", "timestamp": "2026-12-29T18:04:57.387560Z"}
+probe:
+  openrouter:nvidia/nemotron-3-ultra-550b-a55b:free unavailable     155 ms  $0/$0 per M            listed 2026-06-04  below tier  [research+forecast]
+estimated worst case $0.0000 a question, $0.0000 for 1 (caps $0.50 a question, $0.00 a run)
+{"cost_usd": 0.0, "event": "run finished", "failed": 0, "forecast": 0, "level": "info", "missed": 0, "run_id": "run_b6fd1b83b8b448ed8ca7", "skipped": 1, "timestamp": "2026-12-29T18:04:57.388427Z"}
+coverage: 1 listed; 0 forecast in time (0 submitted), 0 missed, 1 skipped, 0 failed; estimated cost $0.0000
+  skipped: https://www.metaculus.com/questions/47401/ no forecasting model answered the probe
+ledger: run.sqlite (run run_b6fd1b83b8b448ed8ca7)
