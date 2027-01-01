@@ -1,0 +1,325 @@
+== augur standings --round minibench
+## MiniBench (`minibench`)
+
+Finalized: no. Leaderboard entries: 0. Most questions any entry covers: 0. Score type: spot_peer_tournament. Fetched 2027-01-01T15:49:59.309110Z from https://www.metaculus.com/api/leaderboards/project/33234/.
+
+The leaderboard has no entries yet (round starts 2026-12-28T00:00:00Z, closes 2027-01-15T00:00:00Z); there is nothing to compare.
+
+### Questions Augur did not forecast (minibench)
+
+No ledger given (--ledger PATH), so missed questions are not explained.
+== augur standings --round minibench-2026-12-14
+## MiniBench - 2026-12-14 (`minibench-2026-12-14`)
+
+Finalized: yes. Leaderboard entries: 816. Most questions any entry covers: 59. Score type: spot_peer_tournament. Fetched 2027-01-01T15:50:07.417619Z from https://www.metaculus.com/api/leaderboards/project/33228/.
+
+| Row | Rank | Name | Kind | Questions | Avg spot peer score / question [interval] | Summed score |
+|---|---|---|---|---|---|---|
+| Rank 1 | 1 | RMrPeanutButter | bot | 59 | 20.95 [15.44, 26.51] | 1236.0 |
+| Best template bot | 208 | metac-gemini-4-carbon-high+asknews | Metaculus template bot | 59 | 4.21 [0.55, 8.10] | 248.5 |
+| Best Metaculus house bot (not the template) | 6 | metac-agent-gemini-4-neon | Metaculus house bot (not the template) | 59 | 18.13 [12.54, 23.43] | 1069.5 |
+| Community prediction | 147 | community prediction (unweighted) | community prediction | 59 | 6.18 [5.13, 7.31] | 364.7 |
+| Community prediction | 167 | community prediction (recency_weighted) | community prediction | 59 | 5.73 [4.54, 6.99] | 338.1 |
+
+- Augur (Augur-bot-1) is not on this round's leaderboard: it has no scored forecast here.
+- Best listed open-source bot: no listed open-source bot in this round.
+- Average = summed score / questions covered; the interval is Metaculus's interval on the sum divided by the same count (their method is not verified here). Rank is Metaculus's, by summed score; ties share a rank. Template variants (`+asknews[...]`, `+asknews(...)`) are Metaculus's experiments on the template. Open-source bots are matched against a short sourced list: nostreambot (https://www.lesswrong.com/posts/wZBbDqzfBjYG58CxK (Spring 2026 results, MIT)); Panshul42 (https://www.metaculus.com/notebooks/39140/ (Q2 2025 winner, open source)).
+
+### Questions Augur did not forecast (minibench-2026-12-14)
+
+No ledger given (--ledger PATH), so missed questions are not explained.
+
+### Agent harness against template, same model (minibench-2026-12-14)
+
+**MiniBench - 2026-12-14** (`minibench-2026-12-14`, project 33228; finalized, read 2027-01-01; 59 questions scored at most).
+
+| Model | Agent | Agent avg [interval] | Agent n | Template | Template avg [interval] | Template n | Ahead |
+|---|---|---|---|---|---|---|---|
+| gemini-4-neon | `metac-agent-gemini-4-neon` | 18.13 [12.54, 23.43] | 59 | `metac-gemini-4-neon-high+asknews` | 3.01 [-0.71, 6.89] | 59 | agent |
+| claude-fable-5-2 | `metac-agent-claude-fable-5-2` | 12.87 [4.42, 20.72] | 59 | `metac-claude-fable-5-2-high+asknews` | -2.19 [-10.46, 4.64] | 59 | agent |
+| gemini-4-hydrogen | `metac-agent-gemini-4-hydrogen` | 14.86 [7.57, 21.89] | 59 | `metac-gemini-4-hydrogen-high+asknews` | 0.30 [-3.87, 4.39] | 59 | agent |
+| grok-4-7 | `metac-agent-grok-4-7` | 8.36 [2.78, 13.78] | 59 | `metac-grok-4-7-high+asknews` | -4.86 [-10.41, 0.84] | 59 | agent |
+| gpt-6-2-astra | `metac-agent-gpt-6-2-astra` | 14.74 [8.61, 20.55] | 59 | `metac-gpt-6-2-astra-high+asknews` | 2.54 [-3.68, 7.92] | 59 | agent |
+| kimi-k3 | `metac-agent-kimi-k3` | 10.14 [2.10, 17.45] | 59 | `metac-kimi-k3+asknews` | -1.46 [-5.71, 2.91] | 59 | agent |
+| gpt-6-2-sol | `metac-agent-gpt-6-2-sol` | 15.50 [9.82, 21.82] | 59 | `metac-gpt-6-2-sol-high+asknews` | 4.15 [-1.15, 9.28] | 59 | agent |
+| gpt-6-3-astra | `metac-agent-gpt-6-3-astra` | 14.09 [4.48, 21.74] | 59 | `metac-gpt-6-3-astra-high+asknews` | 3.43 [-2.01, 8.44] | 59 | agent |
+| gemini-4-carbon | `metac-agent-gemini-4-carbon` | 14.22 [8.01, 20.03] | 59 | `metac-gemini-4-carbon-high+asknews` | 4.21 [0.55, 8.10] | 59 | agent |
+| qwen-4-max | `metac-agent-qwen-4-max` | 10.65 [4.51, 16.47] | 59 | `metac-qwen-4-max-high+asknews` | 0.82 [-6.32, 7.35] | 59 | agent |
+| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 9.19 [2.19, 16.31] | 59 | `metac-claude-opus-5-5-high+asknews` | 1.08 [-3.69, 5.43] | 59 | agent |
+| glm-5-3 | `metac-agent-glm-5-3` | 7.18 [-0.01, 16.22] | 59 | `metac-glm-5-3+asknews` | 0.25 [-5.93, 5.65] | 59 | agent |
+
+Agent ahead in 12 of 12 pairs; intervals overlap in 7. Pairs with both entries at 30 or more scored questions only.
+
+### Template bots and the agent harness (minibench-2026-12-14)
+
+Source: https://www.metaculus.com/api/leaderboards/project/33228/, fetched 2027-01-01T15:50:07.417619Z; round `minibench-2026-12-14`, score type spot_peer_tournament. The snapshot's finalized flag is yes. Averages are Metaculus's summed spot peer score divided by questions covered; intervals are Metaculus's, rescaled the same way.
+
+**1. Template bots (`metac-<model>+asknews`).** 66 entries (63 plain, 3 experiment variants); 16 plain templates average >= 0.
+
+| Model | Bot | Rank | Avg spot peer score / question [interval] | Questions |
+|---|---|---|---|---|
+| gemini-4-carbon-high | `metac-gemini-4-carbon-high+asknews` | 208 | 4.21 [0.55, 8.10] | 59 |
+| gpt-6-2-sol-high | `metac-gpt-6-2-sol-high+asknews` | 212 | 4.15 [-1.15, 9.28] | 59 |
+| gemini-3-1-pro | `metac-gemini-3-1-pro+asknews` | 216 | 4.06 [-1.39, 9.71] | 59 |
+| gpt-6-3-astra-high | `metac-gpt-6-3-astra-high+asknews` | 231 | 3.43 [-2.01, 8.44] | 59 |
+| gemini-4-argon-high | `metac-gemini-4-argon-high+asknews` | 237 | 3.34 [-1.55, 8.22] | 59 |
+| gemini-4-neon-high | `metac-gemini-4-neon-high+asknews` | 246 | 3.01 [-0.71, 6.89] | 59 |
+| gemini-3-8-flash | `metac-gemini-3-8-flash+asknews` | 261 | 2.78 [-1.53, 6.79] | 59 |
+| gpt-6-sol-high | `metac-gpt-6-sol-high+asknews` | 261 | 2.74 [-1.48, 7.08] | 59 |
+| gpt-6-2-astra-high | `metac-gpt-6-2-astra-high+asknews` | 270 | 2.54 [-3.68, 7.92] | 59 |
+| gpt-6-1-sol-high | `metac-gpt-6-1-sol-high+asknews` | 284 | 2.11 [-2.37, 6.51] | 59 |
+| gpt-6-astra-high | `metac-gpt-6-astra-high+asknews` | 285 | 2.08 [-2.65, 7.18] | 59 |
+| claude-opus-5-5-high | `metac-claude-opus-5-5-high+asknews` | 329 | 1.08 [-3.69, 5.43] | 59 |
+| claude-fable-5-1-high | `metac-claude-fable-5-1-high+asknews` | 340 | 0.90 [-3.44, 5.03] | 59 |
+| qwen-4-max-high | `metac-qwen-4-max-high+asknews` | 346 | 0.82 [-6.32, 7.35] | 59 |
+| gemini-4-hydrogen-high | `metac-gemini-4-hydrogen-high+asknews` | 385 | 0.30 [-3.87, 4.39] | 59 |
+| glm-5-3 | `metac-glm-5-3+asknews` | 390 | 0.25 [-5.93, 5.65] | 59 |
+| gemini-3-1-pro-high | `metac-gemini-3-1-pro-high+asknews` | 448 | -0.50 [-8.72, 6.84] | 59 |
+| muse-wonder-high | `metac-muse-wonder-high+asknews` | 452 | -0.64 [-4.77, 3.36] | 59 |
+| kimi-k3 | `metac-kimi-k3+asknews` | 481 | -1.46 [-5.71, 2.91] | 59 |
+| qwen-3-8-max | `metac-qwen-3-8-max+asknews` | 486 | -1.56 [-6.75, 3.74] | 59 |
+| glm-5-1 | `metac-glm-5-1+asknews` | 488 | -1.73 [-6.81, 3.33] | 58 |
+| mistral-large-4-high | `metac-mistral-large-4-high+asknews` | 497 | -1.79 [-7.28, 3.71] | 59 |
+| claude-fable-5-2-high | `metac-claude-fable-5-2-high+asknews` | 513 | -2.19 [-10.46, 4.64] | 59 |
+| deepseek-v4-pro-high | `metac-deepseek-v4-pro-high+asknews` | 515 | -2.24 [-7.05, 2.65] | 59 |
+| zai-glm-4-5 | `metac-zai-glm-4-5+asknews` | 516 | -2.29 [-7.93, 3.41] | 59 |
+| muse-spark-1-3 | `metac-muse-spark-1-3+asknews` | 520 | -2.40 [-8.04, 2.92] | 59 |
+| claude-sonnet-5-5-high | `metac-claude-sonnet-5-5-high+asknews` | 521 | -2.50 [-8.14, 2.92] | 59 |
+| gpt-6-luna-high | `metac-gpt-6-luna-high+asknews` | 531 | -2.75 [-7.11, 2.11] | 59 |
+| nemotron-3-ultra | `metac-nemotron-3-ultra+asknews` | 533 | -2.81 [-8.42, 2.84] | 59 |
+| deepseek-v4-flash | `metac-deepseek-v4-flash+asknews` | 534 | -2.92 [-8.36, 2.39] | 59 |
+| qwen-3-8-flash | `metac-qwen-3-8-flash+asknews` | 540 | -3.07 [-8.28, 2.25] | 59 |
+| qwen-3-6-plus | `metac-qwen-3-6-plus+asknews` | 543 | -3.14 [-10.35, 3.73] | 59 |
+| gpt-5-4-mini | `metac-gpt-5-4-mini+asknews` | 552 | -3.42 [-12.22, 5.06] | 59 |
+| qwen-3-7-plus | `metac-qwen-3-7-plus+asknews` | 567 | -3.94 [-12.48, 4.43] | 59 |
+| grok-4-6 | `metac-grok-4-6+asknews` | 568 | -3.97 [-8.64, 0.34] | 59 |
+| glm-5-2 | `metac-glm-5-2+asknews` | 575 | -4.15 [-9.68, 0.86] | 59 |
+| deepseek-3-2-reasoning | `metac-deepseek-3-2-reasoning+asknews` | 576 | -4.30 [-11.60, 2.37] | 59 |
+| grok-4-7-high | `metac-grok-4-7-high+asknews` | 588 | -4.86 [-10.41, 0.84] | 59 |
+| inkling-2-small-high | `metac-inkling-2-small-high+asknews` | 589 | -4.91 [-10.13, 0.08] | 59 |
+| gemini-3-1-flash-lite | `metac-gemini-3-1-flash-lite+asknews` | 590 | -5.04 [-12.43, 1.89] | 59 |
+| minimax-m3 | `metac-minimax-m3+asknews` | 596 | -5.37 [-12.25, 1.29] | 59 |
+| claude-sonnet-5 | `metac-claude-sonnet-5+asknews` | 605 | -5.70 [-10.96, -0.67] | 59 |
+| gpt-4-1 | `metac-gpt-4-1+asknews` | 607 | -5.74 [-13.31, 1.72] | 59 |
+| kimi-k2-6 | `metac-kimi-k2-6+asknews` | 609 | -5.88 [-11.29, -0.56] | 59 |
+| minimax-m2-7 | `metac-minimax-m2-7+asknews` | 619 | -6.35 [-13.91, 1.52] | 59 |
+| gpt-4o | `metac-gpt-4o+asknews` | 619 | -6.35 [-16.00, 3.08] | 59 |
+| inkling-small | `metac-inkling-small+asknews` | 619 | -6.37 [-13.52, -0.05] | 59 |
+| glm-5-3-flash | `metac-glm-5-3-flash+asknews` | 630 | -7.19 [-14.13, -0.72] | 59 |
+| gpt-4-1 [optimized-prompt] | `metac-gpt-4-1+asknews[optimized-prompt]` | 634 | -7.41 [-13.41, -1.42] | 59 |
+| deepseek-v3 | `metac-deepseek-v3+asknews` | 636 | -7.47 [-13.57, -0.80] | 59 |
+| claude-haiku-4-5 | `metac-claude-haiku-4-5+asknews` | 643 | -8.05 [-16.75, 0.41] | 59 |
+| gpt-4-1-mini | `metac-gpt-4-1-mini+asknews` | 643 | -8.06 [-15.88, -0.26] | 59 |
+| claude-haiku-5-5-high | `metac-claude-haiku-5-5-high+asknews` | 650 | -8.49 [-16.32, -1.41] | 59 |
+| deepseek-v3-1-reasoning | `metac-deepseek-v3-1-reasoning+asknews` | 656 | -8.95 [-16.22, -1.58] | 59 |
+| deepseek-v3-1 (variance-test-1) | `metac-deepseek-v3-1+asknews(variance-test-1)` | 656 | -9.03 [-17.09, -1.42] | 59 |
+| deepseek-v3-1 | `metac-deepseek-v3-1+asknews` | 656 | -9.04 [-17.50, -1.07] | 59 |
+| inkling-2-mini-high | `metac-inkling-2-mini-high+asknews` | 656 | -9.05 [-16.68, -1.64] | 59 |
+| nemotron-3-5-super-vl-high | `metac-nemotron-3-5-super-vl-high+asknews` | 656 | -9.12 [-14.72, -3.50] | 59 |
+| gpt-oss-120b | `metac-gpt-oss-120b+asknews` | 659 | -9.31 [-18.36, -0.99] | 59 |
+| llama-4-maverick-17b | `metac-llama-4-maverick-17b+asknews` | 671 | -10.61 [-17.42, -3.89] | 59 |
+| deepseek-v3-1 (variance-test-2) | `metac-deepseek-v3-1+asknews(variance-test-2)` | 675 | -11.12 [-19.32, -3.27] | 59 |
+| muse-glimmer-30b | `metac-muse-glimmer-30b+asknews` | 677 | -11.58 [-19.56, -4.19] | 59 |
+| gpt-5-4-nano | `metac-gpt-5-4-nano+asknews` | 680 | -12.20 [-19.99, -4.54] | 59 |
+| gemma-4-26b | `metac-gemma-4-26b+asknews` | 680 | -12.50 [-21.74, -4.11] | 58 |
+| gpt-4o-mini | `metac-gpt-4o-mini+asknews` | 710 | -18.43 [-27.41, -9.74] | 59 |
+| nemotron-3-5-lightning | `metac-nemotron-3-5-lightning+asknews` | 711 | -19.03 [-32.32, -7.28] | 59 |
+
+**2. Agent harness against template, same model.** `metac-agent-X` is matched to the plain template `metac-X+asknews` (or `metac-X-<effort>+asknews`). Each difference is a difference of two averages, with no paired interval: the two bots' per-question scores are not in the snapshot.
+
+| Model | Agent avg | Template avg | Agent minus template |
+|---|---|---|---|
+| gemini-4-neon | 18.13 | 3.01 | +15.11 |
+| claude-fable-5-2 | 12.87 | -2.19 | +15.06 |
+| gemini-4-hydrogen | 14.86 | 0.30 | +14.56 |
+| grok-4-7 | 8.36 | -4.86 | +13.23 |
+| gpt-6-2-astra | 14.74 | 2.54 | +12.20 |
+| kimi-k3 | 10.14 | -1.46 | +11.59 |
+| gpt-6-2-sol | 15.50 | 4.15 | +11.35 |
+| gpt-6-3-astra | 14.09 | 3.43 | +10.66 |
+| gemini-4-carbon | 14.22 | 4.21 | +10.00 |
+| qwen-4-max | 10.65 | 0.82 | +9.83 |
+| claude-opus-5-5 | 9.19 | 1.08 | +8.11 |
+| glm-5-3 | 7.18 | 0.25 | +6.93 |
+
+Unmatched agents: none. Templates with no agent: metac-claude-fable-5-1-high+asknews, metac-claude-haiku-4-5+asknews, metac-claude-haiku-5-5-high+asknews, metac-claude-sonnet-5+asknews, metac-claude-sonnet-5-5-high+asknews, metac-deepseek-3-2-reasoning+asknews, metac-deepseek-v3+asknews, metac-deepseek-v3-1+asknews, metac-deepseek-v3-1-reasoning+asknews, metac-deepseek-v4-flash+asknews, metac-deepseek-v4-pro-high+asknews, metac-gemini-3-1-flash-lite+asknews, metac-gemini-3-1-pro+asknews, metac-gemini-3-8-flash+asknews, metac-gemini-4-argon-high+asknews, metac-gemma-4-26b+asknews, metac-glm-5-1+asknews, metac-glm-5-2+asknews, metac-glm-5-3-flash+asknews, metac-gpt-4-1+asknews, metac-gpt-4-1-mini+asknews, metac-gpt-4o+asknews, metac-gpt-4o-mini+asknews, metac-gpt-5-4-mini+asknews, metac-gpt-5-4-nano+asknews, metac-gpt-6-1-sol-high+asknews, metac-gpt-6-astra-high+asknews, metac-gpt-6-luna-high+asknews, metac-gpt-6-sol-high+asknews, metac-gpt-oss-120b+asknews, metac-grok-4-6+asknews, metac-inkling-2-mini-high+asknews, metac-inkling-2-small-high+asknews, metac-inkling-small+asknews, metac-kimi-k2-6+asknews, metac-llama-4-maverick-17b+asknews, metac-minimax-m2-7+asknews, metac-minimax-m3+asknews, metac-mistral-large-4-high+asknews, metac-muse-glimmer-30b+asknews, metac-muse-spark-1-3+asknews, metac-muse-wonder-high+asknews, metac-nemotron-3-5-lightning+asknews, metac-nemotron-3-5-super-vl-high+asknews, metac-nemotron-3-ultra+asknews, metac-qwen-3-6-plus+asknews, metac-qwen-3-7-plus+asknews, metac-qwen-3-8-flash+asknews, metac-qwen-3-8-max+asknews, metac-zai-glm-4-5+asknews.
+
+**3. Proposed floor: admit a model iff its template's average spot peer score is >= 0.** 16 admitted, 46 not, of 62 models (a model with templates at two effort settings counts once, by its unsuffixed bot). Worst case per question, from the constants in the agents: one planner call, one brief and 5 draws, 22,500 input and 26,000 output tokens in all, priced at the OpenRouter list (2026-11-18); a round is 60 questions. Where several listings share the name, the dearest prices it.
+
+| Model | Template avg | OpenRouter id (match by name) | $/M in | $/M out | Per question | Per 60-question round |
+|---|---|---|---|---|---|---|
+| gemini-4-carbon | 4.21 | `google/gemini-4-carbon` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gpt-6-2-sol | 4.15 | `openai/gpt-6.2-sol` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gemini-3-1-pro | 4.06 | not listed | n/a | n/a | n/a | n/a |
+| gpt-6-3-astra | 3.43 | not listed | n/a | n/a | n/a | n/a |
+| gemini-4-argon | 3.34 | `google/gemini-4-argon` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gemini-4-neon | 3.01 | not listed | n/a | n/a | n/a | n/a |
+| gemini-3-8-flash | 2.78 | `google/gemini-3.8-flash` (+1 more) | 0.825 | 4.125 | $0.13 | $7.55 |
+| gpt-6-sol | 2.74 | `openai/gpt-6-sol` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gpt-6-2-astra | 2.54 | `openai/gpt-6.2-astra` (+1 more) | 8 | 40 | $1.22 | $73.20 |
+| gpt-6-1-sol | 2.11 | `openai/gpt-6.1-sol` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gpt-6-astra | 2.08 | `openai/gpt-6-astra` (+1 more) | 10 | 50 | $1.52 | $91.50 |
+| claude-opus-5-5 | 1.08 | `anthropic/claude-opus-5.5` (+1 more) | 4 | 20 | $0.61 | $36.60 |
+| claude-fable-5-1 | 0.90 | `anthropic/claude-fable-5.1` (+1 more) | 10 | 50 | $1.52 | $91.50 |
+| qwen-4-max | 0.82 | not listed | n/a | n/a | n/a | n/a |
+| gemini-4-hydrogen | 0.30 | `google/gemini-4-hydrogen` (+1 more) | 1.5 | 7.5 | $0.23 | $13.73 |
+| glm-5-3 | 0.25 | `z-ai/glm-5.3:batch` (+1 more) | 0.281 | 1.25 | $0.04 | $2.33 |
+
+Not admitted (average < 0): muse-wonder (-0.6), kimi-k3 (-1.5), qwen-3-8-max (-1.6), glm-5-1 (-1.7), mistral-large-4 (-1.8), claude-fable-5-2 (-2.2), deepseek-v4-pro (-2.2), zai-glm-4-5 (-2.3), muse-spark-1-3 (-2.4), claude-sonnet-5-5 (-2.5), gpt-6-luna (-2.7), nemotron-3-ultra (-2.8), deepseek-v4-flash (-2.9), qwen-3-8-flash (-3.1), qwen-3-6-plus (-3.1), gpt-5-4-mini (-3.4), qwen-3-7-plus (-3.9), grok-4-6 (-4.0), glm-5-2 (-4.2), deepseek-3-2-reasoning (-4.3), grok-4-7 (-4.9), inkling-2-small (-4.9), gemini-3-1-flash-lite (-5.0), minimax-m3 (-5.4), claude-sonnet-5 (-5.7), gpt-4-1 (-5.7), kimi-k2-6 (-5.9), minimax-m2-7 (-6.4), gpt-4o (-6.4), inkling-small (-6.4), glm-5-3-flash (-7.2), deepseek-v3 (-7.5), claude-haiku-4-5 (-8.0), gpt-4-1-mini (-8.1), claude-haiku-5-5 (-8.5), deepseek-v3-1-reasoning (-9.0), deepseek-v3-1 (-9.0), inkling-2-mini (-9.0), nemotron-3-5-super-vl (-9.1), gpt-oss-120b (-9.3), llama-4-maverick-17b (-10.6), muse-glimmer-30b (-11.6), gpt-5-4-nano (-12.2), gemma-4-26b (-12.5), gpt-4o-mini (-18.4), nemotron-3-5-lightning (-19.0).
+
+Current frontier tier (`frontier-2026-11b`) without template evidence in this round: `claude-opus-4-1`, `claude-opus-4-5`, `claude-opus-5`, `claude-sonnet-4-5`, `gemini-2-5-pro`, `gemini-3-pro-preview`, `gpt-5`, `gpt-5-1`, `gpt-5-4`, `grok-4`, `o3`. With evidence: `claude-opus-5-5` (+1.1), `claude-sonnet-5-5` (-2.5).
+== augur standings --round minibench-2026-11-30
+## MiniBench - 2026-11-30 (`minibench-2026-11-30`)
+
+Finalized: yes. Leaderboard entries: 653. Most questions any entry covers: 59. Score type: spot_peer_tournament. Fetched 2027-01-01T15:50:15.869590Z from https://www.metaculus.com/api/leaderboards/project/33204/.
+
+| Row | Rank | Name | Kind | Questions | Avg spot peer score / question [interval] | Summed score |
+|---|---|---|---|---|---|---|
+| Rank 1 | 1 | takeoff.watch | bot | 59 | 25.86 [16.19, 36.67] | 1525.5 |
+| Best template bot | 104 | metac-claude-fable-5-2-high+asknews | Metaculus template bot | 59 | 5.49 [-0.71, 10.69] | 323.7 |
+| Best Metaculus house bot (not the template) | 9 | metac-agent-claude-fable-5-2 | Metaculus house bot (not the template) | 59 | 19.29 [10.28, 29.10] | 1138.0 |
+| Community prediction | 93 | community prediction (unweighted) | community prediction | 59 | 6.16 [3.96, 9.45] | 363.4 |
+| Community prediction | 90 | community prediction (recency_weighted) | community prediction | 59 | 6.51 [3.81, 10.43] | 384.1 |
+
+- Augur (Augur-bot-1) is not on this round's leaderboard: it has no scored forecast here.
+- Best listed open-source bot: no listed open-source bot in this round.
+- Average = summed score / questions covered; the interval is Metaculus's interval on the sum divided by the same count (their method is not verified here). Rank is Metaculus's, by summed score; ties share a rank. Template variants (`+asknews[...]`, `+asknews(...)`) are Metaculus's experiments on the template. Open-source bots are matched against a short sourced list: nostreambot (https://www.lesswrong.com/posts/wZBbDqzfBjYG58CxK (Spring 2026 results, MIT)); Panshul42 (https://www.metaculus.com/notebooks/39140/ (Q2 2025 winner, open source)).
+
+### Questions Augur did not forecast (minibench-2026-11-30)
+
+No ledger given (--ledger PATH), so missed questions are not explained.
+
+### Agent harness against template, same model (minibench-2026-11-30)
+
+**MiniBench - 2026-11-30** (`minibench-2026-11-30`, project 33204; finalized, read 2027-01-01; 59 questions scored at most).
+
+| Model | Agent | Agent avg [interval] | Agent n | Template | Template avg [interval] | Template n | Ahead |
+|---|---|---|---|---|---|---|---|
+| gemini-4-hydrogen | `metac-agent-gemini-4-hydrogen` | 17.17 [10.69, 24.25] | 59 | `metac-gemini-4-hydrogen-high+asknews` | 1.54 [-1.83, 4.92] | 59 | agent |
+| gemini-4-neon | `metac-agent-gemini-4-neon` | 18.53 [10.97, 27.87] | 59 | `metac-gemini-4-neon-high+asknews` | 3.54 [-0.15, 7.23] | 59 | agent |
+| gemini-4-carbon | `metac-agent-gemini-4-carbon` | 17.94 [9.97, 27.29] | 58 | `metac-gemini-4-carbon-high+asknews` | 3.61 [0.22, 7.04] | 59 | agent |
+| gpt-6-2-astra | `metac-agent-gpt-6-2-astra` | 15.62 [6.62, 26.53] | 59 | `metac-gpt-6-2-astra-high+asknews` | 1.29 [-4.89, 7.25] | 59 | agent |
+| claude-fable-5-2 | `metac-agent-claude-fable-5-2` | 19.29 [10.28, 29.10] | 59 | `metac-claude-fable-5-2-high+asknews` | 5.49 [-0.71, 10.69] | 59 | agent |
+| gpt-6-2-sol | `metac-agent-gpt-6-2-sol` | 12.02 [4.86, 20.15] | 59 | `metac-gpt-6-2-sol-high+asknews` | 1.18 [-2.95, 5.20] | 59 | agent |
+| grok-4-7 | `metac-agent-grok-4-7` | 10.27 [4.59, 16.32] | 59 | `metac-grok-4-7-high+asknews` | 0.49 [-5.48, 6.79] | 59 | agent |
+| qwen-4-max | `metac-agent-qwen-4-max` | 0.39 [-4.30, 4.99] | 59 | `metac-qwen-4-max-high+asknews` | -5.64 [-12.24, 1.00] | 59 | agent |
+| kimi-k3 | `metac-agent-kimi-k3` | -0.62 [-8.10, 6.72] | 59 | `metac-kimi-k3+asknews` | -6.13 [-11.47, -0.78] | 58 | agent |
+| claude-opus-5-5 | `metac-agent-claude-opus-5-5` | 8.75 [0.44, 16.65] | 59 | `metac-claude-opus-5-5-high+asknews` | 3.57 [-0.73, 7.57] | 59 | agent |
+| glm-5-3 | `metac-agent-glm-5-3` | -0.14 [-5.28, 5.04] | 59 | `metac-glm-5-3+asknews` | -5.11 [-10.61, 0.26] | 59 | agent |
+
+Agent ahead in 11 of 11 pairs; intervals overlap in 8. Pairs with both entries at 30 or more scored questions only.
+
+### Template bots and the agent harness (minibench-2026-11-30)
+
+Source: https://www.metaculus.com/api/leaderboards/project/33204/, fetched 2027-01-01T15:50:15.869590Z; round `minibench-2026-11-30`, score type spot_peer_tournament. The snapshot's finalized flag is yes. Averages are Metaculus's summed spot peer score divided by questions covered; intervals are Metaculus's, rescaled the same way.
+
+**1. Template bots (`metac-<model>+asknews`).** 66 entries (63 plain, 3 experiment variants); 13 plain templates average >= 0.
+
+| Model | Bot | Rank | Avg spot peer score / question [interval] | Questions |
+|---|---|---|---|---|
+| claude-fable-5-2-high | `metac-claude-fable-5-2-high+asknews` | 104 | 5.49 [-0.71, 10.69] | 59 |
+| gemini-4-argon-high | `metac-gemini-4-argon-high+asknews` | 151 | 3.66 [0.39, 7.06] | 59 |
+| gemini-4-carbon-high | `metac-gemini-4-carbon-high+asknews` | 154 | 3.61 [0.22, 7.04] | 59 |
+| claude-opus-5-5-high | `metac-claude-opus-5-5-high+asknews` | 158 | 3.57 [-0.73, 7.57] | 59 |
+| gemini-4-neon-high | `metac-gemini-4-neon-high+asknews` | 158 | 3.54 [-0.15, 7.23] | 59 |
+| gemini-3-8-flash | `metac-gemini-3-8-flash+asknews` | 166 | 3.32 [-0.30, 6.95] | 59 |
+| claude-fable-5-1-high | `metac-claude-fable-5-1-high+asknews` | 203 | 2.25 [-2.50, 6.38] | 59 |
+| claude-haiku-5-5-high | `metac-claude-haiku-5-5-high+asknews` | 210 | 2.14 [-4.90, 8.28] | 59 |
+| claude-sonnet-5-5-high | `metac-claude-sonnet-5-5-high+asknews` | 223 | 1.82 [-3.19, 6.56] | 59 |
+| gemini-4-hydrogen-high | `metac-gemini-4-hydrogen-high+asknews` | 236 | 1.54 [-1.83, 4.92] | 59 |
+| gpt-6-2-astra-high | `metac-gpt-6-2-astra-high+asknews` | 242 | 1.29 [-4.89, 7.25] | 59 |
+| gpt-6-2-sol-high | `metac-gpt-6-2-sol-high+asknews` | 248 | 1.18 [-2.95, 5.20] | 59 |
+| grok-4-7-high | `metac-grok-4-7-high+asknews` | 275 | 0.49 [-5.48, 6.79] | 59 |
+| muse-wonder-high | `metac-muse-wonder-high+asknews` | 313 | -0.06 [-4.47, 4.43] | 59 |
+| claude-sonnet-5 | `metac-claude-sonnet-5+asknews` | 320 | -0.18 [-5.67, 5.10] | 59 |
+| claude-haiku-4-5 | `metac-claude-haiku-4-5+asknews` | 406 | -2.09 [-10.00, 4.99] | 59 |
+| muse-glimmer-30b | `metac-muse-glimmer-30b+asknews` | 408 | -2.26 [-8.65, 3.87] | 59 |
+| grok-4-6 | `metac-grok-4-6+asknews` | 411 | -2.45 [-7.30, 2.50] | 59 |
+| qwen-3-8-flash | `metac-qwen-3-8-flash+asknews` | 415 | -2.52 [-7.70, 3.07] | 59 |
+| nemotron-3-5-super-vl-high | `metac-nemotron-3-5-super-vl-high+asknews` | 423 | -2.89 [-8.23, 2.42] | 59 |
+| muse-spark-1-3 | `metac-muse-spark-1-3+asknews` | 425 | -2.94 [-7.61, 1.64] | 59 |
+| gpt-5-4-mini | `metac-gpt-5-4-mini+asknews` | 435 | -3.32 [-9.62, 3.24] | 59 |
+| qwen-3-6-plus | `metac-qwen-3-6-plus+asknews` | 437 | -3.58 [-10.31, 2.96] | 59 |
+| nemotron-3-5-lightning | `metac-nemotron-3-5-lightning+asknews` | 452 | -4.35 [-11.67, 2.36] | 59 |
+| gpt-6-sol-high | `metac-gpt-6-sol-high+asknews` | 454 | -4.46 [-9.19, 0.06] | 59 |
+| inkling-2-small-high | `metac-inkling-2-small-high+asknews` | 456 | -4.52 [-9.31, 0.40] | 59 |
+| zai-glm-4-5 | `metac-zai-glm-4-5+asknews` | 456 | -4.53 [-9.69, 0.14] | 59 |
+| minimax-m2-7 | `metac-minimax-m2-7+asknews` | 464 | -4.94 [-13.15, 3.31] | 58 |
+| glm-5-3 | `metac-glm-5-3+asknews` | 466 | -5.11 [-10.61, 0.26] | 59 |
+| qwen-3-8-max | `metac-qwen-3-8-max+asknews` | 471 | -5.34 [-10.20, -0.22] | 59 |
+| gemini-3-1-pro | `metac-gemini-3-1-pro+asknews` | 474 | -5.41 [-14.91, 3.55] | 59 |
+| gpt-4o-mini | `metac-gpt-4o-mini+asknews` | 476 | -5.51 [-15.57, 4.56] | 59 |
+| qwen-4-max-high | `metac-qwen-4-max-high+asknews` | 479 | -5.64 [-12.24, 1.00] | 59 |
+| gpt-4-1 [optimized-prompt] | `metac-gpt-4-1+asknews[optimized-prompt]` | 479 | -5.71 [-12.01, 0.42] | 59 |
+| gpt-6-astra-high | `metac-gpt-6-astra-high+asknews` | 481 | -5.81 [-12.07, 0.51] | 59 |
+| nemotron-3-ultra | `metac-nemotron-3-ultra+asknews` | 481 | -5.83 [-10.94, -0.65] | 59 |
+| kimi-k3 | `metac-kimi-k3+asknews` | 487 | -6.13 [-11.47, -0.78] | 58 |
+| gpt-oss-120b | `metac-gpt-oss-120b+asknews` | 501 | -6.65 [-14.83, 1.10] | 59 |
+| glm-5-1 | `metac-glm-5-1+asknews` | 501 | -6.74 [-12.62, -1.31] | 59 |
+| glm-5-3-flash | `metac-glm-5-3-flash+asknews` | 501 | -6.75 [-12.20, -1.46] | 59 |
+| gpt-6-1-sol-high | `metac-gpt-6-1-sol-high+asknews` | 501 | -6.75 [-12.81, -0.69] | 59 |
+| glm-5-2 | `metac-glm-5-2+asknews` | 504 | -6.96 [-12.77, -1.72] | 59 |
+| kimi-k2-6 | `metac-kimi-k2-6+asknews` | 504 | -7.10 [-13.01, -1.49] | 58 |
+| minimax-m3 | `metac-minimax-m3+asknews` | 513 | -7.28 [-13.71, -1.39] | 59 |
+| gpt-5-4-nano | `metac-gpt-5-4-nano+asknews` | 514 | -7.37 [-17.16, 1.77] | 59 |
+| gemini-3-1-pro-high | `metac-gemini-3-1-pro-high+asknews` | 514 | -7.93 [-16.86, 1.01] | 59 |
+| inkling-small | `metac-inkling-small+asknews` | 514 | -8.01 [-15.81, -0.95] | 59 |
+| llama-4-maverick-17b | `metac-llama-4-maverick-17b+asknews` | 518 | -8.54 [-14.64, -2.50] | 59 |
+| deepseek-v4-pro-high | `metac-deepseek-v4-pro-high+asknews` | 521 | -8.90 [-16.01, -1.67] | 59 |
+| inkling-2-mini-high | `metac-inkling-2-mini-high+asknews` | 521 | -8.94 [-15.69, -1.91] | 59 |
+| inkling | `metac-inkling+asknews` | 524 | -9.22 [-17.75, -1.14] | 59 |
+| gpt-6-luna-high | `metac-gpt-6-luna-high+asknews` | 527 | -9.53 [-14.77, -4.20] | 59 |
+| mistral-large-4-high | `metac-mistral-large-4-high+asknews` | 530 | -10.05 [-16.45, -4.15] | 59 |
+| gpt-4o | `metac-gpt-4o+asknews` | 541 | -11.74 [-19.64, -4.11] | 59 |
+| gemini-3-1-flash-lite | `metac-gemini-3-1-flash-lite+asknews` | 542 | -11.84 [-20.65, -3.21] | 59 |
+| deepseek-v4-flash | `metac-deepseek-v4-flash+asknews` | 542 | -11.92 [-18.71, -5.13] | 59 |
+| deepseek-v3-1 | `metac-deepseek-v3-1+asknews` | 543 | -12.21 [-20.26, -4.47] | 59 |
+| gpt-4-1-mini | `metac-gpt-4-1-mini+asknews` | 543 | -12.47 [-21.17, -4.29] | 59 |
+| gpt-4-1 | `metac-gpt-4-1+asknews` | 543 | -12.73 [-22.82, -3.50] | 59 |
+| deepseek-3-2-reasoning | `metac-deepseek-3-2-reasoning+asknews` | 544 | -13.01 [-20.23, -5.52] | 59 |
+| gemma-4-26b | `metac-gemma-4-26b+asknews` | 545 | -13.24 [-20.89, -5.92] | 59 |
+| deepseek-v3-1 (variance-test-2) | `metac-deepseek-v3-1+asknews(variance-test-2)` | 549 | -13.87 [-22.36, -5.81] | 59 |
+| deepseek-v3-1 (variance-test-1) | `metac-deepseek-v3-1+asknews(variance-test-1)` | 552 | -14.79 [-24.33, -5.90] | 59 |
+| deepseek-v3 | `metac-deepseek-v3+asknews` | 557 | -17.00 [-25.42, -9.33] | 59 |
+| deepseek-v3-1-reasoning | `metac-deepseek-v3-1-reasoning+asknews` | 558 | -17.64 [-26.36, -9.17] | 59 |
+| qwen-3-7-plus | `metac-qwen-3-7-plus+asknews` | 559 | -20.42 [-31.59, -10.98] | 59 |
+
+**2. Agent harness against template, same model.** `metac-agent-X` is matched to the plain template `metac-X+asknews` (or `metac-X-<effort>+asknews`). Each difference is a difference of two averages, with no paired interval: the two bots' per-question scores are not in the snapshot.
+
+| Model | Agent avg | Template avg | Agent minus template |
+|---|---|---|---|
+| gemini-4-hydrogen | 17.17 | 1.54 | +15.64 |
+| gemini-4-neon | 18.53 | 3.54 | +14.99 |
+| gemini-4-carbon | 17.94 | 3.61 | +14.33 |
+| gpt-6-2-astra | 15.62 | 1.29 | +14.33 |
+| claude-fable-5-2 | 19.29 | 5.49 | +13.80 |
+| gpt-6-2-sol | 12.02 | 1.18 | +10.84 |
+| grok-4-7 | 10.27 | 0.49 | +9.78 |
+| qwen-4-max | 0.39 | -5.64 | +6.04 |
+| kimi-k3 | -0.62 | -6.13 | +5.50 |
+| claude-opus-5-5 | 8.75 | 3.57 | +5.18 |
+| glm-5-3 | -0.14 | -5.11 | +4.97 |
+
+Unmatched agents: none. Templates with no agent: metac-claude-fable-5-1-high+asknews, metac-claude-haiku-4-5+asknews, metac-claude-haiku-5-5-high+asknews, metac-claude-sonnet-5+asknews, metac-claude-sonnet-5-5-high+asknews, metac-deepseek-3-2-reasoning+asknews, metac-deepseek-v3+asknews, metac-deepseek-v3-1+asknews, metac-deepseek-v3-1-reasoning+asknews, metac-deepseek-v4-flash+asknews, metac-deepseek-v4-pro-high+asknews, metac-gemini-3-1-flash-lite+asknews, metac-gemini-3-1-pro+asknews, metac-gemini-3-8-flash+asknews, metac-gemini-4-argon-high+asknews, metac-gemma-4-26b+asknews, metac-glm-5-1+asknews, metac-glm-5-2+asknews, metac-glm-5-3-flash+asknews, metac-gpt-4-1+asknews, metac-gpt-4-1-mini+asknews, metac-gpt-4o+asknews, metac-gpt-4o-mini+asknews, metac-gpt-5-4-mini+asknews, metac-gpt-5-4-nano+asknews, metac-gpt-6-1-sol-high+asknews, metac-gpt-6-astra-high+asknews, metac-gpt-6-luna-high+asknews, metac-gpt-6-sol-high+asknews, metac-gpt-oss-120b+asknews, metac-grok-4-6+asknews, metac-inkling+asknews, metac-inkling-2-mini-high+asknews, metac-inkling-2-small-high+asknews, metac-inkling-small+asknews, metac-kimi-k2-6+asknews, metac-llama-4-maverick-17b+asknews, metac-minimax-m2-7+asknews, metac-minimax-m3+asknews, metac-mistral-large-4-high+asknews, metac-muse-glimmer-30b+asknews, metac-muse-spark-1-3+asknews, metac-muse-wonder-high+asknews, metac-nemotron-3-5-lightning+asknews, metac-nemotron-3-5-super-vl-high+asknews, metac-nemotron-3-ultra+asknews, metac-qwen-3-6-plus+asknews, metac-qwen-3-7-plus+asknews, metac-qwen-3-8-flash+asknews, metac-qwen-3-8-max+asknews, metac-zai-glm-4-5+asknews.
+
+**3. Proposed floor: admit a model iff its template's average spot peer score is >= 0.** 13 admitted, 49 not, of 62 models (a model with templates at two effort settings counts once, by its unsuffixed bot). Worst case per question, from the constants in the agents: one planner call, one brief and 5 draws, 22,500 input and 26,000 output tokens in all, priced at the OpenRouter list (2026-11-18); a round is 60 questions. Where several listings share the name, the dearest prices it.
+
+| Model | Template avg | OpenRouter id (match by name) | $/M in | $/M out | Per question | Per 60-question round |
+|---|---|---|---|---|---|---|
+| claude-fable-5-2 | 5.49 | `anthropic/claude-fable-5.2` (+1 more) | 8 | 40 | $1.22 | $73.20 |
+| gemini-4-argon | 3.66 | `google/gemini-4-argon` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gemini-4-carbon | 3.61 | `google/gemini-4-carbon` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| claude-opus-5-5 | 3.57 | `anthropic/claude-opus-5.5` (+1 more) | 4 | 20 | $0.61 | $36.60 |
+| gemini-4-neon | 3.54 | not listed | n/a | n/a | n/a | n/a |
+| gemini-3-8-flash | 3.32 | `google/gemini-3.8-flash` (+1 more) | 0.825 | 4.125 | $0.13 | $7.55 |
+| claude-fable-5-1 | 2.25 | `anthropic/claude-fable-5.1` (+1 more) | 10 | 50 | $1.52 | $91.50 |
+| claude-haiku-5-5 | 2.14 | `anthropic/claude-haiku-5.5` (+1 more) | 0.1 | 0.5 | $0.02 | $0.92 |
+| claude-sonnet-5-5 | 1.82 | `anthropic/claude-sonnet-5.5` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| gemini-4-hydrogen | 1.54 | `google/gemini-4-hydrogen` (+1 more) | 1.5 | 7.5 | $0.23 | $13.73 |
+| gpt-6-2-astra | 1.29 | `openai/gpt-6.2-astra` (+1 more) | 8 | 40 | $1.22 | $73.20 |
+| gpt-6-2-sol | 1.18 | `openai/gpt-6.2-sol` (+1 more) | 2 | 10 | $0.30 | $18.30 |
+| grok-4-7 | 0.49 | `x-ai/grok-4.7` (+1 more) | 2 | 6 | $0.20 | $12.06 |
+
+Not admitted (average < 0): muse-wonder (-0.1), claude-sonnet-5 (-0.2), claude-haiku-4-5 (-2.1), muse-glimmer-30b (-2.3), grok-4-6 (-2.5), qwen-3-8-flash (-2.5), nemotron-3-5-super-vl (-2.9), muse-spark-1-3 (-2.9), gpt-5-4-mini (-3.3), qwen-3-6-plus (-3.6), nemotron-3-5-lightning (-4.4), gpt-6-sol (-4.5), inkling-2-small (-4.5), zai-glm-4-5 (-4.5), minimax-m2-7 (-4.9), glm-5-3 (-5.1), qwen-3-8-max (-5.3), gemini-3-1-pro (-5.4), gpt-4o-mini (-5.5), qwen-4-max (-5.6), gpt-6-astra (-5.8), nemotron-3-ultra (-5.8), kimi-k3 (-6.1), gpt-oss-120b (-6.6), glm-5-1 (-6.7), glm-5-3-flash (-6.7), gpt-6-1-sol (-6.8), glm-5-2 (-7.0), kimi-k2-6 (-7.1), minimax-m3 (-7.3), gpt-5-4-nano (-7.4), inkling-small (-8.0), llama-4-maverick-17b (-8.5), deepseek-v4-pro (-8.9), inkling-2-mini (-8.9), inkling (-9.2), gpt-6-luna (-9.5), mistral-large-4 (-10.0), gpt-4o (-11.7), gemini-3-1-flash-lite (-11.8), deepseek-v4-flash (-11.9), deepseek-v3-1 (-12.2), gpt-4-1-mini (-12.5), gpt-4-1 (-12.7), deepseek-3-2-reasoning (-13.0), gemma-4-26b (-13.2), deepseek-v3 (-17.0), deepseek-v3-1-reasoning (-17.6), qwen-3-7-plus (-20.4).
+
+Current frontier tier (`frontier-2026-11b`) without template evidence in this round: `claude-opus-4-1`, `claude-opus-4-5`, `claude-opus-5`, `claude-sonnet-4-5`, `gemini-2-5-pro`, `gemini-3-pro-preview`, `gpt-5`, `gpt-5-1`, `gpt-5-4`, `grok-4`, `o3`. With evidence: `claude-opus-5-5` (+3.6), `claude-sonnet-5-5` (+1.8).
